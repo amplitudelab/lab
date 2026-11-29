@@ -1,0 +1,251 @@
+{
+  "lang": "pt-BR",
+  "og_locale": "pt_BR",
+  "caminho": "",
+  "meta": {
+    "titulo": "Impact Groove · DJ e produtor",
+    "descricao": "Impact Groove é o projeto de Marcello Souza: vencedor do remix contest do Infected Mushroom, mais de 15 milhões de streams e o novo remix \"My LSD Song\". Live, aftermovies, press kit e booking.",
+    "og_alt": "Logo do Impact Groove com a explosão laranja, sobre preto"
+  },
+  "ui": {
+    "pular_conteudo": "Pular para o conteúdo",
+    "topo": "início",
+    "nav_aria": "Seções",
+    "menu": "Abrir menu",
+    "fechar_menu": "Fechar menu",
+    "som_ligar": "Ligar som",
+    "som_desligar": "Desligar som",
+    "idioma_aria": "Idioma",
+    "abrir_nova": "abre em nova aba",
+    "fechar": "Fechar",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "tocar": "Tocar",
+    "pausar": "Pausar",
+    "posicao": "Posição na faixa",
+    "tocando": "Tocando agora",
+    "hud_aria": "Música da página",
+    "hud_pausar": "Pausar o movimento",
+    "hud_seguir": "Voltar o movimento",
+    "anterior": "Anterior",
+    "proxima": "Próxima"
+  },
+  "entrada": {
+    "contagem": "3, 2, 1...",
+    "titulo": "Preparar para o impacto",
+    "botao": "Entrar",
+    "botao_sub": "com som",
+    "fone": "Melhor com fone",
+    "sem_som": "Entrar sem som",
+    "faixa": "Tocando: My LSD Song (Impact Groove remix)"
+  },
+  "nav": {
+    "lancamento": "Lançamento",
+    "live": "Live",
+    "retratos": "Retratos",
+    "musica": "Música",
+    "booking": "Booking",
+    "press": "Press kit"
+  },
+  "inicio": {
+    "rotulo": "DJ / Producer · Live",
+    "linha1": "Vencedor do remix contest do Infected Mushroom",
+    "linha2": "+15 milhões de plays",
+    "lancamento": "Ouvir o lançamento",
+    "booking": "Booking",
+    "rolar": "Role para entrar na festa",
+    "fita": "3, 2, 1... preparar para o impacto"
+  },
+  "lancamento": {
+    "rotulo": "Lançamento · 30.09.2026",
+    "novo": "Novo remix",
+    "de": "remix de",
+    "chamada": "Você já está ouvindo. É essa faixa que toca desde que você entrou.",
+    "texto": "O remix do Impact Groove para \"My LSD Song\", do BLiSS. Saiu no SoundCloud dele em 30 de setembro de 2026, com download grátis.",
+    "onda_titulo": "A faixa inteira, compasso por compasso",
+    "onda_nota": "Toque na onda para ir a qualquer ponto. As marcas são os quatro drops.",
+    "drop": "Drop",
+    "ouvir": "Ouvir no SoundCloud",
+    "baixar": "Download grátis",
+    "baixar_nota": "Link oficial do artista, o mesmo do SoundCloud",
+    "player": "Abrir o player do SoundCloud",
+    "player_aviso": "O player do SoundCloud só carrega quando você pede.",
+    "bpm": "BPM",
+    "passo1": "Uma faixa",
+    "passo2": "uma viagem",
+    "passo3": "e um drop",
+    "passo4": "a cada compasso que conta",
+    "chamada_mudo": "Aperte o play: é essa a faixa da festa."
+  },
+  "numeros": {
+    "rotulo": "Em números",
+    "titulo": "Impacto medido",
+    "itens": [
+      {
+        "valor": 10,
+        "sufixo": " mi",
+        "prefixo": "",
+        "texto": "de plays de \"Demons of Pain\", a faixa que venceu o remix contest do Infected Mushroom"
+      },
+      {
+        "valor": 15,
+        "sufixo": " mi",
+        "prefixo": "+",
+        "texto": "de streams somando todas as músicas"
+      },
+      {
+        "valor": 2014,
+        "sufixo": "",
+        "prefixo": "",
+        "texto": "o ano em que ele se profissionalizou"
+      },
+      {
+        "valor": 10,
+        "sufixo": " anos",
+        "prefixo": "+",
+        "texto": "fazendo o nome crescer na música eletrônica"
+      }
+    ]
+  },
+  "historia": {
+    "rotulo": "Quem é",
+    "titulo": "Marcello Souza",
+    "frases": [
+      "Impact Groove é o projeto de Marcello Souza.",
+      "Paulista naturalizado alagoano, ele se profissionalizou em 2014.",
+      "Hoje apresenta seu LIVE em grandes eventos por todo o Brasil, com músicas tocadas no mundo todo.",
+      "A marca registrada é a energia animada no palco.",
+      "Basslines grooveados, vocais e melodias marcantes,",
+      "sempre levando o público ao delírio."
+    ],
+    "fecho": "3, 2, 1... preparar para o impacto!"
+  },
+  "live": {
+    "rotulo": "Live",
+    "titulo": "Na pista",
+    "intro": "Cortes das noites, como estão no press kit. Toque para ver o filme inteiro, com som.",
+    "assistir": "Assistir com som",
+    "novo": "Novo aftermovie",
+    "vista_cabine": "vista da cabine",
+    "filmado_por": "filmado por",
+    "min": "min",
+    "s": "s",
+    "dica": "Role para andar pelas noites",
+    "player_titulo": "Aftermovie"
+  },
+  "retratos": {
+    "rotulo": "Retratos",
+    "titulo": "De perto",
+    "dica": "Role: cada retrato explode no próximo"
+  },
+  "parede": {
+    "rotulo": "Parede de impacto",
+    "titulo": "Todas as fotos",
+    "nota": "As 15 fotos do press kit de 2026 e quadros tirados dos aftermovies. Toque para ver no tamanho original.",
+    "grupos": {
+      "after": "Quadro do novo aftermovie",
+      "lotus": "Quadro do aftermovie do Lótus Open Air 2022",
+      "psymind": "Quadro do aftermovie do Psymind",
+      "palco": "Quadro do Psymind, vista da cabine",
+      "psyclub": "Quadro do aftermovie do Psyclub Festival",
+      "festival": "Quadro de um vídeo de pista do press kit",
+      "cabine": "Quadro de um vídeo da cabine, do press kit",
+      "cogumelos": "Quadro de um vídeo de palco, do press kit"
+    }
+  },
+  "fotos": {
+    "10": "Visto de cima, sorrindo, com a tatuagem do logo no braço",
+    "11": "De capuz e óculos espelhados, mãos nos bolsos",
+    "12": "Sentado, de óculos escuros e suspensórios",
+    "13": "Pendurado por uma mão gigante, rindo",
+    "14": "Cabeça em explosão de fogo, segurando um balão com o rosto gritando",
+    "15": "Cabeça em explosão, segurando um balão com o rosto piscando",
+    "01": "Impact Groove de capuz preto e óculos espelhados",
+    "02": "Retrato de óculos escuros e jaqueta preta",
+    "03": "Sentado no chão, enrolado na fita amarela \"Impact Groove\"",
+    "04": "Corpo com a cabeça em explosão, segurando um balão com o próprio rosto sorrindo",
+    "05": "Visto de baixo, com as solas das botas em primeiro plano",
+    "06": "Pendurado pelo braço por uma mão gigante",
+    "07": "Sentado de terno preto largo e óculos escuros",
+    "08": "Olhando para a câmera entre as próprias mãos abertas",
+    "09": "Mão segurando uma polaroid dele gritando"
+  },
+  "musica": {
+    "rotulo": "Música · SoundCloud",
+    "titulo": "Discografia",
+    "destaque_titulo": "Demons of Pain",
+    "destaque_texto": "A faixa vencedora do remix contest do Infected Mushroom. Cerca de 10 milhões de plays nas plataformas.",
+    "lista_titulo": "Faixas e remixes",
+    "lista_nota": "Na ordem das mais tocadas do SoundCloud dele (lida em 28/11/2026). Cada uma abre no SoundCloud.",
+    "notas": {
+      "beatport": "Top #58 Beatport",
+      "free": "download grátis",
+      "set": "set ao vivo"
+    },
+    "player": "Abrir o player do SoundCloud",
+    "player_aviso": "O player só carrega quando você pede.",
+    "plataformas": "Onde ouvir e seguir"
+  },
+  "selos": {
+    "rotulo": "Selos",
+    "titulo": "Quem lança",
+    "selo": "Selo da bio do artista",
+    "selo_mx": "Selo do México",
+    "agencia": "Agência de booking"
+  },
+  "booking": {
+    "rotulo": "Booking",
+    "titulo": "Leve o impacto para a sua pista",
+    "texto": "Datas, festivais e clubes. Conte o que você planeja e o pedido sai pronto para a DM do Instagram dele.",
+    "agencia": "Agência",
+    "instagram": "Mandar DM no Instagram",
+    "press": "Baixar press kit",
+    "form_titulo": "Pedido de booking",
+    "form_nota": "Ao enviar, o texto do pedido é copiado e a conversa no Instagram abre. É só colar.",
+    "campo_nome": "Seu nome",
+    "campo_evento": "Evento ou casa",
+    "campo_cidade": "Cidade",
+    "campo_data": "Data",
+    "campo_msg": "Mensagem",
+    "enviar": "Copiar pedido e abrir a DM",
+    "msg_ola": "Olá, Impact Groove! Pedido de booking pelo site:",
+    "enviado": "Pedido copiado. Cole na conversa do Instagram que abriu.",
+    "enviado_sem_copia": "Não deu para copiar sozinho: o texto está aqui embaixo, é só copiar."
+  },
+  "press": {
+    "rotulo": "Press kit",
+    "titulo": "Imprensa e produtores",
+    "zip": "Press kit completo",
+    "zip_inclui": "15 fotos recortadas (PNG), logos do Impact Groove e dos selos, release em português e inglês",
+    "bio_curta": "Bio curta",
+    "bio_completa": "Release",
+    "lingua_pt": "Português",
+    "lingua_en": "Inglês",
+    "curta_pt": "Impact Groove é o projeto de Marcello Souza. Vencedor do remix contest do Infected Mushroom com \"Demons of Pain\", soma mais de 15 milhões de streams e leva o LIVE para grandes eventos por todo o Brasil.",
+    "curta_en": "Impact Groove is the project of Marcello Souza. Winner of the Infected Mushroom remix contest with \"Demons of Pain\", he has over 15 million streams and takes his LIVE show to major events across Brazil.",
+    "release_pt": [
+      "Impact Groove já vem há mais de 10 anos mostrando que seu nome só cresce no mercado da música eletrônica. Vencedor do remix contest idealizado pelo projeto mundialmente conhecido Infected Mushroom, com a track \"Demons of Pain\", que já alcançou cerca de 10 milhões de plays nas plataformas digitais, ainda soma mais de 15 milhões de streamings em todas as suas músicas.",
+      "Marcello Souza é o nome por trás desse projeto impactante. Paulista naturalizado alagoano, se profissionalizou em 2014 e hoje apresenta seu LIVE em grandes eventos por todo o Brasil, com suas músicas tocadas em todo o mundo.",
+      "Tem como grande marca registrada a energia animada que traz em suas apresentações, impactando todos com seus basslines grooveados e músicas com vocais e melodias marcantes, sempre levando o público ao delírio!",
+      "3, 2, 1... preparar para o impacto!"
+    ],
+    "release_en": [
+      "For more than 10 years, Impact Groove has been proving that his name only grows in the electronic music scene. Winner of the remix contest created by the world-famous Infected Mushroom with the track \"Demons of Pain\", which has reached around 10 million plays on digital platforms, he adds up to over 15 million streams across all his music.",
+      "Marcello Souza is the name behind this high-impact project. Born in São Paulo and adopted by Alagoas, he went professional in 2014 and today brings his LIVE show to major events all over Brazil, with his music played around the world.",
+      "His trademark is the animated energy he brings to every performance, hitting everyone with groovy basslines and tracks with striking vocals and melodies, always driving the crowd wild!",
+      "3, 2, 1... get ready for the impact!"
+    ],
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG com fundo transparente.",
+    "logo_nomes": {
+      "logo-branco": "Branco e fogo, para fundo escuro",
+      "logo-cor-preto": "Preto e fogo, para fundo claro",
+      "logo-preto": "Preto, uma cor"
+    }
+  },
+  "rodape": {
+    "direitos": "Impact Groove · Marcello Souza",
+    "feito": "Site feito por",
+    "selos": "Selos e agência"
+  }
+}

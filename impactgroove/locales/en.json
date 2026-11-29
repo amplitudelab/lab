@@ -1,0 +1,237 @@
+{
+  "lang": "en",
+  "og_locale": "en_US",
+  "caminho": "en/",
+  "meta": {
+    "titulo": "Impact Groove · DJ and producer",
+    "descricao": "Impact Groove is Marcello Souza's project: winner of the Infected Mushroom remix contest, over 15 million streams and the new remix \"My LSD Song\". Live, aftermovies, press kit and booking.",
+    "og_alt": "Impact Groove logo with the orange explosion, on black"
+  },
+  "ui": {
+    "pular_conteudo": "Skip to content",
+    "topo": "home",
+    "nav_aria": "Sections",
+    "menu": "Open menu",
+    "fechar_menu": "Close menu",
+    "som_ligar": "Sound on",
+    "som_desligar": "Sound off",
+    "idioma_aria": "Language",
+    "abrir_nova": "opens in a new tab",
+    "fechar": "Close",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "tocar": "Play",
+    "pausar": "Pause",
+    "posicao": "Position in the track",
+    "tocando": "Now playing",
+    "hud_aria": "Page music",
+    "hud_pausar": "Pause motion",
+    "hud_seguir": "Resume motion",
+    "anterior": "Previous",
+    "proxima": "Next"
+  },
+  "entrada": {
+    "contagem": "3, 2, 1...",
+    "titulo": "Get ready for the impact",
+    "botao": "Enter",
+    "botao_sub": "with sound",
+    "fone": "Best with headphones",
+    "sem_som": "Enter without sound",
+    "faixa": "Playing: My LSD Song (Impact Groove remix)"
+  },
+  "nav": {
+    "lancamento": "New release",
+    "live": "Live",
+    "retratos": "Portraits",
+    "musica": "Music",
+    "booking": "Booking",
+    "press": "Press kit"
+  },
+  "inicio": {
+    "rotulo": "DJ / Producer · Live",
+    "linha1": "Infected Mushroom remix contest winner",
+    "linha2": "15M+ plays",
+    "lancamento": "Hear the new release",
+    "booking": "Booking",
+    "rolar": "Scroll to get into the party",
+    "fita": "3, 2, 1... get ready for the impact"
+  },
+  "lancamento": {
+    "rotulo": "New release · 30.09.2026",
+    "novo": "New remix",
+    "de": "remix of",
+    "chamada": "You're already listening. This is the track that's been playing since you came in.",
+    "texto": "Impact Groove's remix of \"My LSD Song\" by BLiSS. Out on his SoundCloud on 30 September 2026, as a free download.",
+    "onda_titulo": "The whole track, bar by bar",
+    "onda_nota": "Tap the wave to jump anywhere. The marks are the four drops.",
+    "drop": "Drop",
+    "ouvir": "Listen on SoundCloud",
+    "baixar": "Free download",
+    "baixar_nota": "The artist's official link, the same as on SoundCloud",
+    "player": "Open the SoundCloud player",
+    "player_aviso": "The SoundCloud player only loads when you ask for it.",
+    "bpm": "BPM",
+    "passo1": "One track",
+    "passo2": "one trip",
+    "passo3": "and a drop",
+    "passo4": "on every bar that counts",
+    "chamada_mudo": "Hit play: this is the track of the party."
+  },
+  "numeros": {
+    "rotulo": "By the numbers",
+    "titulo": "Measured impact",
+    "itens": [
+      {
+        "valor": 10,
+        "sufixo": "M",
+        "prefixo": "",
+        "texto": "plays of \"Demons of Pain\", the track that won the Infected Mushroom remix contest"
+      },
+      {
+        "valor": 15,
+        "sufixo": "M",
+        "prefixo": "+",
+        "texto": "streams across all his music"
+      },
+      {
+        "valor": 2014,
+        "sufixo": "",
+        "prefixo": "",
+        "texto": "the year he went professional"
+      },
+      {
+        "valor": 10,
+        "sufixo": " years",
+        "prefixo": "+",
+        "texto": "growing his name in electronic music"
+      }
+    ]
+  },
+  "historia": {
+    "rotulo": "Who he is",
+    "titulo": "Marcello Souza",
+    "frases": [
+      "Impact Groove is the project of Marcello Souza.",
+      "Born in São Paulo and adopted by Alagoas, he went professional in 2014.",
+      "Today he brings his LIVE show to major events all over Brazil, with his music played around the world.",
+      "His trademark is the animated energy on stage.",
+      "Groovy basslines, striking vocals and melodies,",
+      "always driving the crowd wild."
+    ],
+    "fecho": "3, 2, 1... get ready for the impact!"
+  },
+  "live": {
+    "rotulo": "Live",
+    "titulo": "On the floor",
+    "intro": "Cuts from the nights, as they come in the press kit. Tap to watch the whole film, with sound.",
+    "assistir": "Watch with sound",
+    "novo": "New aftermovie",
+    "vista_cabine": "view from the booth",
+    "filmado_por": "filmed by",
+    "min": "min",
+    "s": "s",
+    "dica": "Scroll to walk through the nights",
+    "player_titulo": "Aftermovie"
+  },
+  "retratos": {
+    "rotulo": "Portraits",
+    "titulo": "Up close",
+    "dica": "Scroll: each portrait explodes into the next"
+  },
+  "parede": {
+    "rotulo": "Impact wall",
+    "titulo": "Every photo",
+    "nota": "All 15 photos from the 2026 press kit and frames taken from the aftermovies. Tap to see them at full size.",
+    "grupos": {
+      "after": "Frame from the new aftermovie",
+      "lotus": "Frame from the Lótus Open Air 2022 aftermovie",
+      "psymind": "Frame from the Psymind aftermovie",
+      "palco": "Frame from Psymind, view from the booth",
+      "psyclub": "Frame from the Psyclub Festival aftermovie",
+      "festival": "Frame from a crowd video in the press kit",
+      "cabine": "Frame from a booth video in the press kit",
+      "cogumelos": "Frame from a stage video in the press kit"
+    }
+  },
+  "fotos": {
+    "10": "Seen from above, smiling, with the logo tattoo on his arm",
+    "11": "Hooded, mirrored sunglasses, hands in pockets",
+    "12": "Sitting, dark sunglasses and suspenders",
+    "13": "Dangling from a giant hand, laughing",
+    "14": "Head bursting into fire, holding a balloon of his shouting face",
+    "15": "Exploding head, holding a balloon of his winking face",
+    "01": "Impact Groove in a black hood and mirrored sunglasses",
+    "02": "Portrait with dark sunglasses and a black jacket",
+    "03": "Sitting on the floor, wrapped in yellow \"Impact Groove\" tape",
+    "04": "Body with an exploding head, holding a balloon of his own smiling face",
+    "05": "Seen from below, boot soles in the foreground",
+    "06": "Dangling by the arm from a giant hand",
+    "07": "Sitting in a loose black suit and dark sunglasses",
+    "08": "Looking at the camera between his own open hands",
+    "09": "Hand holding a polaroid of him shouting"
+  },
+  "musica": {
+    "rotulo": "Music · SoundCloud",
+    "titulo": "Discography",
+    "destaque_titulo": "Demons of Pain",
+    "destaque_texto": "The winning track of the Infected Mushroom remix contest. Around 10 million plays across platforms.",
+    "lista_titulo": "Tracks and remixes",
+    "lista_nota": "In the order of his most played on SoundCloud (read on 28/11/2026). Each one opens on SoundCloud.",
+    "notas": {
+      "beatport": "Beatport Top #58",
+      "free": "free download",
+      "set": "live set"
+    },
+    "player": "Open the SoundCloud player",
+    "player_aviso": "The player only loads when you ask for it.",
+    "plataformas": "Where to listen and follow"
+  },
+  "selos": {
+    "rotulo": "Labels",
+    "titulo": "Who releases",
+    "selo": "Label from the artist's bio",
+    "selo_mx": "Label from Mexico",
+    "agencia": "Booking agency"
+  },
+  "booking": {
+    "rotulo": "Booking",
+    "titulo": "Bring the impact to your floor",
+    "texto": "Dates, festivals and clubs. Tell us what you have in mind and the request comes out ready for his Instagram DM.",
+    "agencia": "Agency",
+    "instagram": "Send a DM on Instagram",
+    "press": "Download press kit",
+    "form_titulo": "Booking request",
+    "form_nota": "When you send it, the request text is copied and the Instagram chat opens. Just paste it.",
+    "campo_nome": "Your name",
+    "campo_evento": "Event or venue",
+    "campo_cidade": "City",
+    "campo_data": "Date",
+    "campo_msg": "Message",
+    "enviar": "Copy request and open the DM",
+    "msg_ola": "Hi, Impact Groove! Booking request from the website:",
+    "enviado": "Request copied. Paste it into the Instagram chat that opened.",
+    "enviado_sem_copia": "We couldn't copy it automatically: the text is right below, just copy it."
+  },
+  "press": {
+    "rotulo": "Press kit",
+    "titulo": "Press & promoters",
+    "zip": "Full press kit",
+    "zip_inclui": "15 cut-out photos (PNG), Impact Groove and label logos, bio in Portuguese and English",
+    "bio_curta": "Short bio",
+    "bio_completa": "Bio",
+    "lingua_pt": "Portuguese",
+    "lingua_en": "English",
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG with transparent background.",
+    "logo_nomes": {
+      "logo-branco": "White and fire, for dark backgrounds",
+      "logo-cor-preto": "Black and fire, for light backgrounds",
+      "logo-preto": "Black, one color"
+    }
+  },
+  "rodape": {
+    "direitos": "Impact Groove · Marcello Souza",
+    "feito": "Website by",
+    "selos": "Labels and agency"
+  }
+}

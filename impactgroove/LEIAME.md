@@ -1,0 +1,211 @@
+# Impact Groove · site oficial
+
+Site do DJ e produtor **Impact Groove** (Marcello Souza), no grupo "Sites de clientes" da
+Amplitude Lab: `amplitudelab.github.io/lab/impactgroove/` (português) e `.../impactgroove/en/`
+(inglês). Tudo fica nesta pasta (fontes, fotos, vídeos, áudio), sem CDN e sem biblioteca. A única
+coisa de fora é o player do SoundCloud, que só carrega quando a pessoa pede.
+
+**A ideia:** o site é um live do Impact Groove do começo ao fim. A entrada é o bordão dele
+("3, 2, 1... preparar para o impacto!"); o toque para entrar liga a música, que é o lançamento
+"My LSD Song (Impact Groove remix)"; a abertura explode junto com o primeiro drop; e, a partir daí,
+a rolagem é o tempo do set: o groove (história e números), o pico (live e retratos), a pista de
+dentro (parede de fotos e música) e o fim da noite (booking e press kit). Tudo pulsa no bumbo e no
+baixo da faixa.
+
+## Como mexer
+
+| Quero mudar… | Onde |
+|---|---|
+| Links, faixas, noites, fotos de cada trecho, contato, mídia | `dados.json` |
+| Textos em português | `locales/pt-BR.json` |
+| Textos em inglês | `locales/en.json` |
+| Estrutura da página (HTML) | `gerar.js` |
+| Visual | `css/site.css` |
+| Comportamento (entrada, som, cenas, parede, player, booking) | `js/app.js` |
+| Escolha de idioma na chegada | `js/idioma.js` |
+| Forma da onda do lançamento (um valor por compasso) | `onda.json` |
+
+Depois de mudar `dados.json`, `locales/`, `onda.json` ou `gerar.js`, rode:
+
+```bash
+node impactgroove/gerar.js
+```
+
+Ele reescreve `index.html`, `en/index.html`, `sitemap.xml` e `robots.txt`. **Não edite os
+`index.html` à mão**: a próxima geração apaga. O único script inline é o `js/idioma.js`, que o
+gerador embute no `<head>` e cujo hash ele mesmo calcula para a CSP. A CSP é `style-src 'self'`,
+então o HTML não pode ter `style=""`: valores por elemento vão em `data-*` e o `app.js` os passa
+para variáveis CSS.
+
+Regras de conteúdo: campo vazio não aparece, e nada é inventado. Nomes de faixas, festas, selos e
+pessoas não se traduzem.
+
+## De onde veio cada coisa
+
+- **Release, fotos, logos e vídeos**: press kit "Impact Groove.zip" (1,7 GB, recebido em
+  28/11/2026). Inventário completo em `INVENTARIO.md`.
+- **Bio do Instagram** `@impactgroove` (lida em 28/11/2026, sem login): "DJ/Producer",
+  "@infectedmushroom Remix Contest Winner", "15Mi+ Plays on Streaming", "Label: @psyfeature" e o
+  novo remix "My LSD Song" com o link do SoundCloud. O resto dos links da bio ("e mais 6") pede
+  login e não foi lido.
+- **SoundCloud** `soundcloud.com/impactgroove` (lido em 28/11/2026): lista de faixas mais tocadas,
+  data do lançamento (30/09/2026), links do Facebook, Instagram e YouTube, e o link de download
+  grátis do lançamento (pasta do Google Drive do artista).
+- **Música da página**: `BliSS! - My LSD Song (Impact Groove remix) [MASTER COBLAN] 16bit.wav`,
+  baixado desse link oficial de download grátis. No site vai `assets/audio/my-lsd-song.m4a`
+  (AAC 160 kbps); o WAV não vai para o repositório.
+- **Spotify**: a busca pede login, então o site não tem link do Spotify. Falta o link do artista.
+- **Agência**: a pasta "logos agencia m4bookings (OBRIGATÓRIO)" do press kit. Não há contato da
+  agência no material.
+
+## Idioma
+
+Igual ao ARCANNE: duas páginas estáticas (`/impactgroove/` e `/impactgroove/en/`), texto já no
+HTML. A escolha manual (PT/EN no topo) fica em `localStorage` (`impactgroove:idioma`). Sem escolha,
+a raiz em português redireciona conforme o idioma do navegador, com o fuso só de desempate.
+`?idioma=fixo` desliga o redirecionamento (para testes).
+
+## Som e pulso
+
+- **A entrada**: o navegador não deixa música começar sem um toque da pessoa. Por isso a página
+  abre na tela "3, 2, 1... preparar para o impacto" com um botão em forma da explosão do logo.
+  O toque liga a faixa em 76,064 s (8 batidas antes do primeiro drop) e dispara a abertura, que
+  segue o relógio da faixa: a explosão cai junto com o drop. "Entrar sem som" também existe.
+- Se a abertura não começar em 4 s, a página abre; nunca passa de 10 s. Clique, tecla ou rolagem
+  pulam a abertura. `?semabertura` tira a entrada e a abertura (para testes), e quem chega por um
+  link com `#seção` também entra direto.
+- **Pulso**: um `AnalyserNode` lê os graves. Como no psytrance o bumbo cai na cabeça da batida e o
+  baixo nas três semicolcheias seguintes, a posição na grade da faixa (145 BPM, bumbo em 0,340 s)
+  diz se o grave daquele instante é bumbo ou baixo. Isso vira `--bumbo` e `--baixo` (0 a 1) no
+  `<html>`: logo, estrelas, fotos, barras do som e HUD respiram juntos. Sem som, um pulso sintético
+  a 145 BPM faz o mesmo.
+- **Filtro por trecho**: um `BiquadFilterNode` passa-baixa abafa um pouco a faixa nas partes
+  calmas (`data-filtro` na seção: história 2400 Hz, press kit 3200 Hz) e abre de novo no resto.
+- **HUD** (embaixo à esquerda): BPM, faixa, tempo e um botão que para o movimento (pulso,
+  animações e vídeos de fundo).
+- No fim da faixa, ela volta para o primeiro drop.
+- Filmes com som e o player do SoundCloud pausam a música da página; ao fechar o filme, ela volta.
+
+## Trechos da página
+
+| Trecho | O que acontece |
+|---|---|
+| Entrada | Contagem, botão-explosão, aviso de fone |
+| Abertura (vídeo) | 3 · 2 · 1 · pavio · BOOM no drop · logo montado à força |
+| Primeira tela | Janela em forma de explosão aberta para os aftermovies (vídeo em loop), logo HTML pulsando, figurinha pendurada, fita de isolamento correndo, luz que segue o mouse |
+| Lançamento (preso, 460 vh) | Fundo da viagem (vídeo sincronizado com a faixa), letras de "MY LSD SONG" vindo do fundo, três figurinhas em órbita, frases de quadrinho, e o painel com a onda da faixa inteira (toque para ir a qualquer ponto; marcas nos quatro drops), SoundCloud, download grátis |
+| Números (campo amarelo) | 10 mi, +15 mi, 2014, +10 anos, contando e explodindo |
+| História (preso, 520 vh, campo de estúdio) | Cinco figurinhas vêm do fundo em profundidade enquanto as palavras do release acendem |
+| Live (preso no desktop) | A rolagem vertical anda pelas noites na horizontal; o toque abre o filme inteiro com som. No celular vira lista |
+| Retratos (preso, 820 vh) | Sete retratos em tela cheia, cada um com seu campo de cor e onomatopeia; o próximo abre pela janela em forma de explosão |
+| Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
+| Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
+| Selos (campo amarelo) | Psyfeature, Monkey Melodic Records, M4 Bookings |
+| Booking (campo de fogo) | Formulário que copia o pedido e abre a DM do Instagram |
+| Press kit (campo de estúdio) | ZIP, bios PT/EN para copiar, logos |
+
+Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm com a rolagem.
+
+## Peso por aparelho e movimento reduzido
+
+- Vídeos só carregam perto da tela, pausam fora dela e com a aba escondida. Até 899 px entram as
+  versões `-m` (verticais e mais leves) e as imagens `-m`.
+- Abertura: vídeo horizontal no desktop, vertical (`abertura-v.mp4`) em tela em pé.
+- Com economia de dados: sem vídeos de fundo e sem abertura (ficam as capas).
+- Com `prefers-reduced-motion`: sem abertura, sem pulso, sem vídeo tocando sozinho; as cenas
+  presas viram página comum, com todas as fotos e todo o texto. A entrada continua (é o botão do
+  som), sem animação.
+- Sem WebGL: as camadas em profundidade são CSS 3D.
+
+## Peso e medições (28/11/2026)
+
+- Lighthouse (servidor local, página em português, com a entrada): celular desempenho 75 a 77,
+  acessibilidade 100, boas práticas 100; desktop 96 / 100 / 96. SEO 66 por causa do `noindex`, de
+  propósito. LCP no celular entre 3,2 e 5,2 s (4G simulado), CLS 0.
+- Na entrada só os metadados da faixa carregam; a abertura começa a carregar depois do `load`. Com
+  as duas carregando junto com a primeira imagem, o LCP do celular ia a 16 s.
+- Peso da primeira visita no celular: cerca de 4,4 MB. Pasta `assets/` inteira: cerca de 121 MB
+  (vídeos 79 MB, dos quais 57 MB são os quatro filmes inteiros; press kit 28 MB; fotos e quadros
+  7 MB; faixa 7 MB).
+- Sincronia da abertura com a faixa, medida no Playwright: até 0,07 s de diferença em 1440 px e 390 px.
+- Sem rolagem lateral em 1440 px e 390 px; nenhum erro de script.
+
+## Mídia
+
+| Arquivo | O que é |
+|---|---|
+| `assets/video/abertura.mp4`, `abertura-v.mp4` | Abertura (Remotion, 16 batidas, 6,6 s) |
+| `assets/video/impacto.mp4`, `impacto-m.mp4` | Fundo da primeira tela (Remotion, loop de 16 batidas) |
+| `assets/video/viagem.mp4`, `viagem-m.mp4` | Fundo do lançamento (Remotion, loop de 32 batidas, alinhado com a faixa) |
+| `assets/video/groove.mp4` | Fundo da seção Música (Remotion, entra com `mix-blend-mode: screen`) |
+| `assets/video/noites/<id>.mp4`, `-m.mp4` | Cortes de 6 s das noites (sem som) |
+| `assets/video/after/<id>.mp4` | Filmes inteiros com som (principal, lotus, psymind, psyclub) |
+| `assets/audio/my-lsd-song.m4a` | A faixa da página |
+| `assets/img/fotos/NN.webp`, `-m.webp` | As 15 fotos (recortes com alfa) |
+| `assets/img/quadros/<id>.webp`, `-m.webp` | 34 quadros tirados dos vídeos; `capa-<id>.jpg` são as capas dos cortes |
+| `assets/img/` | Logo, estrela (e máscara), selos, M4B, ícones, `compartilhar.jpg`, capas dos vídeos do Remotion |
+| `assets/press/` | `impactgroove-presskit.zip` (15 fotos PNG, logos do Impact Groove e dos selos, release PT/EN) e os logos em PNG |
+
+Quadros da parede (id · vídeo · segundo): after-09/13/21/33/41/45/49/57/77/85/97 (novo aftermovie,
+9,4 · 13,2 · 21,5 · 33,2 · 41,5 · 45,3 · 49,4 · 57,2 · 77,3 · 85,2 · 97,4 s); lotus-06/16/46/66/76/111
+(6,5 · 16,2 · 46,3 · 66,2 · 76,2 · 111,3 s); psyclub-04/22/28/34; psymind-13/17/33/53 (vídeo
+"JANAINA"); palco-09/29/53 (vídeo "ANISHA PSYMIND"); festival-09/29 (vídeo de 18/03/2024);
+cabine-01/17/41 (vídeo de 24/04/2024); cogumelos-09 (IMG_2316). O número do id é o segundo
+(arredondado para baixo).
+
+As imagens saíram com o `sharp`; os vídeos com o ffmpeg que vem no Remotion
+(`remotion/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe`; ele não tem os filtros
+`fps` nem `tile`, então a troca de quadros por segundo vai com `-r 30` na saída). Cortes em H.264
+CRF 27 (celular CRF 29), filmes CRF 28 com teto de 1,1 Mbps e AAC 128 kbps, `+faststart`.
+
+## Remotion (`remotion/`)
+
+Só o código vai para o repositório (`node_modules/`, `public/` e `out/` estão no `.gitignore`).
+
+- `src/ritmo.js`: 145 BPM, os momentos da faixa (drops, entrada, viagem), `bumbo()` e `baixo()`
+  (o padrão bumbo-baixo-baixo-baixo do psytrance), cores.
+- `src/pecas.js`: as quatro peças do logo (IMPACT, pavio, estrela, GROOVE) em recorte por
+  `clip-path`, medidas no alfa do PNG.
+- `src/comum.jsx`: janela em forma da estrela (máscara), retícula, ondas de choque, raios,
+  estilhaços, fita de isolamento, tremor de câmera.
+- `src/Abertura.jsx`: 3 · 2 · 1 · pavio · estouro. O último quadro é o primeiro da primeira tela.
+- `src/Impacto.jsx`: fundo da primeira tela.
+- `src/Viagem.jsx`: caleidoscópio de 8 gomos das festas com a cor girando, túnel de estrelas
+  (uma por batida), o balão da foto 15 com as cores separadas; graves, médios e agudos lidos da
+  própria faixa (`visualizeAudio`) a partir de 81,029 s.
+- `src/Groove.jsx`: grade de pontos de retícula que respira com a faixa (a partir do segundo drop).
+- `src/Teaser.jsx`: teaser vertical de divulgação (36 batidas, 14,9 s, com som). Não vai para o
+  site; `finalizar.js` deixa em `out/impactgroove-my-lsd-song-teaser.mp4`.
+
+Para renderizar de novo:
+
+1. `cd impactgroove/remotion && npm install`
+2. Ponha em `public/`: `faixa.wav` (o master do lançamento), `logo-branco.png` e
+   `estrela-mascara.png` (gerados do PNG branco do press kit), `foto-15.png`, `Archivo-VF.woff2`
+   e `Bangers-Regular.ttf` (de `../fonts/`), e as cópias de trabalho dos vídeos em H.264 30 fps
+   sem som: `after.mp4` (aftermovie principal, 720 px), `lotus.mp4`, `psymind.mp4` (o `.mov`
+   "JANAINA"), `palco.mp4` (o `.mov` "ANISHA PSYMIND"). O Chrome do render não lê HEVC.
+3. `node render.mjs stills` (quadros de conferência em `out/`) e `node render.mjs videos`.
+   `--so=Abertura,Impacto` renderiza só essas; `--novo-bundle` depois de mudar `src/` ou
+   `public/`. Se o Chrome do Remotion não abrir, aponte outro em `REMOTION_CHROME` (o
+   `chrome-headless-shell` do Playwright funciona).
+4. `node finalizar.js` recodifica para `../assets/video/` e tira as capas.
+
+`npx remotion studio src/index.jsx` abre o editor visual.
+
+Licença do Remotion: gratuita para pessoa física e empresas de até 3 pessoas; acima disso,
+precisa de licença paga (remotion.pro).
+
+## O que falta do artista
+
+- **Contato de booking**: e-mail e/ou WhatsApp confirmados, e o contato da M4 Bookings. Hoje o
+  canal é a DM do Instagram (`contato` em `dados.json`).
+- **Confirmar a faixa da página**: "My LSD Song" foi escolhida por ser o lançamento da bio; se ele
+  preferir outra (ou outro trecho de entrada), basta trocar o áudio e os tempos em `dados.json` e
+  `remotion/src/ritmo.js` e renderizar de novo.
+- Link do Spotify e das outras plataformas da bio.
+- Nome e local do evento do novo aftermovie e do Psyclub Festival, e datas do Psymind (o site
+  mostra só o que está nos nomes dos arquivos).
+- Gênero musical como ele se apresenta (o site não diz um gênero porque o material não diz).
+- Release em inglês revisado por ele (o do site foi escrito a partir do português).
+- Domínio próprio, para tirar o `noindex` (`site.indexar` e `site.base` em `dados.json`).
