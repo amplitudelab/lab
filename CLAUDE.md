@@ -185,6 +185,19 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     site). CSP `style-src 'self'`: nada de `style=""` no HTML, valores vão em `data-*`. Booking pela
     DM do Instagram até o artista confirmar e-mail ou WhatsApp. Inventário em
     `impactgroove/INVENTARIO.md`, o resto em `impactgroove/LEIAME.md`.
+  - `eden/`: site do DJ **Éden** (Nathan Santos), Progressive e Melódico, agência Poiesis
+    Bookings. Mesmo esquema do ARCANNE e do Impact Groove: `node eden/gerar.js` gera PT e EN a
+    partir de `dados.json` e `locales/` (**não edite os `index.html` à mão**). Não há faixa
+    lançada nem perfil público confirmado: **o som da página é a gravação do vídeo do festival**
+    que o dono mandou (145 BPM, drop em 47,448 s). A entrada liga o som 16 batidas antes do drop,
+    a abertura do Remotion desenha o lótus do logo e abre a janela para o festival no drop, e a
+    primeira tela mostra o mesmo vídeo no mesmo segundo do som. Na seção "A jornada" a rolagem
+    passa por cinco noites e abre o filtro passa-baixa (de 650 Hz ao som inteiro): da
+    introspecção ao ápice. O logo novo veio em JPG com xadrez desenhado; o xadrez virou
+    transparência (logo antigo do hexágono e a "Foto Apresentação" ficaram de fora). Sem contato:
+    o booking só copia o pedido até chegar e-mail, WhatsApp ou Instagram (`contato` em
+    `dados.json`). CSP `style-src 'self'`. Inventário em `eden/INVENTARIO.md`, o resto em
+    `eden/LEIAME.md`.
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
@@ -307,7 +320,7 @@ node previa/previa.js limpar                                     # apaga as venc
 - Links internos usam `index.html` explícito quando a página precisa abrir também do
   disco (pacote .zip).
 - Pacote para enviar: `git archive` do `main` sem `voxel-realms*`, sem `previa/` e sem
-  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/` e os
+  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/` e os
   próximos que entrarem na lista), mais uma página `COMECE-AQUI.html` na raiz, zipado como
   `amplitude-lab-completo.zip`.
 - Pull requests só quando pedido. O dono costuma pedir PR + merge no fim.

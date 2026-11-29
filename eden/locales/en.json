@@ -1,0 +1,178 @@
+{
+  "lang": "en",
+  "caminho": "en/",
+  "og_locale": "en_US",
+  "meta": {
+    "titulo": "Éden · DJ · Progressive and Melodic",
+    "descricao": "Éden is the project of DJ Nathan Santos: deep atmospheres, immersive beats and melodies that stir emotion, from melodic to progressive.",
+    "og_alt": "Éden logo, with the lotus flower, on a dark background"
+  },
+  "ui": {
+    "pular_conteudo": "Skip to content",
+    "topo": "home",
+    "nav_aria": "Sections",
+    "menu": "Open menu",
+    "fechar_menu": "Close menu",
+    "som_ligar": "Sound on",
+    "som_desligar": "Sound off",
+    "idioma_aria": "Language",
+    "abrir_nova": "opens in a new tab",
+    "fechar": "Close",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "hud_aria": "Page sound",
+    "hud_pausar": "Pause motion",
+    "hud_seguir": "Resume motion",
+    "anterior": "Previous",
+    "proxima": "Next",
+    "assistir": "Watch with sound",
+    "s": "s",
+    "min": "min"
+  },
+  "nav": {
+    "jornada": "Journey",
+    "retratos": "Portraits",
+    "ao_vivo": "Live",
+    "galeria": "Gallery",
+    "press": "Press kit",
+    "booking": "Booking"
+  },
+  "entrada": {
+    "rotulo": "Progressive · Melodic",
+    "titulo": "Every journey begins in silence.",
+    "botao": "Enter Éden",
+    "botao_sub": "with sound",
+    "fone": "Best with headphones or speakers.",
+    "faixa": "Éden live · recorded on the dance floor",
+    "sem_som": "Enter without sound"
+  },
+  "inicio": {
+    "rotulo": "DJ · Progressive and Melodic",
+    "linha1": "Deep atmospheres.",
+    "linha2": "Immersive beats. Melodies that stir emotion.",
+    "jornada": "Start the journey",
+    "booking": "Booking",
+    "agora": "You are hearing this very moment: Éden live, recorded on the dance floor.",
+    "agora_mudo": "Turn the sound on: the music of this page is this video, Éden live.",
+    "rolar": "Scroll"
+  },
+  "sobre": {
+    "rotulo": "Who he is",
+    "titulo": "Nathan Santos is Éden",
+    "frases": [
+      "A sonic signature of deep atmospheres, immersive beats and melodies that stir emotion.",
+      "Moving between Progressive and Melodic, the purpose is clear:",
+      "to create intense, hypnotic and unforgettable musical journeys.",
+      "Carefully built sets that connect the crowd with sound in its purest form."
+    ],
+    "fecho": "Technique, feeling and authenticity."
+  },
+  "jornada": {
+    "rotulo": "The journey",
+    "titulo": "From melodic introspection to the peak of progressive",
+    "dica": "Scroll slowly: the sound opens up with the night.",
+    "dica_mudo": "Scroll slowly. With the sound on, it opens up with the night.",
+    "som": "Sound",
+    "etapas": [
+      {
+        "nome": "Introspection",
+        "texto": "Deep atmospheres. The sound comes in from below, almost a whisper."
+      },
+      {
+        "nome": "Atmosphere",
+        "texto": "Melodies that stir emotion and open up the floor."
+      },
+      {
+        "nome": "Hypnosis",
+        "texto": "Immersive beats. The whole floor falls into one pulse."
+      },
+      {
+        "nome": "Connection",
+        "texto": "The crowd and the sound, in its purest form."
+      },
+      {
+        "nome": "Peak",
+        "texto": "The dancing peak of progressive. The floor on another level."
+      }
+    ],
+    "ao_vivo": "Live"
+  },
+  "retratos": {
+    "rotulo": "Portraits",
+    "titulo": "A sensory experience",
+    "dica": "Scroll to open each petal."
+  },
+  "influencias": {
+    "rotulo": "Influences",
+    "titulo": "Always tuned to what moves the scene",
+    "texto": "Influenced by established names in progressive, among others:"
+  },
+  "ao_vivo": {
+    "rotulo": "Live",
+    "titulo": "Nights on the floor",
+    "intro": "Recordings of Éden's sets, with the sound of each night.",
+    "player_titulo": "Live",
+    "filmes": {
+      "festival": "At the festival",
+      "floresta": "Forest stage",
+      "parede": "In front of the psychedelic wall",
+      "cabine": "In the booth",
+      "pista": "In the middle of the floor",
+      "barco": "On the boat"
+    }
+  },
+  "galeria": {
+    "rotulo": "Gallery",
+    "titulo": "The garden",
+    "nota": "Press kit photos and stills from the nights. Tap to enlarge.",
+    "foto": "Press kit photo",
+    "quadro": "Video still"
+  },
+  "fotos": {
+    "01": "Éden in a denim jacket and glasses, looking to the side",
+    "02": "Portrait of Éden in dark glasses and a black T-shirt, dark background",
+    "03": "Éden with headphones in the booth, smiling, in front of a psychedelic panel",
+    "04": "Éden in a cap and glasses, wearing the Éden T-shirt, in front of a green wall",
+    "05": "Éden in a hat and golden mask at a party, under the lights"
+  },
+  "booking": {
+    "rotulo": "Booking",
+    "titulo": "Take your dance floor to another level",
+    "texto": "Ideal for events that value musical quality and a sophisticated vibe. Tell us what you are planning and the request comes out ready.",
+    "agencia": "Agency",
+    "press": "Download press kit",
+    "form_titulo": "Booking request",
+    "form_nota": "When you send it, the request text is copied. Just paste it into your chat with Poiesis Bookings or with Éden.",
+    "campo_nome": "Your name",
+    "campo_evento": "Event or venue",
+    "campo_cidade": "City",
+    "campo_data": "Date",
+    "campo_msg": "Message",
+    "enviar": "Copy request",
+    "msg_ola": "Hi, Éden! Booking request from the website:",
+    "enviado": "Request copied. Just paste it into the chat.",
+    "enviado_sem_copia": "Could not copy automatically: the text is right below, just copy it."
+  },
+  "press": {
+    "rotulo": "Press kit",
+    "titulo": "Press and promoters",
+    "zip": "Full press kit",
+    "zip_inclui": "5 photos, the new logo in white and black, the Poiesis Bookings logo and the bio in Portuguese and English",
+    "bio_curta": "Short bio",
+    "bio_completa": "Full bio",
+    "lingua_pt": "Portuguese",
+    "lingua_en": "English",
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG with a transparent background.",
+    "logo_nomes": {
+      "branco": "Éden white, for dark backgrounds",
+      "preto": "Éden black, for light backgrounds",
+      "poiesis": "Poiesis Bookings"
+    }
+  },
+  "rodape": {
+    "direitos": "Éden · Nathan Santos",
+    "feito": "Website by",
+    "agencia": "Agency"
+  }
+}

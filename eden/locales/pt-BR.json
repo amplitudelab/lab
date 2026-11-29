@@ -1,0 +1,190 @@
+{
+  "lang": "pt-BR",
+  "caminho": "",
+  "og_locale": "pt_BR",
+  "meta": {
+    "titulo": "Éden · DJ · Progressive e Melódico",
+    "descricao": "Éden é o projeto do DJ Nathan Santos: atmosferas profundas, batidas envolventes e melodias que despertam emoção, do melódico ao progressive.",
+    "og_alt": "Logo do Éden, com a flor de lótus, sobre o fundo escuro"
+  },
+  "ui": {
+    "pular_conteudo": "Pular para o conteúdo",
+    "topo": "início",
+    "nav_aria": "Seções",
+    "menu": "Abrir menu",
+    "fechar_menu": "Fechar menu",
+    "som_ligar": "Ligar som",
+    "som_desligar": "Desligar som",
+    "idioma_aria": "Idioma",
+    "abrir_nova": "abre em nova aba",
+    "fechar": "Fechar",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "hud_aria": "Som da página",
+    "hud_pausar": "Pausar o movimento",
+    "hud_seguir": "Voltar o movimento",
+    "anterior": "Anterior",
+    "proxima": "Próxima",
+    "assistir": "Assistir com som",
+    "s": "s",
+    "min": "min"
+  },
+  "nav": {
+    "jornada": "Jornada",
+    "retratos": "Retratos",
+    "ao_vivo": "Ao vivo",
+    "galeria": "Galeria",
+    "press": "Press kit",
+    "booking": "Booking"
+  },
+  "entrada": {
+    "rotulo": "Progressive · Melódico",
+    "titulo": "Toda jornada começa no silêncio.",
+    "botao": "Entrar no Éden",
+    "botao_sub": "com som",
+    "fone": "Fica melhor com fone ou caixa de som.",
+    "faixa": "Éden ao vivo · gravado na pista",
+    "sem_som": "Entrar sem som"
+  },
+  "inicio": {
+    "rotulo": "DJ · Progressive e Melódico",
+    "linha1": "Atmosferas profundas.",
+    "linha2": "Batidas envolventes. Melodias que despertam emoção.",
+    "jornada": "Começar a jornada",
+    "booking": "Booking",
+    "agora": "Você está ouvindo este momento: o Éden ao vivo, gravado na pista.",
+    "agora_mudo": "Ligue o som: a música da página é este vídeo, o Éden ao vivo.",
+    "rolar": "Role"
+  },
+  "sobre": {
+    "rotulo": "Quem é",
+    "titulo": "Nathan Santos é o Éden",
+    "frases": [
+      "Uma assinatura sonora marcada por atmosferas profundas, batidas envolventes e melodias que despertam emoção.",
+      "Transitando entre o Progressive e o Melódico, a proposta é clara:",
+      "criar jornadas musicais intensas, hipnóticas e inesquecíveis.",
+      "Sets cuidadosamente construídos, que conectam o público com o som em sua forma mais pura."
+    ],
+    "fecho": "Técnica, feeling e autenticidade."
+  },
+  "jornada": {
+    "rotulo": "A jornada",
+    "titulo": "Da introspecção melódica ao ápice do progressive",
+    "dica": "Role devagar: o som abre junto com a noite.",
+    "dica_mudo": "Role devagar. Com o som ligado, ele abre junto com a noite.",
+    "som": "Som",
+    "etapas": [
+      {
+        "nome": "Introspecção",
+        "texto": "Atmosferas profundas. O som chega por baixo, quase um sussurro."
+      },
+      {
+        "nome": "Atmosfera",
+        "texto": "Melodias que despertam emoção e abrem espaço na pista."
+      },
+      {
+        "nome": "Hipnose",
+        "texto": "Batidas envolventes. A pista entra no mesmo pulso."
+      },
+      {
+        "nome": "Conexão",
+        "texto": "O público e o som, em sua forma mais pura."
+      },
+      {
+        "nome": "Ápice",
+        "texto": "O ápice dançante do progressive. A pista em outro nível."
+      }
+    ],
+    "ao_vivo": "Ao vivo"
+  },
+  "retratos": {
+    "rotulo": "Retratos",
+    "titulo": "Uma experiência sensorial",
+    "dica": "Role para abrir cada pétala."
+  },
+  "influencias": {
+    "rotulo": "Influências",
+    "titulo": "Atento às novas tendências da cena",
+    "texto": "Influenciado por nomes consagrados do progressive, entre outros:"
+  },
+  "ao_vivo": {
+    "rotulo": "Ao vivo",
+    "titulo": "Noites na pista",
+    "intro": "Gravações das apresentações do Éden, com o som de cada noite.",
+    "player_titulo": "Ao vivo",
+    "filmes": {
+      "festival": "No festival",
+      "floresta": "Palco da floresta",
+      "parede": "Diante da parede psicodélica",
+      "cabine": "Na cabine",
+      "pista": "No meio da pista",
+      "barco": "No barco"
+    }
+  },
+  "galeria": {
+    "rotulo": "Galeria",
+    "titulo": "O jardim",
+    "nota": "Fotos do press kit e quadros das noites. Toque para ampliar.",
+    "foto": "Foto do press kit",
+    "quadro": "Quadro do vídeo"
+  },
+  "fotos": {
+    "01": "Éden de jaqueta jeans e óculos, olhando para o lado",
+    "02": "Retrato do Éden de óculos escuros e camiseta preta, fundo escuro",
+    "03": "Éden de fones na cabine, sorrindo, diante de um painel psicodélico",
+    "04": "Éden de boné e óculos, com a camiseta do Éden, diante de uma parede verde",
+    "05": "Éden de chapéu e máscara dourada numa festa, sob luzes"
+  },
+  "booking": {
+    "rotulo": "Booking",
+    "titulo": "Leve sua pista a um outro nível",
+    "texto": "Ideal para eventos que valorizam qualidade musical e uma vibe sofisticada. Conte o que você planeja e o pedido sai pronto.",
+    "agencia": "Agência",
+    "press": "Baixar press kit",
+    "form_titulo": "Pedido de booking",
+    "form_nota": "Ao enviar, o texto do pedido é copiado. É só colar na conversa com a Poiesis Bookings ou com o Éden.",
+    "campo_nome": "Seu nome",
+    "campo_evento": "Evento ou casa",
+    "campo_cidade": "Cidade",
+    "campo_data": "Data",
+    "campo_msg": "Mensagem",
+    "enviar": "Copiar pedido",
+    "msg_ola": "Olá, Éden! Pedido de booking pelo site:",
+    "enviado": "Pedido copiado. É só colar na conversa.",
+    "enviado_sem_copia": "Não deu para copiar sozinho: o texto está aqui embaixo, é só copiar."
+  },
+  "press": {
+    "rotulo": "Press kit",
+    "titulo": "Imprensa e produtores",
+    "zip": "Press kit completo",
+    "zip_inclui": "5 fotos, logo novo em branco e em preto, logo da Poiesis Bookings e release em português e inglês",
+    "bio_curta": "Bio curta",
+    "bio_completa": "Release",
+    "lingua_pt": "Português",
+    "lingua_en": "Inglês",
+    "curta_pt": "Éden é o projeto do DJ Nathan Santos. Entre o Progressive e o Melódico, cria jornadas musicais intensas, hipnóticas e inesquecíveis, com atmosferas profundas, batidas envolventes e melodias que despertam emoção.",
+    "curta_en": "Éden is the project of DJ Nathan Santos. Moving between Progressive and Melodic, he builds intense, hypnotic and unforgettable musical journeys, with deep atmospheres, immersive beats and melodies that stir emotion.",
+    "release_pt": [
+      "Nathan Santos é o idealizador do projeto Éden, que tem uma assinatura sonora marcada por atmosferas profundas, batidas envolventes e melodias que despertam emoção. Éden vem conquistando pistas e corações por onde passa. Transitando com maestria entre o Progressive e o Melódico, sua proposta é clara: criar jornadas musicais intensas, hipnóticas e inesquecíveis.",
+      "Com sets cuidadosamente construídos, Éden entrega uma experiência sensorial que conecta o público com o som em sua forma mais pura, da introspecção melódica ao ápice dançante do progressive. Influenciado por nomes consagrados como Blazy, Sighter, Vermont, Aura Vortex e Vegas, entre outros, ele está sempre atento às novas tendências da cena. Seu trabalho une técnica, feeling e autenticidade.",
+      "Ideal para eventos que valorizam qualidade musical e uma vibe sofisticada, Éden é a escolha certa de DJ para levar sua pista a um outro nível."
+    ],
+    "release_en": [
+      "Nathan Santos is the mind behind Éden, a project with a sonic signature of deep atmospheres, immersive beats and melodies that stir emotion. Éden has been winning over dance floors and hearts wherever he plays. Moving masterfully between Progressive and Melodic, his purpose is clear: to create intense, hypnotic and unforgettable musical journeys.",
+      "With carefully built sets, Éden delivers a sensory experience that connects the crowd with sound in its purest form, from melodic introspection to the dancing peak of progressive. Influenced by established names such as Blazy, Sighter, Vermont, Aura Vortex and Vegas, among others, he keeps a close eye on new trends in the scene. His work brings together technique, feeling and authenticity.",
+      "Ideal for events that value musical quality and a sophisticated vibe, Éden is the right DJ to take your dance floor to another level."
+    ],
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG com fundo transparente.",
+    "logo_nomes": {
+      "branco": "Éden branco, para fundo escuro",
+      "preto": "Éden preto, para fundo claro",
+      "poiesis": "Poiesis Bookings"
+    }
+  },
+  "rodape": {
+    "direitos": "Éden · Nathan Santos",
+    "feito": "Site feito por",
+    "agencia": "Agência"
+  }
+}

@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en" data-idioma="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qcoBWsuPpXYl78PpMzZuoKtSvbBi4NCdsEayM5NvKt0='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script>// Escolhe a versão do site antes de desenhar a página.
+// 1. Escolha manual guardada (botão PT/EN) vale sempre.
+// 2. Sem escolha, só a raiz em português redireciona: lê os idiomas preferidos do navegador
+//    na ordem; o primeiro que for pt ou en decide. Se nenhum for, o fuso horário desempata
+//    (fuso do Brasil ou de Portugal fica em português; o resto vai para o inglês).
+//    Sem nenhum sinal, fica em português. Nunca pede localização.
+// 3. Robôs de busca e testes (?idioma=fixo) não são redirecionados.
+(function () {
+  'use strict';
+  var CHAVE = 'eden:idioma';
+  var raiz = document.documentElement;
+  // Chegou com #seção: layout completo desde o começo (ver content-visibility no CSS).
+  if (location.hash.length > 1) raiz.classList.add('tudo-visivel');
+  var atual = raiz.getAttribute('data-idioma') === 'en' ? 'en' : 'pt';
+  var params = new URLSearchParams(location.search);
+  if (params.get('idioma') === 'fixo') return;
+  if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
+
+  var guardado = null;
+  try { guardado = localStorage.getItem(CHAVE); } catch (e) { /* modo privado */ }
+
+  function detectar() {
+    var lista = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+    for (var i = 0; i < lista.length; i++) {
+      var l = String(lista[i] || '').toLowerCase();
+      if (l.indexOf('pt') === 0) return 'pt';
+      if (l.indexOf('en') === 0) return 'en';
+    }
+    if (!lista[0]) return 'pt';
+    var fuso = '';
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* sem Intl */ }
+    if (/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Noronha|Eirunepe)$/.test(fuso) || /^(Europe\/Lisbon|Atlantic\/(Azores|Madeira))$/.test(fuso)) return 'pt';
+    return 'en';
+  }
+
+  var alvo = guardado === 'pt' || guardado === 'en' ? guardado : (atual === 'pt' ? detectar() : atual);
+  if (alvo === atual) return;
+  var base = location.pathname.replace(/index\.html$/, '');
+  var destino = atual === 'pt' ? base + 'en/' : base.replace(/en\/$/, '');
+  location.replace(destino + location.search + location.hash);
+})();</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Éden · DJ · Progressive and Melodic</title>
+<meta name="description" content="Éden is the project of DJ Nathan Santos: deep atmospheres, immersive beats and melodies that stir emotion, from melodic to progressive.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://amplitudelab.github.io/lab/eden/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://amplitudelab.github.io/lab/eden/">
+<link rel="alternate" hreflang="en" href="https://amplitudelab.github.io/lab/eden/en/">
+<link rel="alternate" hreflang="x-default" href="https://amplitudelab.github.io/lab/eden/">
+<meta name="theme-color" content="#07070c">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Éden">
+<meta property="og:title" content="Éden · DJ · Progressive and Melodic">
+<meta property="og:description" content="Éden is the project of DJ Nathan Santos: deep atmospheres, immersive beats and melodies that stir emotion, from melodic to progressive.">
+<meta property="og:url" content="https://amplitudelab.github.io/lab/eden/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:image" content="https://amplitudelab.github.io/lab/eden/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Éden logo, with the lotus flower, on a dark background">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/img/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="../assets/img/icone-180.png">
+<link rel="preload" href="../fonts/InstrumentSans-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="../assets/img/lotus.webp" fetchpriority="high">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Éden","url":"https://amplitudelab.github.io/lab/eden/en/","image":"https://amplitudelab.github.io/lab/eden/assets/img/compartilhar.jpg","logo":"https://amplitudelab.github.io/lab/eden/assets/img/icone-512.png","description":"Éden is the project of DJ Nathan Santos: deep atmospheres, immersive beats and melodies that stir emotion, from melodic to progressive.","genre":["Progressive","Melódico"],"member":{"@type":"Person","name":"Nathan Santos"}}</script>
+</head>
+<body>
+<a class="pular sr-foco" href="#conteudo">Skip to content</a>
+
+<div class="entrada" id="entrada" hidden role="dialog" aria-modal="true" aria-labelledby="entrada-t">
+  <div class="entrada-aurora" aria-hidden="true"></div>
+  <div class="entrada-corpo">
+    <p class="rotulo entrada-rotulo">Progressive · Melodic</p>
+    <img class="entrada-lotus" src="../assets/img/lotus.webp" width="437" height="489" alt="" aria-hidden="true">
+    <h2 class="entrada-titulo" id="entrada-t">Every journey begins in silence.</h2>
+    <button class="entrada-botao" type="button" data-entrar="som"><span class="entrada-botao-txt">Enter Éden</span><span class="entrada-botao-sub">with sound</span></button>
+    <p class="entrada-fone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Best with headphones or speakers.</span></p>
+    <p class="entrada-faixa">Éden live · recorded on the dance floor</p>
+    <button class="entrada-sem-som" type="button" data-entrar="mudo">Enter without sound</button>
+  </div>
+</div>
+
+<div class="abertura" id="abertura" hidden data-src="../assets/video/abertura.mp4" data-src-v="../assets/video/abertura-v.mp4">
+  <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+</div>
+
+<header class="topo" id="topo">
+  <a class="topo-marca" href="#inicio" aria-label="Éden · home"><img src="../assets/img/logo-m.webp" width="720" height="224" alt=""></a>
+  <nav class="topo-nav" id="menu" aria-label="Sections">
+    <ul>
+      <li><a href="#jornada">Journey</a></li>
+      <li><a href="#retratos">Portraits</a></li>
+      <li><a href="#ao-vivo">Live</a></li>
+      <li><a href="#galeria">Gallery</a></li>
+      <li><a href="#press">Press kit</a></li>
+      <li><a class="topo-booking" href="#booking">Booking</a></li>
+    </ul>
+  </nav>
+  <div class="topo-acoes">
+    <button class="som" type="button" aria-pressed="false" aria-label="Sound on" data-ligar="Sound on" data-desligar="Sound off"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som-texto">Sound on</span></button>
+    <div class="idiomas" role="group" aria-label="Language">
+      <a class="idioma" href="../" hreflang="pt-BR" lang="pt-BR" data-idioma-para="pt-BR" aria-label="PT · Português">PT</a><span class="idioma-sep" aria-hidden="true">/</span><span class="idioma idioma--atual" aria-current="true" lang="en">EN</span>
+    </div>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-abrir="Open menu" data-fechar="Close menu"><span class="menu-botao-linhas" aria-hidden="true"></span><span class="sr">Open menu</span></button>
+  </div>
+</header>
+
+<div class="hud" role="group" aria-label="Page sound">
+  <span class="hud-bpm" aria-hidden="true"><i></i><b>145</b> BPM</span>
+  <span class="hud-faixa">Éden · Live</span>
+  <span class="hud-filtro" aria-hidden="true"><span class="hud-filtro-barra"><i></i></span></span>
+  <button class="hud-movimento" type="button" aria-pressed="false" data-pausar="Pause motion" data-seguir="Resume motion"><span class="sr">Pause motion</span><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+</div>
+
+<main id="conteudo">
+
+  <section class="inicio" id="inicio" aria-labelledby="inicio-t">
+    <div class="cena" aria-hidden="true">
+      <picture><source media="(max-width: 899px)" srcset="../assets/img/jardim-m.webp" width="720" height="1280"><img class="cena-capa" src="../assets/img/jardim.webp" width="1920" height="1080" alt="" decoding="async"></picture>
+      <video class="cena-video" muted loop playsinline preload="none" tabindex="-1" data-src="../assets/video/jardim.mp4" data-src-m="../assets/video/jardim-m.mp4"></video>
+    </div>
+    <div class="janela" aria-hidden="true">
+      <img class="janela-capa" src="../assets/img/ao-vivo.webp" width="464" height="832" alt="" fetchpriority="high" decoding="async">
+      <video class="janela-video" muted playsinline preload="none" tabindex="-1" data-src="../assets/video/ao-vivo.mp4" data-inicio="40" data-loop-ini="47.448" data-loop-fim="85.517"></video>
+      <img class="janela-lotus" src="../assets/img/lotus.webp" width="437" height="489" alt="">
+    </div>
+    <div class="inicio-corpo">
+      <p class="rotulo">DJ · Progressive and Melodic</p>
+      <h1 class="inicio-titulo" id="inicio-t"><span class="sr">Éden</span><img class="inicio-logo" src="../assets/img/logo.webp" srcset="../assets/img/logo-m.webp 720w, ../assets/img/logo.webp 1575w" sizes="(max-width: 899px) 88vw, 44vw" width="1575" height="489" alt="" fetchpriority="high"></h1>
+      <p class="inicio-linhas"><span>Deep atmospheres.</span><span>Immersive beats. Melodies that stir emotion.</span></p>
+      <div class="acoes">
+        <a class="botao botao--luz" href="#jornada">Start the journey<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
+        <a class="botao botao--linha" href="#booking">Booking</a>
+      </div>
+      <p class="inicio-agora"><span class="so-com-som">You are hearing this very moment: Éden live, recorded on the dance floor.</span><span class="so-sem-som">Turn the sound on: the music of this page is this video, Éden live.</span></p>
+    </div>
+    <p class="inicio-rolar" aria-hidden="true">Scroll</p>
+  </section>
+
+  <section class="sobre" id="sobre" data-cena="sobre" data-filtro="2600" aria-labelledby="sobre-t">
+    <div class="palco">
+      <div class="sobre-luz" aria-hidden="true"></div>
+      <img class="sobre-lotus" src="../assets/img/lotus.webp" width="437" height="489" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <figure class="sobre-foto"><img class="sobre-img" src="../assets/img/fotos/01.webp" srcset="../assets/img/fotos/01-m.webp 640w, ../assets/img/fotos/01.webp 1200w" sizes="(min-width: 900px) 38vw, 80vw" width="1200" height="1071" alt="Éden in a denim jacket and glasses, looking to the side" loading="lazy" decoding="async"></figure>
+      <div class="sobre-corpo">
+        <header class="secao-cab">
+          <p class="rotulo">Who he is</p>
+          <h2 class="secao-titulo" id="sobre-t">Nathan Santos is Éden</h2>
+        </header>
+        <div class="frases">
+          <p class="frase" data-f="0"><span class="palavra">A</span> <span class="palavra">sonic</span> <span class="palavra">signature</span> <span class="palavra">of</span> <span class="palavra">deep</span> <span class="palavra">atmospheres,</span> <span class="palavra">immersive</span> <span class="palavra">beats</span> <span class="palavra">and</span> <span class="palavra">melodies</span> <span class="palavra">that</span> <span class="palavra">stir</span> <span class="palavra">emotion.</span></p>
+          <p class="frase" data-f="1"><span class="palavra">Moving</span> <span class="palavra">between</span> <span class="palavra">Progressive</span> <span class="palavra">and</span> <span class="palavra">Melodic,</span> <span class="palavra">the</span> <span class="palavra">purpose</span> <span class="palavra">is</span> <span class="palavra">clear:</span></p>
+          <p class="frase" data-f="2"><span class="palavra">to</span> <span class="palavra">create</span> <span class="palavra">intense,</span> <span class="palavra">hypnotic</span> <span class="palavra">and</span> <span class="palavra">unforgettable</span> <span class="palavra">musical</span> <span class="palavra">journeys.</span></p>
+          <p class="frase" data-f="3"><span class="palavra">Carefully</span> <span class="palavra">built</span> <span class="palavra">sets</span> <span class="palavra">that</span> <span class="palavra">connect</span> <span class="palavra">the</span> <span class="palavra">crowd</span> <span class="palavra">with</span> <span class="palavra">sound</span> <span class="palavra">in</span> <span class="palavra">its</span> <span class="palavra">purest</span> <span class="palavra">form.</span></p>
+        </div>
+        <p class="sobre-fecho">Technique, feeling and authenticity.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divisa" aria-hidden="true"><span class="divisa-linha"></span><img class="divisa-lotus" src="../assets/img/lotus.webp" width="437" height="489" alt="" loading="lazy" decoding="async"><span class="divisa-linha"></span></div>
+
+  <section class="jornada" id="jornada" data-cena="jornada" aria-labelledby="jornada-t">
+    <div class="palco">
+      <header class="jornada-cab">
+        <p class="rotulo">The journey</p>
+        <h2 class="secao-titulo" id="jornada-t">From melodic introspection to the peak of progressive</h2>
+        <p class="nota jornada-dica"><span class="so-com-som">Scroll slowly: the sound opens up with the night.</span><span class="so-sem-som">Scroll slowly. With the sound on, it opens up with the night.</span></p>
+      </header>
+      <div class="etapas">
+        <article class="etapa" data-e="0" data-hz="650" aria-labelledby="etapa-t-0">
+          <div class="etapa-midia" aria-hidden="true">
+            <video class="etapa-video" muted loop playsinline preload="none" tabindex="-1" poster="../assets/img/quadros/capa-floresta.jpg" data-src="../assets/video/jornada/floresta.mp4" data-src-m="../assets/video/jornada/floresta-m.mp4"></video>
+          </div>
+          <div class="etapa-texto">
+            <p class="etapa-n">01 / 05</p>
+            <h3 class="etapa-nome" id="etapa-t-0">Introspection</h3>
+            <p class="etapa-frase">Deep atmospheres. The sound comes in from below, almost a whisper.</p>
+          </div>
+        </article>
+        <article class="etapa" data-e="1" data-hz="1300" aria-labelledby="etapa-t-1">
+          <div class="etapa-midia" aria-hidden="true">
+            <video class="etapa-video" muted loop playsinline preload="none" tabindex="-1" poster="../assets/img/quadros/capa-parede.jpg" data-src="../assets/video/jornada/parede.mp4" data-src-m="../assets/video/jornada/parede-m.mp4"></video>
+          </div>
+          <div class="etapa-texto">
+            <p class="etapa-n">02 / 05</p>
+            <h3 class="etapa-nome" id="etapa-t-1">Atmosphere</h3>
+            <p class="etapa-frase">Melodies that stir emotion and open up the floor.</p>
+          </div>
+        </article>
+        <article class="etapa" data-e="2" data-hz="2800" aria-labelledby="etapa-t-2">
+          <div class="etapa-midia" aria-hidden="true">
+            <video class="etapa-video" muted loop playsinline preload="none" tabindex="-1" poster="../assets/img/quadros/capa-cabine.jpg" data-src="../assets/video/jornada/cabine.mp4" data-src-m="../assets/video/jornada/cabine-m.mp4"></video>
+          </div>
+          <div class="etapa-texto">
+            <p class="etapa-n">03 / 05</p>
+            <h3 class="etapa-nome" id="etapa-t-2">Hypnosis</h3>
+            <p class="etapa-frase">Immersive beats. The whole floor falls into one pulse.</p>
+          </div>
+        </article>
+        <article class="etapa" data-e="3" data-hz="6500" aria-labelledby="etapa-t-3">
+          <div class="etapa-midia" aria-hidden="true">
+            <video class="etapa-video" muted loop playsinline preload="none" tabindex="-1" poster="../assets/img/quadros/capa-pista.jpg" data-src="../assets/video/jornada/pista.mp4" data-src-m="../assets/video/jornada/pista-m.mp4"></video>
+          </div>
+          <div class="etapa-texto">
+            <p class="etapa-n">04 / 05</p>
+            <h3 class="etapa-nome" id="etapa-t-3">Connection</h3>
+            <p class="etapa-frase">The crowd and the sound, in its purest form.</p>
+          </div>
+        </article>
+        <article class="etapa" data-e="4" data-hz="20000" aria-labelledby="etapa-t-4">
+          <div class="etapa-midia" aria-hidden="true">
+            <video class="etapa-video" muted loop playsinline preload="none" tabindex="-1" poster="../assets/img/quadros/capa-barco.jpg" data-src="../assets/video/jornada/barco.mp4" data-src-m="../assets/video/jornada/barco-m.mp4"></video>
+          </div>
+          <div class="etapa-texto">
+            <p class="etapa-n">05 / 05</p>
+            <h3 class="etapa-nome" id="etapa-t-4">Peak</h3>
+            <p class="etapa-frase">The dancing peak of progressive. The floor on another level.</p>
+          </div>
+        </article>
+      </div>
+      <ol class="caule" aria-hidden="true"><li class="no" data-e="0"><span class="no-ponto"></span><span class="no-nome">Introspection</span></li><li class="no" data-e="1"><span class="no-ponto"></span><span class="no-nome">Atmosphere</span></li><li class="no" data-e="2"><span class="no-ponto"></span><span class="no-nome">Hypnosis</span></li><li class="no" data-e="3"><span class="no-ponto"></span><span class="no-nome">Connection</span></li><li class="no" data-e="4"><span class="no-ponto"></span><span class="no-nome">Peak</span></li></ol>
+      <p class="jornada-som" aria-hidden="true"><span>Sound</span><span class="jornada-som-barra"><i></i></span></p>
+    </div>
+  </section>
+
+  <section class="retratos" id="retratos" data-cena="retratos" aria-labelledby="retratos-t">
+    <div class="palco">
+      <header class="retratos-cab">
+        <p class="rotulo">Portraits</p>
+        <h2 class="secao-titulo" id="retratos-t">A sensory experience</h2>
+        <p class="nota retratos-dica">Scroll to open each petal.</p>
+      </header>
+      <div class="retratos-pilha">
+        <figure class="retrato" data-r="0" data-luz="#c9a8ff">
+          <img class="retrato-img" src="../assets/img/fotos/02.webp" srcset="../assets/img/fotos/02-m.webp 640w, ../assets/img/fotos/02.webp 928w" sizes="(min-width: 900px) 40vw, 86vw" width="928" height="1152" alt="Portrait of Éden in dark glasses and a black T-shirt, dark background" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">01 / 04</figcaption>
+        </figure>
+        <figure class="retrato" data-r="1" data-luz="#6fe7d6">
+          <img class="retrato-img" src="../assets/img/fotos/04.webp" srcset="../assets/img/fotos/04-m.webp 640w, ../assets/img/fotos/04.webp 896w" sizes="(min-width: 900px) 40vw, 86vw" width="896" height="1200" alt="Éden in a cap and glasses, wearing the Éden T-shirt, in front of a green wall" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">02 / 04</figcaption>
+        </figure>
+        <figure class="retrato" data-r="2" data-luz="#ff8fc4">
+          <img class="retrato-img" src="../assets/img/fotos/03.webp" srcset="../assets/img/fotos/03-m.webp 640w, ../assets/img/fotos/03.webp 989w" sizes="(min-width: 900px) 40vw, 86vw" width="989" height="1491" alt="Éden with headphones in the booth, smiling, in front of a psychedelic panel" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">03 / 04</figcaption>
+        </figure>
+        <figure class="retrato" data-r="3" data-luz="#f1c879">
+          <img class="retrato-img" src="../assets/img/fotos/05.webp" srcset="../assets/img/fotos/05-m.webp 640w, ../assets/img/fotos/05.webp 821w" sizes="(min-width: 900px) 40vw, 86vw" width="821" height="1280" alt="Éden in a hat and golden mask at a party, under the lights" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">04 / 04</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="influencias" id="influencias" aria-labelledby="influencias-t">
+    <header class="secao-cab">
+      <p class="rotulo">Influences</p>
+      <h2 class="secao-titulo" id="influencias-t">Always tuned to what moves the scene</h2>
+      <p class="secao-intro">Influenced by established names in progressive, among others:</p>
+    </header>
+    <ul class="nomes"><li class="nome" data-n="0"><span class="notranslate" translate="no">Blazy</span></li><li class="nome" data-n="1"><span class="notranslate" translate="no">Sighter</span></li><li class="nome" data-n="2"><span class="notranslate" translate="no">Vermont</span></li><li class="nome" data-n="3"><span class="notranslate" translate="no">Aura Vortex</span></li><li class="nome" data-n="4"><span class="notranslate" translate="no">Vegas</span></li></ul>
+  </section>
+
+  <div class="divisa" aria-hidden="true"><span class="divisa-linha"></span><img class="divisa-lotus" src="../assets/img/lotus.webp" width="437" height="489" alt="" loading="lazy" decoding="async"><span class="divisa-linha"></span></div>
+
+  <section class="ao-vivo" id="ao-vivo" aria-labelledby="ao-vivo-t">
+    <header class="secao-cab">
+      <p class="rotulo">Live</p>
+      <h2 class="secao-titulo" id="ao-vivo-t">Nights on the floor</h2>
+      <p class="secao-intro">Recordings of Éden's sets, with the sound of each night.</p>
+    </header>
+    <ul class="filmes">
+        <li class="filme" data-k="0">
+          <button class="filme-botao" type="button" data-filme="../assets/video/filmes/festival.mp4" data-capa="../assets/img/quadros/filme-festival.jpg" data-titulo="At the festival">
+            <img class="filme-capa" src="../assets/img/quadros/filme-festival.jpg" width="464" height="832" alt="" loading="lazy" decoding="async">
+            <span class="filme-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="filme-texto"><span class="filme-n">01</span><span class="filme-titulo">At the festival</span><span class="filme-meta">1 min 27 s · Watch with sound</span></span>
+          </button>
+        </li>
+        <li class="filme" data-k="1">
+          <button class="filme-botao" type="button" data-filme="../assets/video/filmes/floresta.mp4" data-capa="../assets/img/quadros/capa-floresta.jpg" data-titulo="Forest stage">
+            <img class="filme-capa" src="../assets/img/quadros/capa-floresta.jpg" width="480" height="860" alt="" loading="lazy" decoding="async">
+            <span class="filme-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="filme-texto"><span class="filme-n">02</span><span class="filme-titulo">Forest stage</span><span class="filme-meta">34 s · Watch with sound</span></span>
+          </button>
+        </li>
+        <li class="filme" data-k="2">
+          <button class="filme-botao" type="button" data-filme="../assets/video/filmes/parede.mp4" data-capa="../assets/img/quadros/capa-parede.jpg" data-titulo="In front of the psychedelic wall">
+            <img class="filme-capa" src="../assets/img/quadros/capa-parede.jpg" width="480" height="848" alt="" loading="lazy" decoding="async">
+            <span class="filme-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="filme-texto"><span class="filme-n">03</span><span class="filme-titulo">In front of the psychedelic wall</span><span class="filme-meta">27 s · Watch with sound</span></span>
+          </button>
+        </li>
+        <li class="filme" data-k="3">
+          <button class="filme-botao" type="button" data-filme="../assets/video/filmes/cabine.mp4" data-capa="../assets/img/quadros/capa-cabine.jpg" data-titulo="In the booth">
+            <img class="filme-capa" src="../assets/img/quadros/capa-cabine.jpg" width="480" height="848" alt="" loading="lazy" decoding="async">
+            <span class="filme-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="filme-texto"><span class="filme-n">04</span><span class="filme-titulo">In the booth</span><span class="filme-meta">1 min 07 s · Watch with sound</span></span>
+          </button>
+        </li>
+        <li class="filme" data-k="4">
+          <button class="filme-botao" type="button" data-filme="../assets/video/filmes/pista.mp4" data-capa="../assets/img/quadros/capa-pista.jpg" data-titulo="In the middle of the floor">
+            <img class="filme-capa" src="../assets/img/quadros/capa-pista.jpg" width="480" height="848" alt="" loading="lazy" decoding="async">
+            <span class="filme-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="filme-texto"><span class="filme-n">05</span><span class="filme-titulo">In the middle of the floor</span><span class="filme-meta">1 min 55 s · Watch with sound</span></span>
+          </button>
+        </li>
+        <li class="filme" data-k="5">
+          <button class="filme-botao" type="button" data-filme="../assets/video/filmes/barco.mp4" data-capa="../assets/img/quadros/capa-barco.jpg" data-titulo="On the boat">
+            <img class="filme-capa" src="../assets/img/quadros/capa-barco.jpg" width="480" height="848" alt="" loading="lazy" decoding="async">
+            <span class="filme-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            <span class="filme-texto"><span class="filme-n">06</span><span class="filme-titulo">On the boat</span><span class="filme-meta">1 min 04 s · Watch with sound</span></span>
+          </button>
+        </li>
+    </ul>
+  </section>
+
+  <section class="galeria" id="galeria" aria-labelledby="galeria-t">
+    <header class="secao-cab">
+      <p class="rotulo">Gallery</p>
+      <h2 class="secao-titulo" id="galeria-t">The garden</h2>
+      <p class="secao-intro">Press kit photos and stills from the nights. Tap to enlarge.</p>
+    </header>
+    <ul class="galeria-grade">
+        <li class="peca peca--foto peca--quadrada" data-p="0"><button type="button" class="peca-botao" data-cheia="../assets/img/fotos/01.webp" data-w="1200" data-h="1071" aria-label="Éden in a denim jacket and glasses, looking to the side"><img class="peca-img" src="../assets/img/fotos/01.webp" srcset="../assets/img/fotos/01-m.webp 640w, ../assets/img/fotos/01.webp 1200w" sizes="(min-width: 900px) 22vw, 46vw" width="1200" height="1071" alt="Éden in a denim jacket and glasses, looking to the side" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="1"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/festival-1.webp" data-w="480" data-h="860" aria-label="Video still · At the festival"><img class="peca-img" src="../assets/img/quadros/festival-1.webp" width="480" height="860" alt="Video still · At the festival" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="2"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/barco-2.webp" data-w="480" data-h="848" aria-label="Video still · On the boat"><img class="peca-img" src="../assets/img/quadros/barco-2.webp" width="480" height="848" alt="Video still · On the boat" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="3"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/cabine-1.webp" data-w="480" data-h="848" aria-label="Video still · In the booth"><img class="peca-img" src="../assets/img/quadros/cabine-1.webp" width="480" height="848" alt="Video still · In the booth" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--quadrada" data-p="4"><button type="button" class="peca-botao" data-cheia="../assets/img/fotos/02.webp" data-w="928" data-h="1152" aria-label="Portrait of Éden in dark glasses and a black T-shirt, dark background"><img class="peca-img" src="../assets/img/fotos/02.webp" srcset="../assets/img/fotos/02-m.webp 640w, ../assets/img/fotos/02.webp 928w" sizes="(min-width: 900px) 22vw, 46vw" width="928" height="1152" alt="Portrait of Éden in dark glasses and a black T-shirt, dark background" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="5"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/parede-1.webp" data-w="480" data-h="848" aria-label="Video still · In front of the psychedelic wall"><img class="peca-img" src="../assets/img/quadros/parede-1.webp" width="480" height="848" alt="Video still · In front of the psychedelic wall" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="6"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/pista-1.webp" data-w="480" data-h="848" aria-label="Video still · In the middle of the floor"><img class="peca-img" src="../assets/img/quadros/pista-1.webp" width="480" height="848" alt="Video still · In the middle of the floor" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="7"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/floresta-2.webp" data-w="480" data-h="860" aria-label="Video still · Forest stage"><img class="peca-img" src="../assets/img/quadros/floresta-2.webp" width="480" height="860" alt="Video still · Forest stage" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="8"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/festival-3.webp" data-w="480" data-h="860" aria-label="Video still · At the festival"><img class="peca-img" src="../assets/img/quadros/festival-3.webp" width="480" height="860" alt="Video still · At the festival" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="9"><button type="button" class="peca-botao" data-cheia="../assets/img/fotos/03.webp" data-w="989" data-h="1491" aria-label="Éden with headphones in the booth, smiling, in front of a psychedelic panel"><img class="peca-img" src="../assets/img/fotos/03.webp" srcset="../assets/img/fotos/03-m.webp 640w, ../assets/img/fotos/03.webp 989w" sizes="(min-width: 900px) 22vw, 46vw" width="989" height="1491" alt="Éden with headphones in the booth, smiling, in front of a psychedelic panel" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="10"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/barco-4.webp" data-w="480" data-h="848" aria-label="Video still · On the boat"><img class="peca-img" src="../assets/img/quadros/barco-4.webp" width="480" height="848" alt="Video still · On the boat" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="11"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/parede-3.webp" data-w="480" data-h="848" aria-label="Video still · In front of the psychedelic wall"><img class="peca-img" src="../assets/img/quadros/parede-3.webp" width="480" height="848" alt="Video still · In front of the psychedelic wall" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="12"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/cabine-3.webp" data-w="480" data-h="848" aria-label="Video still · In the booth"><img class="peca-img" src="../assets/img/quadros/cabine-3.webp" width="480" height="848" alt="Video still · In the booth" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="13"><button type="button" class="peca-botao" data-cheia="../assets/img/fotos/04.webp" data-w="896" data-h="1200" aria-label="Éden in a cap and glasses, wearing the Éden T-shirt, in front of a green wall"><img class="peca-img" src="../assets/img/fotos/04.webp" srcset="../assets/img/fotos/04-m.webp 640w, ../assets/img/fotos/04.webp 896w" sizes="(min-width: 900px) 22vw, 46vw" width="896" height="1200" alt="Éden in a cap and glasses, wearing the Éden T-shirt, in front of a green wall" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="14"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/pista-2.webp" data-w="480" data-h="848" aria-label="Video still · In the middle of the floor"><img class="peca-img" src="../assets/img/quadros/pista-2.webp" width="480" height="848" alt="Video still · In the middle of the floor" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="15"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/parede-4.webp" data-w="480" data-h="848" aria-label="Video still · In front of the psychedelic wall"><img class="peca-img" src="../assets/img/quadros/parede-4.webp" width="480" height="848" alt="Video still · In front of the psychedelic wall" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="16"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/festival-5.webp" data-w="480" data-h="860" aria-label="Video still · At the festival"><img class="peca-img" src="../assets/img/quadros/festival-5.webp" width="480" height="860" alt="Video still · At the festival" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="17"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/floresta-4.webp" data-w="480" data-h="860" aria-label="Video still · Forest stage"><img class="peca-img" src="../assets/img/quadros/floresta-4.webp" width="480" height="860" alt="Video still · Forest stage" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="18"><button type="button" class="peca-botao" data-cheia="../assets/img/fotos/05.webp" data-w="821" data-h="1280" aria-label="Éden in a hat and golden mask at a party, under the lights"><img class="peca-img" src="../assets/img/fotos/05.webp" srcset="../assets/img/fotos/05-m.webp 640w, ../assets/img/fotos/05.webp 821w" sizes="(min-width: 900px) 22vw, 46vw" width="821" height="1280" alt="Éden in a hat and golden mask at a party, under the lights" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="19"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/barco-6.webp" data-w="480" data-h="848" aria-label="Video still · On the boat"><img class="peca-img" src="../assets/img/quadros/barco-6.webp" width="480" height="848" alt="Video still · On the boat" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="20"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/cabine-5.webp" data-w="480" data-h="848" aria-label="Video still · In the booth"><img class="peca-img" src="../assets/img/quadros/cabine-5.webp" width="480" height="848" alt="Video still · In the booth" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="21"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/pista-4.webp" data-w="480" data-h="848" aria-label="Video still · In the middle of the floor"><img class="peca-img" src="../assets/img/quadros/pista-4.webp" width="480" height="848" alt="Video still · In the middle of the floor" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="22"><button type="button" class="peca-botao" data-cheia="../assets/img/quadros/parede-6.webp" data-w="480" data-h="848" aria-label="Video still · In front of the psychedelic wall"><img class="peca-img" src="../assets/img/quadros/parede-6.webp" width="480" height="848" alt="Video still · In front of the psychedelic wall" loading="lazy" decoding="async"></button></li>
+    </ul>
+  </section>
+
+  <section class="booking" id="booking" data-filtro="5000" aria-labelledby="booking-t">
+    <div class="booking-grade">
+      <div class="booking-texto">
+        <p class="rotulo">Booking</p>
+        <h2 class="booking-titulo" id="booking-t">Take your dance floor to another level</h2>
+        <p class="booking-lead">Ideal for events that value musical quality and a sophisticated vibe. Tell us what you are planning and the request comes out ready.</p>
+        <p class="booking-agencia"><span>Agency</span><img src="../assets/img/poiesis.webp" width="520" height="521" alt="Poiesis Bookings" loading="lazy" decoding="async"></p>
+        <div class="acoes">
+          
+          <a class="botao botao--linha" href="#press">Download press kit</a>
+        </div>
+      </div>
+      <form class="pedido" data-canal="" data-ola="Hi, Éden! Booking request from the website:" data-ok="Request copied. Just paste it into the chat." data-ok-sem-copia="Could not copy automatically: the text is right below, just copy it." novalidate>
+        <h3 class="sub-titulo">Booking request</h3>
+        <p class="nota">When you send it, the request text is copied. Just paste it into your chat with Poiesis Bookings or with Éden.</p>
+        <div class="campos">
+          <label class="campo"><span>Your name</span><input name="nome" autocomplete="name" maxlength="80"></label>
+          <label class="campo"><span>Event or venue</span><input name="evento" maxlength="120"></label>
+          <label class="campo"><span>City</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+          <label class="campo"><span>Date</span><input name="data" type="date"></label>
+          <label class="campo campo--largo"><span>Message</span><textarea name="msg" rows="3" maxlength="800"></textarea></label>
+        </div>
+        <button class="botao botao--luz" type="submit">Copy request<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+        <p class="pedido-status" role="status" aria-live="polite"></p>
+        <pre class="pedido-texto" hidden></pre>
+      </form>
+    </div>
+  </section>
+
+  <section class="press" id="press" data-filtro="3200" aria-labelledby="press-t">
+    <header class="secao-cab">
+      <p class="rotulo">Press kit</p>
+      <h2 class="secao-titulo" id="press-t">Press and promoters</h2>
+    </header>
+    <a class="press-zip" href="../assets/press/eden-presskit.zip" download>
+      <span class="press-zip-texto"><span class="press-zip-titulo">Full press kit</span><span class="press-zip-inclui">5 photos, the new logo in white and black, the Poiesis Bookings logo and the bio in Portuguese and English</span></span>
+      <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>ZIP · 2,4 MB</span>
+    </a>
+    <div class="press-bios">
+      <div class="press-bio press-bio--curta">
+        <h3 class="sub-titulo">Short bio</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Portuguese</span><button class="copiar" type="button" data-copiar="#bio-curta-pt" data-ok="Copied">Copy</button></div>
+          <div class="press-texto-corpo" id="bio-curta-pt"><p>Éden é o projeto do DJ Nathan Santos. Entre o Progressive e o Melódico, cria jornadas musicais intensas, hipnóticas e inesquecíveis, com atmosferas profundas, batidas envolventes e melodias que despertam emoção.</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">English</span><button class="copiar" type="button" data-copiar="#bio-curta-en" data-ok="Copied">Copy</button></div>
+          <div class="press-texto-corpo" id="bio-curta-en"><p>Éden is the project of DJ Nathan Santos. Moving between Progressive and Melodic, he builds intense, hypnotic and unforgettable musical journeys, with deep atmospheres, immersive beats and melodies that stir emotion.</p></div>
+        </div>
+      </div>
+      <div class="press-bio press-bio--completa">
+        <h3 class="sub-titulo">Full bio</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Portuguese</span><button class="copiar" type="button" data-copiar="#bio-completa-pt" data-ok="Copied">Copy</button></div>
+          <div class="press-texto-corpo" id="bio-completa-pt" tabindex="0" role="region" aria-label="Full bio · Portuguese"><p>Nathan Santos é o idealizador do projeto Éden, que tem uma assinatura sonora marcada por atmosferas profundas, batidas envolventes e melodias que despertam emoção. Éden vem conquistando pistas e corações por onde passa. Transitando com maestria entre o Progressive e o Melódico, sua proposta é clara: criar jornadas musicais intensas, hipnóticas e inesquecíveis.</p><p>Com sets cuidadosamente construídos, Éden entrega uma experiência sensorial que conecta o público com o som em sua forma mais pura, da introspecção melódica ao ápice dançante do progressive. Influenciado por nomes consagrados como Blazy, Sighter, Vermont, Aura Vortex e Vegas, entre outros, ele está sempre atento às novas tendências da cena. Seu trabalho une técnica, feeling e autenticidade.</p><p>Ideal para eventos que valorizam qualidade musical e uma vibe sofisticada, Éden é a escolha certa de DJ para levar sua pista a um outro nível.</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">English</span><button class="copiar" type="button" data-copiar="#bio-completa-en" data-ok="Copied">Copy</button></div>
+          <div class="press-texto-corpo" id="bio-completa-en" tabindex="0" role="region" aria-label="Full bio · English"><p>Nathan Santos is the mind behind Éden, a project with a sonic signature of deep atmospheres, immersive beats and melodies that stir emotion. Éden has been winning over dance floors and hearts wherever he plays. Moving masterfully between Progressive and Melodic, his purpose is clear: to create intense, hypnotic and unforgettable musical journeys.</p><p>With carefully built sets, Éden delivers a sensory experience that connects the crowd with sound in its purest form, from melodic introspection to the dancing peak of progressive. Influenced by established names such as Blazy, Sighter, Vermont, Aura Vortex and Vegas, among others, he keeps a close eye on new trends in the scene. His work brings together technique, feeling and authenticity.</p><p>Ideal for events that value musical quality and a sophisticated vibe, Éden is the right DJ to take your dance floor to another level.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="press-bloco">
+      <h3 class="sub-titulo">Logos</h3>
+      <p class="nota">PNG with a transparent background.</p>
+      <ul class="press-logos">
+          <li class="press-logo press-logo--escuro">
+            <a href="../assets/press/eden-logo-branco.png" download>
+              <img src="../assets/press/eden-logo-branco.png" alt="" loading="lazy" decoding="async" width="1575" height="489">
+              <span class="press-logo-nome">Éden white, for dark backgrounds</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>PNG · 39 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--claro">
+            <a href="../assets/press/eden-logo-preto.png" download>
+              <img src="../assets/press/eden-logo-preto.png" alt="" loading="lazy" decoding="async" width="1575" height="489">
+              <span class="press-logo-nome">Éden black, for light backgrounds</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>PNG · 39 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--escuro">
+            <a href="../assets/press/poiesis-bookings.png" download>
+              <img src="../assets/press/poiesis-bookings.png" alt="" loading="lazy" decoding="async" width="1000" height="1001">
+              <span class="press-logo-nome">Poiesis Bookings</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>PNG · 204 KB</span></span>
+            </a>
+          </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img class="rodape-lotus" src="../assets/img/lotus.webp" width="437" height="489" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="rodape-logo" src="../assets/img/logo.webp" srcset="../assets/img/logo-m.webp 720w, ../assets/img/logo.webp 1575w" sizes="(max-width: 700px) 80vw, 520px" width="1575" height="489" alt="Éden" loading="lazy" decoding="async">
+  
+  <p class="rodape-agencia"><span>Agency</span><img src="../assets/img/poiesis.webp" alt="Poiesis Bookings" loading="lazy" decoding="async" width="520" height="521"></p>
+  <div class="rodape-fim">
+    <p>Éden · Nathan Santos</p>
+    <p class="rodape-ass">Website by Amplitude Lab</p>
+  </div>
+</footer>
+
+<dialog class="player" id="player" aria-labelledby="player-t">
+  <div class="player-cab">
+    <p class="player-titulo" id="player-t">Live</p>
+    <button class="player-fechar" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  </div>
+  <div class="player-palco"></div>
+</dialog>
+
+<dialog class="lente" id="lente" aria-label="The garden">
+  <button class="lente-fechar" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <button class="lente-ir lente-ir--ant" type="button" aria-label="Previous"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+  <figure class="lente-figura"><img class="lente-img" src="data:," alt=""><figcaption class="lente-legenda"></figcaption></figure>
+  <button class="lente-ir lente-ir--prox" type="button" aria-label="Next"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+</dialog>
+
+<audio id="audio" preload="none" data-src="../assets/audio/eden-ao-vivo.m4a" data-entrada="40.827" data-drop="47.448" data-bpm="145" data-fase="0.276" data-loop-ini="47.448" data-loop-fim="85.517"></audio>
+<script src="../js/app.js" defer></script>
+</body>
+</html>

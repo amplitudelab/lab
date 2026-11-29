@@ -59,6 +59,15 @@ const SITES = [
     cor: "#ffd60a",
     fundo: "#0a0a0b",
   },
+  {
+    nome: "Éden",
+    sobre: "DJ · Progressive e Melódico · nov 2026",
+    url: "../eden/",
+    endereco: "amplitudelab.github.io/lab/eden/",
+    inicial: "ÉD",
+    cor: "#c9a8ff",
+    fundo: "#07070c",
+  },
 ];
 
 const SLUG = "amplitudelab";
