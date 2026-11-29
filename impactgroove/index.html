@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="pt-BR" data-idioma="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rqXAxRYFzrMSToK0KP7Qw50ptgBdyEwLltyvqL05zBc='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script>// Escolhe a versão do site antes de desenhar a página.
+// 1. Escolha manual guardada (botão PT/EN) vale sempre.
+// 2. Sem escolha, só a raiz em português redireciona: lê os idiomas preferidos do navegador
+//    na ordem; o primeiro que for pt ou en decide. Se nenhum for, o fuso horário desempata
+//    (fuso do Brasil ou de Portugal fica em português; o resto vai para o inglês).
+//    Sem nenhum sinal, fica em português. Nunca pede localização.
+// 3. Robôs de busca e testes (?idioma=fixo) não são redirecionados.
+(function () {
+  'use strict';
+  var CHAVE = 'impactgroove:idioma';
+  var raiz = document.documentElement;
+  // Chegou com #seção: layout completo desde o começo (ver content-visibility no CSS).
+  if (location.hash.length > 1) raiz.classList.add('tudo-visivel');
+  var atual = raiz.getAttribute('data-idioma') === 'en' ? 'en' : 'pt';
+  var params = new URLSearchParams(location.search);
+  if (params.get('idioma') === 'fixo') return;
+  if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
+
+  var guardado = null;
+  try { guardado = localStorage.getItem(CHAVE); } catch (e) { /* modo privado */ }
+
+  function detectar() {
+    var lista = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+    for (var i = 0; i < lista.length; i++) {
+      var l = String(lista[i] || '').toLowerCase();
+      if (l.indexOf('pt') === 0) return 'pt';
+      if (l.indexOf('en') === 0) return 'en';
+    }
+    if (!lista[0]) return 'pt';
+    var fuso = '';
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* sem Intl */ }
+    if (/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Noronha|Eirunepe)$/.test(fuso) || /^(Europe\/Lisbon|Atlantic\/(Azores|Madeira))$/.test(fuso)) return 'pt';
+    return 'en';
+  }
+
+  var alvo = guardado === 'pt' || guardado === 'en' ? guardado : (atual === 'pt' ? detectar() : atual);
+  if (alvo === atual) return;
+  var base = location.pathname.replace(/index\.html$/, '');
+  var destino = atual === 'pt' ? base + 'en/' : base.replace(/en\/$/, '');
+  location.replace(destino + location.search + location.hash);
+})();</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Impact Groove · DJ e produtor</title>
+<meta name="description" content="Impact Groove é o projeto de Marcello Souza: vencedor do remix contest do Infected Mushroom, mais de 15 milhões de streams e o novo remix &quot;My LSD Song&quot;. Live, aftermovies, press kit e booking.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://amplitudelab.github.io/lab/impactgroove/">
+<link rel="alternate" hreflang="pt-BR" href="https://amplitudelab.github.io/lab/impactgroove/">
+<link rel="alternate" hreflang="en" href="https://amplitudelab.github.io/lab/impactgroove/en/">
+<link rel="alternate" hreflang="x-default" href="https://amplitudelab.github.io/lab/impactgroove/">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Impact Groove">
+<meta property="og:title" content="Impact Groove · DJ e produtor">
+<meta property="og:description" content="Impact Groove é o projeto de Marcello Souza: vencedor do remix contest do Infected Mushroom, mais de 15 milhões de streams e o novo remix &quot;My LSD Song&quot;. Live, aftermovies, press kit e booking.">
+<meta property="og:url" content="https://amplitudelab.github.io/lab/impactgroove/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://amplitudelab.github.io/lab/impactgroove/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo do Impact Groove com a explosão laranja, sobre preto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="preload" href="fonts/Archivo-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/logo.webp" imagesrcset="assets/img/logo-m.webp 640w, assets/img/logo.webp 1052w" imagesizes="(max-width: 899px) 86vw, 47vw" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Impact Groove","url":"https://amplitudelab.github.io/lab/impactgroove/","image":"https://amplitudelab.github.io/lab/impactgroove/assets/img/compartilhar.jpg","logo":"https://amplitudelab.github.io/lab/impactgroove/assets/img/icone-512.png","description":"Impact Groove é o projeto de Marcello Souza: vencedor do remix contest do Infected Mushroom, mais de 15 milhões de streams e o novo remix \"My LSD Song\". Live, aftermovies, press kit e booking.","member":{"@type":"Person","name":"Marcello Souza"},"sameAs":["https://www.instagram.com/impactgroove/","https://soundcloud.com/impactgroove","https://www.youtube.com/channel/UCLD_WJcjPBr8q7QE-AckxLA","https://www.facebook.com/impactgroove.br","https://www.threads.com/@impactgroove"],"track":{"@type":"MusicRecording","name":"My LSD Song (Impact Groove remix)","datePublished":"2026-09-30","url":"https://soundcloud.com/impactgroove/mylsdsongrmx"}}</script>
+</head>
+<body data-cor="tinta">
+<a class="pular sr-foco" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="entrada" id="entrada" hidden role="dialog" aria-modal="true" aria-labelledby="entrada-t">
+  <div class="entrada-fitas" aria-hidden="true"><div class="fitas" aria-hidden="true"><div class="fita fita--a"><span>3, 2, 1... preparar para o impacto  ▲  3, 2, 1... preparar para o impacto  ▲  3, 2, 1... preparar para o impacto  ▲  3, 2, 1... preparar para o impacto  ▲  3, 2, 1... preparar para o impacto  ▲  3, 2, 1... preparar para o impacto  ▲  3, 2, 1... preparar para o impacto  ▲  3, 2, 1... preparar para o impacto  ▲  </span></div><div class="fita fita--b"><span>IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  </span></div></div></div>
+  <img class="entrada-estrela" src="assets/img/estrela.webp" width="512" height="512" alt="" aria-hidden="true">
+  <div class="entrada-corpo">
+    <p class="entrada-contagem" aria-hidden="true">3, 2, 1...</p>
+    <h2 class="entrada-titulo" id="entrada-t">Preparar para o impacto</h2>
+    <button class="entrada-botao" type="button" data-entrar="som"><span class="entrada-botao-txt">Entrar</span><span class="entrada-botao-sub">com som</span></button>
+    <p class="entrada-fone"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Melhor com fone</span></p>
+    <p class="entrada-faixa notranslate" translate="no">Tocando: My LSD Song (Impact Groove remix)</p>
+    <button class="entrada-sem-som" type="button" data-entrar="mudo">Entrar sem som</button>
+  </div>
+</div>
+
+<div class="abertura" id="abertura" hidden data-src="assets/video/abertura.mp4" data-src-v="assets/video/abertura-v.mp4">
+  <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+</div>
+
+<header class="topo" id="topo">
+  <a class="topo-marca" href="#inicio" aria-label="Impact Groove · início"><img src="assets/img/logo-m.webp" width="640" height="273" alt=""></a>
+  <nav class="topo-nav" id="menu" aria-label="Seções">
+    <ul>
+      <li><a href="#lancamento">Lançamento</a></li>
+      <li><a href="#live">Live</a></li>
+      <li><a href="#retratos">Retratos</a></li>
+      <li><a href="#musica">Música</a></li>
+      <li><a href="#press">Press kit</a></li>
+      <li><a class="topo-booking" href="#booking">Booking</a></li>
+    </ul>
+  </nav>
+  <div class="topo-acoes">
+    <button class="som" type="button" aria-pressed="false" aria-label="Ligar som · My LSD Song" data-ligar="Ligar som" data-desligar="Desligar som"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som-texto">Ligar som</span></button>
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <span class="idioma idioma--atual" aria-current="true" lang="pt-BR">PT</span><span class="idioma-sep" aria-hidden="true">/</span><a class="idioma" href="en/" hreflang="en" lang="en" data-idioma-para="en" aria-label="EN · English">EN</a>
+    </div>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-abrir="Abrir menu" data-fechar="Fechar menu"><span class="menu-botao-linhas" aria-hidden="true"></span><span class="sr">Abrir menu</span></button>
+  </div>
+</header>
+
+<div class="hud" role="group" aria-label="Música da página">
+  <span class="hud-bpm" aria-hidden="true"><i></i><b>145</b> BPM</span>
+  <span class="hud-faixa notranslate" translate="no">My LSD Song</span>
+  <span class="hud-tempo" aria-hidden="true">0:00</span>
+  <span class="hud-barra" aria-hidden="true"><i></i></span>
+  <button class="hud-movimento" type="button" aria-pressed="false" data-pausar="Pausar o movimento" data-seguir="Voltar o movimento"><span class="sr">Pausar o movimento</span><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+</div>
+
+<main id="conteudo">
+
+  <section class="inicio" id="inicio" data-cor="tinta" aria-labelledby="inicio-t">
+    <div class="cena" aria-hidden="true">
+      <picture><source media="(max-width: 899px)" srcset="assets/img/impacto-m.jpg" width="720" height="1280"><img class="cena-capa" src="assets/img/impacto.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture>
+      <video class="cena-video" muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/impacto.mp4" data-src-m="assets/video/impacto-m.mp4"></video>
+    </div>
+    <div class="inicio-luz" aria-hidden="true"></div>
+    <figure class="inicio-figurinha" aria-hidden="true" data-prof="0.6"><img class="figurinha" src="assets/img/fotos/06.webp" srcset="assets/img/fotos/06-m.webp 560w, assets/img/fotos/06.webp 1054w" sizes="(min-width: 900px) 24vw, 40vw" width="1054" height="1492" alt="" loading="lazy" decoding="async"></figure>
+    <div class="inicio-corpo">
+      <p class="rotulo">DJ / Producer · Live</p>
+      <h1 class="inicio-titulo" id="inicio-t"><span class="sr">Impact Groove</span><img class="inicio-logo" src="assets/img/logo.webp" srcset="assets/img/logo-m.webp 640w, assets/img/logo.webp 1052w" sizes="(max-width: 899px) 86vw, 47vw" width="1052" height="449" alt="" fetchpriority="high"></h1>
+      <p class="inicio-linhas"><span>Vencedor do remix contest do Infected Mushroom</span><span>+15 milhões de plays</span></p>
+      <div class="acoes">
+        <a class="botao botao--fogo" href="#lancamento">Ouvir o lançamento<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></a>
+        <a class="botao botao--linha" href="#booking">Booking</a>
+      </div>
+    </div>
+    <div class="fita-corrida" aria-hidden="true"><span>3, 2, 1... preparar para o impacto  ▲  IMPACT GROOVE  ▲  3, 2, 1... preparar para o impacto  ▲  IMPACT GROOVE  ▲  3, 2, 1... preparar para o impacto  ▲  IMPACT GROOVE  ▲  3, 2, 1... preparar para o impacto  ▲  IMPACT GROOVE  ▲  3, 2, 1... preparar para o impacto  ▲  IMPACT GROOVE  ▲  3, 2, 1... preparar para o impacto  ▲  IMPACT GROOVE  ▲  </span></div>
+    <p class="inicio-rolar" aria-hidden="true">Role para entrar na festa</p>
+  </section>
+
+  <div class="fitas" aria-hidden="true"><div class="fita fita--a"><span>Novo remix · My LSD Song  ▲  Novo remix · My LSD Song  ▲  Novo remix · My LSD Song  ▲  Novo remix · My LSD Song  ▲  Novo remix · My LSD Song  ▲  Novo remix · My LSD Song  ▲  Novo remix · My LSD Song  ▲  Novo remix · My LSD Song  ▲  </span></div><div class="fita fita--b"><span>IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  </span></div></div>
+
+  <section class="lancamento" id="lancamento" data-cor="acido" data-cena="lancamento" aria-labelledby="lanc-t">
+    <div class="palco">
+      <div class="lanc-fundo" aria-hidden="true">
+        <picture><source media="(max-width: 899px)" srcset="assets/img/viagem-m.jpg" width="720" height="1280"><img class="cena-capa" src="assets/img/viagem.jpg" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
+        <video class="cena-video lanc-video" muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/viagem.mp4" data-src-m="assets/video/viagem-m.mp4" data-sinc="81.029" data-loop="13.241"></video>
+      </div>
+      <div class="lanc-orbita" aria-hidden="true">
+        <figure class="orbita-foto" data-o="0"><img class="figurinha" src="assets/img/fotos/04.webp" srcset="assets/img/fotos/04-m.webp 560w, assets/img/fotos/04.webp 1080w" sizes="(min-width: 900px) 22vw, 40vw" width="1080" height="1440" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="orbita-foto" data-o="1"><img class="figurinha" src="assets/img/fotos/15.webp" srcset="assets/img/fotos/15-m.webp 560w, assets/img/fotos/15.webp 1080w" sizes="(min-width: 900px) 22vw, 40vw" width="1080" height="1440" alt="" loading="lazy" decoding="async"></figure>
+        <figure class="orbita-foto" data-o="2"><img class="figurinha" src="assets/img/fotos/14.webp" srcset="assets/img/fotos/14-m.webp 560w, assets/img/fotos/14.webp 1024w" sizes="(min-width: 900px) 22vw, 40vw" width="1024" height="1536" alt="" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="lanc-corpo">
+        <p class="rotulo lanc-rotulo">Lançamento · 30.09.2026</p>
+        <h2 class="lanc-titulo notranslate" id="lanc-t" translate="no" aria-label="My LSD Song"><span aria-hidden="true"><span class="letra" data-i="0">M</span><span class="letra" data-i="1">Y</span> <span class="letra" data-i="3">L</span><span class="letra" data-i="4">S</span><span class="letra" data-i="5">D</span> <span class="letra" data-i="7">S</span><span class="letra" data-i="8">O</span><span class="letra" data-i="9">N</span><span class="letra" data-i="10">G</span></span></h2>
+        <p class="lanc-versao notranslate" translate="no"><span>BLiSS</span> · Impact Groove remix</p>
+        <div class="lanc-passos" aria-hidden="true"><span>Uma faixa</span><span>uma viagem</span><span>e um drop</span><span>a cada compasso que conta</span></div>
+        <div class="lanc-painel">
+          <p class="lanc-chamada"><span class="so-com-som">Você já está ouvindo. É essa faixa que toca desde que você entrou.</span><span class="so-sem-som">Aperte o play: é essa a faixa da festa.</span></p>
+          <p class="lanc-texto">O remix do Impact Groove para &quot;My LSD Song&quot;, do BLiSS. Saiu no SoundCloud dele em 30 de setembro de 2026, com download grátis.</p>
+          <div class="onda" data-duracao="350.9">
+            <p class="onda-titulo">A faixa inteira, compasso por compasso <span class="onda-bpm">145 BPM</span></p>
+            <div class="onda-caixa">
+              <button class="onda-play" type="button" aria-label="Tocar · My LSD Song" data-tocar="Tocar · My LSD Song" data-pausar="Pausar · My LSD Song"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+              <div class="onda-trilha">
+                <svg class="onda-svg" viewBox="0 0 1266 100" preserveAspectRatio="none" aria-hidden="true"><g class="onda-fundo"><rect x="0" y="47.5" width="4" height="5" rx="1"/><rect x="6" y="48" width="4" height="4" rx="1"/><rect x="12" y="47.5" width="4" height="5" rx="1"/><rect x="18" y="47" width="4" height="6" rx="1"/><rect x="24" y="46.5" width="4" height="7" rx="1"/><rect x="30" y="47" width="4" height="6" rx="1"/><rect x="36" y="47" width="4" height="6" rx="1"/><rect x="42" y="44.5" width="4" height="11" rx="1"/><rect x="48" y="40.5" width="4" height="19" rx="1"/><rect x="54" y="43.5" width="4" height="13" rx="1"/><rect x="60" y="45" width="4" height="10" rx="1"/><rect x="66" y="43.5" width="4" height="13" rx="1"/><rect x="72" y="42" width="4" height="16" rx="1"/><rect x="78" y="44" width="4" height="12" rx="1"/><rect x="84" y="42.5" width="4" height="15" rx="1"/><rect x="90" y="40.5" width="4" height="19" rx="1"/><rect x="96" y="40.5" width="4" height="19" rx="1"/><rect x="102" y="39.5" width="4" height="21" rx="1"/><rect x="108" y="39.5" width="4" height="21" rx="1"/><rect x="114" y="35" width="4" height="30" rx="1"/><rect x="120" y="36" width="4" height="28" rx="1"/><rect x="126" y="36.5" width="4" height="27" rx="1"/><rect x="132" y="35" width="4" height="30" rx="1"/><rect x="138" y="34" width="4" height="32" rx="1"/><rect x="144" y="33" width="4" height="34" rx="1"/><rect x="150" y="33.5" width="4" height="33" rx="1"/><rect x="156" y="34" width="4" height="32" rx="1"/><rect x="162" y="33" width="4" height="34" rx="1"/><rect x="168" y="34" width="4" height="32" rx="1"/><rect x="174" y="31.5" width="4" height="37" rx="1"/><rect x="180" y="32.5" width="4" height="35" rx="1"/><rect x="186" y="30.5" width="4" height="39" rx="1"/><rect x="192" y="30" width="4" height="40" rx="1"/><rect x="198" y="30" width="4" height="40" rx="1"/><rect x="204" y="31.5" width="4" height="37" rx="1"/><rect x="210" y="30.5" width="4" height="39" rx="1"/><rect x="216" y="30.5" width="4" height="39" rx="1"/><rect x="222" y="29" width="4" height="42" rx="1"/><rect x="228" y="31" width="4" height="38" rx="1"/><rect x="234" y="35.5" width="4" height="29" rx="1"/><rect x="240" y="36.5" width="4" height="27" rx="1"/><rect x="246" y="37.5" width="4" height="25" rx="1"/><rect x="252" y="35" width="4" height="30" rx="1"/><rect x="258" y="31.5" width="4" height="37" rx="1"/><rect x="264" y="32" width="4" height="36" rx="1"/><rect x="270" y="28" width="4" height="44" rx="1"/><rect x="276" y="33" width="4" height="34" rx="1"/><rect x="282" y="8" width="4" height="84" rx="1"/><rect x="288" y="8" width="4" height="84" rx="1"/><rect x="294" y="8" width="4" height="84" rx="1"/><rect x="300" y="8" width="4" height="84" rx="1"/><rect x="306" y="8.5" width="4" height="83" rx="1"/><rect x="312" y="9" width="4" height="82" rx="1"/><rect x="318" y="9.5" width="4" height="81" rx="1"/><rect x="324" y="10" width="4" height="80" rx="1"/><rect x="330" y="8.5" width="4" height="83" rx="1"/><rect x="336" y="8" width="4" height="84" rx="1"/><rect x="342" y="8" width="4" height="84" rx="1"/><rect x="348" y="9.5" width="4" height="81" rx="1"/><rect x="354" y="8.5" width="4" height="83" rx="1"/><rect x="360" y="9" width="4" height="82" rx="1"/><rect x="366" y="8" width="4" height="84" rx="1"/><rect x="372" y="30.5" width="4" height="39" rx="1"/><rect x="378" y="8.5" width="4" height="83" rx="1"/><rect x="384" y="8.5" width="4" height="83" rx="1"/><rect x="390" y="8.5" width="4" height="83" rx="1"/><rect x="396" y="9" width="4" height="82" rx="1"/><rect x="402" y="8.5" width="4" height="83" rx="1"/><rect x="408" y="9" width="4" height="82" rx="1"/><rect x="414" y="10" width="4" height="80" rx="1"/><rect x="420" y="9.5" width="4" height="81" rx="1"/><rect x="426" y="8" width="4" height="84" rx="1"/><rect x="432" y="8" width="4" height="84" rx="1"/><rect x="438" y="9" width="4" height="82" rx="1"/><rect x="444" y="9" width="4" height="82" rx="1"/><rect x="450" y="10" width="4" height="80" rx="1"/><rect x="456" y="10" width="4" height="80" rx="1"/><rect x="462" y="11.5" width="4" height="77" rx="1"/><rect x="468" y="11" width="4" height="78" rx="1"/><rect x="474" y="16.5" width="4" height="67" rx="1"/><rect x="480" y="15" width="4" height="70" rx="1"/><rect x="486" y="16.5" width="4" height="67" rx="1"/><rect x="492" y="18.5" width="4" height="63" rx="1"/><rect x="498" y="19.5" width="4" height="61" rx="1"/><rect x="504" y="20.5" width="4" height="59" rx="1"/><rect x="510" y="21" width="4" height="58" rx="1"/><rect x="516" y="21" width="4" height="58" rx="1"/><rect x="522" y="23" width="4" height="54" rx="1"/><rect x="528" y="24.5" width="4" height="51" rx="1"/><rect x="534" y="34" width="4" height="32" rx="1"/><rect x="540" y="31" width="4" height="38" rx="1"/><rect x="546" y="24.5" width="4" height="51" rx="1"/><rect x="552" y="29" width="4" height="42" rx="1"/><rect x="558" y="33" width="4" height="34" rx="1"/><rect x="564" y="31.5" width="4" height="37" rx="1"/><rect x="570" y="9" width="4" height="82" rx="1"/><rect x="576" y="8.5" width="4" height="83" rx="1"/><rect x="582" y="7" width="4" height="86" rx="1"/><rect x="588" y="7" width="4" height="86" rx="1"/><rect x="594" y="9" width="4" height="82" rx="1"/><rect x="600" y="8.5" width="4" height="83" rx="1"/><rect x="606" y="9.5" width="4" height="81" rx="1"/><rect x="612" y="9.5" width="4" height="81" rx="1"/><rect x="618" y="11" width="4" height="78" rx="1"/><rect x="624" y="10" width="4" height="80" rx="1"/><rect x="630" y="9" width="4" height="82" rx="1"/><rect x="636" y="8.5" width="4" height="83" rx="1"/><rect x="642" y="11" width="4" height="78" rx="1"/><rect x="648" y="10.5" width="4" height="79" rx="1"/><rect x="654" y="9" width="4" height="82" rx="1"/><rect x="660" y="10" width="4" height="80" rx="1"/><rect x="666" y="11.5" width="4" height="77" rx="1"/><rect x="672" y="10.5" width="4" height="79" rx="1"/><rect x="678" y="9" width="4" height="82" rx="1"/><rect x="684" y="8.5" width="4" height="83" rx="1"/><rect x="690" y="12" width="4" height="76" rx="1"/><rect x="696" y="12" width="4" height="76" rx="1"/><rect x="702" y="10" width="4" height="80" rx="1"/><rect x="708" y="30" width="4" height="40" rx="1"/><rect x="714" y="29.5" width="4" height="41" rx="1"/><rect x="720" y="27" width="4" height="46" rx="1"/><rect x="726" y="29.5" width="4" height="41" rx="1"/><rect x="732" y="30.5" width="4" height="39" rx="1"/><rect x="738" y="20.5" width="4" height="59" rx="1"/><rect x="744" y="20.5" width="4" height="59" rx="1"/><rect x="750" y="19.5" width="4" height="61" rx="1"/><rect x="756" y="30" width="4" height="40" rx="1"/><rect x="762" y="4" width="4" height="92" rx="1"/><rect x="768" y="8" width="4" height="84" rx="1"/><rect x="774" y="5.5" width="4" height="89" rx="1"/><rect x="780" y="9" width="4" height="82" rx="1"/><rect x="786" y="5.5" width="4" height="89" rx="1"/><rect x="792" y="8" width="4" height="84" rx="1"/><rect x="798" y="6.5" width="4" height="87" rx="1"/><rect x="804" y="11.5" width="4" height="77" rx="1"/><rect x="810" y="6" width="4" height="88" rx="1"/><rect x="816" y="8.5" width="4" height="83" rx="1"/><rect x="822" y="6.5" width="4" height="87" rx="1"/><rect x="828" y="9.5" width="4" height="81" rx="1"/><rect x="834" y="6" width="4" height="88" rx="1"/><rect x="840" y="8.5" width="4" height="83" rx="1"/><rect x="846" y="7" width="4" height="86" rx="1"/><rect x="852" y="22.5" width="4" height="55" rx="1"/><rect x="858" y="9" width="4" height="82" rx="1"/><rect x="864" y="7" width="4" height="86" rx="1"/><rect x="870" y="9" width="4" height="82" rx="1"/><rect x="876" y="7" width="4" height="86" rx="1"/><rect x="882" y="9.5" width="4" height="81" rx="1"/><rect x="888" y="7" width="4" height="86" rx="1"/><rect x="894" y="9.5" width="4" height="81" rx="1"/><rect x="900" y="16" width="4" height="68" rx="1"/><rect x="906" y="7" width="4" height="86" rx="1"/><rect x="912" y="5" width="4" height="90" rx="1"/><rect x="918" y="7.5" width="4" height="85" rx="1"/><rect x="924" y="5" width="4" height="90" rx="1"/><rect x="930" y="7" width="4" height="86" rx="1"/><rect x="936" y="6" width="4" height="88" rx="1"/><rect x="942" y="12" width="4" height="76" rx="1"/><rect x="948" y="15" width="4" height="70" rx="1"/><rect x="954" y="29.5" width="4" height="41" rx="1"/><rect x="960" y="33.5" width="4" height="33" rx="1"/><rect x="966" y="33.5" width="4" height="33" rx="1"/><rect x="972" y="37.5" width="4" height="25" rx="1"/><rect x="978" y="37.5" width="4" height="25" rx="1"/><rect x="984" y="37.5" width="4" height="25" rx="1"/><rect x="990" y="36.5" width="4" height="27" rx="1"/><rect x="996" y="36" width="4" height="28" rx="1"/><rect x="1002" y="26" width="4" height="48" rx="1"/><rect x="1008" y="25" width="4" height="50" rx="1"/><rect x="1014" y="24" width="4" height="52" rx="1"/><rect x="1020" y="23.5" width="4" height="53" rx="1"/><rect x="1026" y="23.5" width="4" height="53" rx="1"/><rect x="1032" y="23.5" width="4" height="53" rx="1"/><rect x="1038" y="21" width="4" height="58" rx="1"/><rect x="1044" y="37.5" width="4" height="25" rx="1"/><rect x="1050" y="7" width="4" height="86" rx="1"/><rect x="1056" y="7.5" width="4" height="85" rx="1"/><rect x="1062" y="7" width="4" height="86" rx="1"/><rect x="1068" y="7.5" width="4" height="85" rx="1"/><rect x="1074" y="7.5" width="4" height="85" rx="1"/><rect x="1080" y="8" width="4" height="84" rx="1"/><rect x="1086" y="7.5" width="4" height="85" rx="1"/><rect x="1092" y="9" width="4" height="82" rx="1"/><rect x="1098" y="7.5" width="4" height="85" rx="1"/><rect x="1104" y="8" width="4" height="84" rx="1"/><rect x="1110" y="7.5" width="4" height="85" rx="1"/><rect x="1116" y="8.5" width="4" height="83" rx="1"/><rect x="1122" y="8" width="4" height="84" rx="1"/><rect x="1128" y="9" width="4" height="82" rx="1"/><rect x="1134" y="8" width="4" height="84" rx="1"/><rect x="1140" y="34" width="4" height="32" rx="1"/><rect x="1146" y="8" width="4" height="84" rx="1"/><rect x="1152" y="8" width="4" height="84" rx="1"/><rect x="1158" y="8" width="4" height="84" rx="1"/><rect x="1164" y="8.5" width="4" height="83" rx="1"/><rect x="1170" y="8.5" width="4" height="83" rx="1"/><rect x="1176" y="8" width="4" height="84" rx="1"/><rect x="1182" y="8" width="4" height="84" rx="1"/><rect x="1188" y="8.5" width="4" height="83" rx="1"/><rect x="1194" y="8" width="4" height="84" rx="1"/><rect x="1200" y="8" width="4" height="84" rx="1"/><rect x="1206" y="8.5" width="4" height="83" rx="1"/><rect x="1212" y="10" width="4" height="80" rx="1"/><rect x="1218" y="12" width="4" height="76" rx="1"/><rect x="1224" y="16" width="4" height="68" rx="1"/><rect x="1230" y="24" width="4" height="52" rx="1"/><rect x="1236" y="37.5" width="4" height="25" rx="1"/><rect x="1242" y="43" width="4" height="14" rx="1"/><rect x="1248" y="48" width="4" height="4" rx="1"/><rect x="1254" y="48" width="4" height="4" rx="1"/><rect x="1260" y="48" width="4" height="4" rx="1"/></g></svg>
+                <svg class="onda-svg onda-cheia" viewBox="0 0 1266 100" preserveAspectRatio="none" aria-hidden="true"><g><rect x="0" y="47.5" width="4" height="5" rx="1"/><rect x="6" y="48" width="4" height="4" rx="1"/><rect x="12" y="47.5" width="4" height="5" rx="1"/><rect x="18" y="47" width="4" height="6" rx="1"/><rect x="24" y="46.5" width="4" height="7" rx="1"/><rect x="30" y="47" width="4" height="6" rx="1"/><rect x="36" y="47" width="4" height="6" rx="1"/><rect x="42" y="44.5" width="4" height="11" rx="1"/><rect x="48" y="40.5" width="4" height="19" rx="1"/><rect x="54" y="43.5" width="4" height="13" rx="1"/><rect x="60" y="45" width="4" height="10" rx="1"/><rect x="66" y="43.5" width="4" height="13" rx="1"/><rect x="72" y="42" width="4" height="16" rx="1"/><rect x="78" y="44" width="4" height="12" rx="1"/><rect x="84" y="42.5" width="4" height="15" rx="1"/><rect x="90" y="40.5" width="4" height="19" rx="1"/><rect x="96" y="40.5" width="4" height="19" rx="1"/><rect x="102" y="39.5" width="4" height="21" rx="1"/><rect x="108" y="39.5" width="4" height="21" rx="1"/><rect x="114" y="35" width="4" height="30" rx="1"/><rect x="120" y="36" width="4" height="28" rx="1"/><rect x="126" y="36.5" width="4" height="27" rx="1"/><rect x="132" y="35" width="4" height="30" rx="1"/><rect x="138" y="34" width="4" height="32" rx="1"/><rect x="144" y="33" width="4" height="34" rx="1"/><rect x="150" y="33.5" width="4" height="33" rx="1"/><rect x="156" y="34" width="4" height="32" rx="1"/><rect x="162" y="33" width="4" height="34" rx="1"/><rect x="168" y="34" width="4" height="32" rx="1"/><rect x="174" y="31.5" width="4" height="37" rx="1"/><rect x="180" y="32.5" width="4" height="35" rx="1"/><rect x="186" y="30.5" width="4" height="39" rx="1"/><rect x="192" y="30" width="4" height="40" rx="1"/><rect x="198" y="30" width="4" height="40" rx="1"/><rect x="204" y="31.5" width="4" height="37" rx="1"/><rect x="210" y="30.5" width="4" height="39" rx="1"/><rect x="216" y="30.5" width="4" height="39" rx="1"/><rect x="222" y="29" width="4" height="42" rx="1"/><rect x="228" y="31" width="4" height="38" rx="1"/><rect x="234" y="35.5" width="4" height="29" rx="1"/><rect x="240" y="36.5" width="4" height="27" rx="1"/><rect x="246" y="37.5" width="4" height="25" rx="1"/><rect x="252" y="35" width="4" height="30" rx="1"/><rect x="258" y="31.5" width="4" height="37" rx="1"/><rect x="264" y="32" width="4" height="36" rx="1"/><rect x="270" y="28" width="4" height="44" rx="1"/><rect x="276" y="33" width="4" height="34" rx="1"/><rect x="282" y="8" width="4" height="84" rx="1"/><rect x="288" y="8" width="4" height="84" rx="1"/><rect x="294" y="8" width="4" height="84" rx="1"/><rect x="300" y="8" width="4" height="84" rx="1"/><rect x="306" y="8.5" width="4" height="83" rx="1"/><rect x="312" y="9" width="4" height="82" rx="1"/><rect x="318" y="9.5" width="4" height="81" rx="1"/><rect x="324" y="10" width="4" height="80" rx="1"/><rect x="330" y="8.5" width="4" height="83" rx="1"/><rect x="336" y="8" width="4" height="84" rx="1"/><rect x="342" y="8" width="4" height="84" rx="1"/><rect x="348" y="9.5" width="4" height="81" rx="1"/><rect x="354" y="8.5" width="4" height="83" rx="1"/><rect x="360" y="9" width="4" height="82" rx="1"/><rect x="366" y="8" width="4" height="84" rx="1"/><rect x="372" y="30.5" width="4" height="39" rx="1"/><rect x="378" y="8.5" width="4" height="83" rx="1"/><rect x="384" y="8.5" width="4" height="83" rx="1"/><rect x="390" y="8.5" width="4" height="83" rx="1"/><rect x="396" y="9" width="4" height="82" rx="1"/><rect x="402" y="8.5" width="4" height="83" rx="1"/><rect x="408" y="9" width="4" height="82" rx="1"/><rect x="414" y="10" width="4" height="80" rx="1"/><rect x="420" y="9.5" width="4" height="81" rx="1"/><rect x="426" y="8" width="4" height="84" rx="1"/><rect x="432" y="8" width="4" height="84" rx="1"/><rect x="438" y="9" width="4" height="82" rx="1"/><rect x="444" y="9" width="4" height="82" rx="1"/><rect x="450" y="10" width="4" height="80" rx="1"/><rect x="456" y="10" width="4" height="80" rx="1"/><rect x="462" y="11.5" width="4" height="77" rx="1"/><rect x="468" y="11" width="4" height="78" rx="1"/><rect x="474" y="16.5" width="4" height="67" rx="1"/><rect x="480" y="15" width="4" height="70" rx="1"/><rect x="486" y="16.5" width="4" height="67" rx="1"/><rect x="492" y="18.5" width="4" height="63" rx="1"/><rect x="498" y="19.5" width="4" height="61" rx="1"/><rect x="504" y="20.5" width="4" height="59" rx="1"/><rect x="510" y="21" width="4" height="58" rx="1"/><rect x="516" y="21" width="4" height="58" rx="1"/><rect x="522" y="23" width="4" height="54" rx="1"/><rect x="528" y="24.5" width="4" height="51" rx="1"/><rect x="534" y="34" width="4" height="32" rx="1"/><rect x="540" y="31" width="4" height="38" rx="1"/><rect x="546" y="24.5" width="4" height="51" rx="1"/><rect x="552" y="29" width="4" height="42" rx="1"/><rect x="558" y="33" width="4" height="34" rx="1"/><rect x="564" y="31.5" width="4" height="37" rx="1"/><rect x="570" y="9" width="4" height="82" rx="1"/><rect x="576" y="8.5" width="4" height="83" rx="1"/><rect x="582" y="7" width="4" height="86" rx="1"/><rect x="588" y="7" width="4" height="86" rx="1"/><rect x="594" y="9" width="4" height="82" rx="1"/><rect x="600" y="8.5" width="4" height="83" rx="1"/><rect x="606" y="9.5" width="4" height="81" rx="1"/><rect x="612" y="9.5" width="4" height="81" rx="1"/><rect x="618" y="11" width="4" height="78" rx="1"/><rect x="624" y="10" width="4" height="80" rx="1"/><rect x="630" y="9" width="4" height="82" rx="1"/><rect x="636" y="8.5" width="4" height="83" rx="1"/><rect x="642" y="11" width="4" height="78" rx="1"/><rect x="648" y="10.5" width="4" height="79" rx="1"/><rect x="654" y="9" width="4" height="82" rx="1"/><rect x="660" y="10" width="4" height="80" rx="1"/><rect x="666" y="11.5" width="4" height="77" rx="1"/><rect x="672" y="10.5" width="4" height="79" rx="1"/><rect x="678" y="9" width="4" height="82" rx="1"/><rect x="684" y="8.5" width="4" height="83" rx="1"/><rect x="690" y="12" width="4" height="76" rx="1"/><rect x="696" y="12" width="4" height="76" rx="1"/><rect x="702" y="10" width="4" height="80" rx="1"/><rect x="708" y="30" width="4" height="40" rx="1"/><rect x="714" y="29.5" width="4" height="41" rx="1"/><rect x="720" y="27" width="4" height="46" rx="1"/><rect x="726" y="29.5" width="4" height="41" rx="1"/><rect x="732" y="30.5" width="4" height="39" rx="1"/><rect x="738" y="20.5" width="4" height="59" rx="1"/><rect x="744" y="20.5" width="4" height="59" rx="1"/><rect x="750" y="19.5" width="4" height="61" rx="1"/><rect x="756" y="30" width="4" height="40" rx="1"/><rect x="762" y="4" width="4" height="92" rx="1"/><rect x="768" y="8" width="4" height="84" rx="1"/><rect x="774" y="5.5" width="4" height="89" rx="1"/><rect x="780" y="9" width="4" height="82" rx="1"/><rect x="786" y="5.5" width="4" height="89" rx="1"/><rect x="792" y="8" width="4" height="84" rx="1"/><rect x="798" y="6.5" width="4" height="87" rx="1"/><rect x="804" y="11.5" width="4" height="77" rx="1"/><rect x="810" y="6" width="4" height="88" rx="1"/><rect x="816" y="8.5" width="4" height="83" rx="1"/><rect x="822" y="6.5" width="4" height="87" rx="1"/><rect x="828" y="9.5" width="4" height="81" rx="1"/><rect x="834" y="6" width="4" height="88" rx="1"/><rect x="840" y="8.5" width="4" height="83" rx="1"/><rect x="846" y="7" width="4" height="86" rx="1"/><rect x="852" y="22.5" width="4" height="55" rx="1"/><rect x="858" y="9" width="4" height="82" rx="1"/><rect x="864" y="7" width="4" height="86" rx="1"/><rect x="870" y="9" width="4" height="82" rx="1"/><rect x="876" y="7" width="4" height="86" rx="1"/><rect x="882" y="9.5" width="4" height="81" rx="1"/><rect x="888" y="7" width="4" height="86" rx="1"/><rect x="894" y="9.5" width="4" height="81" rx="1"/><rect x="900" y="16" width="4" height="68" rx="1"/><rect x="906" y="7" width="4" height="86" rx="1"/><rect x="912" y="5" width="4" height="90" rx="1"/><rect x="918" y="7.5" width="4" height="85" rx="1"/><rect x="924" y="5" width="4" height="90" rx="1"/><rect x="930" y="7" width="4" height="86" rx="1"/><rect x="936" y="6" width="4" height="88" rx="1"/><rect x="942" y="12" width="4" height="76" rx="1"/><rect x="948" y="15" width="4" height="70" rx="1"/><rect x="954" y="29.5" width="4" height="41" rx="1"/><rect x="960" y="33.5" width="4" height="33" rx="1"/><rect x="966" y="33.5" width="4" height="33" rx="1"/><rect x="972" y="37.5" width="4" height="25" rx="1"/><rect x="978" y="37.5" width="4" height="25" rx="1"/><rect x="984" y="37.5" width="4" height="25" rx="1"/><rect x="990" y="36.5" width="4" height="27" rx="1"/><rect x="996" y="36" width="4" height="28" rx="1"/><rect x="1002" y="26" width="4" height="48" rx="1"/><rect x="1008" y="25" width="4" height="50" rx="1"/><rect x="1014" y="24" width="4" height="52" rx="1"/><rect x="1020" y="23.5" width="4" height="53" rx="1"/><rect x="1026" y="23.5" width="4" height="53" rx="1"/><rect x="1032" y="23.5" width="4" height="53" rx="1"/><rect x="1038" y="21" width="4" height="58" rx="1"/><rect x="1044" y="37.5" width="4" height="25" rx="1"/><rect x="1050" y="7" width="4" height="86" rx="1"/><rect x="1056" y="7.5" width="4" height="85" rx="1"/><rect x="1062" y="7" width="4" height="86" rx="1"/><rect x="1068" y="7.5" width="4" height="85" rx="1"/><rect x="1074" y="7.5" width="4" height="85" rx="1"/><rect x="1080" y="8" width="4" height="84" rx="1"/><rect x="1086" y="7.5" width="4" height="85" rx="1"/><rect x="1092" y="9" width="4" height="82" rx="1"/><rect x="1098" y="7.5" width="4" height="85" rx="1"/><rect x="1104" y="8" width="4" height="84" rx="1"/><rect x="1110" y="7.5" width="4" height="85" rx="1"/><rect x="1116" y="8.5" width="4" height="83" rx="1"/><rect x="1122" y="8" width="4" height="84" rx="1"/><rect x="1128" y="9" width="4" height="82" rx="1"/><rect x="1134" y="8" width="4" height="84" rx="1"/><rect x="1140" y="34" width="4" height="32" rx="1"/><rect x="1146" y="8" width="4" height="84" rx="1"/><rect x="1152" y="8" width="4" height="84" rx="1"/><rect x="1158" y="8" width="4" height="84" rx="1"/><rect x="1164" y="8.5" width="4" height="83" rx="1"/><rect x="1170" y="8.5" width="4" height="83" rx="1"/><rect x="1176" y="8" width="4" height="84" rx="1"/><rect x="1182" y="8" width="4" height="84" rx="1"/><rect x="1188" y="8.5" width="4" height="83" rx="1"/><rect x="1194" y="8" width="4" height="84" rx="1"/><rect x="1200" y="8" width="4" height="84" rx="1"/><rect x="1206" y="8.5" width="4" height="83" rx="1"/><rect x="1212" y="10" width="4" height="80" rx="1"/><rect x="1218" y="12" width="4" height="76" rx="1"/><rect x="1224" y="16" width="4" height="68" rx="1"/><rect x="1230" y="24" width="4" height="52" rx="1"/><rect x="1236" y="37.5" width="4" height="25" rx="1"/><rect x="1242" y="43" width="4" height="14" rx="1"/><rect x="1248" y="48" width="4" height="4" rx="1"/><rect x="1254" y="48" width="4" height="4" rx="1"/><rect x="1260" y="48" width="4" height="4" rx="1"/></g></svg>
+                <input class="onda-pos" type="range" min="0" max="350.9" step="0.1" value="0" aria-label="Posição na faixa · My LSD Song" aria-valuetext="0:00">
+                <button class="onda-drop" type="button" data-ir="79.374" data-x="22.62" aria-label="Drop 1 · 1:19"><span>Drop 1</span></button><button class="onda-drop" type="button" data-ir="158.823" data-x="45.26" aria-label="Drop 2 · 2:39"><span>Drop 2</span></button><button class="onda-drop" type="button" data-ir="211.788" data-x="60.36" aria-label="Drop 3 · 3:32"><span>Drop 3</span></button><button class="onda-drop" type="button" data-ir="291.237" data-x="83.00" aria-label="Drop 4 · 4:51"><span>Drop 4</span></button>
+              </div>
+              <p class="onda-tempo" aria-hidden="true"><span class="onda-agora">0:00</span> / 5:51</p>
+            </div>
+            <p class="nota">Toque na onda para ir a qualquer ponto. As marcas são os quatro drops.</p>
+          </div>
+          <div class="acoes">
+            <a class="botao botao--fogo" href="https://soundcloud.com/impactgroove/mylsdsongrmx" target="_blank" rel="noopener">Ouvir no SoundCloud<svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span></a>
+            <a class="botao botao--linha" href="https://drive.google.com/drive/folders/1E941uZK65ckjXnUDk5vUJJVqwmXZOsHV" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>Download grátis<span class="sr">(abre em nova aba)</span></a>
+            <button class="botao botao--linha" type="button" data-soundcloud="https://soundcloud.com/impactgroove/mylsdsongrmx" data-titulo="My LSD Song"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Abrir o player do SoundCloud</span></button>
+          </div>
+          <p class="nota">Link oficial do artista, o mesmo do SoundCloud · O player do SoundCloud só carrega quando você pede.</p>
+          <div class="sc-caixa" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="numeros" id="numeros" data-cor="fita" aria-labelledby="numeros-t">
+    <header class="secao-cab">
+      <p class="rotulo">Em números</p>
+      <h2 class="secao-titulo" id="numeros-t">Impacto medido</h2>
+    </header>
+    <ul class="numeros-lista">
+      <li class="numero" data-n="0">
+        <span class="numero-estrela" aria-hidden="true"></span>
+        <p class="numero-valor"><span class="numero-pre"></span><span class="numero-conta" data-alvo="10">10</span><span class="numero-suf"> mi</span></p>
+        <p class="numero-texto">de plays de &quot;Demons of Pain&quot;, a faixa que venceu o remix contest do Infected Mushroom</p>
+      </li>
+      <li class="numero" data-n="1">
+        <span class="numero-estrela" aria-hidden="true"></span>
+        <p class="numero-valor"><span class="numero-pre">+</span><span class="numero-conta" data-alvo="15">15</span><span class="numero-suf"> mi</span></p>
+        <p class="numero-texto">de streams somando todas as músicas</p>
+      </li>
+      <li class="numero" data-n="2">
+        <span class="numero-estrela" aria-hidden="true"></span>
+        <p class="numero-valor"><span class="numero-pre"></span><span class="numero-conta" data-alvo="2014">2014</span><span class="numero-suf"></span></p>
+        <p class="numero-texto">o ano em que ele se profissionalizou</p>
+      </li>
+      <li class="numero" data-n="3">
+        <span class="numero-estrela" aria-hidden="true"></span>
+        <p class="numero-valor"><span class="numero-pre">+</span><span class="numero-conta" data-alvo="10">10</span><span class="numero-suf"> anos</span></p>
+        <p class="numero-texto">fazendo o nome crescer na música eletrônica</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="historia" id="historia" data-cor="papel" data-cena="historia" data-filtro="2400" aria-labelledby="historia-t">
+    <div class="palco">
+      <div class="corredor" aria-hidden="false">
+        <figure class="corredor-foto" data-k="0"><img class="corredor-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 560w, assets/img/fotos/02.webp 964w" sizes="(min-width: 900px) 30vw, 60vw" width="964" height="1349" alt="Retrato de óculos escuros e jaqueta preta" loading="lazy" decoding="async"></figure>
+        <figure class="corredor-foto" data-k="1"><img class="corredor-img" src="assets/img/fotos/12.webp" srcset="assets/img/fotos/12-m.webp 560w, assets/img/fotos/12.webp 1062w" sizes="(min-width: 900px) 30vw, 60vw" width="1062" height="1429" alt="Sentado, de óculos escuros e suspensórios" loading="lazy" decoding="async"></figure>
+        <figure class="corredor-foto" data-k="2"><img class="corredor-img" src="assets/img/fotos/11.webp" srcset="assets/img/fotos/11-m.webp 560w, assets/img/fotos/11.webp 969w" sizes="(min-width: 900px) 30vw, 60vw" width="969" height="1416" alt="De capuz e óculos espelhados, mãos nos bolsos" loading="lazy" decoding="async"></figure>
+        <figure class="corredor-foto" data-k="3"><img class="corredor-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 560w, assets/img/fotos/01.webp 1080w" sizes="(min-width: 900px) 30vw, 60vw" width="1080" height="1365" alt="Impact Groove de capuz preto e óculos espelhados" loading="lazy" decoding="async"></figure>
+        <figure class="corredor-foto" data-k="4"><img class="corredor-img" src="assets/img/fotos/10.webp" width="501" height="882" alt="Visto de cima, sorrindo, com a tatuagem do logo no braço" loading="lazy" decoding="async"></figure>
+      </div>
+      <div class="historia-corpo">
+        <header class="secao-cab">
+          <p class="rotulo">Quem é</p>
+          <h2 class="secao-titulo" id="historia-t">Marcello Souza</h2>
+        </header>
+        <div class="frases">
+          <p class="frase" data-f="0"><span class="palavra">Impact</span> <span class="palavra">Groove</span> <span class="palavra">é</span> <span class="palavra">o</span> <span class="palavra">projeto</span> <span class="palavra">de</span> <span class="palavra">Marcello</span> <span class="palavra">Souza.</span></p>
+          <p class="frase" data-f="1"><span class="palavra">Paulista</span> <span class="palavra">naturalizado</span> <span class="palavra">alagoano,</span> <span class="palavra">ele</span> <span class="palavra">se</span> <span class="palavra">profissionalizou</span> <span class="palavra">em</span> <span class="palavra">2014.</span></p>
+          <p class="frase" data-f="2"><span class="palavra">Hoje</span> <span class="palavra">apresenta</span> <span class="palavra">seu</span> <span class="palavra">LIVE</span> <span class="palavra">em</span> <span class="palavra">grandes</span> <span class="palavra">eventos</span> <span class="palavra">por</span> <span class="palavra">todo</span> <span class="palavra">o</span> <span class="palavra">Brasil,</span> <span class="palavra">com</span> <span class="palavra">músicas</span> <span class="palavra">tocadas</span> <span class="palavra">no</span> <span class="palavra">mundo</span> <span class="palavra">todo.</span></p>
+          <p class="frase" data-f="3"><span class="palavra">A</span> <span class="palavra">marca</span> <span class="palavra">registrada</span> <span class="palavra">é</span> <span class="palavra">a</span> <span class="palavra">energia</span> <span class="palavra">animada</span> <span class="palavra">no</span> <span class="palavra">palco.</span></p>
+          <p class="frase" data-f="4"><span class="palavra">Basslines</span> <span class="palavra">grooveados,</span> <span class="palavra">vocais</span> <span class="palavra">e</span> <span class="palavra">melodias</span> <span class="palavra">marcantes,</span></p>
+          <p class="frase" data-f="5"><span class="palavra">sempre</span> <span class="palavra">levando</span> <span class="palavra">o</span> <span class="palavra">público</span> <span class="palavra">ao</span> <span class="palavra">delírio.</span></p>
+        </div>
+        <p class="historia-fecho">3, 2, 1... preparar para o impacto!</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="fitas" aria-hidden="true"><div class="fita fita--a"><span>LIVE  ▲  LIVE  ▲  LIVE  ▲  LIVE  ▲  LIVE  ▲  LIVE  ▲  LIVE  ▲  LIVE  ▲  </span></div><div class="fita fita--b"><span>IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  </span></div></div>
+
+  <section class="live" id="live" data-cor="tinta" aria-labelledby="live-t">
+    <header class="secao-cab">
+      <p class="rotulo">Live</p>
+      <h2 class="secao-titulo" id="live-t">Na pista</h2>
+      <p class="secao-intro">Cortes das noites, como estão no press kit. Toque para ver o filme inteiro, com som.</p>
+    </header>
+    <div class="noites" data-cena="noites">
+      <div class="noites-palco">
+        <p class="noites-dica" aria-hidden="true">Role para andar pelas noites</p>
+        <div class="noites-trilho">
+        <article class="noite noite--v" id="noite-principal" aria-labelledby="noite-t-principal">
+          <div class="noite-midia">
+            <video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-principal.jpg" data-src="assets/video/noites/principal.mp4" data-src-m="assets/video/noites/principal-m.mp4"></video>
+          </div>
+          <div class="noite-texto">
+            <p class="noite-n">01 / 05</p>
+            <h3 class="noite-titulo" id="noite-t-principal">Novo aftermovie</h3>
+            <p class="noite-meta">2 min</p>
+            <button class="botao botao--fita" type="button" data-filme="assets/video/after/principal.mp4" data-capa="assets/img/quadros/capa-principal.jpg" data-formato="v" data-titulo="Novo aftermovie"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som</span></button>
+          </div>
+        </article>
+        <article class="noite noite--h" id="noite-lotus" aria-labelledby="noite-t-lotus">
+          <div class="noite-midia">
+            <video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-lotus.jpg" data-src="assets/video/noites/lotus.mp4" data-src-m="assets/video/noites/lotus-m.mp4"></video>
+          </div>
+          <div class="noite-texto">
+            <p class="noite-n">02 / 05</p>
+            <h3 class="noite-titulo" id="noite-t-lotus">Lótus Open Air</h3>
+            <p class="noite-meta">2022 · 2 min · filmado por 2FU</p>
+            <button class="botao botao--fita" type="button" data-filme="assets/video/after/lotus.mp4" data-capa="assets/img/quadros/capa-lotus.jpg" data-formato="h" data-titulo="Lótus Open Air"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som</span></button>
+          </div>
+        </article>
+        <article class="noite noite--v" id="noite-psymind" aria-labelledby="noite-t-psymind">
+          <div class="noite-midia">
+            <video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-psymind.jpg" data-src="assets/video/noites/psymind.mp4" data-src-m="assets/video/noites/psymind-m.mp4"></video>
+          </div>
+          <div class="noite-texto">
+            <p class="noite-n">03 / 05</p>
+            <h3 class="noite-titulo" id="noite-t-psymind">Psymind</h3>
+            <p class="noite-meta">1 min</p>
+            <button class="botao botao--fita" type="button" data-filme="assets/video/after/psymind.mp4" data-capa="assets/img/quadros/capa-psymind.jpg" data-formato="v" data-titulo="Psymind"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som</span></button>
+          </div>
+        </article>
+        <article class="noite noite--h" id="noite-palco" aria-labelledby="noite-t-palco">
+          <div class="noite-midia">
+            <video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-palco.jpg" data-src="assets/video/noites/palco.mp4" data-src-m="assets/video/noites/palco-m.mp4"></video>
+          </div>
+          <div class="noite-texto">
+            <p class="noite-n">04 / 05</p>
+            <h3 class="noite-titulo" id="noite-t-palco">Psymind</h3>
+            <p class="noite-meta">vista da cabine</p>
+            
+          </div>
+        </article>
+        <article class="noite noite--v" id="noite-psyclub" aria-labelledby="noite-t-psyclub">
+          <div class="noite-midia">
+            <video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-psyclub.jpg" data-src="assets/video/noites/psyclub.mp4" data-src-m="assets/video/noites/psyclub-m.mp4"></video>
+          </div>
+          <div class="noite-texto">
+            <p class="noite-n">05 / 05</p>
+            <h3 class="noite-titulo" id="noite-t-psyclub">Psyclub Festival</h3>
+            <p class="noite-meta">55 s</p>
+            <button class="botao botao--fita" type="button" data-filme="assets/video/after/psyclub.mp4" data-capa="assets/img/quadros/capa-psyclub.jpg" data-formato="v" data-titulo="Psyclub Festival"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som</span></button>
+          </div>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="retratos" id="retratos" data-cor="retrato" data-cena="retratos" aria-labelledby="retratos-t">
+    <div class="palco">
+      <header class="retratos-cab">
+        <p class="rotulo">Retratos</p>
+        <h2 class="secao-titulo" id="retratos-t">De perto</h2>
+        <p class="nota retratos-dica">Role: cada retrato explode no próximo</p>
+      </header>
+      <div class="retratos-pilha">
+        <figure class="retrato" data-r="0" data-fundo="#1f6fe0" data-tinta="#0a0a0b">
+          <span class="retrato-som" aria-hidden="true">POW!</span>
+          <img class="retrato-img" src="assets/img/fotos/07.webp" srcset="assets/img/fotos/07-m.webp 560w, assets/img/fotos/07.webp 891w" sizes="(min-width: 900px) 46vw, 92vw" width="891" height="1117" alt="Sentado de terno preto largo e óculos escuros" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">01 / 07</figcaption>
+        </figure>
+        <figure class="retrato" data-r="1" data-fundo="#ffd60a" data-tinta="#0a0a0b">
+          <span class="retrato-som" aria-hidden="true">ZAP!</span>
+          <img class="retrato-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 560w, assets/img/fotos/03.webp 1080w" sizes="(min-width: 900px) 46vw, 92vw" width="1080" height="1144" alt="Sentado no chão, enrolado na fita amarela &quot;Impact Groove&quot;" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">02 / 07</figcaption>
+        </figure>
+        <figure class="retrato" data-r="2" data-fundo="#ff5a0a" data-tinta="#0a0a0b">
+          <span class="retrato-som" aria-hidden="true">UAU!</span>
+          <img class="retrato-img" src="assets/img/fotos/08.webp" srcset="assets/img/fotos/08-m.webp 560w, assets/img/fotos/08.webp 1080w" sizes="(min-width: 900px) 46vw, 92vw" width="1080" height="1350" alt="Olhando para a câmera entre as próprias mãos abertas" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">03 / 07</figcaption>
+        </figure>
+        <figure class="retrato" data-r="3" data-fundo="#f1efe9" data-tinta="#0a0a0b">
+          <span class="retrato-som" aria-hidden="true">AAAH!</span>
+          <img class="retrato-img" src="assets/img/fotos/09.webp" srcset="assets/img/fotos/09-m.webp 560w, assets/img/fotos/09.webp 737w" sizes="(min-width: 900px) 46vw, 92vw" width="737" height="1411" alt="Mão segurando uma polaroid dele gritando" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">04 / 07</figcaption>
+        </figure>
+        <figure class="retrato" data-r="4" data-fundo="#0d2a5c" data-tinta="#ffd60a">
+          <span class="retrato-som" aria-hidden="true">TUM!</span>
+          <img class="retrato-img" src="assets/img/fotos/05.webp" srcset="assets/img/fotos/05-m.webp 560w, assets/img/fotos/05.webp 1036w" sizes="(min-width: 900px) 46vw, 92vw" width="1036" height="1018" alt="Visto de baixo, com as solas das botas em primeiro plano" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">05 / 07</figcaption>
+        </figure>
+        <figure class="retrato" data-r="5" data-fundo="#ffb400" data-tinta="#0a0a0b">
+          <span class="retrato-som" aria-hidden="true">OPA!</span>
+          <img class="retrato-img" src="assets/img/fotos/13.webp" srcset="assets/img/fotos/13-m.webp 560w, assets/img/fotos/13.webp 755w" sizes="(min-width: 900px) 46vw, 92vw" width="755" height="1070" alt="Pendurado por uma mão gigante, rindo" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">06 / 07</figcaption>
+        </figure>
+        <figure class="retrato" data-r="6" data-fundo="#0a0a0b" data-tinta="#ff8a00">
+          <span class="retrato-som" aria-hidden="true">BOOM!</span>
+          <img class="retrato-img" src="assets/img/fotos/14.webp" srcset="assets/img/fotos/14-m.webp 560w, assets/img/fotos/14.webp 1024w" sizes="(min-width: 900px) 46vw, 92vw" width="1024" height="1536" alt="Cabeça em explosão de fogo, segurando um balão com o rosto gritando" loading="lazy" decoding="async">
+          <figcaption class="retrato-n">07 / 07</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="parede" id="parede" data-cor="tinta" aria-labelledby="parede-t">
+    <header class="secao-cab">
+      <p class="rotulo">Parede de impacto</p>
+      <h2 class="secao-titulo" id="parede-t">Todas as fotos</h2>
+      <p class="secao-intro">As 15 fotos do press kit de 2026 e quadros tirados dos aftermovies. Toque para ver no tamanho original.</p>
+    </header>
+    <ul class="parede-grade">
+        <li class="peca peca--foto peca--alta" data-p="0"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/01.webp" data-w="1080" data-h="1365" aria-label="Impact Groove de capuz preto e óculos espelhados"><img class="peca-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 560w, assets/img/fotos/01.webp 1080w" sizes="(min-width: 900px) 18vw, 45vw" width="1080" height="1365" alt="Impact Groove de capuz preto e óculos espelhados" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="1"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-09.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-09.webp" srcset="assets/img/quadros/after-09-m.webp 400w, assets/img/quadros/after-09.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="2"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/lotus-46.webp" data-w="1280" data-h="720" aria-label="Quadro do aftermovie do Lótus Open Air 2022"><img class="peca-img" src="assets/img/quadros/lotus-46.webp" srcset="assets/img/quadros/lotus-46-m.webp 640w, assets/img/quadros/lotus-46.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do aftermovie do Lótus Open Air 2022" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="3"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/02.webp" data-w="964" data-h="1349" aria-label="Retrato de óculos escuros e jaqueta preta"><img class="peca-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 560w, assets/img/fotos/02.webp 964w" sizes="(min-width: 900px) 18vw, 45vw" width="964" height="1349" alt="Retrato de óculos escuros e jaqueta preta" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="4"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/psymind-13.webp" data-w="720" data-h="1280" aria-label="Quadro do aftermovie do Psymind"><img class="peca-img" src="assets/img/quadros/psymind-13.webp" srcset="assets/img/quadros/psymind-13-m.webp 400w, assets/img/quadros/psymind-13.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do aftermovie do Psymind" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="5"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-45.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-45.webp" srcset="assets/img/quadros/after-45-m.webp 400w, assets/img/quadros/after-45.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="6"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/psyclub-22.webp" data-w="720" data-h="1280" aria-label="Quadro do aftermovie do Psyclub Festival"><img class="peca-img" src="assets/img/quadros/psyclub-22.webp" srcset="assets/img/quadros/psyclub-22-m.webp 400w, assets/img/quadros/psyclub-22.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do aftermovie do Psyclub Festival" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--quadrada" data-p="7"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/03.webp" data-w="1080" data-h="1144" aria-label="Sentado no chão, enrolado na fita amarela &quot;Impact Groove&quot;"><img class="peca-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 560w, assets/img/fotos/03.webp 1080w" sizes="(min-width: 900px) 18vw, 45vw" width="1080" height="1144" alt="Sentado no chão, enrolado na fita amarela &quot;Impact Groove&quot;" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="8"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/festival-09.webp" data-w="1280" data-h="720" aria-label="Quadro de um vídeo de pista do press kit"><img class="peca-img" src="assets/img/quadros/festival-09.webp" srcset="assets/img/quadros/festival-09-m.webp 640w, assets/img/quadros/festival-09.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro de um vídeo de pista do press kit" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="9"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-57.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-57.webp" srcset="assets/img/quadros/after-57-m.webp 400w, assets/img/quadros/after-57.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="10"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/04.webp" data-w="1080" data-h="1440" aria-label="Corpo com a cabeça em explosão, segurando um balão com o próprio rosto sorrindo"><img class="peca-img" src="assets/img/fotos/04.webp" srcset="assets/img/fotos/04-m.webp 560w, assets/img/fotos/04.webp 1080w" sizes="(min-width: 900px) 18vw, 45vw" width="1080" height="1440" alt="Corpo com a cabeça em explosão, segurando um balão com o próprio rosto sorrindo" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="11"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/lotus-06.webp" data-w="1280" data-h="720" aria-label="Quadro do aftermovie do Lótus Open Air 2022"><img class="peca-img" src="assets/img/quadros/lotus-06.webp" srcset="assets/img/quadros/lotus-06-m.webp 640w, assets/img/quadros/lotus-06.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do aftermovie do Lótus Open Air 2022" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="12"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/cabine-17.webp" data-w="720" data-h="1280" aria-label="Quadro de um vídeo da cabine, do press kit"><img class="peca-img" src="assets/img/quadros/cabine-17.webp" srcset="assets/img/quadros/cabine-17-m.webp 400w, assets/img/quadros/cabine-17.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro de um vídeo da cabine, do press kit" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="13"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/palco-29.webp" data-w="1280" data-h="720" aria-label="Quadro do Psymind, vista da cabine"><img class="peca-img" src="assets/img/quadros/palco-29.webp" srcset="assets/img/quadros/palco-29-m.webp 640w, assets/img/quadros/palco-29.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do Psymind, vista da cabine" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--quadrada" data-p="14"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/05.webp" data-w="1036" data-h="1018" aria-label="Visto de baixo, com as solas das botas em primeiro plano"><img class="peca-img" src="assets/img/fotos/05.webp" srcset="assets/img/fotos/05-m.webp 560w, assets/img/fotos/05.webp 1036w" sizes="(min-width: 900px) 18vw, 45vw" width="1036" height="1018" alt="Visto de baixo, com as solas das botas em primeiro plano" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="15"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-21.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-21.webp" srcset="assets/img/quadros/after-21-m.webp 400w, assets/img/quadros/after-21.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="16"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/psymind-33.webp" data-w="720" data-h="1280" aria-label="Quadro do aftermovie do Psymind"><img class="peca-img" src="assets/img/quadros/psymind-33.webp" srcset="assets/img/quadros/psymind-33-m.webp 400w, assets/img/quadros/psymind-33.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do aftermovie do Psymind" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="17"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/06.webp" data-w="1054" data-h="1492" aria-label="Pendurado pelo braço por uma mão gigante"><img class="peca-img" src="assets/img/fotos/06.webp" srcset="assets/img/fotos/06-m.webp 560w, assets/img/fotos/06.webp 1054w" sizes="(min-width: 900px) 18vw, 45vw" width="1054" height="1492" alt="Pendurado pelo braço por uma mão gigante" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="18"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/lotus-66.webp" data-w="1280" data-h="720" aria-label="Quadro do aftermovie do Lótus Open Air 2022"><img class="peca-img" src="assets/img/quadros/lotus-66.webp" srcset="assets/img/quadros/lotus-66-m.webp 640w, assets/img/quadros/lotus-66.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do aftermovie do Lótus Open Air 2022" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="19"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-85.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-85.webp" srcset="assets/img/quadros/after-85-m.webp 400w, assets/img/quadros/after-85.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="20"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/psyclub-04.webp" data-w="720" data-h="1280" aria-label="Quadro do aftermovie do Psyclub Festival"><img class="peca-img" src="assets/img/quadros/psyclub-04.webp" srcset="assets/img/quadros/psyclub-04-m.webp 400w, assets/img/quadros/psyclub-04.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do aftermovie do Psyclub Festival" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="21"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/07.webp" data-w="891" data-h="1117" aria-label="Sentado de terno preto largo e óculos escuros"><img class="peca-img" src="assets/img/fotos/07.webp" srcset="assets/img/fotos/07-m.webp 560w, assets/img/fotos/07.webp 891w" sizes="(min-width: 900px) 18vw, 45vw" width="891" height="1117" alt="Sentado de terno preto largo e óculos escuros" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="22"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/cogumelos-09.webp" data-w="720" data-h="1280" aria-label="Quadro de um vídeo de palco, do press kit"><img class="peca-img" src="assets/img/quadros/cogumelos-09.webp" srcset="assets/img/quadros/cogumelos-09-m.webp 400w, assets/img/quadros/cogumelos-09.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro de um vídeo de palco, do press kit" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="23"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-33.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-33.webp" srcset="assets/img/quadros/after-33-m.webp 400w, assets/img/quadros/after-33.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="24"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/08.webp" data-w="1080" data-h="1350" aria-label="Olhando para a câmera entre as próprias mãos abertas"><img class="peca-img" src="assets/img/fotos/08.webp" srcset="assets/img/fotos/08-m.webp 560w, assets/img/fotos/08.webp 1080w" sizes="(min-width: 900px) 18vw, 45vw" width="1080" height="1350" alt="Olhando para a câmera entre as próprias mãos abertas" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="25"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/lotus-16.webp" data-w="1280" data-h="720" aria-label="Quadro do aftermovie do Lótus Open Air 2022"><img class="peca-img" src="assets/img/quadros/lotus-16.webp" srcset="assets/img/quadros/lotus-16-m.webp 640w, assets/img/quadros/lotus-16.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do aftermovie do Lótus Open Air 2022" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="26"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/palco-09.webp" data-w="1280" data-h="720" aria-label="Quadro do Psymind, vista da cabine"><img class="peca-img" src="assets/img/quadros/palco-09.webp" srcset="assets/img/quadros/palco-09-m.webp 640w, assets/img/quadros/palco-09.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do Psymind, vista da cabine" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="27"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-97.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-97.webp" srcset="assets/img/quadros/after-97-m.webp 400w, assets/img/quadros/after-97.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="28"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/09.webp" data-w="737" data-h="1411" aria-label="Mão segurando uma polaroid dele gritando"><img class="peca-img" src="assets/img/fotos/09.webp" srcset="assets/img/fotos/09-m.webp 560w, assets/img/fotos/09.webp 737w" sizes="(min-width: 900px) 18vw, 45vw" width="737" height="1411" alt="Mão segurando uma polaroid dele gritando" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="29"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/cabine-41.webp" data-w="720" data-h="1280" aria-label="Quadro de um vídeo da cabine, do press kit"><img class="peca-img" src="assets/img/quadros/cabine-41.webp" srcset="assets/img/quadros/cabine-41-m.webp 400w, assets/img/quadros/cabine-41.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro de um vídeo da cabine, do press kit" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="30"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/psymind-17.webp" data-w="720" data-h="1280" aria-label="Quadro do aftermovie do Psymind"><img class="peca-img" src="assets/img/quadros/psymind-17.webp" srcset="assets/img/quadros/psymind-17-m.webp 400w, assets/img/quadros/psymind-17.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do aftermovie do Psymind" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="31"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/10.webp" data-w="501" data-h="882" aria-label="Visto de cima, sorrindo, com a tatuagem do logo no braço"><img class="peca-img" src="assets/img/fotos/10.webp" width="501" height="882" alt="Visto de cima, sorrindo, com a tatuagem do logo no braço" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="32"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-13.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-13.webp" srcset="assets/img/quadros/after-13-m.webp 400w, assets/img/quadros/after-13.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="33"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/lotus-76.webp" data-w="1280" data-h="720" aria-label="Quadro do aftermovie do Lótus Open Air 2022"><img class="peca-img" src="assets/img/quadros/lotus-76.webp" srcset="assets/img/quadros/lotus-76-m.webp 640w, assets/img/quadros/lotus-76.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do aftermovie do Lótus Open Air 2022" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="34"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/psyclub-28.webp" data-w="720" data-h="1280" aria-label="Quadro do aftermovie do Psyclub Festival"><img class="peca-img" src="assets/img/quadros/psyclub-28.webp" srcset="assets/img/quadros/psyclub-28-m.webp 400w, assets/img/quadros/psyclub-28.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do aftermovie do Psyclub Festival" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="35"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/11.webp" data-w="969" data-h="1416" aria-label="De capuz e óculos espelhados, mãos nos bolsos"><img class="peca-img" src="assets/img/fotos/11.webp" srcset="assets/img/fotos/11-m.webp 560w, assets/img/fotos/11.webp 969w" sizes="(min-width: 900px) 18vw, 45vw" width="969" height="1416" alt="De capuz e óculos espelhados, mãos nos bolsos" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="36"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-41.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-41.webp" srcset="assets/img/quadros/after-41-m.webp 400w, assets/img/quadros/after-41.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="37"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/festival-29.webp" data-w="1280" data-h="720" aria-label="Quadro de um vídeo de pista do press kit"><img class="peca-img" src="assets/img/quadros/festival-29.webp" srcset="assets/img/quadros/festival-29-m.webp 640w, assets/img/quadros/festival-29.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro de um vídeo de pista do press kit" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="38"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/12.webp" data-w="1062" data-h="1429" aria-label="Sentado, de óculos escuros e suspensórios"><img class="peca-img" src="assets/img/fotos/12.webp" srcset="assets/img/fotos/12-m.webp 560w, assets/img/fotos/12.webp 1062w" sizes="(min-width: 900px) 18vw, 45vw" width="1062" height="1429" alt="Sentado, de óculos escuros e suspensórios" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="39"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/psymind-53.webp" data-w="720" data-h="1280" aria-label="Quadro do aftermovie do Psymind"><img class="peca-img" src="assets/img/quadros/psymind-53.webp" srcset="assets/img/quadros/psymind-53-m.webp 400w, assets/img/quadros/psymind-53.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do aftermovie do Psymind" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="40"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-49.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-49.webp" srcset="assets/img/quadros/after-49-m.webp 400w, assets/img/quadros/after-49.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="41"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/lotus-111.webp" data-w="1280" data-h="720" aria-label="Quadro do aftermovie do Lótus Open Air 2022"><img class="peca-img" src="assets/img/quadros/lotus-111.webp" srcset="assets/img/quadros/lotus-111-m.webp 640w, assets/img/quadros/lotus-111.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do aftermovie do Lótus Open Air 2022" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="42"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/13.webp" data-w="755" data-h="1070" aria-label="Pendurado por uma mão gigante, rindo"><img class="peca-img" src="assets/img/fotos/13.webp" srcset="assets/img/fotos/13-m.webp 560w, assets/img/fotos/13.webp 755w" sizes="(min-width: 900px) 18vw, 45vw" width="755" height="1070" alt="Pendurado por uma mão gigante, rindo" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="43"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/cabine-01.webp" data-w="720" data-h="1280" aria-label="Quadro de um vídeo da cabine, do press kit"><img class="peca-img" src="assets/img/quadros/cabine-01.webp" srcset="assets/img/quadros/cabine-01-m.webp 400w, assets/img/quadros/cabine-01.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro de um vídeo da cabine, do press kit" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="44"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/psyclub-34.webp" data-w="720" data-h="1280" aria-label="Quadro do aftermovie do Psyclub Festival"><img class="peca-img" src="assets/img/quadros/psyclub-34.webp" srcset="assets/img/quadros/psyclub-34-m.webp 400w, assets/img/quadros/psyclub-34.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do aftermovie do Psyclub Festival" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="45"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/14.webp" data-w="1024" data-h="1536" aria-label="Cabeça em explosão de fogo, segurando um balão com o rosto gritando"><img class="peca-img" src="assets/img/fotos/14.webp" srcset="assets/img/fotos/14-m.webp 560w, assets/img/fotos/14.webp 1024w" sizes="(min-width: 900px) 18vw, 45vw" width="1024" height="1536" alt="Cabeça em explosão de fogo, segurando um balão com o rosto gritando" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--larga" data-p="46"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/palco-53.webp" data-w="1280" data-h="720" aria-label="Quadro do Psymind, vista da cabine"><img class="peca-img" src="assets/img/quadros/palco-53.webp" srcset="assets/img/quadros/palco-53-m.webp 640w, assets/img/quadros/palco-53.webp 1280w" sizes="(min-width: 900px) 18vw, 45vw" width="1280" height="720" alt="Quadro do Psymind, vista da cabine" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--quadro peca--alta" data-p="47"><button type="button" class="peca-botao" data-cheia="assets/img/quadros/after-77.webp" data-w="720" data-h="1280" aria-label="Quadro do novo aftermovie"><img class="peca-img" src="assets/img/quadros/after-77.webp" srcset="assets/img/quadros/after-77-m.webp 400w, assets/img/quadros/after-77.webp 720w" sizes="(min-width: 900px) 18vw, 45vw" width="720" height="1280" alt="Quadro do novo aftermovie" loading="lazy" decoding="async"></button></li>
+        <li class="peca peca--foto peca--alta" data-p="48"><button type="button" class="peca-botao" data-cheia="assets/img/fotos/15.webp" data-w="1080" data-h="1440" aria-label="Cabeça em explosão, segurando um balão com o rosto piscando"><img class="peca-img" src="assets/img/fotos/15.webp" srcset="assets/img/fotos/15-m.webp 560w, assets/img/fotos/15.webp 1080w" sizes="(min-width: 900px) 18vw, 45vw" width="1080" height="1440" alt="Cabeça em explosão, segurando um balão com o rosto piscando" loading="lazy" decoding="async"></button></li>
+    </ul>
+  </section>
+
+  <div class="fitas" aria-hidden="true"><div class="fita fita--a"><span>Música  ▲  Música  ▲  Música  ▲  Música  ▲  Música  ▲  Música  ▲  Música  ▲  Música  ▲  </span></div><div class="fita fita--b"><span>IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  IMPACT GROOVE  ▲  </span></div></div>
+
+  <section class="musica" id="musica" data-cor="tinta" aria-labelledby="musica-t">
+    <video class="musica-groove" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/groove.mp4"></video>
+    <header class="secao-cab">
+      <p class="rotulo">Música · SoundCloud</p>
+      <h2 class="secao-titulo" id="musica-t">Discografia</h2>
+    </header>
+    <div class="musica-grade">
+      <div class="demons">
+        <p class="rotulo">Infected Mushroom · remix contest</p>
+        <h3 class="demons-titulo notranslate" translate="no">Demons of Pain</h3>
+        <p>A faixa vencedora do remix contest do Infected Mushroom. Cerca de 10 milhões de plays nas plataformas.</p>
+        <button class="botao botao--linha" type="button" data-soundcloud="https://soundcloud.com/impactgroove" data-titulo="Impact Groove"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Abrir o player do SoundCloud</span></button>
+        <p class="nota">O player só carrega quando você pede.</p>
+        <div class="sc-caixa" hidden></div>
+      </div>
+      <div class="faixas">
+        <h3 class="sub-titulo">Faixas e remixes</h3>
+        <p class="nota">Na ordem das mais tocadas do SoundCloud dele (lida em 28/11/2026). Cada uma abre no SoundCloud.</p>
+        <ol class="faixas-lista">
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/learningtolivermx" target="_blank" rel="noopener">
+          <span class="faixa-n">01</span>
+          <span class="faixa-nome notranslate" translate="no">Learning To Live</span>
+          <span class="faixa-cred notranslate" translate="no">Paranormal Attack · Impact Groove, Catrinck &amp; Forcebeat remix</span>
+          <span class="faixa-nota">Top #58 Beatport</span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/letmethinkaboutitrmx" target="_blank" rel="noopener">
+          <span class="faixa-n">02</span>
+          <span class="faixa-nome notranslate" translate="no">Let Me Think About It</span>
+          <span class="faixa-cred notranslate" translate="no">Impact Groove &amp; Lipe Du</span>
+          <span class="faixa-nota">download grátis</span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/fvck-genres" target="_blank" rel="noopener">
+          <span class="faixa-n">03</span>
+          <span class="faixa-nome notranslate" translate="no">Fvck Genres</span>
+          <span class="faixa-cred notranslate" translate="no">Impact Groove, Coblan, Diazzi</span>
+          <span class="faixa-nota"></span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/rmkduality" target="_blank" rel="noopener">
+          <span class="faixa-n">04</span>
+          <span class="faixa-nome notranslate" translate="no">Duality</span>
+          <span class="faixa-cred notranslate" translate="no">Impact Groove &amp; Phantom</span>
+          <span class="faixa-nota">download grátis</span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/linhafinarmx-impact-phantom" target="_blank" rel="noopener">
+          <span class="faixa-n">05</span>
+          <span class="faixa-nome notranslate" translate="no">Linha Fina</span>
+          <span class="faixa-cred notranslate" translate="no">Freakaholics ft Karime · Impact Groove, Phantom remix</span>
+          <span class="faixa-nota"></span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/janaina" target="_blank" rel="noopener">
+          <span class="faixa-n">06</span>
+          <span class="faixa-nome notranslate" translate="no">Ciranda pra Janaina</span>
+          <span class="faixa-cred notranslate" translate="no">Impact Groove, Phantom, Freakaholics ft Ana Cacimba</span>
+          <span class="faixa-nota"></span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/vaibrasil" target="_blank" rel="noopener">
+          <span class="faixa-n">07</span>
+          <span class="faixa-nome notranslate" translate="no">Vai, Brasil!</span>
+          <span class="faixa-cred notranslate" translate="no">Saluk, Impact Groove &amp; Sinewave</span>
+          <span class="faixa-nota"></span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/partyrockrmx" target="_blank" rel="noopener">
+          <span class="faixa-n">08</span>
+          <span class="faixa-nome notranslate" translate="no">Party Rock Anthem</span>
+          <span class="faixa-cred notranslate" translate="no">LMFAO · Impact Groove, Phantom remix</span>
+          <span class="faixa-nota">download grátis</span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        <li class="faixa-sc"><a href="https://soundcloud.com/impactgroove/impact-groove-set-psymind" target="_blank" rel="noopener">
+          <span class="faixa-n">09</span>
+          <span class="faixa-nome notranslate" translate="no">Psymind, São Paulo 2025</span>
+          <span class="faixa-cred notranslate" translate="no">Impact Groove · set ao vivo</span>
+          <span class="faixa-nota">set ao vivo</span>
+          <svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span>
+        </a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="selos" id="selos" data-cor="fita" aria-labelledby="selos-t">
+    <header class="secao-cab">
+      <p class="rotulo">Selos</p>
+      <h2 class="secao-titulo" id="selos-t">Quem lança</h2>
+    </header>
+    <ul class="selos-lista">
+        <li class="selo"><img src="assets/img/selo-psyfeature.webp" width="500" height="526" alt="Psyfeature" loading="lazy" decoding="async"><span class="selo-nome notranslate" translate="no">Psyfeature</span><span class="selo-papel">Selo da bio do artista</span></li>
+        <li class="selo"><img src="assets/img/selo-monkey-melodic.webp" width="900" height="167" alt="Monkey Melodic Records" loading="lazy" decoding="async"><span class="selo-nome notranslate" translate="no">Monkey Melodic Records</span><span class="selo-papel">Selo do México</span></li>
+        <li class="selo selo--agencia"><img src="assets/img/m4b-cor.webp" width="700" height="280" alt="M4 Bookings" loading="lazy" decoding="async"><span class="selo-nome notranslate" translate="no">M4 Bookings</span><span class="selo-papel">Agência de booking</span></li>
+    </ul>
+  </section>
+
+  <section class="booking" id="booking" data-cor="fogo" aria-labelledby="booking-t">
+    <div class="booking-grade">
+      <div class="booking-texto">
+        <p class="rotulo">Booking</p>
+        <h2 class="booking-titulo" id="booking-t">Leve o impacto para a sua pista</h2>
+        <p class="booking-lead">Datas, festivais e clubes. Conte o que você planeja e o pedido sai pronto para a DM do Instagram dele.</p>
+        <p class="booking-agencia"><span>Agência</span><img src="assets/img/m4b-branco.webp" width="700" height="280" alt="M4 Bookings" loading="lazy" decoding="async"></p>
+        <div class="acoes">
+          <a class="botao botao--tinta" href="https://ig.me/m/impactgroove" target="_blank" rel="noopener">Mandar DM no Instagram<svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span></a>
+          <a class="botao botao--linha" href="#press">Baixar press kit</a>
+        </div>
+      </div>
+      <form class="pedido" data-canal="https://ig.me/m/impactgroove" data-ola="Olá, Impact Groove! Pedido de booking pelo site:" data-ok="Pedido copiado. Cole na conversa do Instagram que abriu." data-ok-sem-copia="Não deu para copiar sozinho: o texto está aqui embaixo, é só copiar." novalidate>
+        <h3 class="sub-titulo">Pedido de booking</h3>
+        <p class="nota">Ao enviar, o texto do pedido é copiado e a conversa no Instagram abre. É só colar.</p>
+        <div class="campos">
+          <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" maxlength="80"></label>
+          <label class="campo"><span>Evento ou casa</span><input name="evento" maxlength="120"></label>
+          <label class="campo"><span>Cidade</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+          <label class="campo"><span>Data</span><input name="data" type="date"></label>
+          <label class="campo campo--largo"><span>Mensagem</span><textarea name="msg" rows="3" maxlength="800"></textarea></label>
+        </div>
+        <button class="botao botao--tinta" type="submit">Copiar pedido e abrir a DM<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+        <p class="pedido-status" role="status" aria-live="polite"></p>
+        <pre class="pedido-texto" hidden></pre>
+      </form>
+    </div>
+  </section>
+
+  <section class="press" id="press" data-cor="papel" data-filtro="3200" aria-labelledby="press-t">
+    <header class="secao-cab">
+      <p class="rotulo">Press kit</p>
+      <h2 class="secao-titulo" id="press-t">Imprensa e produtores</h2>
+    </header>
+    <a class="press-zip" href="assets/press/impactgroove-presskit.zip" download>
+      <span class="press-zip-texto"><span class="press-zip-titulo">Press kit completo</span><span class="press-zip-inclui">15 fotos recortadas (PNG), logos do Impact Groove e dos selos, release em português e inglês</span></span>
+      <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>ZIP · 27,8 MB</span>
+    </a>
+    <div class="press-bios">
+      <div class="press-bio press-bio--curta">
+        <h3 class="sub-titulo">Bio curta</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Português</span><button class="copiar" type="button" data-copiar="#bio-curta-pt" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-pt"><p>Impact Groove é o projeto de Marcello Souza. Vencedor do remix contest do Infected Mushroom com &quot;Demons of Pain&quot;, soma mais de 15 milhões de streams e leva o LIVE para grandes eventos por todo o Brasil.</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">Inglês</span><button class="copiar" type="button" data-copiar="#bio-curta-en" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-en"><p>Impact Groove is the project of Marcello Souza. Winner of the Infected Mushroom remix contest with &quot;Demons of Pain&quot;, he has over 15 million streams and takes his LIVE show to major events across Brazil.</p></div>
+        </div>
+      </div>
+      <div class="press-bio press-bio--completa">
+        <h3 class="sub-titulo">Release</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Português</span><button class="copiar" type="button" data-copiar="#bio-completa-pt" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-pt" tabindex="0" role="region" aria-label="Release · Português"><p>Impact Groove já vem há mais de 10 anos mostrando que seu nome só cresce no mercado da música eletrônica. Vencedor do remix contest idealizado pelo projeto mundialmente conhecido Infected Mushroom, com a track &quot;Demons of Pain&quot;, que já alcançou cerca de 10 milhões de plays nas plataformas digitais, ainda soma mais de 15 milhões de streamings em todas as suas músicas.</p><p>Marcello Souza é o nome por trás desse projeto impactante. Paulista naturalizado alagoano, se profissionalizou em 2014 e hoje apresenta seu LIVE em grandes eventos por todo o Brasil, com suas músicas tocadas em todo o mundo.</p><p>Tem como grande marca registrada a energia animada que traz em suas apresentações, impactando todos com seus basslines grooveados e músicas com vocais e melodias marcantes, sempre levando o público ao delírio!</p><p>3, 2, 1... preparar para o impacto!</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">Inglês</span><button class="copiar" type="button" data-copiar="#bio-completa-en" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-en" tabindex="0" role="region" aria-label="Release · Inglês"><p>For more than 10 years, Impact Groove has been proving that his name only grows in the electronic music scene. Winner of the remix contest created by the world-famous Infected Mushroom with the track &quot;Demons of Pain&quot;, which has reached around 10 million plays on digital platforms, he adds up to over 15 million streams across all his music.</p><p>Marcello Souza is the name behind this high-impact project. Born in São Paulo and adopted by Alagoas, he went professional in 2014 and today brings his LIVE show to major events all over Brazil, with his music played around the world.</p><p>His trademark is the animated energy he brings to every performance, hitting everyone with groovy basslines and tracks with striking vocals and melodies, always driving the crowd wild!</p><p>3, 2, 1... get ready for the impact!</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="press-bloco">
+      <h3 class="sub-titulo">Logos</h3>
+      <p class="nota">PNG com fundo transparente.</p>
+      <ul class="press-logos">
+          <li class="press-logo press-logo--escuro">
+            <a href="assets/press/impact-groove-logo-branco.png" download>
+              <img src="assets/press/impact-groove-logo-branco.png" alt="" loading="lazy" decoding="async" width="1052" height="446">
+              <span class="press-logo-nome">Branco e fogo, para fundo escuro</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>PNG · 44 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--claro">
+            <a href="assets/press/impact-groove-logo-cor-preto.png" download>
+              <img src="assets/press/impact-groove-logo-cor-preto.png" alt="" loading="lazy" decoding="async" width="1052" height="446">
+              <span class="press-logo-nome">Preto e fogo, para fundo claro</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>PNG · 44 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--claro">
+            <a href="assets/press/impact-groove-logo-preto.png" download>
+              <img src="assets/press/impact-groove-logo-preto.png" alt="" loading="lazy" decoding="async" width="1052" height="446">
+              <span class="press-logo-nome">Preto, uma cor</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>PNG · 26 KB</span></span>
+            </a>
+          </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape" data-cor="tinta">
+  <div class="rodape-fita" aria-hidden="true"><span>3, 2, 1...  ▲  IMPACT GROOVE  ▲  3, 2, 1...  ▲  IMPACT GROOVE  ▲  3, 2, 1...  ▲  IMPACT GROOVE  ▲  3, 2, 1...  ▲  IMPACT GROOVE  ▲  3, 2, 1...  ▲  IMPACT GROOVE  ▲  3, 2, 1...  ▲  IMPACT GROOVE  ▲  3, 2, 1...  ▲  IMPACT GROOVE  ▲  3, 2, 1...  ▲  IMPACT GROOVE  ▲  </span></div>
+  <img class="rodape-logo" src="assets/img/logo.webp" srcset="assets/img/logo-m.webp 640w, assets/img/logo.webp 1052w" sizes="(max-width: 700px) 88vw, 560px" alt="Impact Groove" loading="lazy" decoding="async" width="1052" height="449">
+  <ul class="rodape-redes">
+          <li><a href="https://www.instagram.com/impactgroove/" target="_blank" rel="noopener"><span class="rede-nome">Instagram</span><span class="rede-rotulo">@impactgroove</span><svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span></a></li>
+          <li><a href="https://soundcloud.com/impactgroove" target="_blank" rel="noopener"><span class="rede-nome">SoundCloud</span><span class="rede-rotulo">soundcloud.com/impactgroove</span><svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span></a></li>
+          <li><a href="https://www.youtube.com/channel/UCLD_WJcjPBr8q7QE-AckxLA" target="_blank" rel="noopener"><span class="rede-nome">YouTube</span><span class="rede-rotulo">Impact Groove</span><svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span></a></li>
+          <li><a href="https://www.facebook.com/impactgroove.br" target="_blank" rel="noopener"><span class="rede-nome">Facebook</span><span class="rede-rotulo">impactgroove.br</span><svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span></a></li>
+          <li><a href="https://www.threads.com/@impactgroove" target="_blank" rel="noopener"><span class="rede-nome">Threads</span><span class="rede-rotulo">@impactgroove</span><svg class="i i-fora" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h10v10M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="sr">(abre em nova aba)</span></a></li>
+  </ul>
+  <div class="rodape-selos" aria-label="Selos e agência">
+    <img src="assets/img/selo-psyfeature.webp" alt="Psyfeature" loading="lazy" decoding="async" width="500" height="526">
+    <img src="assets/img/selo-monkey-melodic.webp" alt="Monkey Melodic Records" loading="lazy" decoding="async" width="900" height="167">
+    <img src="assets/img/m4b-branco.webp" alt="M4 Bookings" loading="lazy" decoding="async" width="700" height="280">
+  </div>
+  <div class="rodape-fim">
+    <p>Impact Groove · Marcello Souza</p>
+    <p class="rodape-ass">Site feito por Amplitude Lab</p>
+  </div>
+</footer>
+
+<dialog class="player" id="player" aria-labelledby="player-t">
+  <div class="player-cab">
+    <p class="player-titulo" id="player-t">Aftermovie</p>
+    <button class="player-fechar" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </div>
+  <div class="player-palco"></div>
+</dialog>
+
+<dialog class="lente" id="lente" aria-label="Todas as fotos">
+  <button class="lente-fechar" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  <button class="lente-ir lente-ir--ant" type="button" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  <figure class="lente-figura"><img class="lente-img" src="data:," alt=""><figcaption class="lente-legenda"></figcaption></figure>
+  <button class="lente-ir lente-ir--prox" type="button" aria-label="Próxima"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+</dialog>
+
+<audio id="audio" preload="none" data-src="assets/audio/my-lsd-song.m4a" data-entrada="76.064" data-bpm="145" data-fase="1.581"></audio>
+<script src="js/app.js" defer></script>
+</body>
+</html>

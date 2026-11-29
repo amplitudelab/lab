@@ -169,6 +169,22 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     Instagram dele, não do press kit: **confirmar com o artista**. O site não tem script inline, mas a CSP
     leva `'unsafe-inline'` e `frame-src data:` porque o Google Tradutor cria um iframe `data:` com
     script embutido, que herda a CSP (detalhes no LEIAME).
+  - `impactgroove/`: site do DJ e produtor **Impact Groove** (Marcello Souza, @impactgroove),
+    vencedor do remix contest do Infected Mushroom, selo Psyfeature, agência M4 Bookings. Mesmo
+    esquema do ARCANNE: `node impactgroove/gerar.js` gera PT e EN a partir de `dados.json`,
+    `onda.json` e `locales/` (**não edite os `index.html` à mão**). O site é um live do começo ao
+    fim: a entrada "3, 2, 1... preparar para o impacto" pede um toque (sem toque o navegador não
+    deixa tocar), e o toque liga o lançamento **"My LSD Song (Impact Groove remix)"** 8 batidas antes
+    do primeiro drop; a abertura do Remotion explode junto com ele. A faixa veio do link oficial de
+    download grátis do SoundCloud dele (o WAV não vai para o repositório): **145 BPM**, drops em
+    79,374 · 158,823 · 211,788 · 291,237 s. O pulso separa bumbo e baixo pela posição na grade da
+    faixa (`--bumbo`, `--baixo`). As 15 fotos do press kit são recortes com fundo transparente e
+    todas aparecem fora do press kit; a "parede de impacto" junta as 15 e 34 quadros dos vídeos.
+    Peças do Remotion em `impactgroove/remotion/` (abertura, fundo da primeira tela, viagem do
+    lançamento sincronizada com a faixa, fundo da música e um teaser vertical que não vai para o
+    site). CSP `style-src 'self'`: nada de `style=""` no HTML, valores vão em `data-*`. Booking pela
+    DM do Instagram até o artista confirmar e-mail ou WhatsApp. Inventário em
+    `impactgroove/INVENTARIO.md`, o resto em `impactgroove/LEIAME.md`.
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
@@ -291,7 +307,7 @@ node previa/previa.js limpar                                     # apaga as venc
 - Links internos usam `index.html` explícito quando a página precisa abrir também do
   disco (pacote .zip).
 - Pacote para enviar: `git archive` do `main` sem `voxel-realms*`, sem `previa/` e sem
-  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/` e os
+  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/` e os
   próximos que entrarem na lista), mais uma página `COMECE-AQUI.html` na raiz, zipado como
   `amplitude-lab-completo.zip`.
 - Pull requests só quando pedido. O dono costuma pedir PR + merge no fim.

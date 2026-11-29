@@ -1,0 +1,108 @@
+{
+  "_leia": "Dados do site do Impact Groove. Campo vazio não aparece na página. Depois de mudar, rode: node impactgroove/gerar.js",
+  "site": {
+    "base": "https://amplitudelab.github.io/lab/impactgroove/",
+    "indexar": false
+  },
+  "artista": {
+    "nome": "Impact Groove",
+    "pessoa": "Marcello Souza",
+    "instagram": "impactgroove"
+  },
+  "redes": [
+    { "id": "instagram", "nome": "Instagram", "rotulo": "@impactgroove", "url": "https://www.instagram.com/impactgroove/" },
+    { "id": "soundcloud", "nome": "SoundCloud", "rotulo": "soundcloud.com/impactgroove", "url": "https://soundcloud.com/impactgroove" },
+    { "id": "youtube", "nome": "YouTube", "rotulo": "Impact Groove", "url": "https://www.youtube.com/channel/UCLD_WJcjPBr8q7QE-AckxLA" },
+    { "id": "facebook", "nome": "Facebook", "rotulo": "impactgroove.br", "url": "https://www.facebook.com/impactgroove.br" },
+    { "id": "threads", "nome": "Threads", "rotulo": "@impactgroove", "url": "https://www.threads.com/@impactgroove" }
+  ],
+  "contato": {
+    "email": "",
+    "whatsapp": "",
+    "instagram_dm": "https://ig.me/m/impactgroove",
+    "agencia": "M4 Bookings"
+  },
+  "lancamento": {
+    "titulo": "My LSD Song",
+    "original": "BLiSS",
+    "versao": "Impact Groove remix",
+    "data": "2026-09-30",
+    "soundcloud": "https://soundcloud.com/impactgroove/mylsdsongrmx",
+    "download": "https://drive.google.com/drive/folders/1E941uZK65ckjXnUDk5vUJJVqwmXZOsHV",
+    "audio": "assets/audio/my-lsd-song.m4a",
+    "duracao": 350.9,
+    "bpm": 145,
+    "fase": 1.581,
+    "drops": [79.374, 158.823, 211.788, 291.237],
+    "entrada": 76.064,
+    "viagem": 81.029,
+    "loop_viagem": 13.241,
+    "onda": "onda.json"
+  },
+  "faixas": [
+    { "titulo": "Learning To Live", "creditos": "Paranormal Attack · Impact Groove, Catrinck & Forcebeat remix", "nota_id": "beatport", "url": "https://soundcloud.com/impactgroove/learningtolivermx" },
+    { "titulo": "Let Me Think About It", "creditos": "Impact Groove & Lipe Du", "nota_id": "free", "url": "https://soundcloud.com/impactgroove/letmethinkaboutitrmx" },
+    { "titulo": "Fvck Genres", "creditos": "Impact Groove, Coblan, Diazzi", "nota_id": "", "url": "https://soundcloud.com/impactgroove/fvck-genres" },
+    { "titulo": "Duality", "creditos": "Impact Groove & Phantom", "nota_id": "free", "url": "https://soundcloud.com/impactgroove/rmkduality" },
+    { "titulo": "Linha Fina", "creditos": "Freakaholics ft Karime · Impact Groove, Phantom remix", "nota_id": "", "url": "https://soundcloud.com/impactgroove/linhafinarmx-impact-phantom" },
+    { "titulo": "Ciranda pra Janaina", "creditos": "Impact Groove, Phantom, Freakaholics ft Ana Cacimba", "nota_id": "", "url": "https://soundcloud.com/impactgroove/janaina" },
+    { "titulo": "Vai, Brasil!", "creditos": "Saluk, Impact Groove & Sinewave", "nota_id": "", "url": "https://soundcloud.com/impactgroove/vaibrasil" },
+    { "titulo": "Party Rock Anthem", "creditos": "LMFAO · Impact Groove, Phantom remix", "nota_id": "free", "url": "https://soundcloud.com/impactgroove/partyrockrmx" },
+    { "titulo": "Psymind, São Paulo 2025", "creditos": "Impact Groove · set gravado ao vivo", "nota_id": "set", "url": "https://soundcloud.com/impactgroove/impact-groove-set-psymind" }
+  ],
+  "noites": [
+    { "id": "principal", "titulo": "Aftermovie", "ano": "", "lugar": "", "formato": "v", "loop": "assets/video/noites/principal.mp4", "loop_m": "assets/video/noites/principal-m.mp4", "capa": "assets/img/quadros/capa-principal.jpg", "filme": "assets/video/after/principal.mp4", "duracao": 121 },
+    { "id": "lotus", "titulo": "Lótus Open Air", "ano": "2022", "lugar": "", "formato": "h", "loop": "assets/video/noites/lotus.mp4", "loop_m": "assets/video/noites/lotus-m.mp4", "capa": "assets/img/quadros/capa-lotus.jpg", "filme": "assets/video/after/lotus.mp4", "duracao": 120, "credito": "2FU" },
+    { "id": "psymind", "titulo": "Psymind", "ano": "", "lugar": "", "formato": "v", "loop": "assets/video/noites/psymind.mp4", "loop_m": "assets/video/noites/psymind-m.mp4", "capa": "assets/img/quadros/capa-psymind.jpg", "filme": "assets/video/after/psymind.mp4", "duracao": 88 },
+    { "id": "palco", "titulo": "Psymind", "ano": "", "lugar": "", "formato": "h", "subtitulo_id": "vista_cabine", "loop": "assets/video/noites/palco.mp4", "loop_m": "assets/video/noites/palco-m.mp4", "capa": "assets/img/quadros/capa-palco.jpg", "filme": "", "duracao": 0 },
+    { "id": "psyclub", "titulo": "Psyclub Festival", "ano": "", "lugar": "", "formato": "v", "loop": "assets/video/noites/psyclub.mp4", "loop_m": "assets/video/noites/psyclub-m.mp4", "capa": "assets/img/quadros/capa-psyclub.jpg", "filme": "assets/video/after/psyclub.mp4", "duracao": 55 }
+  ],
+  "fotos": {
+    "inicio": "06",
+    "historia": ["02", "12", "11", "01", "10"],
+    "lancamento": ["04", "15", "14"],
+    "retratos": [
+      { "id": "07", "fundo": "#1f6fe0", "tinta": "#0a0a0b", "som": "POW!" },
+      { "id": "03", "fundo": "#ffd60a", "tinta": "#0a0a0b", "som": "ZAP!" },
+      { "id": "08", "fundo": "#ff5a0a", "tinta": "#0a0a0b", "som": "UAU!" },
+      { "id": "09", "fundo": "#f1efe9", "tinta": "#0a0a0b", "som": "AAAH!" },
+      { "id": "05", "fundo": "#0d2a5c", "tinta": "#ffd60a", "som": "TUM!" },
+      { "id": "13", "fundo": "#ffb400", "tinta": "#0a0a0b", "som": "OPA!" },
+      { "id": "14", "fundo": "#0a0a0b", "tinta": "#ff8a00", "som": "BOOM!" }
+    ]
+  },
+  "quadros": [
+    ["after-09", "after"], ["lotus-46", "lotus"], ["psymind-13", "psymind"], ["after-45", "after"], ["psyclub-22", "psyclub"],
+    ["festival-09", "festival"], ["after-57", "after"], ["lotus-06", "lotus"], ["cabine-17", "cabine"], ["palco-29", "palco"],
+    ["after-21", "after"], ["psymind-33", "psymind"], ["lotus-66", "lotus"], ["after-85", "after"], ["psyclub-04", "psyclub"],
+    ["cogumelos-09", "cogumelos"], ["after-33", "after"], ["lotus-16", "lotus"], ["palco-09", "palco"], ["after-97", "after"],
+    ["cabine-41", "cabine"], ["psymind-17", "psymind"], ["after-13", "after"], ["lotus-76", "lotus"], ["psyclub-28", "psyclub"],
+    ["after-41", "after"], ["festival-29", "festival"], ["psymind-53", "psymind"], ["after-49", "after"], ["lotus-111", "lotus"],
+    ["cabine-01", "cabine"], ["psyclub-34", "psyclub"], ["palco-53", "palco"], ["after-77", "after"]
+  ],
+  "selos": [
+    { "id": "psyfeature", "nome": "Psyfeature", "img": "assets/img/selo-psyfeature.webp", "papel_id": "selo" },
+    { "id": "monkey-melodic", "nome": "Monkey Melodic Records", "img": "assets/img/selo-monkey-melodic.webp", "papel_id": "selo_mx" }
+  ],
+  "midia": {
+    "abertura": "assets/video/abertura.mp4",
+    "abertura_v": "assets/video/abertura-v.mp4",
+    "inicio": "assets/video/impacto.mp4",
+    "inicio_m": "assets/video/impacto-m.mp4",
+    "inicio_capa": "assets/img/impacto.jpg",
+    "inicio_capa_m": "assets/img/impacto-m.jpg",
+    "viagem": "assets/video/viagem.mp4",
+    "viagem_m": "assets/video/viagem-m.mp4",
+    "viagem_capa": "assets/img/viagem.jpg",
+    "viagem_capa_m": "assets/img/viagem-m.jpg",
+    "groove": "assets/video/groove.mp4"
+  },
+  "press": {
+    "zip": "assets/press/impactgroove-presskit.zip",
+    "logos": [
+      { "id": "logo-branco", "arquivo": "assets/press/impact-groove-logo-branco.png", "fundo": "escuro" },
+      { "id": "logo-cor-preto", "arquivo": "assets/press/impact-groove-logo-cor-preto.png", "fundo": "claro" },
+      { "id": "logo-preto", "arquivo": "assets/press/impact-groove-logo-preto.png", "fundo": "claro" }
+    ]
+  }
+}
