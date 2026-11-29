@@ -1,0 +1,186 @@
+{
+  "_leia": "Dados do site do Éden. Campo vazio não aparece na página. Depois de mudar, rode: node eden/gerar.js",
+  "site": {
+    "base": "https://amplitudelab.github.io/lab/eden/",
+    "indexar": false
+  },
+  "artista": {
+    "nome": "Éden",
+    "pessoa": "Nathan Santos",
+    "generos": [
+      "Progressive",
+      "Melódico"
+    ]
+  },
+  "redes": [],
+  "contato": {
+    "email": "",
+    "whatsapp": "",
+    "instagram_dm": "",
+    "agencia": "Poiesis Bookings"
+  },
+  "som": {
+    "audio": "assets/audio/eden-ao-vivo.m4a",
+    "duracao": 86.9,
+    "bpm": 145,
+    "fase": 0.276,
+    "drop": 47.448,
+    "entrada": 40.827,
+    "video_inicio": 40,
+    "loop_ini": 47.448,
+    "loop_fim": 85.517
+  },
+  "midia": {
+    "abertura": "assets/video/abertura.mp4",
+    "abertura_v": "assets/video/abertura-v.mp4",
+    "ao_vivo": "assets/video/ao-vivo.mp4",
+    "ao_vivo_capa": "assets/img/ao-vivo.webp",
+    "jardim": "assets/video/jardim.mp4",
+    "jardim_m": "assets/video/jardim-m.mp4",
+    "jardim_capa": "assets/img/jardim.webp",
+    "jardim_capa_m": "assets/img/jardim-m.webp"
+  },
+  "jornada": [
+    {
+      "id": "floresta",
+      "hz": 650,
+      "loop": "assets/video/jornada/floresta.mp4",
+      "loop_m": "assets/video/jornada/floresta-m.mp4",
+      "capa": "assets/img/quadros/capa-floresta.jpg"
+    },
+    {
+      "id": "parede",
+      "hz": 1300,
+      "loop": "assets/video/jornada/parede.mp4",
+      "loop_m": "assets/video/jornada/parede-m.mp4",
+      "capa": "assets/img/quadros/capa-parede.jpg"
+    },
+    {
+      "id": "cabine",
+      "hz": 2800,
+      "loop": "assets/video/jornada/cabine.mp4",
+      "loop_m": "assets/video/jornada/cabine-m.mp4",
+      "capa": "assets/img/quadros/capa-cabine.jpg"
+    },
+    {
+      "id": "pista",
+      "hz": 6500,
+      "loop": "assets/video/jornada/pista.mp4",
+      "loop_m": "assets/video/jornada/pista-m.mp4",
+      "capa": "assets/img/quadros/capa-pista.jpg"
+    },
+    {
+      "id": "barco",
+      "hz": 20000,
+      "loop": "assets/video/jornada/barco.mp4",
+      "loop_m": "assets/video/jornada/barco-m.mp4",
+      "capa": "assets/img/quadros/capa-barco.jpg"
+    }
+  ],
+  "filmes": [
+    {
+      "id": "festival",
+      "arquivo": "assets/video/filmes/festival.mp4",
+      "capa": "assets/img/quadros/filme-festival.jpg",
+      "duracao": 87
+    },
+    {
+      "id": "floresta",
+      "arquivo": "assets/video/filmes/floresta.mp4",
+      "capa": "assets/img/quadros/capa-floresta.jpg",
+      "duracao": 34
+    },
+    {
+      "id": "parede",
+      "arquivo": "assets/video/filmes/parede.mp4",
+      "capa": "assets/img/quadros/capa-parede.jpg",
+      "duracao": 27
+    },
+    {
+      "id": "cabine",
+      "arquivo": "assets/video/filmes/cabine.mp4",
+      "capa": "assets/img/quadros/capa-cabine.jpg",
+      "duracao": 67
+    },
+    {
+      "id": "pista",
+      "arquivo": "assets/video/filmes/pista.mp4",
+      "capa": "assets/img/quadros/capa-pista.jpg",
+      "duracao": 115
+    },
+    {
+      "id": "barco",
+      "arquivo": "assets/video/filmes/barco.mp4",
+      "capa": "assets/img/quadros/capa-barco.jpg",
+      "duracao": 64
+    }
+  ],
+  "fotos": {
+    "sobre": "01",
+    "retratos": [
+      {
+        "id": "02",
+        "luz": "#c9a8ff"
+      },
+      {
+        "id": "04",
+        "luz": "#6fe7d6"
+      },
+      {
+        "id": "03",
+        "luz": "#ff8fc4"
+      },
+      {
+        "id": "05",
+        "luz": "#f1c879"
+      }
+    ]
+  },
+  "quadros": [
+    "festival-1",
+    "barco-2",
+    "cabine-1",
+    "parede-1",
+    "pista-1",
+    "floresta-2",
+    "festival-3",
+    "barco-4",
+    "parede-3",
+    "cabine-3",
+    "pista-2",
+    "parede-4",
+    "festival-5",
+    "floresta-4",
+    "barco-6",
+    "cabine-5",
+    "pista-4",
+    "parede-6"
+  ],
+  "influencias": [
+    "Blazy",
+    "Sighter",
+    "Vermont",
+    "Aura Vortex",
+    "Vegas"
+  ],
+  "press": {
+    "zip": "assets/press/eden-presskit.zip",
+    "logos": [
+      {
+        "id": "branco",
+        "arquivo": "assets/press/eden-logo-branco.png",
+        "fundo": "escuro"
+      },
+      {
+        "id": "preto",
+        "arquivo": "assets/press/eden-logo-preto.png",
+        "fundo": "claro"
+      },
+      {
+        "id": "poiesis",
+        "arquivo": "assets/press/poiesis-bookings.png",
+        "fundo": "escuro"
+      }
+    ]
+  }
+}
