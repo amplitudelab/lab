@@ -31,10 +31,11 @@
   "nav": {
     "montanha": "Dark Carnival",
     "apresentador": "About",
-    "roda": "Cities",
     "trem": "Live",
     "press": "Press kit",
-    "booking": "Booking"
+    "booking": "Booking",
+    "faixas": "Tracks",
+    "cidades": "Cities"
   },
   "entrada": {
     "rotulo": "Hard Dance · Hard Bounce",
@@ -82,22 +83,9 @@
     "cartaz_sub": "The king of Hard Bounce",
     "estilos": "In the sound"
   },
-  "espelhos": {
-    "rotulo": "House of mirrors",
-    "titulo": "Who is that in the mirror?",
-    "dica": "Walk past the mirrors: they straighten out as you get close."
-  },
-  "roda": {
-    "rotulo": "Ferris wheel",
-    "titulo": "Where Catzz has brought the energy",
-    "texto": "Sets across the state of São Paulo. The next cabin could be your city.",
-    "vaga": "Your city?",
-    "estado": "SP"
-  },
   "trem": {
     "rotulo": "Ghost train",
     "titulo": "Live, on the floor",
-    "intro": "Recordings of Catzz's sets, with the sound of each night.",
     "dica": "Scroll to ride the train.",
     "player_titulo": "Live",
     "filmes": {
@@ -152,5 +140,30 @@
   "rodape": {
     "direitos": "Catzz · Gabriel Catão",
     "feito": "Website by"
+  },
+  "soundcloud": {
+    "rotulo": "SoundCloud",
+    "titulo": "The sounds of Catzz",
+    "texto": "The project has been making its mark on the Hard scene through DJ Contests and sets on SoundCloud. Listen right here or open them on SoundCloud.",
+    "lancamento": "Release",
+    "destaque": "The track playing on this page. Heavy-kick Hard Bounce, made by Catzz himself.",
+    "ouvir_aqui": "Listen here",
+    "abrir": "Open on SoundCloud",
+    "nova_aba": "opens in a new tab",
+    "aviso": "The SoundCloud player only loads when you press play, and the page music stops.",
+    "lista": "Sets and contests",
+    "contest": "DJ Contest",
+    "set": "Set",
+    "perfil": "See everything on SoundCloud"
+  },
+  "fotos_secao": {
+    "rotulo": "Photos"
+  },
+  "cidades": {
+    "rotulo": "Where he has played",
+    "titulo": "Where Catzz has brought the energy",
+    "texto": "Sets across the state of São Paulo.",
+    "estado": "SP",
+    "vaga": "Your city?"
   }
 }

@@ -31,10 +31,11 @@
   "nav": {
     "montanha": "Dark Carnival",
     "apresentador": "Quem é",
-    "roda": "Cidades",
     "trem": "Ao vivo",
     "press": "Press kit",
-    "booking": "Booking"
+    "booking": "Booking",
+    "faixas": "Faixas",
+    "cidades": "Cidades"
   },
   "entrada": {
     "rotulo": "Hard Dance · Hard Bounce",
@@ -82,22 +83,9 @@
     "cartaz_sub": "O rei do Hard Bounce",
     "estilos": "No som"
   },
-  "espelhos": {
-    "rotulo": "Casa dos espelhos",
-    "titulo": "Quem é esse no espelho?",
-    "dica": "Passe pelos espelhos: eles endireitam quando você chega perto."
-  },
-  "roda": {
-    "rotulo": "Roda-gigante",
-    "titulo": "Onde o Catzz já levou a energia",
-    "texto": "Apresentações pelo estado de São Paulo. A próxima cabine pode ser a sua cidade.",
-    "vaga": "Sua cidade?",
-    "estado": "SP"
-  },
   "trem": {
     "rotulo": "Trem fantasma",
     "titulo": "Ao vivo, na pista",
-    "intro": "Gravações dos sets do Catzz, com o som de cada noite.",
     "dica": "Role para andar no trem.",
     "player_titulo": "Ao vivo",
     "filmes": {
@@ -166,5 +154,30 @@
   "rodape": {
     "direitos": "Catzz · Gabriel Catão",
     "feito": "Site feito por"
+  },
+  "soundcloud": {
+    "rotulo": "SoundCloud",
+    "titulo": "Os sons do Catzz",
+    "texto": "O projeto vem conquistando espaço na cena Hard com DJ Contests e sets no SoundCloud. Ouça aqui mesmo ou abra no SoundCloud.",
+    "lancamento": "Lançamento",
+    "destaque": "A faixa que está tocando nesta página. Hard Bounce de kick pesado, feita pelo próprio Catzz.",
+    "ouvir_aqui": "Ouvir aqui",
+    "abrir": "Abrir no SoundCloud",
+    "nova_aba": "abre em nova aba",
+    "aviso": "O player do SoundCloud só carrega quando você toca, e a música da página para.",
+    "lista": "Sets e contests",
+    "contest": "DJ Contest",
+    "set": "Set",
+    "perfil": "Ver tudo no SoundCloud"
+  },
+  "fotos_secao": {
+    "rotulo": "Fotos"
+  },
+  "cidades": {
+    "rotulo": "Por onde passou",
+    "titulo": "Onde o Catzz já levou a energia",
+    "texto": "Apresentações pelo estado de São Paulo.",
+    "estado": "SP",
+    "vaga": "Sua cidade?"
   }
 }

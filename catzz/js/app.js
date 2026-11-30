@@ -25,15 +25,6 @@
   /* ---------- Variáveis que vêm do HTML (a CSP não deixa style="" no HTML) ---------- */
   $$('.queda').forEach(function (el) { css(el, '--x', el.getAttribute('data-x') + '%'); });
   $$('.lampada-letra').forEach(function (el, i) { css(el, '--i', String(i)); });
-  $$('.cabine').forEach(function (el) { css(el, '--c', el.getAttribute('data-c')); });
-  $$('.roda-raios i').forEach(function (el) { css(el, '--r', el.getAttribute('data-r')); });
-  $$('.tira').forEach(function (el) {
-    var t = parseInt(el.getAttribute('data-t'), 10);
-    css(el, '--t', String(t));
-    // cada tira entorta para um lado e com uma força: é o espelho de parque
-    css(el, '--onda', Math.sin(t * 1.3 + 0.6).toFixed(3));
-    css(el, '--onda2', Math.cos(t * 0.9).toFixed(3));
-  });
 
   /* ---------- Idioma: a escolha manual fica guardada ---------- */
   $$('[data-idioma-para]').forEach(function (a) {
@@ -367,7 +358,7 @@
     requestAnimationFrame(andaCarrinho);
   }
 
-  /* ================= Cenas presas e espelhos ================= */
+  /* ================= Cenas presas ================= */
   var cenas = $$('[data-cena]').map(function (el) { return { el: el, tipo: el.getAttribute('data-cena'), p: -1 }; });
   function progresso(el) {
     var r = el.getBoundingClientRect();
@@ -386,8 +377,6 @@
     apresentador.classList.toggle('fim', p > 0.84);
   }
 
-  var roda = $('.roda');
-  function cenaRoda(p) { css(roda, '--giro', (p * 315).toFixed(2) + 'deg'); }
 
   var tunel = $('.trem-tunel'), trilhoTrem = $('.trem-trilho');
   function medeTrem() {
@@ -403,31 +392,18 @@
     css(tunel, '--p', p.toFixed(4));
   }
 
-  // Espelhos: quanto mais longe do centro da tela, mais entortam.
-  var espelhos = $$('.espelho');
-  function cenaEspelhos() {
-    var meio = innerHeight / 2;
-    var medidas = espelhos.map(function (e) { return e.getBoundingClientRect(); });
-    medidas.forEach(function (r, i) {
-      if (r.bottom < -100 || r.top > innerHeight + 100) return;
-      var d = limita(Math.abs((r.top + r.height / 2) - meio) / (innerHeight * 0.6), 0, 1);
-      css(espelhos[i], '--torce', d.toFixed(3));
-    });
-  }
 
   var pedido = false;
   function quadro() {
     pedido = false;
     var medidas = cenas.map(function (c) { return progresso(c.el); });
     topo.classList.toggle('topo--solido', scrollY > 40);
-    if (!reduz()) cenaEspelhos();
     cenas.forEach(function (c, i) {
       var g = medidas[i];
       if (reduz() || !g.viva) return;
       if (Math.abs(g.p - c.p) < 0.0005) return;
       c.p = g.p;
       if (c.tipo === 'apresentador') cenaApresentador(g.p);
-      else if (c.tipo === 'roda') cenaRoda(g.p);
       else if (c.tipo === 'trem') cenaTrem(g.p);
     });
   }
@@ -445,6 +421,59 @@
     if (!('IntersectionObserver' in window) || reduz()) letreiro.classList.add('aceso');
     else new IntersectionObserver(function (es) { letreiro.classList.toggle('aceso', es[0].isIntersecting); }, { threshold: 0.4 }).observe(letreiro);
   }
+
+  /* ================= Fundo vivo: os vídeos das noites atrás da página ================= */
+  // Dois vídeos se revezam: enquanto um passa, o outro já carrega o próximo, e a troca é um
+  // corte cruzado. Começa depois da entrada e para com a aba escondida ou o movimento parado.
+  var fundoVivo = $('.fundo-vivo');
+  if (fundoVivo && !reduz() && !economia) {
+    var lista = fundoVivo.getAttribute('data-videos').split(',').map(function (par) { var p = par.split('|'); return leve() ? p[1] : p[0]; });
+    var vids = $$('video', fundoVivo), vez = 0, proximo = 1;
+    var carrega = function (v, i) { v.src = lista[i % lista.length]; v.load(); };
+    var mostra = function () {
+      var v = vids[vez];
+      if (movimentoParado || document.hidden) return;
+      var p = v.play(); if (p && p.catch) p.catch(function () { /* fica o fundo escuro */ });
+      v.classList.add('ativo');
+      vids[1 - vez].classList.remove('ativo');
+    };
+    vids.forEach(function (v) {
+      v.addEventListener('ended', function () {
+        if (v !== vids[vez]) return;
+        var velho = vez; vez = 1 - vez;
+        mostra();
+        setTimeout(function () { vids[velho].pause(); carrega(vids[velho], ++proximo); }, 900);
+      });
+    });
+    var comeca = function () {
+      if (aberturaAtiva || corpo.classList.contains('preso')) { depoisDaAbertura.push(comeca); return; }
+      carrega(vids[0], 0); carrega(vids[1], 1);
+      vids[0].addEventListener('canplay', mostra, { once: true });
+      fundoVivo.classList.add('ligado');
+    };
+    if (document.readyState === 'complete') setTimeout(comeca, 400); else addEventListener('load', function () { setTimeout(comeca, 400); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) vids.forEach(desliga); else if (fundoVivo.classList.contains('ligado')) mostra(); });
+    botaoMov.addEventListener('click', function () { if (movimentoParado) vids.forEach(desliga); else mostra(); });
+  }
+
+  /* ================= SoundCloud só carrega quando pedem ================= */
+  var caixaAberta = null;
+  $$('[data-soundcloud]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var caixa = $('.sc-caixa', b.closest('.sc-faixa, .sc-destaque'));
+      if (caixaAberta && caixaAberta !== caixa) { caixaAberta.innerHTML = ''; caixaAberta.hidden = true; }
+      var fr = document.createElement('iframe');
+      fr.src = 'https://w.soundcloud.com/player/?url=' + encodeURIComponent(b.getAttribute('data-soundcloud')) + '&color=%237dff3a&auto_play=true&hide_related=true&show_comments=false&show_teaser=false&visual=false';
+      fr.title = 'SoundCloud · ' + b.getAttribute('data-titulo');
+      fr.allow = 'autoplay; encrypted-media';
+      fr.loading = 'lazy';
+      if (tocando()) audio.pause();
+      caixa.innerHTML = '';
+      caixa.appendChild(fr);
+      caixa.hidden = false;
+      caixaAberta = caixa;
+    });
+  });
 
   /* ================= Filmes inteiros, com som ================= */
   var player = $('#player'), palcoPlayer = $('.player-palco', player);
