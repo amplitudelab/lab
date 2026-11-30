@@ -111,5 +111,5 @@ Rodada de 29/11/2026, servidor local, Playwright e Lighthouse (Chromium do Playw
   `--bumbo`, a sombra do ingresso que balança, o brilho do trilho que acende) derrubava o celular
   para 33; (2) `content-visibility: auto` nas seções fora da tela tirou 1,4 s do primeiro desenho;
   (3) sem som, o pulso sintético roda a 30 quadros por segundo, e no celular nem roda.
-- Peso no repositório: cerca de 50 MB, quase tudo vídeo (os filmes com som só carregam no
+- Peso no repositório: cerca de 65 MB, quase tudo vídeo (os filmes com som só carregam no
   "Assistir"). Fica de fora: `remotion/public/` e `remotion/out/`.
