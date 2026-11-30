@@ -1,0 +1,56 @@
+{
+  "_leia": "Dados do site do Catzz. Campo vazio não aparece na página. Depois de mudar, rode: node catzz/gerar.js",
+  "site": {
+    "base": "https://amplitudelab.github.io/lab/catzz/",
+    "indexar": false
+  },
+  "artista": {
+    "nome": "Catzz",
+    "pessoa": "Gabriel Catão",
+    "generos": ["Hard Dance", "Hard Bounce"]
+  },
+  "redes": [],
+  "contato": {
+    "email": "",
+    "whatsapp": "",
+    "instagram_dm": ""
+  },
+  "faixa": {
+    "titulo": "Dark Carnival",
+    "audio": "assets/audio/dark-carnival.m4a",
+    "duracao": 305.7,
+    "bpm": 168,
+    "fase": 0.042,
+    "drops": [51.471, 65.756, 142.899, 191.471, 237.185],
+    "entrada": 45.757,
+    "onda": "onda.json"
+  },
+  "midia": {
+    "abertura": "assets/video/abertura.mp4",
+    "abertura_v": "assets/video/abertura-v.mp4",
+    "picadeiro": "assets/video/picadeiro.mp4",
+    "picadeiro_m": "assets/video/picadeiro-m.mp4",
+    "picadeiro_capa": "assets/img/picadeiro.webp",
+    "picadeiro_capa_m": "assets/img/picadeiro-m.webp"
+  },
+  "cidades": ["Itapetininga", "Salto", "Sorocaba", "Barueri"],
+  "estilos": ["Hard Bounce", "Frenchcore", "Hard Techno"],
+  "trem": [
+    { "id": "telao", "loop": "assets/video/trem/telao.mp4", "loop_m": "assets/video/trem/telao-m.mp4", "capa": "assets/img/quadros/capa-telao.jpg", "filme": "assets/video/filmes/telao.mp4", "duracao": 58 },
+    { "id": "roxo", "loop": "assets/video/trem/roxo.mp4", "loop_m": "assets/video/trem/roxo-m.mp4", "capa": "assets/img/quadros/capa-roxo.jpg", "filme": "assets/video/filmes/roxo.mp4", "duracao": 99 },
+    { "id": "parede", "loop": "assets/video/trem/parede.mp4", "loop_m": "assets/video/trem/parede-m.mp4", "capa": "assets/img/quadros/capa-parede.jpg", "filme": "assets/video/filmes/parede.mp4", "duracao": 45 },
+    { "id": "neon", "loop": "assets/video/trem/neon.mp4", "loop_m": "assets/video/trem/neon-m.mp4", "capa": "assets/img/quadros/capa-neon.jpg", "filme": "assets/video/filmes/neon.mp4", "duracao": 41 },
+    { "id": "balcao", "loop": "assets/video/trem/balcao.mp4", "loop_m": "assets/video/trem/balcao-m.mp4", "capa": "assets/img/quadros/capa-balcao.jpg", "filme": "assets/video/filmes/balcao.mp4", "duracao": 33 }
+  ],
+  "fotos": {
+    "cartaz": "03",
+    "espelhos": ["01", "02", "03"]
+  },
+  "press": {
+    "zip": "assets/press/catzz-presskit.zip",
+    "logos": [
+      { "id": "branco", "arquivo": "assets/press/catzz-logo-branco.png", "fundo": "escuro" },
+      { "id": "preto", "arquivo": "assets/press/catzz-logo-preto.png", "fundo": "claro" }
+    ]
+  }
+}

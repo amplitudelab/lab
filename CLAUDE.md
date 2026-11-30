@@ -198,6 +198,17 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     o booking só copia o pedido até chegar e-mail, WhatsApp ou Instagram (`contato` em
     `dados.json`). CSP `style-src 'self'`. Inventário em `eden/INVENTARIO.md`, o resto em
     `eden/LEIAME.md`.
+  - `catzz/`: site do DJ **Catzz** (Gabriel Catão), Hard Dance e Hard Bounce. Mesmo esquema
+    dos outros: `node catzz/gerar.js` gera PT e EN a partir de `dados.json`, `onda.json` e
+    `locales/` (**não edite os `index.html` à mão**). A faixa da página é **"Dark Carnival"**, dele
+    (168 BPM, primeiro drop em 51,471 s), e o site é um parque de diversões sombrio: bilheteria (o
+    ingresso que se rasga liga o som 16 batidas antes do drop junto com a abertura do Remotion),
+    picadeiro, montanha-russa (o trilho é o perfil de energia da faixa e o carrinho anda no tempo
+    do som), casa dos espelhos (as fotos em tiras que entortam), roda-gigante (as cidades da bio),
+    trem fantasma (os vídeos) e o letreiro "Let's Hard Dance!!". Tudo quica no kick (`--quica`) e
+    cada drop solta confete. Identidade própria: breu, verde ácido, magenta e ouro de lâmpada, com
+    Bungee, Bungee Shade e Rye. Sem contato: o booking só copia o pedido até chegar e-mail, WhatsApp
+    ou Instagram. Inventário em `catzz/INVENTARIO.md`, o resto em `catzz/LEIAME.md`.
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
@@ -320,7 +331,7 @@ node previa/previa.js limpar                                     # apaga as venc
 - Links internos usam `index.html` explícito quando a página precisa abrir também do
   disco (pacote .zip).
 - Pacote para enviar: `git archive` do `main` sem `voxel-realms*`, sem `previa/` e sem
-  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/` e os
+  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/` e os
   próximos que entrarem na lista), mais uma página `COMECE-AQUI.html` na raiz, zipado como
   `amplitude-lab-completo.zip`.
 - Pull requests só quando pedido. O dono costuma pedir PR + merge no fim.
