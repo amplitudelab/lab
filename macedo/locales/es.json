@@ -1,0 +1,191 @@
+{
+  "lang": "es",
+  "curto": "ES",
+  "nome": "Español",
+  "caminho": "es/",
+  "og_locale": "es_MX",
+  "meta": {
+    "titulo": "Macedo · Psytrance sin fronteras",
+    "descricao": "Macedo (Cleber Macêdo), DJ y productor de psytrance de Belo Horizonte, Brasil. Balango Dango, Joia de Lotus, Abdução Remix, Cascavel do Deserto y el nuevo Beijo de Shiva. Booking con BRZ Talent.",
+    "og_alt": "Macedo, DJ de psytrance, en un retrato impreso en risografía rosa y azul, con el smiley amarillo de su logo."
+  },
+  "ui": {
+    "pular_conteudo": "Saltar al contenido",
+    "nav_aria": "Secciones",
+    "topo": "volver a la portada",
+    "menu": "Menú",
+    "fechar_menu": "Cerrar menú",
+    "som_ligar": "Activar sonido",
+    "som_desligar": "Quitar sonido",
+    "idioma_aria": "Idioma",
+    "hud_aria": "Sonando",
+    "hud_pausar": "Detener el movimiento",
+    "hud_seguir": "Reanudar el movimiento",
+    "tocar": "Reproducir",
+    "pausar": "Pausar",
+    "fechar": "Cerrar",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "nova_aba": "se abre en una pestaña nueva",
+    "mil": "mil",
+    "plays": "reproducciones",
+    "ouvir": "Escuchar",
+    "ampliar": "Ver la foto a color"
+  },
+  "entrada": {
+    "rotulo": "El Almanaque de Macedo · n.º 1",
+    "titulo": "Aprieta la sonrisa.",
+    "texto": "La página suena con Balango Dango, el hit que pasó las 160 mil reproducciones. Es lo que hace bailar todo aquí.",
+    "botao": "Dale play",
+    "fone": "Con audífonos es otro viaje.",
+    "sem_som": "Entrar sin sonido"
+  },
+  "nav": {
+    "mineiro": "Quién es",
+    "nomes": "Los nombres",
+    "shiva": "Beijo de Shiva",
+    "pista": "En vivo",
+    "retratos": "Retratos",
+    "press": "Press kit",
+    "booking": "Booking"
+  },
+  "capa": {
+    "almanaque": "El Almanaque de Macedo",
+    "edicao": "Edición n.º 1",
+    "data": "Noviembre de 2026",
+    "preco": "Gratis, como sus tracks",
+    "linha1": "Psytrance sin fronteras",
+    "linha2": "DJ & productor · Belo Horizonte, Brasil",
+    "chamadas": [
+      ["#nomes", "Los nombres que se volvieron firma"],
+      ["#shiva", "Beijo de Shiva, el nuevo trancazo"],
+      ["#pista", "Próxima parada: Universo Paralello"]
+    ],
+    "ouvir": "Escuchar los nombres",
+    "booking": "Booking",
+    "agora": "Sonando: Balango Dango",
+    "agora_mudo": "Activa el sonido arriba: la página baila con Balango Dango",
+    "rolar": "Pasa la página"
+  },
+  "mineiro": {
+    "rotulo": "01 · Quién es",
+    "titulo": "El minero que conquistó Brasil y el mundo.",
+    "bio": [
+      "Macedo es Cleber Macêdo, DJ y productor de psytrance de Belo Horizonte, reconocido por su autenticidad y hoy uno de los nombres más aclamados por el público.",
+      "Con hits como Balango Dango, Joia de Lotus, Abdução Remix y Cascavel do Deserto, suma millones de reproducciones en todo el mundo.",
+      "Vivir un set de Macedo es garantía de muchas emociones y alegrías: con una energía única, crea una atmósfera inolvidable por donde pasa."
+    ],
+    "lema": "Solo lo esencial hace que la vida valga la pena.",
+    "recortes_titulo": "Recortes de su Instagram",
+    "recortes": [
+      ["El psytrance también es respirar hondo en medio del caos.", "@macedo.music"],
+      ["¿Y qué pasa cuando 1 minero se conecta con 8 mil paraenses?", "sobre el After do Pedrinho"],
+      ["El norte de Brasil ya es un hogar para mí.", "@macedo.music"]
+    ],
+    "numeros_titulo": "En números",
+    "numero_instagram": "seguidores en Instagram",
+    "numero_soundcloud": "seguidores en SoundCloud",
+    "numero_balango": "reproducciones de Balango Dango en SoundCloud",
+    "numeros_nota": "Contados el 30 de noviembre de 2026."
+  },
+  "nomes": {
+    "rotulo": "02 · Los nombres",
+    "citacao": "El nombre de mis tracks ya es una firma fuerte de mi trabajo. Creo que los nombres también simbolizan mi personalidad.",
+    "autor": "Macedo, en Instagram",
+    "texto": "Un pastor, magos, hippies, una cascabel, un fantasma, una ballena: cada título es una historia. Toca cualquiera para escucharlo aquí mismo.",
+    "filtros_aria": "Mostrar",
+    "filtro_todos": "Todo",
+    "filtro_faixa": "Tracks",
+    "filtro_parceria": "Colaboraciones y remixes",
+    "filtro_set": "Sets",
+    "tipo": { "faixa": "track", "parceria": "colab", "remix": "remix", "set": "set" },
+    "com": "con",
+    "de": "de",
+    "hit": "hit",
+    "ouvir": "Escuchar",
+    "perfil": "Todo en su SoundCloud",
+    "gratis": "Casi todo es descarga gratuita en SoundCloud."
+  },
+  "shiva": {
+    "rotulo": "03 · Lanzamiento",
+    "data": "Salió el 26 de noviembre de 2026",
+    "texto": "Psytrance con mantra, para mejorar el humor del día. En sus palabras: este nuevo trancazo no va a salir de tu mente.",
+    "ouvir": "Escuchar aquí",
+    "todas": "Todas las plataformas",
+    "spotify": "Spotify",
+    "mandala_aria": "Mandala con el mantra Om Namah Shivaya y los nombres de los tracks de Macedo girando."
+  },
+  "pista": {
+    "rotulo": "04 · En vivo",
+    "titulo": "Carteles de pista.",
+    "texto": "Por dónde ha pasado Macedo, y hacia dónde va.",
+    "proximo_rotulo": "Próxima parada",
+    "proximo_texto": "Mainfloor, b2b con el maestro",
+    "video_rotulo": "Set completo en YouTube",
+    "video_botao": "Ver el set",
+    "video_aviso": "El video se abre aquí mismo, sin cookies de YouTube, y la música de la página se detiene.",
+    "ouvir_set": "Escuchar el set",
+    "assistir": "Ver",
+    "pedrinho": "1 minero y 8 mil paraenses",
+    "lista": "Sets completos en SoundCloud"
+  },
+  "retratos": {
+    "rotulo": "05 · Retratos",
+    "titulo": "Tendedero de retratos.",
+    "texto": "Impresos en dos tintas, saliéndose de registro con el bajo. Toca para ver la foto a color.",
+    "dica": "Desliza hacia el lado",
+    "alt": {
+      "01": "Macedo con camiseta negra, manos juntas en oración, sonriendo.",
+      "02": "Macedo con camiseta negra y collar de perlas, manos cruzadas.",
+      "03": "Macedo con camisa roja y negra, manos entrelazadas, mirando a la cámara.",
+      "04": "Macedo con camisa roja señalando a la cámara.",
+      "05": "Macedo con chamarra de mezclilla y lentes oscuros, sosteniendo el cuello.",
+      "06": "Macedo con chamarra de mezclilla, de cuerpo entero, manos al frente.",
+      "07": "Macedo con chamarra de mezclilla, de cuerpo entero, señalando a la cámara.",
+      "08": "Macedo con chamarra de mezclilla y lentes oscuros, manos en los bolsillos."
+    }
+  },
+  "booking": {
+    "rotulo": "06 · Booking",
+    "titulo": "Lleva a Macedo a tu pista.",
+    "texto": "Booking con BRZ Talent. Recorta el cupón: la solicitud llega lista al WhatsApp de la agencia.",
+    "agencias": "Agencias",
+    "whatsapp": "WhatsApp de BRZ Talent",
+    "instagram": "Instagram de la agencia",
+    "cupom": "Cupón de booking",
+    "recorte": "recorta aquí",
+    "campo_nome": "Tu nombre",
+    "campo_evento": "Fiesta o evento",
+    "campo_cidade": "Ciudad",
+    "campo_data": "Fecha",
+    "campo_msg": "Cuéntanos más",
+    "enviar": "Enviar por WhatsApp",
+    "msg_ola": "¡Hola, BRZ Talent! Quiero llevar a Macedo a mi pista.",
+    "enviado": "Solicitud copiada y abierta en WhatsApp.",
+    "enviado_sem_copia": "Solicitud abierta en WhatsApp."
+  },
+  "press": {
+    "rotulo": "07 · Press kit",
+    "titulo": "Para prensa y promotores.",
+    "zip": "Descargar el press kit",
+    "zip_inclui": "8 fotos en alta, logos y biografía",
+    "bio_curta": "Bio corta",
+    "bio_completa": "Biografía",
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG con fondo transparente.",
+    "logo_nomes": { "branco": "Logo blanco", "preto": "Logo negro" },
+    "lingua": { "pt": "Português", "en": "English", "es": "Español" }
+  },
+  "rodape": {
+    "direitos": "Fotos, logo y música: Macedo.",
+    "feito": "Sitio hecho por",
+    "lema": "Solo lo esencial hace que la vida valga la pena."
+  },
+  "gaveta": {
+    "titulo": "Sonando desde SoundCloud",
+    "abrir": "Abrir en SoundCloud"
+  },
+  "video": {
+    "titulo": "Hipnótica 2026 · set completo"
+  }
+}

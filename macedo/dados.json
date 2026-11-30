@@ -1,0 +1,368 @@
+{
+  "site": {
+    "base": "https://amplitudelab.github.io/lab/macedo/",
+    "indexar": false
+  },
+  "artista": {
+    "nome": "Macedo",
+    "pessoa": "Cleber Macêdo",
+    "cidade": "Belo Horizonte, MG",
+    "generos": [
+      "Psytrance",
+      "Progressive Psytrance",
+      "Psytechno"
+    ],
+    "lido_em": "2026-11-30"
+  },
+  "faixa": {
+    "titulo": "Balango Dango",
+    "audio": "assets/audio/balango-dango.m4a",
+    "soundcloud": "https://soundcloud.com/macedobr/balandodango-free-download",
+    "duracao": 326.66,
+    "bpm": 144,
+    "fase": 0.005,
+    "entrada": 0,
+    "drops": [
+      6.672,
+      46.672,
+      140.005,
+      233.338,
+      286.672
+    ]
+  },
+  "midia": {
+    "abertura": "assets/video/abertura.mp4",
+    "abertura_v": "assets/video/abertura-v.mp4",
+    "prensa": "assets/video/prensa.mp4",
+    "prensa_m": "assets/video/prensa-m.mp4",
+    "prensa_capa": "assets/img/prensa.webp",
+    "prensa_capa_m": "assets/img/prensa-m.webp"
+  },
+  "contato": {
+    "agencia": "BRZ Talent",
+    "agencia_instagram": "https://www.instagram.com/brztalentofficial/",
+    "whatsapp": "+55 11 97547-6178",
+    "email": ""
+  },
+  "redes": [
+    {
+      "nome": "Instagram",
+      "url": "https://www.instagram.com/macedo.music/"
+    },
+    {
+      "nome": "SoundCloud",
+      "url": "https://soundcloud.com/macedobr"
+    },
+    {
+      "nome": "Spotify",
+      "url": "https://open.spotify.com/artist/37U5pvV4z0yigOZUOiN0Xa"
+    },
+    {
+      "nome": "YouTube",
+      "url": "https://www.youtube.com/@djmacedopsy"
+    },
+    {
+      "nome": "Bonde do Macedinho",
+      "url": "https://www.instagram.com/channel/AbY1D-Qb9jq6CANf/"
+    }
+  ],
+  "numeros": {
+    "instagram": 53000,
+    "soundcloud": 5182,
+    "balango": 162304
+  },
+  "lancamento": {
+    "titulo": "Beijo de Shiva",
+    "data": "2026-11-26",
+    "soundcloud": "https://soundcloud.com/macedobr/macedo-beijo-de-shiva-original",
+    "todas": "https://ditto.fm/beijo-de-shiva",
+    "mantra": "Om Namah Shivaya"
+  },
+  "soundcloud": {
+    "perfil": "https://soundcloud.com/macedobr",
+    "faixas": [
+      {
+        "titulo": "Beijo de Shiva",
+        "url": "https://soundcloud.com/macedobr/macedo-beijo-de-shiva-original",
+        "data": "2026-11-26",
+        "tipo": "faixa",
+        "plays": 2034
+      },
+      {
+        "titulo": "Cascavel do Deserto 2",
+        "extra": "2026 Mix",
+        "url": "https://soundcloud.com/macedobr/cascaveldodeserto2",
+        "data": "2026-09-30",
+        "tipo": "faixa",
+        "plays": 14637,
+        "hit": true
+      },
+      {
+        "titulo": "Nokola",
+        "com": "Luminatix",
+        "url": "https://soundcloud.com/macedobr/macedo-luminatix-nokola-free",
+        "data": "2026-08-28",
+        "tipo": "parceria",
+        "plays": 7941
+      },
+      {
+        "titulo": "Abdução",
+        "extra": "Macedo & InterVoid Remix",
+        "de": "Invasion",
+        "url": "https://soundcloud.com/macedobr/invasion-abducao-macedo",
+        "data": "2026-07-01",
+        "tipo": "remix",
+        "plays": 48753,
+        "hit": true
+      },
+      {
+        "titulo": "1/4 de Flypig",
+        "url": "https://soundcloud.com/macedobr/macedo-1-4-de-flypig",
+        "data": "2026-04-22",
+        "tipo": "faixa",
+        "plays": 20944
+      },
+      {
+        "titulo": "Joia de Lotus",
+        "url": "https://soundcloud.com/macedobr/joia-de-lotus-free-download",
+        "data": "2026-03-19",
+        "tipo": "faixa",
+        "plays": 26105,
+        "hit": true
+      },
+      {
+        "titulo": "Árvore da Vida 2025",
+        "extra": "Full set",
+        "url": "https://soundcloud.com/macedobr/macedo-arvore-da-vida-2025",
+        "data": "2026-02-24",
+        "tipo": "set",
+        "plays": 12390
+      },
+      {
+        "titulo": "Trance Tribe",
+        "url": "https://soundcloud.com/macedobr/trance-tribe-original-mix-free",
+        "data": "2026-02-19",
+        "tipo": "faixa",
+        "plays": 30731
+      },
+      {
+        "titulo": "Trem de Goa",
+        "url": "https://soundcloud.com/macedobr/macedo-trem-de-goa-promo",
+        "data": "2025-10-17",
+        "tipo": "faixa",
+        "plays": 24009
+      },
+      {
+        "titulo": "Hermetismo",
+        "com": "LIMBU",
+        "url": "https://soundcloud.com/macedobr/macedo-limbu-hermetismo-free-download",
+        "data": "2025-08-26",
+        "tipo": "parceria",
+        "plays": 11002
+      },
+      {
+        "titulo": "Cascavel do Deserto",
+        "url": "https://soundcloud.com/macedobr/macedo-cascavel-do-deserto-skore-master-16bv2-downloadble",
+        "data": "2025-08-22",
+        "tipo": "faixa",
+        "plays": 12805,
+        "hit": true
+      },
+      {
+        "titulo": "Hermetismo",
+        "extra": "Alternative Mix",
+        "url": "https://soundcloud.com/macedobr/hermetismo-alternative-mix",
+        "data": "2025-06-11",
+        "tipo": "faixa",
+        "plays": 4727
+      },
+      {
+        "titulo": "Cajuína",
+        "url": "https://soundcloud.com/macedobr/macedo-cajuina",
+        "data": "2025-04-11",
+        "tipo": "faixa",
+        "plays": 9995
+      },
+      {
+        "titulo": "Mantra Bunker",
+        "com": "Laud",
+        "url": "https://soundcloud.com/macedobr/mantrabunkerlaudmacedo",
+        "data": "2025-02-27",
+        "tipo": "parceria",
+        "plays": 6871
+      },
+      {
+        "titulo": "O Pastor que Baixou o Windows 95",
+        "extra": "Special Techno Mix",
+        "url": "https://soundcloud.com/macedobr/o-pastor-que-baixou-o-window-95-macedo-special-techno-mix-dark-sexy-groove-003",
+        "data": "2024-12-03",
+        "tipo": "set",
+        "plays": 3747
+      },
+      {
+        "titulo": "Perdidos em Azkaban",
+        "extra": "Intro Edit",
+        "com": "Miirage & Invader Space",
+        "url": "https://soundcloud.com/macedobr/perdidos-em-azkaban-intro-edit-free-download",
+        "data": "2024-11-22",
+        "tipo": "parceria",
+        "plays": 6123
+      },
+      {
+        "titulo": "Purple Giant Dreams",
+        "com": "Mitsunari",
+        "url": "https://soundcloud.com/macedobr/macedo-mitsunari-purple-giant-dreams-free-download",
+        "data": "2024-10-04",
+        "tipo": "parceria",
+        "plays": 8262
+      },
+      {
+        "titulo": "Maze a Delic",
+        "extra": "Live full set",
+        "url": "https://soundcloud.com/macedobr/macedo-live-maze-a-delic-full-set-psytechnopsytrance",
+        "data": "2024-07-31",
+        "tipo": "set",
+        "plays": 41546
+      },
+      {
+        "titulo": "Balango Dango",
+        "url": "https://soundcloud.com/macedobr/balandodango-free-download",
+        "data": "2024-07-20",
+        "tipo": "faixa",
+        "plays": 162304,
+        "hit": true
+      },
+      {
+        "titulo": "Triple Bye Bye Bird",
+        "url": "https://soundcloud.com/macedobr/macedo-triple-bye-bye-bird-free-download",
+        "data": "2024-04-26",
+        "tipo": "faixa",
+        "plays": 13333
+      },
+      {
+        "titulo": "Os 144 Hippies Camuflados em Berlim",
+        "extra": "Techno / Progressive Psytrance set",
+        "url": "https://soundcloud.com/macedobr/macedo-os-144-hippies-camuflados-em-berlim-technoprogressive-psytrance-set",
+        "data": "2024-02-14",
+        "tipo": "set",
+        "plays": 5978
+      },
+      {
+        "titulo": "Progressive Ed. de Verão",
+        "extra": "Full set",
+        "url": "https://soundcloud.com/macedobr/macedo-progressive-ed-de-verao-full-set",
+        "data": "2023-12-25",
+        "tipo": "set",
+        "plays": 20113
+      },
+      {
+        "titulo": "Raver Kids Loves Industrial",
+        "com": "Mitsunari",
+        "url": "https://soundcloud.com/macedobr/mitsunari-macedo-raver-kids-loves-industrial",
+        "data": "2023-12-21",
+        "tipo": "parceria",
+        "plays": 3627
+      },
+      {
+        "titulo": "A Ghost Stole My Whale",
+        "url": "https://soundcloud.com/macedobr/macedo-a-ghost-stole-my-whale-1",
+        "data": "2023-09-18",
+        "tipo": "faixa",
+        "plays": 3845
+      },
+      {
+        "titulo": "8 Magos Viciados em Pão na Chapa",
+        "extra": "Psytrance set @ Comic Trance SP",
+        "url": "https://soundcloud.com/macedobr/8-magos-viciados-em-pao-na-chapa-macedo-psytrance-set-comic-trance-sp",
+        "data": "2022-10-17",
+        "tipo": "set",
+        "plays": 27792
+      }
+    ]
+  },
+  "pista": {
+    "proximo": {
+      "festa": "Universo Paralello",
+      "palco": "Mainfloor",
+      "b2b": "Pedrão Labirinto"
+    },
+    "video": {
+      "titulo": "Hipnótica 2026",
+      "youtube": "U4mZM1zb-1Q",
+      "foto": "04"
+    },
+    "noites": [
+      {
+        "festa": "Hipnótica",
+        "ano": "2026",
+        "foto": "04",
+        "youtube": "U4mZM1zb-1Q"
+      },
+      {
+        "festa": "After do Pedrinho",
+        "lugar": "Pará",
+        "foto": "07"
+      },
+      {
+        "festa": "Árvore da Vida",
+        "ano": "2025",
+        "foto": "03",
+        "soundcloud": "https://soundcloud.com/macedobr/macedo-arvore-da-vida-2025"
+      },
+      {
+        "festa": "Maze a Delic",
+        "foto": "05",
+        "soundcloud": "https://soundcloud.com/macedobr/macedo-live-maze-a-delic-full-set-psytechnopsytrance"
+      },
+      {
+        "festa": "Comic Trance",
+        "lugar": "São Paulo",
+        "foto": "02",
+        "soundcloud": "https://soundcloud.com/macedobr/8-magos-viciados-em-pao-na-chapa-macedo-psytrance-set-comic-trance-sp"
+      }
+    ]
+  },
+  "fotos": {
+    "capa": "05",
+    "mineiro": "01",
+    "booking": "07",
+    "varal": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08"
+    ]
+  },
+  "agencias": [
+    {
+      "id": "brz",
+      "nome": "BRZ Talent",
+      "logo": "assets/img/brz-branco.webp"
+    },
+    {
+      "id": "oldskull",
+      "nome": "Old Skull",
+      "logo": "assets/img/oldskull-preto.webp",
+      "logo_claro": "assets/img/oldskull-branco.webp"
+    }
+  ],
+  "press": {
+    "zip": "assets/press/macedo-presskit.zip",
+    "logos": [
+      {
+        "id": "branco",
+        "arquivo": "assets/press/macedo-logo-branco.png",
+        "fundo": "escuro"
+      },
+      {
+        "id": "preto",
+        "arquivo": "assets/press/macedo-logo-preto.png",
+        "fundo": "claro"
+      }
+    ]
+  }
+}

@@ -86,6 +86,15 @@ const SITES = [
     cor: "#c9a86a",
     fundo: "#2b1f17",
   },
+  {
+    nome: "Macedo",
+    sobre: "DJ e produtor · psytrance sem fronteiras · nov 2026",
+    url: "../macedo/",
+    endereco: "amplitudelab.github.io/lab/macedo/",
+    inicial: "MC",
+    cor: "#ffd21a",
+    fundo: "#2453b8",
+  },
 ];
 
 const SLUG = "amplitudelab";

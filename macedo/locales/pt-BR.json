@@ -1,0 +1,210 @@
+{
+  "lang": "pt-BR",
+  "curto": "PT",
+  "nome": "Português",
+  "caminho": "",
+  "og_locale": "pt_BR",
+  "meta": {
+    "titulo": "Macedo · Psytrance sem fronteiras",
+    "descricao": "Macedo (Cleber Macêdo), DJ e produtor de psytrance de Belo Horizonte. Balango Dango, Joia de Lotus, Abdução Remix, Cascavel do Deserto e o novo Beijo de Shiva. Booking pela BRZ Talent.",
+    "og_alt": "Macedo, DJ de psytrance, em retrato impresso em risografia rosa e azul, com o smiley amarelo do logo."
+  },
+  "ui": {
+    "pular_conteudo": "Pular para o conteúdo",
+    "nav_aria": "Seções",
+    "topo": "voltar à capa",
+    "menu": "Menu",
+    "fechar_menu": "Fechar menu",
+    "som_ligar": "Ligar o som",
+    "som_desligar": "Desligar o som",
+    "idioma_aria": "Idioma",
+    "hud_aria": "Faixa tocando",
+    "hud_pausar": "Parar o movimento",
+    "hud_seguir": "Voltar o movimento",
+    "tocar": "Tocar",
+    "pausar": "Pausar",
+    "fechar": "Fechar",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "nova_aba": "abre em nova aba",
+    "mil": "mil",
+    "plays": "plays",
+    "ouvir": "Ouvir",
+    "ampliar": "Ver a foto em cores"
+  },
+  "entrada": {
+    "rotulo": "Almanaque do Macedo · nº 1",
+    "titulo": "Aperte o sorriso.",
+    "texto": "A página toca Balango Dango, o hit que passou de 160 mil plays. É ela que faz tudo aqui dançar.",
+    "botao": "Dar o play",
+    "fone": "Com fone é outra viagem.",
+    "sem_som": "Entrar sem som"
+  },
+  "nav": {
+    "mineiro": "Quem é",
+    "nomes": "Os nomes",
+    "shiva": "Beijo de Shiva",
+    "pista": "Ao vivo",
+    "retratos": "Retratos",
+    "press": "Press kit",
+    "booking": "Booking"
+  },
+  "capa": {
+    "almanaque": "Almanaque do Macedo",
+    "edicao": "Edição nº 1",
+    "data": "Novembro de 2026",
+    "preco": "Grátis, como as faixas dele",
+    "linha1": "Psytrance sem fronteiras",
+    "linha2": "DJ & produtor · Belo Horizonte, MG",
+    "chamadas": [
+      ["#nomes", "Os nomes que viraram assinatura"],
+      ["#shiva", "Beijo de Shiva, a lapada nova"],
+      ["#pista", "Próxima parada: Universo Paralello"]
+    ],
+    "ouvir": "Ouvir os nomes",
+    "booking": "Booking",
+    "agora": "Tocando agora: Balango Dango",
+    "agora_mudo": "Ligue o som no topo: a página dança com Balango Dango",
+    "rolar": "Vire a página"
+  },
+  "mineiro": {
+    "rotulo": "01 · Quem é",
+    "titulo": "O mineiro que conquistou o Brasil e o mundo.",
+    "bio": [
+      "Macedo é Cleber Macêdo, DJ e produtor de psytrance de Belo Horizonte, reconhecido pela autenticidade e hoje um dos nomes mais aclamados pelo público.",
+      "Com hits como Balango Dango, Joia de Lotus, Abdução Remix e Cascavel do Deserto, soma milhões de plays pelo mundo.",
+      "Viver um set do Macedo é garantia de muitas emoções e alegrias: com uma energia única, ele cria uma atmosfera inesquecível por onde passa."
+    ],
+    "lema": "Apenas o essencial faz a vida valer a pena.",
+    "recortes_titulo": "Recortes do Instagram dele",
+    "recortes": [
+      ["Psytrance também é respiro fundo no meio do caos.", "@macedo.music"],
+      ["E quando 1 mineiro se conecta com 8 mil paraenses?", "sobre o After do Pedrinho"],
+      ["O norte pra mim já é um lar.", "@macedo.music"]
+    ],
+    "numeros_titulo": "Em números",
+    "numero_instagram": "seguidores no Instagram",
+    "numero_soundcloud": "seguidores no SoundCloud",
+    "numero_balango": "plays de Balango Dango no SoundCloud",
+    "numeros_nota": "Contados em 30 de novembro de 2026."
+  },
+  "nomes": {
+    "rotulo": "02 · Os nomes",
+    "citacao": "O nome das minhas músicas já é uma assinatura forte do meu trabalho. Acho que os nomes também simbolizam a minha personalidade.",
+    "autor": "Macedo, no Instagram",
+    "texto": "Pastor, magos, hippies, cascavel, fantasma, baleia: cada título é uma história. Toque em qualquer um para ouvir aqui mesmo.",
+    "filtros_aria": "Mostrar",
+    "filtro_todos": "Tudo",
+    "filtro_faixa": "Faixas",
+    "filtro_parceria": "Parcerias e remixes",
+    "filtro_set": "Sets",
+    "tipo": { "faixa": "faixa", "parceria": "parceria", "remix": "remix", "set": "set" },
+    "com": "com",
+    "de": "de",
+    "hit": "hit",
+    "ouvir": "Ouvir",
+    "perfil": "Tudo no SoundCloud dele",
+    "gratis": "Quase tudo é download gratuito no SoundCloud."
+  },
+  "shiva": {
+    "rotulo": "03 · Lançamento",
+    "data": "Saiu em 26 de novembro de 2026",
+    "texto": "Psytrance com mantra, para melhorar o humor do dia. Nas palavras dele: essa nova lapada não vai sair da sua mente.",
+    "ouvir": "Ouvir aqui",
+    "todas": "Todas as plataformas",
+    "spotify": "Spotify",
+    "mandala_aria": "Mandala com o mantra Om Namah Shivaya e os nomes das faixas do Macedo girando."
+  },
+  "pista": {
+    "rotulo": "04 · Ao vivo",
+    "titulo": "Lambe-lambe de pista.",
+    "texto": "Por onde o Macedo passou, e para onde vai.",
+    "proximo_rotulo": "Próxima parada",
+    "proximo_texto": "Mainfloor, em b2b com o mestre",
+    "video_rotulo": "Set completo no YouTube",
+    "video_botao": "Assistir ao set",
+    "video_aviso": "O vídeo abre aqui mesmo, sem cookies do YouTube, e a música da página para.",
+    "ouvir_set": "Ouvir o set",
+    "assistir": "Assistir",
+    "pedrinho": "1 mineiro e 8 mil paraenses",
+    "lista": "Sets inteiros no SoundCloud"
+  },
+  "retratos": {
+    "rotulo": "05 · Retratos",
+    "titulo": "Varal de retratos.",
+    "texto": "Impressos em duas tintas, saindo do registro no grave. Toque para ver a foto em cores.",
+    "dica": "Role para o lado",
+    "alt": {
+      "01": "Macedo de camiseta preta, mãos juntas em prece, sorrindo.",
+      "02": "Macedo de camiseta preta e colar de pérolas, mãos cruzadas.",
+      "03": "Macedo de camisa vermelha e preta, mãos entrelaçadas, olhando para a câmera.",
+      "04": "Macedo de camisa vermelha apontando para a câmera.",
+      "05": "Macedo de jaqueta jeans e óculos escuros, segurando a gola.",
+      "06": "Macedo de jaqueta jeans, de corpo inteiro, mãos à frente.",
+      "07": "Macedo de jaqueta jeans, de corpo inteiro, apontando para a câmera.",
+      "08": "Macedo de jaqueta jeans e óculos escuros, mãos nos bolsos."
+    }
+  },
+  "booking": {
+    "rotulo": "06 · Booking",
+    "titulo": "Leve o Macedo para a sua pista.",
+    "texto": "Booking com a BRZ Talent. Recorte o cupom: o pedido vai pronto para o WhatsApp da agência.",
+    "agencias": "Agências",
+    "whatsapp": "WhatsApp da BRZ Talent",
+    "instagram": "Instagram da agência",
+    "cupom": "Cupom de booking",
+    "recorte": "recorte aqui",
+    "campo_nome": "Seu nome",
+    "campo_evento": "Festa ou evento",
+    "campo_cidade": "Cidade",
+    "campo_data": "Data",
+    "campo_msg": "Conte mais",
+    "enviar": "Mandar pelo WhatsApp",
+    "msg_ola": "Olá, BRZ Talent! Quero levar o Macedo para a minha pista.",
+    "enviado": "Pedido copiado e aberto no WhatsApp.",
+    "enviado_sem_copia": "Pedido aberto no WhatsApp."
+  },
+  "press": {
+    "rotulo": "07 · Press kit",
+    "titulo": "Para a imprensa e os produtores.",
+    "zip": "Baixar o press kit",
+    "zip_inclui": "8 fotos em alta, logos e release",
+    "bio_curta": "Bio curta",
+    "bio_completa": "Release",
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG com fundo transparente.",
+    "logo_nomes": { "branco": "Logo branco", "preto": "Logo preto" },
+    "lingua": { "pt": "Português", "en": "English", "es": "Español" },
+    "curta": {
+      "pt": "Macedo (Cleber Macêdo) é DJ e produtor de psytrance de Belo Horizonte, autor de Balango Dango, Joia de Lotus, Abdução Remix e Cascavel do Deserto.",
+      "en": "Macedo (Cleber Macêdo) is a psytrance DJ and producer from Belo Horizonte, Brazil, behind Balango Dango, Joia de Lotus, Abdução Remix and Cascavel do Deserto.",
+      "es": "Macedo (Cleber Macêdo) es DJ y productor de psytrance de Belo Horizonte, Brasil, autor de Balango Dango, Joia de Lotus, Abdução Remix y Cascavel do Deserto."
+    },
+    "release": {
+      "pt": [
+        "O mineiro que conquistou o Brasil e o mundo, Macedo é um artista reconhecido pela sua autenticidade e hoje é um dos nomes mais aclamados pelo público. Com hits como \"Balango Dango\", \"Joia de Lotus\", \"Abdução Remix\" e \"Cascavel do Deserto\", Macedo soma milhões de plays pelo mundo.",
+        "Viver um set do Macedo é garantia de muitas emoções e alegrias. Com uma energia única em suas apresentações, o artista cria uma atmosfera inesquecível por onde passa!"
+      ],
+      "en": [
+        "The Minas Gerais native who won over Brazil and the world, Macedo is an artist known for his authenticity and today one of the names most acclaimed by the crowd. With hits like \"Balango Dango\", \"Joia de Lotus\", \"Abdução Remix\" and \"Cascavel do Deserto\", Macedo adds up to millions of plays around the world.",
+        "Living a Macedo set is a guarantee of plenty of emotion and joy. With a unique energy in his performances, the artist creates an unforgettable atmosphere wherever he goes!"
+      ],
+      "es": [
+        "El minero que conquistó Brasil y el mundo, Macedo es un artista reconocido por su autenticidad y hoy uno de los nombres más aclamados por el público. Con hits como \"Balango Dango\", \"Joia de Lotus\", \"Abdução Remix\" y \"Cascavel do Deserto\", Macedo suma millones de reproducciones en todo el mundo.",
+        "Vivir un set de Macedo es garantía de muchas emociones y alegrías. Con una energía única en sus presentaciones, el artista crea una atmósfera inolvidable por donde pasa."
+      ]
+    }
+  },
+  "rodape": {
+    "direitos": "Fotos, logo e músicas: Macedo.",
+    "feito": "Site feito por",
+    "lema": "Apenas o essencial faz a vida valer a pena."
+  },
+  "gaveta": {
+    "titulo": "Tocando do SoundCloud",
+    "abrir": "Abrir no SoundCloud"
+  },
+  "video": {
+    "titulo": "Hipnótica 2026 · set completo"
+  }
+}

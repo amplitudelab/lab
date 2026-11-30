@@ -222,6 +222,18 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     ficam em `out/`. Como rodar está no LEIAME. Textos e números só do Instagram da loja, sem preço.
     O WhatsApp `5511947079887` veio das legendas (`js/contato.js`): **confirmar com a loja**. CSP
     `script-src 'self'` e `style-src 'self'`. O resto em `moria-pisos/LEIAME.md`.
+  - `macedo/`: site do DJ e produtor de psytrance **Macedo** (Cleber Macêdo, Belo Horizonte,
+    `@macedo.music`). **Três línguas**: `node macedo/gerar.js` gera PT, `en/` e `es/` (o press kit veio
+    marcado "MX") a partir de `dados.json` e `locales/`. Identidade: o *Almanaque do Macedo*, um fanzine
+    impresso em risografia (papel, azul, rosa fluorescente, o amarelo do smiley do logo e preto; fontes
+    Anybody, Dela Gothic One e Martian Mono). Os retratos são **retícula desenhada em `<canvas>`** pelo
+    `app.js` a partir da foto (duas chapas que saem de registro no grave). O centro é a frase dele sobre
+    os nomes das músicas: os 25 títulos do SoundCloud (`soundcloud.faixas`) viram um mural que toca na
+    gaveta do SoundCloud. Booking pela **BRZ Talent** (WhatsApp do Instagram dele). A música da página é
+    "Balango Dango" (download gratuito oficial). **Remotion** em `macedo/remotion/`: Abertura, Prensa (a
+    capa viva) e Compartilhar; andamento em `remotion/src/ritmo.js`, que tem de bater com `faixa` em
+    `dados.json`. O set do Hipnótica 2026 abre do YouTube sem cookies (`frame-src` liberado). O resto em
+    `macedo/LEIAME.md` e `macedo/INVENTARIO.md`.
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
@@ -344,7 +356,7 @@ node previa/previa.js limpar                                     # apaga as venc
 - Links internos usam `index.html` explícito quando a página precisa abrir também do
   disco (pacote .zip).
 - Pacote para enviar: `git archive` do `main` sem `voxel-realms*`, sem `previa/` e sem
-  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/`, `moria-pisos/` e os
+  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/`, `moria-pisos/`, `macedo/` e os
   próximos que entrarem na lista), mais uma página `COMECE-AQUI.html` na raiz, zipado como
   `amplitude-lab-completo.zip`.
 - Pull requests só quando pedido. O dono costuma pedir PR + merge no fim.

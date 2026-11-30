@@ -1,0 +1,191 @@
+{
+  "lang": "en",
+  "curto": "EN",
+  "nome": "English",
+  "caminho": "en/",
+  "og_locale": "en_US",
+  "meta": {
+    "titulo": "Macedo · Psytrance without boundaries",
+    "descricao": "Macedo (Cleber Macêdo), psytrance DJ and producer from Belo Horizonte, Brazil. Balango Dango, Joia de Lotus, Abdução Remix, Cascavel do Deserto and the new Beijo de Shiva. Booking through BRZ Talent.",
+    "og_alt": "Macedo, psytrance DJ, in a portrait printed in pink and blue risograph ink, with the yellow smiley from his logo."
+  },
+  "ui": {
+    "pular_conteudo": "Skip to content",
+    "nav_aria": "Sections",
+    "topo": "back to the cover",
+    "menu": "Menu",
+    "fechar_menu": "Close menu",
+    "som_ligar": "Sound on",
+    "som_desligar": "Sound off",
+    "idioma_aria": "Language",
+    "hud_aria": "Now playing",
+    "hud_pausar": "Stop the motion",
+    "hud_seguir": "Resume the motion",
+    "tocar": "Play",
+    "pausar": "Pause",
+    "fechar": "Close",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "nova_aba": "opens in a new tab",
+    "mil": "k",
+    "plays": "plays",
+    "ouvir": "Listen",
+    "ampliar": "See the photo in color"
+  },
+  "entrada": {
+    "rotulo": "The Macedo Almanac · no. 1",
+    "titulo": "Press the smile.",
+    "texto": "This page plays Balango Dango, the hit that passed 160 thousand plays. It's what makes everything here dance.",
+    "botao": "Hit play",
+    "fone": "With headphones it's another trip.",
+    "sem_som": "Enter without sound"
+  },
+  "nav": {
+    "mineiro": "Who",
+    "nomes": "The names",
+    "shiva": "Beijo de Shiva",
+    "pista": "Live",
+    "retratos": "Portraits",
+    "press": "Press kit",
+    "booking": "Booking"
+  },
+  "capa": {
+    "almanaque": "The Macedo Almanac",
+    "edicao": "Issue no. 1",
+    "data": "November 2026",
+    "preco": "Free, like his tracks",
+    "linha1": "Psytrance without boundaries",
+    "linha2": "DJ & producer · Belo Horizonte, Brazil",
+    "chamadas": [
+      ["#nomes", "The names that became a signature"],
+      ["#shiva", "Beijo de Shiva, the new banger"],
+      ["#pista", "Next stop: Universo Paralello"]
+    ],
+    "ouvir": "Hear the names",
+    "booking": "Booking",
+    "agora": "Now playing: Balango Dango",
+    "agora_mudo": "Turn the sound on up top: the page dances to Balango Dango",
+    "rolar": "Turn the page"
+  },
+  "mineiro": {
+    "rotulo": "01 · Who",
+    "titulo": "The kid from Minas Gerais who won over Brazil and the world.",
+    "bio": [
+      "Macedo is Cleber Macêdo, a psytrance DJ and producer from Belo Horizonte, known for his authenticity and today one of the names most acclaimed by the crowd.",
+      "With hits like Balango Dango, Joia de Lotus, Abdução Remix and Cascavel do Deserto, he adds up to millions of plays around the world.",
+      "Living a Macedo set is a guarantee of plenty of emotion and joy: with a unique energy, he creates an unforgettable atmosphere wherever he goes."
+    ],
+    "lema": "Only the essentials make life worth living.",
+    "recortes_titulo": "Clippings from his Instagram",
+    "recortes": [
+      ["Psytrance is also a deep breath in the middle of chaos.", "@macedo.music"],
+      ["What happens when 1 guy from Minas connects with 8,000 people from Pará?", "on After do Pedrinho"],
+      ["The north of Brazil already feels like home to me.", "@macedo.music"]
+    ],
+    "numeros_titulo": "In numbers",
+    "numero_instagram": "followers on Instagram",
+    "numero_soundcloud": "followers on SoundCloud",
+    "numero_balango": "plays of Balango Dango on SoundCloud",
+    "numeros_nota": "Counted on November 30, 2026."
+  },
+  "nomes": {
+    "rotulo": "02 · The names",
+    "citacao": "The names of my tracks are already a strong signature of my work. I think the names also stand for my personality.",
+    "autor": "Macedo, on Instagram",
+    "texto": "A pastor, wizards, hippies, a rattlesnake, a ghost, a whale: every title is a story. Tap any of them to listen right here.",
+    "filtros_aria": "Show",
+    "filtro_todos": "All",
+    "filtro_faixa": "Tracks",
+    "filtro_parceria": "Collabs and remixes",
+    "filtro_set": "Sets",
+    "tipo": { "faixa": "track", "parceria": "collab", "remix": "remix", "set": "set" },
+    "com": "with",
+    "de": "by",
+    "hit": "hit",
+    "ouvir": "Listen",
+    "perfil": "Everything on his SoundCloud",
+    "gratis": "Almost everything is a free download on SoundCloud."
+  },
+  "shiva": {
+    "rotulo": "03 · New release",
+    "data": "Out November 26, 2026",
+    "texto": "Psytrance with a mantra, to lift the mood of your day. In his words: this new banger won't leave your head.",
+    "ouvir": "Listen here",
+    "todas": "All platforms",
+    "spotify": "Spotify",
+    "mandala_aria": "Mandala with the Om Namah Shivaya mantra and the names of Macedo's tracks spinning."
+  },
+  "pista": {
+    "rotulo": "04 · Live",
+    "titulo": "Dancefloor wheatpaste.",
+    "texto": "Where Macedo has played, and where he's headed.",
+    "proximo_rotulo": "Next stop",
+    "proximo_texto": "Mainfloor, b2b with the master",
+    "video_rotulo": "Full set on YouTube",
+    "video_botao": "Watch the set",
+    "video_aviso": "The video opens right here, without YouTube cookies, and the page music stops.",
+    "ouvir_set": "Hear the set",
+    "assistir": "Watch",
+    "pedrinho": "1 guy from Minas and 8,000 from Pará",
+    "lista": "Full sets on SoundCloud"
+  },
+  "retratos": {
+    "rotulo": "05 · Portraits",
+    "titulo": "A clothesline of portraits.",
+    "texto": "Printed in two inks, slipping out of register on the bass. Tap to see the photo in color.",
+    "dica": "Scroll sideways",
+    "alt": {
+      "01": "Macedo in a black T-shirt, hands together in prayer, smiling.",
+      "02": "Macedo in a black T-shirt and pearl necklace, hands crossed.",
+      "03": "Macedo in a red and black shirt, hands clasped, looking at the camera.",
+      "04": "Macedo in a red shirt pointing at the camera.",
+      "05": "Macedo in a denim jacket and sunglasses, holding the collar.",
+      "06": "Macedo in a denim jacket, full body, hands in front.",
+      "07": "Macedo in a denim jacket, full body, pointing at the camera.",
+      "08": "Macedo in a denim jacket and sunglasses, hands in his pockets."
+    }
+  },
+  "booking": {
+    "rotulo": "06 · Booking",
+    "titulo": "Bring Macedo to your dancefloor.",
+    "texto": "Booking through BRZ Talent. Cut out the coupon: your request goes ready-made to the agency's WhatsApp.",
+    "agencias": "Agencies",
+    "whatsapp": "BRZ Talent on WhatsApp",
+    "instagram": "Agency on Instagram",
+    "cupom": "Booking coupon",
+    "recorte": "cut here",
+    "campo_nome": "Your name",
+    "campo_evento": "Party or event",
+    "campo_cidade": "City",
+    "campo_data": "Date",
+    "campo_msg": "Tell us more",
+    "enviar": "Send on WhatsApp",
+    "msg_ola": "Hi, BRZ Talent! I'd like to book Macedo.",
+    "enviado": "Request copied and opened in WhatsApp.",
+    "enviado_sem_copia": "Request opened in WhatsApp."
+  },
+  "press": {
+    "rotulo": "07 · Press kit",
+    "titulo": "For press and promoters.",
+    "zip": "Download the press kit",
+    "zip_inclui": "8 high-res photos, logos and bio",
+    "bio_curta": "Short bio",
+    "bio_completa": "Full bio",
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG with transparent background.",
+    "logo_nomes": { "branco": "White logo", "preto": "Black logo" },
+    "lingua": { "pt": "Português", "en": "English", "es": "Español" }
+  },
+  "rodape": {
+    "direitos": "Photos, logo and music: Macedo.",
+    "feito": "Site made by",
+    "lema": "Only the essentials make life worth living."
+  },
+  "gaveta": {
+    "titulo": "Playing from SoundCloud",
+    "abrir": "Open on SoundCloud"
+  },
+  "video": {
+    "titulo": "Hipnótica 2026 · full set"
+  }
+}
