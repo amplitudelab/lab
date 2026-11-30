@@ -1,13 +1,13 @@
 import { AbsoluteFill, interpolate, random, useCurrentFrame, useVideoConfig } from 'remotion';
-import { BarraCores, DiscoAmarelo, LogoPreto, LogoTinta, Papel, Registro, Reticula, Slug, Smiley } from './comum';
-import { SEQUENCIA } from './Prensa';
+import { BarraCores, DiscoAmarelo, Lambe, LogoPreto, LogoTinta, Papel, Registro, Slug, Smiley } from './comum';
+import { blocoPrensa, POSE, SEQUENCIA } from './Prensa';
 import { ANTES, b, BATIDA, BPM, bumbo, clamp, COR, DEPOIS, NOMES } from './ritmo';
 
 // A abertura é a impressão da capa, passada por passada, no tempo de Balango Dango:
 //   batidas 0–4   a folha entra na prensa (marcas de registro, tira de cor);
 //   batidas 4–8   chapa amarela: o sol do smiley, um carimbo por batida;
 //   batidas 8–12  chapa rosa: o logo carimbado e os nomes das faixas piscando;
-//   batidas 12–16 chapa azul: o retrato nasce em pontos, cada vez mais fora de registro;
+//   batidas 12–16 lambe-lambe: dois retratos colados, o pincel de cola descendo, cada vez mais rápido;
 //   batida 16     DROP: tudo encaixa, o preto entra e a capa está pronta.
 // Termina na mesma composição do vídeo da capa (Prensa), para a passagem ao site não ter corte.
 export const DURACAO = b(ANTES + DEPOIS);
@@ -26,10 +26,8 @@ export const Abertura = () => {
   const k = bumbo(f);
 
   // mesma composição do vídeo da capa
-  const bloco = vertical
-    ? { x: W * 0.07, y: H * 0.17, w: W * 0.86, h: H * 0.63 }
-    : { x: W * 0.43, y: H * 0.1, w: W * 0.43, h: H * 0.9 };
-  const sol = vertical ? { cx: W * 0.5, cy: H * 0.47, tam: W * 1.25 } : { cx: W * 0.65, cy: H * 0.5, tam: H * 1.12 };
+  const bloco = blocoPrensa(W, H);
+  const sol = vertical ? { cx: W * 0.5, cy: H * 0.48, tam: W * 1.25 } : { cx: W * 0.63, cy: H * 0.5, tam: H * 1.12 };
 
   // 0–4: a folha entra
   const folhaX = interpolate(bt, [0, 1.2], [W * 1.05, 0], { ...clamp, easing: suave });
@@ -39,14 +37,18 @@ export const Abertura = () => {
   const dentroAm = bt >= 4 ? (bt - 4) % 1 : 0;
   const escalaSol = bt < 4 ? 0 : bt >= 8 ? 1 : [0.35, 0.58, 0.8, 1][Math.min(3, passoAm)] * volta(Math.min(1, dentroAm * 3));
 
-  // 12–16: o retrato nasce; o desvio cresce até o drop e zera no drop
-  const cresceAzul = suave(interpolate(bt, [12, 14], [0, 1], clamp));
-  const cresceRosa = suave(interpolate(bt, [13.5, 15.5], [0, 1], clamp));
-  const tensao = depois ? 0 : interpolate(bt, [12, 16], [0.2, 1], clamp);
-  const sacode = (n) => (random(`s-${n}-${Math.floor(bt * 2)}`) - 0.5) * 2;
-  const desvio = depois
-    ? { azul: [-k * 6 * s, k * 3 * s], rosa: [k * 5 * s, -k * 3 * s] }
-    : { azul: [(-14 - tensao * 30 + sacode(1) * 10 * tensao) * s, (tensao * 18 + sacode(2) * 8 * tensao) * s], rosa: [(12 + tensao * 26 + sacode(3) * 10 * tensao) * s, (-tensao * 14) * s] };
+  // 12–16: dois lambes colados (o de baixo é o último retrato da capa viva, o de cima é o primeiro);
+  // a folha de cima treme até o drop e assenta com um tapa no drop
+  const colaBaixo = suave(interpolate(bt, [12, 13.5], [0, 1], clamp));
+  const colaCima = suave(interpolate(bt, [13.75, 15.75], [0, 1], clamp));
+  const tensao = depois ? 0 : interpolate(bt, [14, 16], [0, 1], clamp);
+  const sacode = (n) => (random(`s-${n}-${Math.floor(bt * 4)}`) - 0.5) * 2;
+  const tapa = interpolate(bt, [DROP, DROP + 0.35], [1.05, 1], clamp);
+  const lambe = (n, rev, chave, extra = {}) => {
+    const p = POSE[n];
+    return <Lambe key={chave} foto={SEQUENCIA[n]} w={bloco.w} h={bloco.h} semente={`p${n}`} revela={rev}
+      style={{ left: bloco.x + p.dx * W, top: bloco.y + p.dy * H, transform: `rotate(${p.r + (extra.giro || 0)}deg) scale(${extra.escala || 1})` }} />;
+  };
 
   // 8–12: logo rosa carimbado (cada batida um carimbo, cada vez mais firme)
   const logoL = vertical ? W * 0.86 : W * 0.62;
@@ -79,7 +81,7 @@ export const Abertura = () => {
           <Registro key={n} x={x * (n % 2 ? 1 : 1)} y={y} tam={40 * s * (vertical ? 1.5 : 1)} alfa={interpolate(bt, [0.6 + n * 0.25, 1 + n * 0.25], [0, 1], clamp)} />
         ))}
         <Slug x={70 * s * (vertical ? 1.5 : 1)} y={26 * s * (vertical ? 1.5 : 1)} tam={13 * s * (vertical ? 1.6 : 1)}
-          texto={`Macedo · nº 1 · Balango Dango · ${BPM} BPM · ${bt < 4 ? 'folha' : bt < 8 ? 'chapa amarela' : bt < 12 ? 'chapa rosa' : bt < DROP ? 'chapa azul' : 'preto · pronto'}`.slice(0, Math.floor(interpolate(bt, [0.8, 2.6], [0, 90], clamp)))} />
+          texto={`Macedo · nº 1 · Balango Dango · ${BPM} BPM · ${bt < 4 ? 'folha' : bt < 8 ? 'chapa amarela' : bt < 12 ? 'chapa rosa' : bt < DROP ? 'lambe' : 'preto · pronto'}`.slice(0, Math.floor(interpolate(bt, [0.8, 2.6], [0, 90], clamp)))} />
         {/* tira de cor: um quadrado por meia batida */}
         <div style={{ position: 'absolute', left: (vertical ? W * 0.07 : W * 0.045), bottom: 36 * s * (vertical ? 1.5 : 1), clipPath: `inset(0 ${100 - interpolate(bt, [1, 4], [0, 100], clamp)}% 0 0)` }}>
           <BarraCores x={0} y={0} lado={30 * s * (vertical ? 1.6 : 1)} />
@@ -91,13 +93,9 @@ export const Abertura = () => {
             style={{ left: sol.cx - sol.tam / 2, top: sol.cy - sol.tam / 2 }} />
         )}
 
-        {/* chapa azul + rosa: o retrato */}
-        {bt >= 12 && (
-          <div style={{ position: 'absolute', left: bloco.x, top: bloco.y, width: bloco.w, height: bloco.h, isolation: 'isolate' }}>
-            <Reticula w={Math.round(bloco.w)} h={Math.round(bloco.h)} fotos={[SEQUENCIA[0]]} passo={(vertical ? 8.5 * 1.9 : 11) * s}
-              desvio={desvio} chapas={cresceRosa > 0 ? ['azul', 'rosa'] : ['azul']} cresce={Math.max(cresceAzul, 0.001)} alinhaY={0.12} />
-          </div>
-        )}
+        {/* lambe-lambe: o retrato colado */}
+        {colaBaixo > 0 && lambe(3, colaBaixo, 'baixo')}
+        {colaCima > 0 && lambe(0, colaCima, 'cima', { giro: sacode(1) * 0.8 * tensao, escala: depois ? tapa : 1 + tensao * 0.01 })}
 
         {/* logo rosa carimbado */}
         {logoRosaAlfa > 0 && (

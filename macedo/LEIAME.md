@@ -7,9 +7,9 @@ fotos, vídeos, áudio), sem CDN e sem biblioteca. As únicas coisas de fora sã
 SoundCloud e o vídeo do YouTube (sem cookies), que só carregam quando a pessoa pede.
 
 **A ideia:** o *Almanaque do Macedo*, um fanzine impresso em risografia que está vivo. Papel de
-jornal, três tintas (azul, rosa fluorescente e o amarelo do smiley do logo) e preto. Os retratos
-são impressos em retícula de verdade, em duas chapas que saem de registro no grave da música e
-encaixam quando passam pelo meio da tela. O centro do site é uma frase dele: "o nome das minhas
+jornal, três tintas (azul, rosa fluorescente e o amarelo do smiley do logo) e preto. As fotos
+aparecem em cores, coladas como **lambe-lambe**: papel fino com borda rasgada e os vincos da cola
+(o dono não quis efeito por cima da foto). O centro do site é uma frase dele: "o nome das minhas
 músicas já é uma assinatura forte do meu trabalho". Por isso os 25 títulos viram um mural de
 recortes (cada um toca no SoundCloud).
 
@@ -17,12 +17,12 @@ recortes (cada um toca no SoundCloud).
 |---|---|
 | Entrada | A folha antes da impressão: o smiley é o botão que liga Balango Dango |
 | Abertura | Vídeo do Remotion: a capa impressa chapa por chapa, no tempo da faixa |
-| Capa | Capa de revista: logo como cabeçalho, chamadas, selo girando e o retrato vivo (Prensa) |
+| Capa | Capa de revista: logo como cabeçalho, chamadas, selo girando e a Prensa (um retrato novo colado a cada 8 batidas). No celular as chamadas somem e a foto fica livre |
 | 01 · Quem é | Bio, lema, recortes do Instagram e números |
 | 02 · Os nomes | A frase dele acendendo palavra por palavra e o mural de títulos, com filtros |
 | 03 · Beijo de Shiva | O lançamento, com a mandala do mantra Om Namah Shivaya girando no andamento |
-| 04 · Ao vivo | Lambe-lambe de pista: próxima parada (Universo Paralello), cartazes e o set do Hipnótica |
-| 05 · Retratos | Varal: as 8 fotos penduradas, balançando quando o varal anda |
+| 04 · Ao vivo | Agenda e sets: próxima parada (Universo Paralello), cartazes colados e o set do Hipnótica |
+| 05 · Retratos | As 8 fotos coladas lado a lado (rolagem para o lado); o toque abre a foto grande |
 | 06 · Booking | Cupom de recortar que vai pronto para o WhatsApp da BRZ Talent |
 | 07 · Press kit | ZIP, bios em 3 línguas, logos |
 
@@ -34,7 +34,7 @@ recortes (cada um toca no SoundCloud).
 | Textos | `locales/pt-BR.json`, `locales/en.json`, `locales/es.json` |
 | Estrutura da página (HTML) | `gerar.js` |
 | Visual | `css/site.css` |
-| Comportamento (entrada, som, retícula, mural, gaveta, varal, cupom) | `js/app.js` |
+| Comportamento (entrada, som, pulso, mural, gaveta, retratos, cupom) | `js/app.js` |
 | Escolha de idioma na chegada | `js/idioma.js` |
 
 Depois de mudar `dados.json`, `locales/` ou `gerar.js`, rode:
@@ -75,27 +75,27 @@ Três páginas estáticas, texto já no HTML. A escolha manual (PT/EN/ES no topo
 do navegador; se nenhum for pt, en ou es, o fuso desempata (México e América hispânica vão para
 o espanhol). `?idioma=fixo` desliga o redirecionamento.
 
-## Som, pulso e retícula
+## Som, pulso e lambe-lambe
 
 - **Entrada**: o navegador não deixa música começar sem um toque. O smiley é o botão: liga a faixa
   16 batidas antes do primeiro drop e dispara a abertura, que segue o relógio da faixa (as chapas
   encaixam no drop). "Entrar sem som" também existe. `?semabertura` pula entrada e abertura, e quem
   chega com `#seção` também entra direto.
 - **Pulso**: um `AnalyserNode` lê os graves; a posição na grade da faixa diz se é bumbo ou baixo, e
-  isso vira `--bumbo` e `--baixo` (0 a 1) no `<html>`. Sem som, um pulso sintético no mesmo
-  andamento (no celular, nenhum).
-- **Retícula**: cada `.riso` tem a foto em cores e dois `<canvas>`. O `app.js` amostra a foto,
-  estica os níveis (as fotos têm fundo escuro) e desenha os pontos: azul a 45° para as sombras,
-  rosa a 15° para meios-tons e pele, em `multiply` sobre o papel. Sem script, fica a foto.
-  `--desvio` tira as chapas de registro fora do centro da tela.
+  isso vira `--bumbo` e `--baixo` (0 a 1), escritos **só nos blocos marcados com `data-pulso` que
+  estão na tela** (topo, HUD, capa, mural, mandala, rodapé): escrever no `<html>` recalculava a
+  página inteira a cada quadro. Sem som, um pulso sintético no mesmo andamento (no celular, nenhum).
+- **Lambe-lambe**: `lambe()` no `gerar.js` monta a foto numa folha (`.lambe-papel`) com um dos seis
+  recortes rasgados (`.rasgo-0` a `.rasgo-5`, polígonos gerados no `site.css`) e os vincos da cola em
+  `::after`. Os cartazes de Ao vivo usam o mesmo recorte na folha inteira (`.cartaz-folha`).
 - **Parar o movimento** (botão do HUD) congela pulso e animações; `prefers-reduced-motion` também.
 
 ## Remotion
 
 As peças de movimento ficam em `remotion/` (Remotion 4.0.545): **Abertura** (horizontal e
 vertical), **Prensa** (o retrato vivo da capa, laço de 32 batidas, horizontal e vertical) e
-**Compartilhar** (a imagem de 1200 × 630 para redes). A retícula do Remotion usa as grades de
-luminância de `remotion/src/grades.json`, geradas das fotos; o andamento e o drop ficam em
+**Compartilhar** (a imagem de 1200 × 630 para redes). As fotos entram como lambe-lambe (`Lambe` em
+`remotion/src/comum.jsx`, a folha desce com o pincel de cola); o andamento e o drop ficam em
 `remotion/src/ritmo.js` e precisam bater com `faixa` em `dados.json`.
 
 `public/` não vai para o repositório. Para renderizar, copie para `remotion/public/`: as fontes de

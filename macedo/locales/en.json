@@ -57,9 +57,18 @@
     "linha1": "Psytrance without boundaries",
     "linha2": "DJ & producer · Belo Horizonte, Brazil",
     "chamadas": [
-      ["#nomes", "The names that became a signature"],
-      ["#shiva", "Beijo de Shiva, the new banger"],
-      ["#pista", "Next stop: Universo Paralello"]
+      [
+        "#nomes",
+        "The names that became a signature"
+      ],
+      [
+        "#shiva",
+        "Beijo de Shiva, the new banger"
+      ],
+      [
+        "#pista",
+        "Next stop: Universo Paralello"
+      ]
     ],
     "ouvir": "Hear the names",
     "booking": "Booking",
@@ -78,9 +87,18 @@
     "lema": "Only the essentials make life worth living.",
     "recortes_titulo": "Clippings from his Instagram",
     "recortes": [
-      ["Psytrance is also a deep breath in the middle of chaos.", "@macedo.music"],
-      ["What happens when 1 guy from Minas connects with 8,000 people from Pará?", "on After do Pedrinho"],
-      ["The north of Brazil already feels like home to me.", "@macedo.music"]
+      [
+        "Psytrance is also a deep breath in the middle of chaos.",
+        "@macedo.music"
+      ],
+      [
+        "What happens when 1 guy from Minas connects with 8,000 people from Pará?",
+        "on After do Pedrinho"
+      ],
+      [
+        "The north of Brazil already feels like home to me.",
+        "@macedo.music"
+      ]
     ],
     "numeros_titulo": "In numbers",
     "numero_instagram": "followers on Instagram",
@@ -98,7 +116,12 @@
     "filtro_faixa": "Tracks",
     "filtro_parceria": "Collabs and remixes",
     "filtro_set": "Sets",
-    "tipo": { "faixa": "track", "parceria": "collab", "remix": "remix", "set": "set" },
+    "tipo": {
+      "faixa": "track",
+      "parceria": "collab",
+      "remix": "remix",
+      "set": "set"
+    },
     "com": "with",
     "de": "by",
     "hit": "hit",
@@ -116,9 +139,9 @@
     "mandala_aria": "Mandala with the Om Namah Shivaya mantra and the names of Macedo's tracks spinning."
   },
   "pista": {
-    "rotulo": "04 · Live",
-    "titulo": "Dancefloor wheatpaste.",
-    "texto": "Where Macedo has played, and where he's headed.",
+    "rotulo": "04 · Dates and sets",
+    "titulo": "Live.",
+    "texto": "The next date and the sets that already happened.",
     "proximo_rotulo": "Next stop",
     "proximo_texto": "Mainfloor, b2b with the master",
     "video_rotulo": "Full set on YouTube",
@@ -131,8 +154,8 @@
   },
   "retratos": {
     "rotulo": "05 · Portraits",
-    "titulo": "A clothesline of portraits.",
-    "texto": "Printed in two inks, slipping out of register on the bass. Tap to see the photo in color.",
+    "titulo": "Portraits.",
+    "texto": "The press kit photos, pasted up like street posters. Tap to see them full size.",
     "dica": "Scroll sideways",
     "alt": {
       "01": "Macedo in a black T-shirt, hands together in prayer, smiling.",
@@ -173,8 +196,15 @@
     "bio_completa": "Full bio",
     "logos_titulo": "Logos",
     "logos_nota": "PNG with transparent background.",
-    "logo_nomes": { "branco": "White logo", "preto": "Black logo" },
-    "lingua": { "pt": "Português", "en": "English", "es": "Español" }
+    "logo_nomes": {
+      "branco": "White logo",
+      "preto": "Black logo"
+    },
+    "lingua": {
+      "pt": "Português",
+      "en": "English",
+      "es": "Español"
+    }
   },
   "rodape": {
     "direitos": "Photos, logo and music: Macedo.",

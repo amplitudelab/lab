@@ -36,7 +36,7 @@ No site: `assets/img/fotos/NN.webp` (1000 px) e `NN-m.webp` (600 px). No press k
 ## Vídeos
 
 O press kit não trouxe vídeo. Todo o movimento do site sai do Remotion (abertura, capa viva) e do
-navegador (retícula, mandala, mural). O set do Hipnótica 2026 é o vídeo do YouTube dele, aberto sem
+navegador (mandala, mural, pulso). O set do Hipnótica 2026 é o vídeo do YouTube dele, aberto sem
 cookies só quando a pessoa pede.
 
 ## Áudio

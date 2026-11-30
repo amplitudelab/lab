@@ -111,13 +111,13 @@
     </ul>
   </nav>
   <div class="topo-acoes">
-    <button class="som" type="button" aria-pressed="false" aria-label="Sound on" data-ligar="Sound on" data-desligar="Sound off"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som-texto">Sound on</span></button>
+    <button class="som" data-pulso type="button" aria-pressed="false" aria-label="Sound on" data-ligar="Sound on" data-desligar="Sound off"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som-texto">Sound on</span></button>
     <div class="idiomas" role="group" aria-label="Language"><a class="idioma" href="../" hreflang="pt-BR" lang="pt-BR" data-idioma-para="pt" aria-label="PT · Português">PT</a><span class="idioma idioma--atual" aria-current="true" lang="en">EN</span><a class="idioma" href="../es/" hreflang="es" lang="es" data-idioma-para="es" aria-label="ES · Español">ES</a></div>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-abrir="Menu" data-fechar="Close menu"><span class="menu-botao-linhas" aria-hidden="true"></span><span class="sr">Menu</span></button>
   </div>
 </header>
 
-<div class="hud" role="group" aria-label="Now playing">
+<div class="hud" data-pulso role="group" aria-label="Now playing">
   <svg class="smiley hud-smiley" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.5" fill="#ffd21a" stroke="#161514" stroke-width="2"/><ellipse cx="33" cy="36" rx="7.2" ry="13.5" transform="rotate(10 33 36)" fill="#161514"/><ellipse cx="56" cy="29.5" rx="7.2" ry="13.5" transform="rotate(10 56 29.5)" fill="#161514"/><path d="M13.5 52.5C20 84 60 96 81 31" fill="none" stroke="#161514" stroke-width="2.6" stroke-linecap="round"/></svg>
   <span class="hud-bpm" aria-hidden="true"><b>144</b> BPM</span>
   <span class="hud-faixa notranslate" translate="no">Balango Dango</span>
@@ -127,7 +127,7 @@
 
 <main id="conteudo">
 
-  <section class="capa" id="capa" aria-labelledby="capa-t">
+  <section class="capa" data-pulso id="capa" aria-labelledby="capa-t">
     <div class="capa-arte" aria-hidden="true">
       <picture><source media="(max-width: 899px)" srcset="../assets/img/prensa-m.webp"><img class="capa-poster" src="../assets/img/prensa.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture>
       <video class="capa-video" muted loop playsinline preload="none" tabindex="-1" data-src="../assets/video/prensa.mp4" data-src-m="../assets/video/prensa-m.mp4"></video>
@@ -168,10 +168,8 @@
       </div>
       <div class="mineiro-arte">
         <figure class="colado">
-          <span class="fita-crepe fita-crepe--a" aria-hidden="true"></span><span class="fita-crepe fita-crepe--b" aria-hidden="true"></span>
-          <div class="riso mineiro-riso" data-foto="../assets/img/fotos/01.webp" data-foto-m="../assets/img/fotos/01-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/01.webp" srcset="../assets/img/fotos/01-m.webp 600w, ../assets/img/fotos/01.webp 1000w" sizes="(min-width: 900px) 34vw, 86vw" width="1000" height="1498" alt="Macedo in a black T-shirt, hands together in prayer, smiling." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+          <div class="lambe rasgo-1 mineiro-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/01.webp" srcset="../assets/img/fotos/01-m.webp 600w, ../assets/img/fotos/01.webp 1000w" sizes="(min-width: 900px) 34vw, 86vw" width="1000" height="1498" alt="Macedo in a black T-shirt, hands together in prayer, smiling." loading="lazy" decoding="async"></div>
         </div>
         </figure>
         <div class="recortes" role="list" aria-label="Clippings from his Instagram">
@@ -202,7 +200,7 @@
       <p class="nomes-texto">A pastor, wizards, hippies, a rattlesnake, a ghost, a whale: every title is a story. Tap any of them to listen right here.</p>
     </header>
     <div class="filtros" role="group" aria-label="Show"><button class="filtro" type="button" data-filtro="todos" aria-pressed="true">All <span class="filtro-n">25</span></button><button class="filtro" type="button" data-filtro="faixa" aria-pressed="false">Tracks <span class="filtro-n">12</span></button><button class="filtro" type="button" data-filtro="parceria" aria-pressed="false">Collabs and remixes <span class="filtro-n">7</span></button><button class="filtro" type="button" data-filtro="set" aria-pressed="false">Sets <span class="filtro-n">6</span></button></div>
-    <ol class="nomes-mural">
+    <ol class="nomes-mural" data-pulso>
           <li class="nome" data-grupo="faixa" data-k="0" data-estilo="0">
             <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-beijo-de-shiva-original" data-titulo="Beijo de Shiva">
               <span class="nome-titulo notranslate" translate="no">Beijo de Shiva</span>
@@ -409,7 +407,7 @@
 
   <section class="shiva" id="shiva" aria-labelledby="shiva-t">
     <div class="shiva-grade">
-      <div class="shiva-mandala"><svg class="mandala" viewBox="0 0 800 800" role="img" aria-label="Mandala with the Om Namah Shivaya mantra and the names of Macedo's tracks spinning.">
+      <div class="shiva-mandala" data-pulso><svg class="mandala" viewBox="0 0 800 800" role="img" aria-label="Mandala with the Om Namah Shivaya mantra and the names of Macedo's tracks spinning.">
           <circle class="mandala-disco" cx="400" cy="400" r="392"/>
           <g class="anel anel--mantra"><path id="anel-360" d="M 40 400 A 360 360 0 1 1 760 400 A 360 360 0 1 1 40 400" fill="none"/><text><textPath href="#anel-360" textLength="2261.9" lengthAdjust="spacingAndGlyphs">OM NAMAH SHIVAYA  ·  OM NAMAH SHIVAYA  ·  OM NAMAH SHIVAYA  ·  OM NAMAH SHIVAYA  ·  </textPath></text></g>
           <g class="anel anel--titulos"><path id="anel-318" d="M 82 400 A 318 318 0 1 0 718 400 A 318 318 0 1 0 82 400" fill="none"/><text><textPath href="#anel-318" textLength="1998.1" lengthAdjust="spacingAndGlyphs">BEIJO DE SHIVA  ✦  CASCAVEL DO DESERTO 2  ✦  NOKOLA  ✦  ABDUÇÃO  ✦  1/4 DE FLYPIG  ✦  JOIA DE LOTUS  ✦  TRANCE TRIBE  ✦  TREM DE GOA  ✦  HERMETISMO  ✦  CASCAVEL DO DESERTO  ✦  HERMETISMO  ✦  CAJUÍNA  ✦  MANTRA BUNKER  ✦  PERDIDOS EM AZKABAN  ✦  PURPLE GIANT DREAMS  ✦  BALANGO DANGO  ✦  TRIPLE BYE BYE BIRD  ✦  RAVER KIDS LOVES INDUSTRIAL  ✦  A GHOST STOLE MY WHALE  ✦  </textPath></text></g>
@@ -436,9 +434,9 @@
   <section class="pista" id="pista" aria-labelledby="pista-t">
     <div class="fita " aria-hidden="true"><div class="fita-trilho"><span>NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  </span><span>NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  NEXT STOP: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  </span></div></div>
     <header class="secao-cab">
-      <p class="rotulo">04 · Live</p>
-      <h2 class="secao-titulo" id="pista-t">Dancefloor wheatpaste.</h2>
-      <p class="secao-intro">Where Macedo has played, and where he's headed.</p>
+      <p class="rotulo">04 · Dates and sets</p>
+      <h2 class="secao-titulo" id="pista-t">Live.</h2>
+      <p class="secao-intro">The next date and the sets that already happened.</p>
     </header>
     <div class="pista-proximo">
       <p class="rotulo">Next stop</p>
@@ -447,66 +445,60 @@
     </div>
     <div class="muro">
         <article class="cartaz cartaz--amarelo" data-k="0">
-          <div class="riso cartaz-foto" data-foto="../assets/img/fotos/04.webp" data-foto-m="../assets/img/fotos/04-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/04.webp" srcset="../assets/img/fotos/04-m.webp 600w, ../assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
-        </div>
-          <div class="cartaz-texto">
-            <h3 class="cartaz-festa notranslate" translate="no">Hipnótica</h3>
-            <p class="cartaz-onde">2026</p>
-            <button class="cartaz-acao" type="button" data-youtube="U4mZM1zb-1Q" data-titulo="Hipnótica 2026 · full set"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Watch</span></button>
+          <div class="cartaz-folha rasgo-2">
+            <div class="cartaz-foto"><img class="cartaz-img" src="../assets/img/fotos/04.webp" srcset="../assets/img/fotos/04-m.webp 600w, ../assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 24vw, 46vw" width="1000" height="1498" alt="" loading="lazy" decoding="async"></div>
+            <div class="cartaz-texto">
+              <h3 class="cartaz-festa notranslate" translate="no">Hipnótica</h3>
+              <p class="cartaz-onde">2026</p>
+              <button class="cartaz-acao" type="button" data-youtube="U4mZM1zb-1Q" data-titulo="Hipnótica 2026 · full set"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Watch</span></button>
+            </div>
           </div>
         </article>
         <article class="cartaz cartaz--rosa" data-k="1">
-          <div class="riso cartaz-foto" data-foto="../assets/img/fotos/07.webp" data-foto-m="../assets/img/fotos/07-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/07.webp" srcset="../assets/img/fotos/07-m.webp 600w, ../assets/img/fotos/07.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
-        </div>
-          <div class="cartaz-texto">
-            <h3 class="cartaz-festa notranslate" translate="no">After do Pedrinho</h3>
-            <p class="cartaz-onde">Pará<span class="cartaz-extra">1 guy from Minas and 8,000 from Pará</span></p>
-            
+          <div class="cartaz-folha rasgo-3">
+            <div class="cartaz-foto"><img class="cartaz-img" src="../assets/img/fotos/07.webp" srcset="../assets/img/fotos/07-m.webp 600w, ../assets/img/fotos/07.webp 1000w" sizes="(min-width: 900px) 24vw, 46vw" width="1000" height="1498" alt="" loading="lazy" decoding="async"></div>
+            <div class="cartaz-texto">
+              <h3 class="cartaz-festa notranslate" translate="no">After do Pedrinho</h3>
+              <p class="cartaz-onde">Pará<span class="cartaz-extra">1 guy from Minas and 8,000 from Pará</span></p>
+              
+            </div>
           </div>
         </article>
         <article class="cartaz cartaz--azul" data-k="2">
-          <div class="riso cartaz-foto" data-foto="../assets/img/fotos/03.webp" data-foto-m="../assets/img/fotos/03-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/03.webp" srcset="../assets/img/fotos/03-m.webp 600w, ../assets/img/fotos/03.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
-        </div>
-          <div class="cartaz-texto">
-            <h3 class="cartaz-festa notranslate" translate="no">Árvore da Vida</h3>
-            <p class="cartaz-onde">2025</p>
-            <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-arvore-da-vida-2025" data-titulo="Árvore da Vida"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Hear the set</span></button>
+          <div class="cartaz-folha rasgo-4">
+            <div class="cartaz-foto"><img class="cartaz-img" src="../assets/img/fotos/03.webp" srcset="../assets/img/fotos/03-m.webp 600w, ../assets/img/fotos/03.webp 1000w" sizes="(min-width: 900px) 24vw, 46vw" width="1000" height="1498" alt="" loading="lazy" decoding="async"></div>
+            <div class="cartaz-texto">
+              <h3 class="cartaz-festa notranslate" translate="no">Árvore da Vida</h3>
+              <p class="cartaz-onde">2025</p>
+              <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-arvore-da-vida-2025" data-titulo="Árvore da Vida"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Hear the set</span></button>
+            </div>
           </div>
         </article>
         <article class="cartaz cartaz--papel" data-k="3">
-          <div class="riso cartaz-foto" data-foto="../assets/img/fotos/05.webp" data-foto-m="../assets/img/fotos/05-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/05.webp" srcset="../assets/img/fotos/05-m.webp 600w, ../assets/img/fotos/05.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
-        </div>
-          <div class="cartaz-texto">
-            <h3 class="cartaz-festa notranslate" translate="no">Maze a Delic</h3>
-            <p class="cartaz-onde"></p>
-            <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-live-maze-a-delic-full-set-psytechnopsytrance" data-titulo="Maze a Delic"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Hear the set</span></button>
+          <div class="cartaz-folha rasgo-5">
+            <div class="cartaz-foto"><img class="cartaz-img" src="../assets/img/fotos/05.webp" srcset="../assets/img/fotos/05-m.webp 600w, ../assets/img/fotos/05.webp 1000w" sizes="(min-width: 900px) 24vw, 46vw" width="1000" height="1498" alt="" loading="lazy" decoding="async"></div>
+            <div class="cartaz-texto">
+              <h3 class="cartaz-festa notranslate" translate="no">Maze a Delic</h3>
+              <p class="cartaz-onde"></p>
+              <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-live-maze-a-delic-full-set-psytechnopsytrance" data-titulo="Maze a Delic"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Hear the set</span></button>
+            </div>
           </div>
         </article>
         <article class="cartaz cartaz--rosa" data-k="4">
-          <div class="riso cartaz-foto" data-foto="../assets/img/fotos/02.webp" data-foto-m="../assets/img/fotos/02-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/02.webp" srcset="../assets/img/fotos/02-m.webp 600w, ../assets/img/fotos/02.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
-        </div>
-          <div class="cartaz-texto">
-            <h3 class="cartaz-festa notranslate" translate="no">Comic Trance</h3>
-            <p class="cartaz-onde">São Paulo</p>
-            <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/8-magos-viciados-em-pao-na-chapa-macedo-psytrance-set-comic-trance-sp" data-titulo="Comic Trance"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Hear the set</span></button>
+          <div class="cartaz-folha rasgo-0">
+            <div class="cartaz-foto"><img class="cartaz-img" src="../assets/img/fotos/02.webp" srcset="../assets/img/fotos/02-m.webp 600w, ../assets/img/fotos/02.webp 1000w" sizes="(min-width: 900px) 24vw, 46vw" width="1000" height="1498" alt="" loading="lazy" decoding="async"></div>
+            <div class="cartaz-texto">
+              <h3 class="cartaz-festa notranslate" translate="no">Comic Trance</h3>
+              <p class="cartaz-onde">São Paulo</p>
+              <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/8-magos-viciados-em-pao-na-chapa-macedo-psytrance-set-comic-trance-sp" data-titulo="Comic Trance"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Hear the set</span></button>
+            </div>
           </div>
         </article>
     </div>
     <div class="pista-video">
       <button class="video-capa" type="button" data-youtube="U4mZM1zb-1Q" data-titulo="Hipnótica 2026 · full set">
-        <div class="riso video-riso" data-foto="../assets/img/fotos/04.webp" data-foto-m="../assets/img/fotos/04-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/04.webp" srcset="../assets/img/fotos/04-m.webp 600w, ../assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 60vw, 92vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        <div class="lambe rasgo-4 video-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/04.webp" srcset="../assets/img/fotos/04-m.webp 600w, ../assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 60vw, 92vw" width="1000" height="1498" alt="" loading="lazy" decoding="async"></div>
         </div>
         <span class="video-rotulo"><span class="rotulo">Full set on YouTube</span><span class="video-titulo notranslate" translate="no">Hipnótica 2026</span><span class="video-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the set</span></span>
       </button>
@@ -517,89 +509,73 @@
   <section class="retratos" id="retratos" aria-labelledby="retratos-t">
     <header class="secao-cab">
       <p class="rotulo">05 · Portraits</p>
-      <h2 class="secao-titulo" id="retratos-t">A clothesline of portraits.</h2>
-      <p class="secao-intro">Printed in two inks, slipping out of register on the bass. Tap to see the photo in color.</p>
+      <h2 class="secao-titulo" id="retratos-t">Portraits.</h2>
+      <p class="secao-intro">The press kit photos, pasted up like street posters. Tap to see them full size.</p>
     </header>
     <div class="varal-tunel" data-cena="varal">
       <div class="varal-palco">
         <p class="varal-dica" aria-hidden="true">Scroll sideways</p>
         <ul class="varal">
           <li class="retrato" data-k="0">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="../assets/img/fotos/01.webp" data-alt="Macedo in a black T-shirt, hands together in prayer, smiling." aria-label="See the photo in color · Macedo in a black T-shirt, hands together in prayer, smiling.">
-              <div class="riso retrato-riso" data-foto="../assets/img/fotos/01.webp" data-foto-m="../assets/img/fotos/01-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/01.webp" srcset="../assets/img/fotos/01-m.webp 600w, ../assets/img/fotos/01.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a black T-shirt, hands together in prayer, smiling." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+              <div class="lambe rasgo-0 retrato-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/01.webp" srcset="../assets/img/fotos/01-m.webp 600w, ../assets/img/fotos/01.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a black T-shirt, hands together in prayer, smiling." loading="lazy" decoding="async"></div>
         </div>
             </button>
             <span class="retrato-n" aria-hidden="true">01/08</span>
           </li>
           <li class="retrato" data-k="1">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="../assets/img/fotos/02.webp" data-alt="Macedo in a black T-shirt and pearl necklace, hands crossed." aria-label="See the photo in color · Macedo in a black T-shirt and pearl necklace, hands crossed.">
-              <div class="riso retrato-riso" data-foto="../assets/img/fotos/02.webp" data-foto-m="../assets/img/fotos/02-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/02.webp" srcset="../assets/img/fotos/02-m.webp 600w, ../assets/img/fotos/02.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a black T-shirt and pearl necklace, hands crossed." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+              <div class="lambe rasgo-1 retrato-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/02.webp" srcset="../assets/img/fotos/02-m.webp 600w, ../assets/img/fotos/02.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a black T-shirt and pearl necklace, hands crossed." loading="lazy" decoding="async"></div>
         </div>
             </button>
             <span class="retrato-n" aria-hidden="true">02/08</span>
           </li>
           <li class="retrato" data-k="2">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="../assets/img/fotos/03.webp" data-alt="Macedo in a red and black shirt, hands clasped, looking at the camera." aria-label="See the photo in color · Macedo in a red and black shirt, hands clasped, looking at the camera.">
-              <div class="riso retrato-riso" data-foto="../assets/img/fotos/03.webp" data-foto-m="../assets/img/fotos/03-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/03.webp" srcset="../assets/img/fotos/03-m.webp 600w, ../assets/img/fotos/03.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a red and black shirt, hands clasped, looking at the camera." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+              <div class="lambe rasgo-2 retrato-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/03.webp" srcset="../assets/img/fotos/03-m.webp 600w, ../assets/img/fotos/03.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a red and black shirt, hands clasped, looking at the camera." loading="lazy" decoding="async"></div>
         </div>
             </button>
             <span class="retrato-n" aria-hidden="true">03/08</span>
           </li>
           <li class="retrato" data-k="3">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="../assets/img/fotos/04.webp" data-alt="Macedo in a red shirt pointing at the camera." aria-label="See the photo in color · Macedo in a red shirt pointing at the camera.">
-              <div class="riso retrato-riso" data-foto="../assets/img/fotos/04.webp" data-foto-m="../assets/img/fotos/04-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/04.webp" srcset="../assets/img/fotos/04-m.webp 600w, ../assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a red shirt pointing at the camera." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+              <div class="lambe rasgo-3 retrato-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/04.webp" srcset="../assets/img/fotos/04-m.webp 600w, ../assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a red shirt pointing at the camera." loading="lazy" decoding="async"></div>
         </div>
             </button>
             <span class="retrato-n" aria-hidden="true">04/08</span>
           </li>
           <li class="retrato" data-k="4">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="../assets/img/fotos/05.webp" data-alt="Macedo in a denim jacket and sunglasses, holding the collar." aria-label="See the photo in color · Macedo in a denim jacket and sunglasses, holding the collar.">
-              <div class="riso retrato-riso" data-foto="../assets/img/fotos/05.webp" data-foto-m="../assets/img/fotos/05-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/05.webp" srcset="../assets/img/fotos/05-m.webp 600w, ../assets/img/fotos/05.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a denim jacket and sunglasses, holding the collar." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+              <div class="lambe rasgo-4 retrato-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/05.webp" srcset="../assets/img/fotos/05-m.webp 600w, ../assets/img/fotos/05.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a denim jacket and sunglasses, holding the collar." loading="lazy" decoding="async"></div>
         </div>
             </button>
             <span class="retrato-n" aria-hidden="true">05/08</span>
           </li>
           <li class="retrato" data-k="5">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="../assets/img/fotos/06.webp" data-alt="Macedo in a denim jacket, full body, hands in front." aria-label="See the photo in color · Macedo in a denim jacket, full body, hands in front.">
-              <div class="riso retrato-riso" data-foto="../assets/img/fotos/06.webp" data-foto-m="../assets/img/fotos/06-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/06.webp" srcset="../assets/img/fotos/06-m.webp 600w, ../assets/img/fotos/06.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a denim jacket, full body, hands in front." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+              <div class="lambe rasgo-5 retrato-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/06.webp" srcset="../assets/img/fotos/06-m.webp 600w, ../assets/img/fotos/06.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a denim jacket, full body, hands in front." loading="lazy" decoding="async"></div>
         </div>
             </button>
             <span class="retrato-n" aria-hidden="true">06/08</span>
           </li>
           <li class="retrato" data-k="6">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="../assets/img/fotos/07.webp" data-alt="Macedo in a denim jacket, full body, pointing at the camera." aria-label="See the photo in color · Macedo in a denim jacket, full body, pointing at the camera.">
-              <div class="riso retrato-riso" data-foto="../assets/img/fotos/07.webp" data-foto-m="../assets/img/fotos/07-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/07.webp" srcset="../assets/img/fotos/07-m.webp 600w, ../assets/img/fotos/07.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a denim jacket, full body, pointing at the camera." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+              <div class="lambe rasgo-0 retrato-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/07.webp" srcset="../assets/img/fotos/07-m.webp 600w, ../assets/img/fotos/07.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a denim jacket, full body, pointing at the camera." loading="lazy" decoding="async"></div>
         </div>
             </button>
             <span class="retrato-n" aria-hidden="true">07/08</span>
           </li>
           <li class="retrato" data-k="7">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="../assets/img/fotos/08.webp" data-alt="Macedo in a denim jacket and sunglasses, hands in his pockets." aria-label="See the photo in color · Macedo in a denim jacket and sunglasses, hands in his pockets.">
-              <div class="riso retrato-riso" data-foto="../assets/img/fotos/08.webp" data-foto-m="../assets/img/fotos/08-m.webp">
-          <img class="riso-cor" src="../assets/img/fotos/08.webp" srcset="../assets/img/fotos/08-m.webp 600w, ../assets/img/fotos/08.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a denim jacket and sunglasses, hands in his pockets." loading="lazy" decoding="async">
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+              <div class="lambe rasgo-1 retrato-lambe">
+          <div class="lambe-papel"><img class="lambe-foto" src="../assets/img/fotos/08.webp" srcset="../assets/img/fotos/08-m.webp 600w, ../assets/img/fotos/08.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo in a denim jacket and sunglasses, hands in his pockets." loading="lazy" decoding="async"></div>
         </div>
             </button>
             <span class="retrato-n" aria-hidden="true">08/08</span>
@@ -704,7 +680,7 @@
   </section>
 </main>
 
-<footer class="rodape">
+<footer class="rodape" data-pulso>
   <svg class="smiley rodape-smiley" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.5" fill="#ffd21a" stroke="#161514" stroke-width="2"/><ellipse cx="33" cy="36" rx="7.2" ry="13.5" transform="rotate(10 33 36)" fill="#161514"/><ellipse cx="56" cy="29.5" rx="7.2" ry="13.5" transform="rotate(10 56 29.5)" fill="#161514"/><path d="M13.5 52.5C20 84 60 96 81 31" fill="none" stroke="#161514" stroke-width="2.6" stroke-linecap="round"/></svg>
   <p class="rodape-lema">Only the essentials make life worth living.</p>
   <img class="rodape-logo" src="../assets/img/logo.webp" srcset="../assets/img/logo-m.webp 560w, ../assets/img/logo.webp 1400w" sizes="(max-width: 700px) 86vw, 700px" width="1400" height="298" alt="Macedo" loading="lazy" decoding="async">
