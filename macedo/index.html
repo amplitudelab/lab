@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="pt-BR" data-idioma="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WGasc/6ENjDuPGDa1u0aX18RaFAzKsuiA7feFYf6MZg='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://w.soundcloud.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script>// Escolhe a versão do site antes de desenhar a página: português (raiz), en/ ou es/.
+// 1. Escolha manual guardada (PT/EN/ES no topo) vale sempre.
+// 2. Sem escolha, só a raiz em português redireciona: o primeiro idioma do navegador que for
+//    pt, en ou es decide. Se nenhum for, o fuso desempata (Brasil e Portugal ficam em português,
+//    México e o resto da América hispânica vão para o espanhol, o resto para o inglês).
+// 3. Robôs de busca e testes (?idioma=fixo) não são redirecionados.
+(function () {
+  'use strict';
+  var CHAVE = 'macedo:idioma';
+  var raiz = document.documentElement;
+  if (location.hash.length > 1) raiz.classList.add('tudo-visivel');
+  var atual = raiz.getAttribute('data-idioma');
+  atual = atual === 'en' ? 'en' : atual === 'es' ? 'es' : 'pt';
+  var params = new URLSearchParams(location.search);
+  if (params.get('idioma') === 'fixo') return;
+  if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
+
+  var guardado = null;
+  try { guardado = localStorage.getItem(CHAVE); } catch (e) { /* modo privado */ }
+
+  function detectar() {
+    var lista = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < lista.length; i++) {
+      var l = String(lista[i] || '').toLowerCase().slice(0, 2);
+      if (l === 'pt' || l === 'en' || l === 'es') return l;
+    }
+    if (!lista[0]) return 'pt';
+    var fuso = '';
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* sem Intl */ }
+    if (/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Noronha|Eirunepe)$/.test(fuso) || /^(Europe\/Lisbon|Atlantic\/(Azores|Madeira))$/.test(fuso)) return 'pt';
+    if (/^America\/(Mexico_City|Cancun|Merida|Monterrey|Matamoros|Chihuahua|Ciudad_Juarez|Ojinaga|Mazatlan|Bahia_Banderas|Hermosillo|Tijuana|Bogota|Lima|Santiago|Buenos_Aires|Argentina\/.+|Montevideo|Asuncion|La_Paz|Caracas|Guayaquil|Panama|Costa_Rica|Guatemala|El_Salvador|Tegucigalpa|Managua|Havana|Santo_Domingo|Puerto_Rico)$/.test(fuso) || /^(Europe\/Madrid|Atlantic\/Canary)$/.test(fuso)) return 'es';
+    return 'en';
+  }
+
+  var alvo = guardado === 'pt' || guardado === 'en' || guardado === 'es' ? guardado : (atual === 'pt' ? detectar() : atual);
+  if (alvo === atual) return;
+  var base = location.pathname.replace(/index\.html$/, '').replace(/(en|es)\/$/, '');
+  location.replace(base + (alvo === 'pt' ? '' : alvo + '/') + location.search + location.hash);
+})();</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Macedo · Psytrance sem fronteiras</title>
+<meta name="description" content="Macedo (Cleber Macêdo), DJ e produtor de psytrance de Belo Horizonte. Balango Dango, Joia de Lotus, Abdução Remix, Cascavel do Deserto e o novo Beijo de Shiva. Booking pela BRZ Talent.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://amplitudelab.github.io/lab/macedo/">
+<link rel="alternate" hreflang="pt-BR" href="https://amplitudelab.github.io/lab/macedo/">
+<link rel="alternate" hreflang="en" href="https://amplitudelab.github.io/lab/macedo/en/">
+<link rel="alternate" hreflang="es" href="https://amplitudelab.github.io/lab/macedo/es/">
+<link rel="alternate" hreflang="x-default" href="https://amplitudelab.github.io/lab/macedo/">
+<meta name="theme-color" content="#efe8da">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Macedo">
+<meta property="og:title" content="Macedo · Psytrance sem fronteiras">
+<meta property="og:description" content="Macedo (Cleber Macêdo), DJ e produtor de psytrance de Belo Horizonte. Balango Dango, Joia de Lotus, Abdução Remix, Cascavel do Deserto e o novo Beijo de Shiva. Booking pela BRZ Talent.">
+<meta property="og:url" content="https://amplitudelab.github.io/lab/macedo/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_MX">
+<meta property="og:image" content="https://amplitudelab.github.io/lab/macedo/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Macedo, DJ de psytrance, em retrato impresso em risografia rosa e azul, com o smiley amarelo do logo.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/martian-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Macedo","url":"https://amplitudelab.github.io/lab/macedo/","image":"https://amplitudelab.github.io/lab/macedo/assets/img/compartilhar.jpg","logo":"https://amplitudelab.github.io/lab/macedo/assets/img/icone-512.png","description":"Macedo (Cleber Macêdo), DJ e produtor de psytrance de Belo Horizonte. Balango Dango, Joia de Lotus, Abdução Remix, Cascavel do Deserto e o novo Beijo de Shiva. Booking pela BRZ Talent.","genre":["Psytrance","Progressive Psytrance","Psytechno"],"foundingLocation":{"@type":"Place","name":"Belo Horizonte, MG"},"member":{"@type":"Person","name":"Cleber Macêdo"},"track":[{"@type":"MusicRecording","name":"Beijo de Shiva","url":"https://soundcloud.com/macedobr/macedo-beijo-de-shiva-original"},{"@type":"MusicRecording","name":"Cascavel do Deserto 2","url":"https://soundcloud.com/macedobr/cascaveldodeserto2"},{"@type":"MusicRecording","name":"Nokola","url":"https://soundcloud.com/macedobr/macedo-luminatix-nokola-free"},{"@type":"MusicRecording","name":"Abdução","url":"https://soundcloud.com/macedobr/invasion-abducao-macedo"},{"@type":"MusicRecording","name":"1/4 de Flypig","url":"https://soundcloud.com/macedobr/macedo-1-4-de-flypig"},{"@type":"MusicRecording","name":"Joia de Lotus","url":"https://soundcloud.com/macedobr/joia-de-lotus-free-download"},{"@type":"MusicRecording","name":"Trance Tribe","url":"https://soundcloud.com/macedobr/trance-tribe-original-mix-free"},{"@type":"MusicRecording","name":"Trem de Goa","url":"https://soundcloud.com/macedobr/macedo-trem-de-goa-promo"},{"@type":"MusicRecording","name":"Hermetismo","url":"https://soundcloud.com/macedobr/macedo-limbu-hermetismo-free-download"},{"@type":"MusicRecording","name":"Cascavel do Deserto","url":"https://soundcloud.com/macedobr/macedo-cascavel-do-deserto-skore-master-16bv2-downloadble"}],"sameAs":["https://www.instagram.com/macedo.music/","https://soundcloud.com/macedobr","https://open.spotify.com/artist/37U5pvV4z0yigOZUOiN0Xa","https://www.youtube.com/@djmacedopsy","https://www.instagram.com/channel/AbY1D-Qb9jq6CANf/"]}</script>
+</head>
+<body>
+<a class="pular sr-foco" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="entrada" id="entrada" hidden role="dialog" aria-modal="true" aria-labelledby="entrada-t">
+  <div class="entrada-folha">
+    <span class="registro registro--a" aria-hidden="true"></span><span class="registro registro--b" aria-hidden="true"></span>
+    <span class="registro registro--c" aria-hidden="true"></span><span class="registro registro--d" aria-hidden="true"></span>
+    <p class="rotulo entrada-rotulo">Almanaque do Macedo · nº 1</p>
+    <h2 class="entrada-titulo" id="entrada-t">Aperte o sorriso.</h2>
+    <button class="entrada-botao" type="button" data-entrar="som" aria-label="Dar o play · Balango Dango">
+      <span class="entrada-giro" aria-hidden="true"><svg viewBox="-100 -100 200 200"><path id="giro" d="M -84 0 A 84 84 0 1 1 84 0 A 84 84 0 1 1 -84 0" fill="none"/><text><textPath href="#giro" textLength="527" lengthAdjust="spacingAndGlyphs">DAR O PLAY · BALANGO DANGO · DAR O PLAY · BALANGO DANGO · </textPath></text></svg></span>
+      <svg class="smiley entrada-smiley" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.5" fill="#ffd21a" stroke="#161514" stroke-width="2"/><ellipse cx="33" cy="36" rx="7.2" ry="13.5" transform="rotate(10 33 36)" fill="#161514"/><ellipse cx="56" cy="29.5" rx="7.2" ry="13.5" transform="rotate(10 56 29.5)" fill="#161514"/><path d="M13.5 52.5C20 84 60 96 81 31" fill="none" stroke="#161514" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </button>
+    <p class="entrada-texto">A página toca Balango Dango, o hit que passou de 160 mil plays. É ela que faz tudo aqui dançar.</p>
+    <p class="entrada-fone">Com fone é outra viagem.</p>
+    <button class="entrada-sem-som" type="button" data-entrar="mudo">Entrar sem som</button>
+  </div>
+</div>
+
+<div class="abertura" id="abertura" hidden data-src="assets/video/abertura.mp4" data-src-v="assets/video/abertura-v.mp4">
+  <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+</div>
+
+<header class="topo" id="topo">
+  <a class="topo-marca" href="#capa" aria-label="Macedo · voltar à capa"><img src="assets/img/logo-preto-m.webp" width="560" height="119" alt=""></a>
+  <nav class="topo-nav" id="menu" aria-label="Seções">
+    <ul>
+      <li><a href="#mineiro">Quem é</a></li>
+      <li><a href="#nomes">Os nomes</a></li>
+      <li><a href="#shiva">Beijo de Shiva</a></li>
+      <li><a href="#pista">Ao vivo</a></li>
+      <li><a href="#retratos">Retratos</a></li>
+      <li><a href="#press">Press kit</a></li>
+      <li><a class="topo-booking" href="#booking">Booking</a></li>
+    </ul>
+  </nav>
+  <div class="topo-acoes">
+    <button class="som" type="button" aria-pressed="false" aria-label="Ligar o som" data-ligar="Ligar o som" data-desligar="Desligar o som"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som-texto">Ligar o som</span></button>
+    <div class="idiomas" role="group" aria-label="Idioma"><span class="idioma idioma--atual" aria-current="true" lang="pt-BR">PT</span><a class="idioma" href="en/" hreflang="en" lang="en" data-idioma-para="en" aria-label="EN · English">EN</a><a class="idioma" href="es/" hreflang="es" lang="es" data-idioma-para="es" aria-label="ES · Español">ES</a></div>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-abrir="Menu" data-fechar="Fechar menu"><span class="menu-botao-linhas" aria-hidden="true"></span><span class="sr">Menu</span></button>
+  </div>
+</header>
+
+<div class="hud" role="group" aria-label="Faixa tocando">
+  <svg class="smiley hud-smiley" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.5" fill="#ffd21a" stroke="#161514" stroke-width="2"/><ellipse cx="33" cy="36" rx="7.2" ry="13.5" transform="rotate(10 33 36)" fill="#161514"/><ellipse cx="56" cy="29.5" rx="7.2" ry="13.5" transform="rotate(10 56 29.5)" fill="#161514"/><path d="M13.5 52.5C20 84 60 96 81 31" fill="none" stroke="#161514" stroke-width="2.6" stroke-linecap="round"/></svg>
+  <span class="hud-bpm" aria-hidden="true"><b>144</b> BPM</span>
+  <span class="hud-faixa notranslate" translate="no">Balango Dango</span>
+  <span class="hud-tempo" aria-hidden="true">0:00</span>
+  <button class="hud-movimento" type="button" aria-pressed="false" data-pausar="Parar o movimento" data-seguir="Voltar o movimento"><span class="sr">Parar o movimento</span><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+</div>
+
+<main id="conteudo">
+
+  <section class="capa" id="capa" aria-labelledby="capa-t">
+    <div class="capa-arte" aria-hidden="true">
+      <picture><source media="(max-width: 899px)" srcset="assets/img/prensa-m.webp"><img class="capa-poster" src="assets/img/prensa.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture>
+      <video class="capa-video" muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/prensa.mp4" data-src-m="assets/video/prensa-m.mp4"></video>
+    </div>
+    <div class="capa-cabeca">
+      <h1 class="capa-titulo" id="capa-t"><span class="sr">Macedo</span><img class="capa-logo" src="assets/img/logo-preto.webp" srcset="assets/img/logo-preto-m.webp 560w, assets/img/logo-preto.webp 1400w" sizes="(max-width: 899px) 92vw, 70vw" width="1400" height="298" alt="" fetchpriority="high"></h1>
+      <p class="capa-faixa"><span>Almanaque do Macedo</span><span>Edição nº 1</span><span>Novembro de 2026</span><span class="capa-preco">Grátis, como as faixas dele</span></p>
+    </div>
+    <ul class="capa-chamadas">
+      <li><a href="#nomes" data-k="0"><span class="chamada-n">02</span><span class="chamada-t">Os nomes que viraram assinatura</span></a></li>
+      <li><a href="#shiva" data-k="1"><span class="chamada-n">03</span><span class="chamada-t">Beijo de Shiva, a lapada nova</span></a></li>
+      <li><a href="#pista" data-k="2"><span class="chamada-n">04</span><span class="chamada-t">Próxima parada: Universo Paralello</span></a></li>
+    </ul>
+    <a class="capa-selo" href="#nomes" aria-label="Balango Dango · 144 BPM · Ouvir os nomes">
+      <svg viewBox="-100 -100 200 200" aria-hidden="true"><path id="selo" d="M -82 0 A 82 82 0 1 1 82 0 A 82 82 0 1 1 -82 0" fill="none"/><text><textPath href="#selo" textLength="515" lengthAdjust="spacingAndGlyphs">BALANGO DANGO · 144 BPM · BALANGO DANGO · 144 BPM · </textPath></text></svg>
+      <svg class="smiley capa-selo-smiley" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.5" fill="#ffd21a" stroke="#161514" stroke-width="2"/><ellipse cx="33" cy="36" rx="7.2" ry="13.5" transform="rotate(10 33 36)" fill="#161514"/><ellipse cx="56" cy="29.5" rx="7.2" ry="13.5" transform="rotate(10 56 29.5)" fill="#161514"/><path d="M13.5 52.5C20 84 60 96 81 31" fill="none" stroke="#161514" stroke-width="2.6" stroke-linecap="round"/></svg>
+    </a>
+    <div class="capa-pe">
+      <p class="capa-linha1"><span>Psytrance sem fronteiras</span></p>
+      <p class="capa-linha2">DJ &amp; produtor · Belo Horizonte, MG</p>
+      <div class="acoes">
+        <a class="botao botao--preto" href="#nomes">Ouvir os nomes<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        <a class="botao botao--linha" href="#booking">Booking</a>
+      </div>
+      <p class="capa-agora"><span class="so-com-som">Tocando agora: Balango Dango</span><span class="so-sem-som">Ligue o som no topo: a página dança com Balango Dango</span></p>
+      <svg class="codigo" viewBox="0 0 380 40" preserveAspectRatio="none" aria-hidden="true"><rect x="2" y="0" width="2" height="40"/><rect x="9" y="0" width="2" height="40"/><rect x="12" y="0" width="2" height="40"/><rect x="17" y="0" width="2" height="40"/><rect x="22" y="0" width="2" height="40"/><rect x="35" y="0" width="2" height="40"/><rect x="40" y="0" width="2" height="40"/><rect x="51" y="0" width="2" height="40"/><rect x="54" y="0" width="2" height="40"/><rect x="59" y="0" width="2" height="40"/><rect x="68" y="0" width="2" height="40"/><rect x="73" y="0" width="2" height="40"/><rect x="78" y="0" width="2" height="40"/><rect x="87" y="0" width="2" height="40"/><rect x="96" y="0" width="2" height="40"/><rect x="103" y="0" width="2" height="40"/><rect x="106" y="0" width="2" height="40"/><rect x="109" y="0" width="2" height="40"/><rect x="112" y="0" width="2" height="40"/><rect x="119" y="0" width="2" height="40"/><rect x="134" y="0" width="2" height="40"/><rect x="145" y="0" width="2" height="40"/><rect x="152" y="0" width="2" height="40"/><rect x="165" y="0" width="2" height="40"/><rect x="170" y="0" width="2" height="40"/><rect x="177" y="0" width="2" height="40"/><rect x="180" y="0" width="2" height="40"/><rect x="189" y="0" width="2" height="40"/><rect x="202" y="0" width="2" height="40"/><rect x="207" y="0" width="2" height="40"/><rect x="214" y="0" width="2" height="40"/><rect x="217" y="0" width="2" height="40"/><rect x="220" y="0" width="2" height="40"/><rect x="227" y="0" width="2" height="40"/><rect x="236" y="0" width="2" height="40"/><rect x="239" y="0" width="2" height="40"/><rect x="242" y="0" width="2" height="40"/><rect x="247" y="0" width="2" height="40"/><rect x="254" y="0" width="2" height="40"/><rect x="257" y="0" width="2" height="40"/><rect x="260" y="0" width="2" height="40"/><rect x="263" y="0" width="2" height="40"/><rect x="270" y="0" width="2" height="40"/><rect x="285" y="0" width="2" height="40"/><rect x="294" y="0" width="2" height="40"/><rect x="303" y="0" width="2" height="40"/><rect x="316" y="0" width="2" height="40"/><rect x="321" y="0" width="2" height="40"/><rect x="328" y="0" width="2" height="40"/><rect x="331" y="0" width="2" height="40"/><rect x="334" y="0" width="2" height="40"/><rect x="341" y="0" width="2" height="40"/><rect x="350" y="0" width="2" height="40"/><rect x="353" y="0" width="2" height="40"/><rect x="356" y="0" width="2" height="40"/><rect x="361" y="0" width="2" height="40"/><rect x="368" y="0" width="2" height="40"/><rect x="371" y="0" width="2" height="40"/><rect x="374" y="0" width="2" height="40"/><rect x="377" y="0" width="2" height="40"/></svg>
+    </div>
+    <p class="capa-rolar" aria-hidden="true">Vire a página</p>
+  </section>
+
+  <section class="mineiro" id="mineiro" aria-labelledby="mineiro-t">
+    <div class="mineiro-grade">
+      <div class="mineiro-texto">
+        <p class="rotulo">01 · Quem é</p>
+        <h2 class="mineiro-titulo" id="mineiro-t">O mineiro que conquistou o Brasil e o mundo.</h2>
+        <div class="mineiro-bio"><p class="capitular">Macedo é Cleber Macêdo, DJ e produtor de psytrance de Belo Horizonte, reconhecido pela autenticidade e hoje um dos nomes mais aclamados pelo público.</p><p>Com hits como Balango Dango, Joia de Lotus, Abdução Remix e Cascavel do Deserto, soma milhões de plays pelo mundo.</p><p>Viver um set do Macedo é garantia de muitas emoções e alegrias: com uma energia única, ele cria uma atmosfera inesquecível por onde passa.</p></div>
+        <p class="carimbo" data-r="-4">Apenas o essencial faz a vida valer a pena.</p>
+      </div>
+      <div class="mineiro-arte">
+        <figure class="colado">
+          <span class="fita-crepe fita-crepe--a" aria-hidden="true"></span><span class="fita-crepe fita-crepe--b" aria-hidden="true"></span>
+          <div class="riso mineiro-riso" data-foto="assets/img/fotos/01.webp" data-foto-m="assets/img/fotos/01-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1000w" sizes="(min-width: 900px) 34vw, 86vw" width="1000" height="1498" alt="Macedo de camiseta preta, mãos juntas em prece, sorrindo." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+        </figure>
+        <div class="recortes" role="list" aria-label="Recortes do Instagram dele">
+          <blockquote class="recorte" role="listitem" data-k="0"><p>Psytrance também é respiro fundo no meio do caos.</p><footer>@macedo.music</footer></blockquote>
+          <blockquote class="recorte" role="listitem" data-k="1"><p>E quando 1 mineiro se conecta com 8 mil paraenses?</p><footer>sobre o After do Pedrinho</footer></blockquote>
+          <blockquote class="recorte" role="listitem" data-k="2"><p>O norte pra mim já é um lar.</p><footer>@macedo.music</footer></blockquote>
+        </div>
+      </div>
+    </div>
+    <div class="numeros">
+      <h3 class="rotulo">Em números</h3>
+      <ul>
+        <li class="numero" data-k="0"><b data-conta="162304">162.304</b><span>plays de Balango Dango no SoundCloud</span></li>
+        <li class="numero" data-k="1"><b>53 mil</b><span>seguidores no Instagram</span></li>
+        <li class="numero" data-k="2"><b data-conta="5182">5.182</b><span>seguidores no SoundCloud</span></li>
+      </ul>
+      <p class="nota">Contados em 30 de novembro de 2026.</p>
+    </div>
+  </section>
+
+  <section class="nomes" id="nomes" aria-labelledby="nomes-t">
+    <header class="nomes-cab">
+      <p class="rotulo">02 · Os nomes</p>
+      <blockquote class="nomes-citacao">
+        <h2 class="nomes-frase" id="nomes-t"><span class="palavra" data-i="0">O</span> <span class="palavra" data-i="1">nome</span> <span class="palavra" data-i="2">das</span> <span class="palavra" data-i="3">minhas</span> <span class="palavra" data-i="4">músicas</span> <span class="palavra" data-i="5">já</span> <span class="palavra" data-i="6">é</span> <span class="palavra" data-i="7">uma</span> <span class="palavra" data-i="8">assinatura</span> <span class="palavra" data-i="9">forte</span> <span class="palavra" data-i="10">do</span> <span class="palavra" data-i="11">meu</span> <span class="palavra" data-i="12">trabalho.</span> <span class="palavra" data-i="13">Acho</span> <span class="palavra" data-i="14">que</span> <span class="palavra" data-i="15">os</span> <span class="palavra" data-i="16">nomes</span> <span class="palavra" data-i="17">também</span> <span class="palavra" data-i="18">simbolizam</span> <span class="palavra" data-i="19">a</span> <span class="palavra" data-i="20">minha</span> <span class="palavra" data-i="21">personalidade.</span></h2>
+        <footer>Macedo, no Instagram</footer>
+      </blockquote>
+      <p class="nomes-texto">Pastor, magos, hippies, cascavel, fantasma, baleia: cada título é uma história. Toque em qualquer um para ouvir aqui mesmo.</p>
+    </header>
+    <div class="filtros" role="group" aria-label="Mostrar"><button class="filtro" type="button" data-filtro="todos" aria-pressed="true">Tudo <span class="filtro-n">25</span></button><button class="filtro" type="button" data-filtro="faixa" aria-pressed="false">Faixas <span class="filtro-n">12</span></button><button class="filtro" type="button" data-filtro="parceria" aria-pressed="false">Parcerias e remixes <span class="filtro-n">7</span></button><button class="filtro" type="button" data-filtro="set" aria-pressed="false">Sets <span class="filtro-n">6</span></button></div>
+    <ol class="nomes-mural">
+          <li class="nome" data-grupo="faixa" data-k="0" data-estilo="0">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-beijo-de-shiva-original" data-titulo="Beijo de Shiva">
+              <span class="nome-titulo notranslate" translate="no">Beijo de Shiva</span>
+              
+              <span class="nome-meta"><span>2026</span><span>faixa</span><span>2 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="1" data-estilo="1">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/cascaveldodeserto2" data-titulo="Cascavel do Deserto 2">
+              <span class="nome-titulo notranslate" translate="no">Cascavel do Deserto 2</span>
+              <span class="nome-sub notranslate" translate="no">2026 Mix</span>
+              <span class="nome-meta"><span>2026</span><span>faixa</span><span>15 mil plays</span><span class="nome-hit">hit</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="parceria" data-k="2" data-estilo="2">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-luminatix-nokola-free" data-titulo="Nokola">
+              <span class="nome-titulo notranslate" translate="no">Nokola</span>
+              <span class="nome-sub notranslate" translate="no">com Luminatix</span>
+              <span class="nome-meta"><span>2026</span><span>parceria</span><span>8 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="parceria" data-k="3" data-estilo="3">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/invasion-abducao-macedo" data-titulo="Abdução">
+              <span class="nome-titulo notranslate" translate="no">Abdução</span>
+              <span class="nome-sub notranslate" translate="no">Macedo &amp; InterVoid Remix · de Invasion</span>
+              <span class="nome-meta"><span>2026</span><span>remix</span><span>49 mil plays</span><span class="nome-hit">hit</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="4" data-estilo="4">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-1-4-de-flypig" data-titulo="1/4 de Flypig">
+              <span class="nome-titulo notranslate" translate="no">1/4 de Flypig</span>
+              
+              <span class="nome-meta"><span>2026</span><span>faixa</span><span>21 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="5" data-estilo="5">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/joia-de-lotus-free-download" data-titulo="Joia de Lotus">
+              <span class="nome-titulo notranslate" translate="no">Joia de Lotus</span>
+              
+              <span class="nome-meta"><span>2026</span><span>faixa</span><span>26 mil plays</span><span class="nome-hit">hit</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="set" data-k="6" data-estilo="0">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-arvore-da-vida-2025" data-titulo="Árvore da Vida 2025">
+              <span class="nome-titulo notranslate" translate="no">Árvore da Vida 2025</span>
+              <span class="nome-sub notranslate" translate="no">Full set</span>
+              <span class="nome-meta"><span>2026</span><span>set</span><span>12 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="7" data-estilo="1">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/trance-tribe-original-mix-free" data-titulo="Trance Tribe">
+              <span class="nome-titulo notranslate" translate="no">Trance Tribe</span>
+              
+              <span class="nome-meta"><span>2026</span><span>faixa</span><span>31 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="8" data-estilo="2">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-trem-de-goa-promo" data-titulo="Trem de Goa">
+              <span class="nome-titulo notranslate" translate="no">Trem de Goa</span>
+              
+              <span class="nome-meta"><span>2025</span><span>faixa</span><span>24 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="parceria" data-k="9" data-estilo="3">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-limbu-hermetismo-free-download" data-titulo="Hermetismo">
+              <span class="nome-titulo notranslate" translate="no">Hermetismo</span>
+              <span class="nome-sub notranslate" translate="no">com LIMBU</span>
+              <span class="nome-meta"><span>2025</span><span>parceria</span><span>11 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="10" data-estilo="4">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-cascavel-do-deserto-skore-master-16bv2-downloadble" data-titulo="Cascavel do Deserto">
+              <span class="nome-titulo notranslate" translate="no">Cascavel do Deserto</span>
+              
+              <span class="nome-meta"><span>2025</span><span>faixa</span><span>13 mil plays</span><span class="nome-hit">hit</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="11" data-estilo="5">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/hermetismo-alternative-mix" data-titulo="Hermetismo">
+              <span class="nome-titulo notranslate" translate="no">Hermetismo</span>
+              <span class="nome-sub notranslate" translate="no">Alternative Mix</span>
+              <span class="nome-meta"><span>2025</span><span>faixa</span><span>5 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="12" data-estilo="0">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-cajuina" data-titulo="Cajuína">
+              <span class="nome-titulo notranslate" translate="no">Cajuína</span>
+              
+              <span class="nome-meta"><span>2025</span><span>faixa</span><span>10 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="parceria" data-k="13" data-estilo="1">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/mantrabunkerlaudmacedo" data-titulo="Mantra Bunker">
+              <span class="nome-titulo notranslate" translate="no">Mantra Bunker</span>
+              <span class="nome-sub notranslate" translate="no">com Laud</span>
+              <span class="nome-meta"><span>2025</span><span>parceria</span><span>7 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="set" data-k="14" data-estilo="2">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/o-pastor-que-baixou-o-window-95-macedo-special-techno-mix-dark-sexy-groove-003" data-titulo="O Pastor que Baixou o Windows 95">
+              <span class="nome-titulo notranslate" translate="no">O Pastor que Baixou o Windows 95</span>
+              <span class="nome-sub notranslate" translate="no">Special Techno Mix</span>
+              <span class="nome-meta"><span>2024</span><span>set</span><span>4 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="parceria" data-k="15" data-estilo="3">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/perdidos-em-azkaban-intro-edit-free-download" data-titulo="Perdidos em Azkaban">
+              <span class="nome-titulo notranslate" translate="no">Perdidos em Azkaban</span>
+              <span class="nome-sub notranslate" translate="no">Intro Edit · com Miirage &amp; Invader Space</span>
+              <span class="nome-meta"><span>2024</span><span>parceria</span><span>6 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="parceria" data-k="16" data-estilo="4">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-mitsunari-purple-giant-dreams-free-download" data-titulo="Purple Giant Dreams">
+              <span class="nome-titulo notranslate" translate="no">Purple Giant Dreams</span>
+              <span class="nome-sub notranslate" translate="no">com Mitsunari</span>
+              <span class="nome-meta"><span>2024</span><span>parceria</span><span>8 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="set" data-k="17" data-estilo="5">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-live-maze-a-delic-full-set-psytechnopsytrance" data-titulo="Maze a Delic">
+              <span class="nome-titulo notranslate" translate="no">Maze a Delic</span>
+              <span class="nome-sub notranslate" translate="no">Live full set</span>
+              <span class="nome-meta"><span>2024</span><span>set</span><span>42 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="18" data-estilo="0">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/balandodango-free-download" data-titulo="Balango Dango">
+              <span class="nome-titulo notranslate" translate="no">Balango Dango</span>
+              
+              <span class="nome-meta"><span>2024</span><span>faixa</span><span>162 mil plays</span><span class="nome-hit">hit</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="19" data-estilo="1">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-triple-bye-bye-bird-free-download" data-titulo="Triple Bye Bye Bird">
+              <span class="nome-titulo notranslate" translate="no">Triple Bye Bye Bird</span>
+              
+              <span class="nome-meta"><span>2024</span><span>faixa</span><span>13 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="set" data-k="20" data-estilo="2">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-os-144-hippies-camuflados-em-berlim-technoprogressive-psytrance-set" data-titulo="Os 144 Hippies Camuflados em Berlim">
+              <span class="nome-titulo notranslate" translate="no">Os 144 Hippies Camuflados em Berlim</span>
+              <span class="nome-sub notranslate" translate="no">Techno / Progressive Psytrance set</span>
+              <span class="nome-meta"><span>2024</span><span>set</span><span>6 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="set" data-k="21" data-estilo="3">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-progressive-ed-de-verao-full-set" data-titulo="Progressive Ed. de Verão">
+              <span class="nome-titulo notranslate" translate="no">Progressive Ed. de Verão</span>
+              <span class="nome-sub notranslate" translate="no">Full set</span>
+              <span class="nome-meta"><span>2023</span><span>set</span><span>20 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="parceria" data-k="22" data-estilo="4">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/mitsunari-macedo-raver-kids-loves-industrial" data-titulo="Raver Kids Loves Industrial">
+              <span class="nome-titulo notranslate" translate="no">Raver Kids Loves Industrial</span>
+              <span class="nome-sub notranslate" translate="no">com Mitsunari</span>
+              <span class="nome-meta"><span>2023</span><span>parceria</span><span>4 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="faixa" data-k="23" data-estilo="5">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-a-ghost-stole-my-whale-1" data-titulo="A Ghost Stole My Whale">
+              <span class="nome-titulo notranslate" translate="no">A Ghost Stole My Whale</span>
+              
+              <span class="nome-meta"><span>2023</span><span>faixa</span><span>4 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+          <li class="nome" data-grupo="set" data-k="24" data-estilo="0">
+            <button class="nome-botao" type="button" data-soundcloud="https://soundcloud.com/macedobr/8-magos-viciados-em-pao-na-chapa-macedo-psytrance-set-comic-trance-sp" data-titulo="8 Magos Viciados em Pão na Chapa">
+              <span class="nome-titulo notranslate" translate="no">8 Magos Viciados em Pão na Chapa</span>
+              <span class="nome-sub notranslate" translate="no">Psytrance set @ Comic Trance SP</span>
+              <span class="nome-meta"><span>2022</span><span>set</span><span>28 mil plays</span></span>
+              <span class="nome-play" aria-hidden="true"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span>
+            </button>
+          </li>
+    </ol>
+    <p class="nomes-pe"><span>Quase tudo é download gratuito no SoundCloud.</span><a class="botao botao--papel" href="https://soundcloud.com/macedobr" target="_blank" rel="noopener">Tudo no SoundCloud dele<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a></p>
+  </section>
+
+  <section class="shiva" id="shiva" aria-labelledby="shiva-t">
+    <div class="shiva-grade">
+      <div class="shiva-mandala"><svg class="mandala" viewBox="0 0 800 800" role="img" aria-label="Mandala com o mantra Om Namah Shivaya e os nomes das faixas do Macedo girando.">
+          <circle class="mandala-disco" cx="400" cy="400" r="392"/>
+          <g class="anel anel--mantra"><path id="anel-360" d="M 40 400 A 360 360 0 1 1 760 400 A 360 360 0 1 1 40 400" fill="none"/><text><textPath href="#anel-360" textLength="2261.9" lengthAdjust="spacingAndGlyphs">OM NAMAH SHIVAYA  ·  OM NAMAH SHIVAYA  ·  OM NAMAH SHIVAYA  ·  OM NAMAH SHIVAYA  ·  </textPath></text></g>
+          <g class="anel anel--titulos"><path id="anel-318" d="M 82 400 A 318 318 0 1 0 718 400 A 318 318 0 1 0 82 400" fill="none"/><text><textPath href="#anel-318" textLength="1998.1" lengthAdjust="spacingAndGlyphs">BEIJO DE SHIVA  ✦  CASCAVEL DO DESERTO 2  ✦  NOKOLA  ✦  ABDUÇÃO  ✦  1/4 DE FLYPIG  ✦  JOIA DE LOTUS  ✦  TRANCE TRIBE  ✦  TREM DE GOA  ✦  HERMETISMO  ✦  CASCAVEL DO DESERTO  ✦  HERMETISMO  ✦  CAJUÍNA  ✦  MANTRA BUNKER  ✦  PERDIDOS EM AZKABAN  ✦  PURPLE GIANT DREAMS  ✦  BALANGO DANGO  ✦  TRIPLE BYE BYE BIRD  ✦  RAVER KIDS LOVES INDUSTRIAL  ✦  A GHOST STOLE MY WHALE  ✦  </textPath></text></g>
+          <g class="mandala-petalas mandala-petalas--fora"><path transform="translate(400 400) rotate(0.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(15.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(30.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(45.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(60.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(75.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(90.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(105.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(120.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(135.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(150.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(165.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(180.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(195.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(210.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(225.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(240.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(255.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(270.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(285.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(300.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(315.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(330.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/><path transform="translate(400 400) rotate(345.00)" d="M0 -150 C 40 -217.5, 24 -285, 0 -285 C -24 -285, -40 -217.5, 0 -150 Z"/></g>
+          <g class="mandala-petalas mandala-petalas--dentro"><path transform="translate(400 400) rotate(0.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(30.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(60.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(90.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(120.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(150.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(180.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(210.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(240.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(270.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(300.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/><path transform="translate(400 400) rotate(330.00)" d="M0 -96 C 52 -158, 31.2 -220, 0 -220 C -31.2 -220, -52 -158, 0 -96 Z"/></g>
+          <g class="anel anel--lema"><path id="anel-130" d="M 270 400 A 130 130 0 1 1 530 400 A 130 130 0 1 1 270 400" fill="none"/><text><textPath href="#anel-130" textLength="816.8" lengthAdjust="spacingAndGlyphs">PSYTRANCE SEM FRONTEIRAS  ·  PSYTRANCE SEM FRONTEIRAS  ·  </textPath></text></g>
+          <g class="mandala-centro"><g transform="translate(308 308) scale(1.84)"><circle cx="50" cy="50" r="47.5" fill="#ffd21a" stroke="#161514" stroke-width="2"/><ellipse cx="33" cy="36" rx="7.2" ry="13.5" transform="rotate(10 33 36)" fill="#161514"/><ellipse cx="56" cy="29.5" rx="7.2" ry="13.5" transform="rotate(10 56 29.5)" fill="#161514"/><path d="M13.5 52.5C20 84 60 96 81 31" fill="none" stroke="#161514" stroke-width="2.6" stroke-linecap="round"/></g></g>
+        </svg></div>
+      <div class="shiva-texto">
+        <p class="rotulo">03 · Lançamento</p>
+        <h2 class="shiva-titulo notranslate" id="shiva-t" translate="no"><span>Beijo</span> <span>de</span> <span>Shiva</span></h2>
+        <p class="shiva-data">Saiu em 26 de novembro de 2026</p>
+        <p class="shiva-mantra notranslate" translate="no">Om Namah Shivaya</p>
+        <p class="shiva-lead">Psytrance com mantra, para melhorar o humor do dia. Nas palavras dele: essa nova lapada não vai sair da sua mente.</p>
+        <div class="acoes">
+          <button class="botao botao--preto" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-beijo-de-shiva-original" data-titulo="Beijo de Shiva"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ouvir aqui</span></button>
+          <a class="botao botao--linha" href="https://ditto.fm/beijo-de-shiva" target="_blank" rel="noopener">Todas as plataformas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <a class="botao botao--linha" href="https://open.spotify.com/artist/37U5pvV4z0yigOZUOiN0Xa" target="_blank" rel="noopener">Spotify<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pista" id="pista" aria-labelledby="pista-t">
+    <div class="fita " aria-hidden="true"><div class="fita-trilho"><span>PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  </span><span>PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  PRÓXIMA PARADA: UNIVERSO PARALELLO · MAINFLOOR · B2B PEDRÃO LABIRINTO  ✦  </span></div></div>
+    <header class="secao-cab">
+      <p class="rotulo">04 · Ao vivo</p>
+      <h2 class="secao-titulo" id="pista-t">Lambe-lambe de pista.</h2>
+      <p class="secao-intro">Por onde o Macedo passou, e para onde vai.</p>
+    </header>
+    <div class="pista-proximo">
+      <p class="rotulo">Próxima parada</p>
+      <p class="pista-up notranslate" translate="no">Universo Paralello</p>
+      <p class="pista-b2b">Mainfloor, em b2b com o mestre <b class="notranslate" translate="no">Pedrão Labirinto</b></p>
+    </div>
+    <div class="muro">
+        <article class="cartaz cartaz--amarelo" data-k="0">
+          <div class="riso cartaz-foto" data-foto="assets/img/fotos/04.webp" data-foto-m="assets/img/fotos/04-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/04.webp" srcset="assets/img/fotos/04-m.webp 600w, assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+          <div class="cartaz-texto">
+            <h3 class="cartaz-festa notranslate" translate="no">Hipnótica</h3>
+            <p class="cartaz-onde">2026</p>
+            <button class="cartaz-acao" type="button" data-youtube="U4mZM1zb-1Q" data-titulo="Hipnótica 2026 · set completo"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir</span></button>
+          </div>
+        </article>
+        <article class="cartaz cartaz--rosa" data-k="1">
+          <div class="riso cartaz-foto" data-foto="assets/img/fotos/07.webp" data-foto-m="assets/img/fotos/07-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/07.webp" srcset="assets/img/fotos/07-m.webp 600w, assets/img/fotos/07.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+          <div class="cartaz-texto">
+            <h3 class="cartaz-festa notranslate" translate="no">After do Pedrinho</h3>
+            <p class="cartaz-onde">Pará<span class="cartaz-extra">1 mineiro e 8 mil paraenses</span></p>
+            
+          </div>
+        </article>
+        <article class="cartaz cartaz--azul" data-k="2">
+          <div class="riso cartaz-foto" data-foto="assets/img/fotos/03.webp" data-foto-m="assets/img/fotos/03-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+          <div class="cartaz-texto">
+            <h3 class="cartaz-festa notranslate" translate="no">Árvore da Vida</h3>
+            <p class="cartaz-onde">2025</p>
+            <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-arvore-da-vida-2025" data-titulo="Árvore da Vida"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ouvir o set</span></button>
+          </div>
+        </article>
+        <article class="cartaz cartaz--papel" data-k="3">
+          <div class="riso cartaz-foto" data-foto="assets/img/fotos/05.webp" data-foto-m="assets/img/fotos/05-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/05.webp" srcset="assets/img/fotos/05-m.webp 600w, assets/img/fotos/05.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+          <div class="cartaz-texto">
+            <h3 class="cartaz-festa notranslate" translate="no">Maze a Delic</h3>
+            <p class="cartaz-onde"></p>
+            <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/macedo-live-maze-a-delic-full-set-psytechnopsytrance" data-titulo="Maze a Delic"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ouvir o set</span></button>
+          </div>
+        </article>
+        <article class="cartaz cartaz--rosa" data-k="4">
+          <div class="riso cartaz-foto" data-foto="assets/img/fotos/02.webp" data-foto-m="assets/img/fotos/02-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1000w" sizes="(min-width: 900px) 24vw, 80vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+          <div class="cartaz-texto">
+            <h3 class="cartaz-festa notranslate" translate="no">Comic Trance</h3>
+            <p class="cartaz-onde">São Paulo</p>
+            <button class="cartaz-acao" type="button" data-soundcloud="https://soundcloud.com/macedobr/8-magos-viciados-em-pao-na-chapa-macedo-psytrance-set-comic-trance-sp" data-titulo="Comic Trance"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ouvir o set</span></button>
+          </div>
+        </article>
+    </div>
+    <div class="pista-video">
+      <button class="video-capa" type="button" data-youtube="U4mZM1zb-1Q" data-titulo="Hipnótica 2026 · set completo">
+        <div class="riso video-riso" data-foto="assets/img/fotos/04.webp" data-foto-m="assets/img/fotos/04-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/04.webp" srcset="assets/img/fotos/04-m.webp 600w, assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 60vw, 92vw" width="1000" height="1498" alt="" loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+        <span class="video-rotulo"><span class="rotulo">Set completo no YouTube</span><span class="video-titulo notranslate" translate="no">Hipnótica 2026</span><span class="video-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Assistir ao set</span></span>
+      </button>
+      <p class="nota">O vídeo abre aqui mesmo, sem cookies do YouTube, e a música da página para.</p>
+    </div>
+  </section>
+
+  <section class="retratos" id="retratos" aria-labelledby="retratos-t">
+    <header class="secao-cab">
+      <p class="rotulo">05 · Retratos</p>
+      <h2 class="secao-titulo" id="retratos-t">Varal de retratos.</h2>
+      <p class="secao-intro">Impressos em duas tintas, saindo do registro no grave. Toque para ver a foto em cores.</p>
+    </header>
+    <div class="varal-tunel" data-cena="varal">
+      <div class="varal-palco">
+        <p class="varal-dica" aria-hidden="true">Role para o lado</p>
+        <ul class="varal">
+          <li class="retrato" data-k="0">
+            <span class="prendedor" aria-hidden="true"></span>
+            <button class="retrato-botao" type="button" data-ampliar="assets/img/fotos/01.webp" data-alt="Macedo de camiseta preta, mãos juntas em prece, sorrindo." aria-label="Ver a foto em cores · Macedo de camiseta preta, mãos juntas em prece, sorrindo.">
+              <div class="riso retrato-riso" data-foto="assets/img/fotos/01.webp" data-foto-m="assets/img/fotos/01-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo de camiseta preta, mãos juntas em prece, sorrindo." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+            </button>
+            <span class="retrato-n" aria-hidden="true">01/08</span>
+          </li>
+          <li class="retrato" data-k="1">
+            <span class="prendedor" aria-hidden="true"></span>
+            <button class="retrato-botao" type="button" data-ampliar="assets/img/fotos/02.webp" data-alt="Macedo de camiseta preta e colar de pérolas, mãos cruzadas." aria-label="Ver a foto em cores · Macedo de camiseta preta e colar de pérolas, mãos cruzadas.">
+              <div class="riso retrato-riso" data-foto="assets/img/fotos/02.webp" data-foto-m="assets/img/fotos/02-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo de camiseta preta e colar de pérolas, mãos cruzadas." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+            </button>
+            <span class="retrato-n" aria-hidden="true">02/08</span>
+          </li>
+          <li class="retrato" data-k="2">
+            <span class="prendedor" aria-hidden="true"></span>
+            <button class="retrato-botao" type="button" data-ampliar="assets/img/fotos/03.webp" data-alt="Macedo de camisa vermelha e preta, mãos entrelaçadas, olhando para a câmera." aria-label="Ver a foto em cores · Macedo de camisa vermelha e preta, mãos entrelaçadas, olhando para a câmera.">
+              <div class="riso retrato-riso" data-foto="assets/img/fotos/03.webp" data-foto-m="assets/img/fotos/03-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo de camisa vermelha e preta, mãos entrelaçadas, olhando para a câmera." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+            </button>
+            <span class="retrato-n" aria-hidden="true">03/08</span>
+          </li>
+          <li class="retrato" data-k="3">
+            <span class="prendedor" aria-hidden="true"></span>
+            <button class="retrato-botao" type="button" data-ampliar="assets/img/fotos/04.webp" data-alt="Macedo de camisa vermelha apontando para a câmera." aria-label="Ver a foto em cores · Macedo de camisa vermelha apontando para a câmera.">
+              <div class="riso retrato-riso" data-foto="assets/img/fotos/04.webp" data-foto-m="assets/img/fotos/04-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/04.webp" srcset="assets/img/fotos/04-m.webp 600w, assets/img/fotos/04.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo de camisa vermelha apontando para a câmera." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+            </button>
+            <span class="retrato-n" aria-hidden="true">04/08</span>
+          </li>
+          <li class="retrato" data-k="4">
+            <span class="prendedor" aria-hidden="true"></span>
+            <button class="retrato-botao" type="button" data-ampliar="assets/img/fotos/05.webp" data-alt="Macedo de jaqueta jeans e óculos escuros, segurando a gola." aria-label="Ver a foto em cores · Macedo de jaqueta jeans e óculos escuros, segurando a gola.">
+              <div class="riso retrato-riso" data-foto="assets/img/fotos/05.webp" data-foto-m="assets/img/fotos/05-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/05.webp" srcset="assets/img/fotos/05-m.webp 600w, assets/img/fotos/05.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo de jaqueta jeans e óculos escuros, segurando a gola." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+            </button>
+            <span class="retrato-n" aria-hidden="true">05/08</span>
+          </li>
+          <li class="retrato" data-k="5">
+            <span class="prendedor" aria-hidden="true"></span>
+            <button class="retrato-botao" type="button" data-ampliar="assets/img/fotos/06.webp" data-alt="Macedo de jaqueta jeans, de corpo inteiro, mãos à frente." aria-label="Ver a foto em cores · Macedo de jaqueta jeans, de corpo inteiro, mãos à frente.">
+              <div class="riso retrato-riso" data-foto="assets/img/fotos/06.webp" data-foto-m="assets/img/fotos/06-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/06.webp" srcset="assets/img/fotos/06-m.webp 600w, assets/img/fotos/06.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo de jaqueta jeans, de corpo inteiro, mãos à frente." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+            </button>
+            <span class="retrato-n" aria-hidden="true">06/08</span>
+          </li>
+          <li class="retrato" data-k="6">
+            <span class="prendedor" aria-hidden="true"></span>
+            <button class="retrato-botao" type="button" data-ampliar="assets/img/fotos/07.webp" data-alt="Macedo de jaqueta jeans, de corpo inteiro, apontando para a câmera." aria-label="Ver a foto em cores · Macedo de jaqueta jeans, de corpo inteiro, apontando para a câmera.">
+              <div class="riso retrato-riso" data-foto="assets/img/fotos/07.webp" data-foto-m="assets/img/fotos/07-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/07.webp" srcset="assets/img/fotos/07-m.webp 600w, assets/img/fotos/07.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo de jaqueta jeans, de corpo inteiro, apontando para a câmera." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+            </button>
+            <span class="retrato-n" aria-hidden="true">07/08</span>
+          </li>
+          <li class="retrato" data-k="7">
+            <span class="prendedor" aria-hidden="true"></span>
+            <button class="retrato-botao" type="button" data-ampliar="assets/img/fotos/08.webp" data-alt="Macedo de jaqueta jeans e óculos escuros, mãos nos bolsos." aria-label="Ver a foto em cores · Macedo de jaqueta jeans e óculos escuros, mãos nos bolsos.">
+              <div class="riso retrato-riso" data-foto="assets/img/fotos/08.webp" data-foto-m="assets/img/fotos/08-m.webp">
+          <img class="riso-cor" src="assets/img/fotos/08.webp" srcset="assets/img/fotos/08-m.webp 600w, assets/img/fotos/08.webp 1000w" sizes="(min-width: 900px) 26vw, 72vw" width="1000" height="1498" alt="Macedo de jaqueta jeans e óculos escuros, mãos nos bolsos." loading="lazy" decoding="async">
+          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+        </div>
+            </button>
+            <span class="retrato-n" aria-hidden="true">08/08</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking" aria-labelledby="booking-t">
+    <div class="booking-grade">
+      <div class="booking-texto">
+        <p class="rotulo">06 · Booking</p>
+        <h2 class="booking-titulo" id="booking-t">Leve o Macedo para a sua pista.</h2>
+        <p class="booking-lead">Booking com a BRZ Talent. Recorte o cupom: o pedido vai pronto para o WhatsApp da agência.</p>
+        <div class="acoes">
+          <a class="botao botao--preto" href="https://wa.me/5511975476178" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm5.4 13.3c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span>WhatsApp da BRZ Talent</span></a>
+          <a class="botao botao--linha" href="https://www.instagram.com/brztalentofficial/" target="_blank" rel="noopener">Instagram da agência<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        </div>
+        <p class="booking-fone notranslate" translate="no">BRZ Talent · +55 11 97547-6178</p>
+        <h3 class="rotulo booking-agencias-t">Agências</h3>
+        <ul class="agencias"><li class="agencia agencia--brz"><img src="assets/img/brz-branco.webp" width="600" height="158" alt="BRZ Talent" loading="lazy" decoding="async"></li><li class="agencia agencia--oldskull"><img src="assets/img/oldskull-preto.webp" width="700" height="280" alt="Old Skull" loading="lazy" decoding="async"></li></ul>
+      </div>
+      <form class="cupom" data-canal="https://wa.me/5511975476178" data-ola="Olá, BRZ Talent! Quero levar o Macedo para a minha pista." data-ok="Pedido copiado e aberto no WhatsApp." data-ok-sem-copia="Pedido aberto no WhatsApp." novalidate>
+        <p class="cupom-tesoura" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="17" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 8.8 21 16M8.5 15.2 21 8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>recorte aqui</span></p>
+        <h3 class="cupom-titulo">Cupom de booking</h3>
+        <div class="campos">
+          <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" maxlength="80"></label>
+          <label class="campo"><span>Festa ou evento</span><input name="evento" maxlength="120"></label>
+          <label class="campo"><span>Cidade</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+          <label class="campo"><span>Data</span><input name="data" type="date"></label>
+          <label class="campo campo--largo"><span>Conte mais</span><textarea name="msg" rows="3" maxlength="800"></textarea></label>
+        </div>
+        <button class="botao botao--preto" type="submit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5A9.5 9.5 0 0 0 3.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5Zm5.4 13.3c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.5Z"/></svg><span>Mandar pelo WhatsApp</span></button>
+        <p class="cupom-status" role="status" aria-live="polite"></p>
+        <pre class="cupom-texto" hidden></pre>
+      </form>
+    </div>
+  </section>
+
+  <section class="press" id="press" aria-labelledby="press-t">
+    <header class="secao-cab">
+      <p class="rotulo">07 · Press kit</p>
+      <h2 class="secao-titulo" id="press-t">Para a imprensa e os produtores.</h2>
+    </header>
+    <a class="press-zip" href="assets/press/macedo-presskit.zip" download>
+      <span class="press-zip-texto"><span class="press-zip-titulo">Baixar o press kit</span><span class="press-zip-inclui">8 fotos em alta, logos e release</span></span>
+      <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>ZIP · 2,4 MB</span>
+    </a>
+    <div class="press-bios">
+      <div class="press-bio press-bio--curta">
+        <h3 class="sub-titulo">Bio curta</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Português</span><button class="copiar" type="button" data-copiar="#bio-curta-pt" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-pt"><p>Macedo (Cleber Macêdo) é DJ e produtor de psytrance de Belo Horizonte, autor de Balango Dango, Joia de Lotus, Abdução Remix e Cascavel do Deserto.</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">English</span><button class="copiar" type="button" data-copiar="#bio-curta-en" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-en"><p>Macedo (Cleber Macêdo) is a psytrance DJ and producer from Belo Horizonte, Brazil, behind Balango Dango, Joia de Lotus, Abdução Remix and Cascavel do Deserto.</p></div>
+        </div>
+        <div class="press-texto" lang="es">
+          <div class="press-texto-cab"><span class="rotulo">Español</span><button class="copiar" type="button" data-copiar="#bio-curta-es" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-es"><p>Macedo (Cleber Macêdo) es DJ y productor de psytrance de Belo Horizonte, Brasil, autor de Balango Dango, Joia de Lotus, Abdução Remix y Cascavel do Deserto.</p></div>
+        </div>
+      </div>
+      <div class="press-bio press-bio--completa">
+        <h3 class="sub-titulo">Release</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Português</span><button class="copiar" type="button" data-copiar="#bio-completa-pt" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-pt" tabindex="0" role="region" aria-label="Release · Português"><p>O mineiro que conquistou o Brasil e o mundo, Macedo é um artista reconhecido pela sua autenticidade e hoje é um dos nomes mais aclamados pelo público. Com hits como &quot;Balango Dango&quot;, &quot;Joia de Lotus&quot;, &quot;Abdução Remix&quot; e &quot;Cascavel do Deserto&quot;, Macedo soma milhões de plays pelo mundo.</p><p>Viver um set do Macedo é garantia de muitas emoções e alegrias. Com uma energia única em suas apresentações, o artista cria uma atmosfera inesquecível por onde passa!</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">English</span><button class="copiar" type="button" data-copiar="#bio-completa-en" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-en" tabindex="0" role="region" aria-label="Release · English"><p>The Minas Gerais native who won over Brazil and the world, Macedo is an artist known for his authenticity and today one of the names most acclaimed by the crowd. With hits like &quot;Balango Dango&quot;, &quot;Joia de Lotus&quot;, &quot;Abdução Remix&quot; and &quot;Cascavel do Deserto&quot;, Macedo adds up to millions of plays around the world.</p><p>Living a Macedo set is a guarantee of plenty of emotion and joy. With a unique energy in his performances, the artist creates an unforgettable atmosphere wherever he goes!</p></div>
+        </div>
+        <div class="press-texto" lang="es">
+          <div class="press-texto-cab"><span class="rotulo">Español</span><button class="copiar" type="button" data-copiar="#bio-completa-es" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-es" tabindex="0" role="region" aria-label="Release · Español"><p>El minero que conquistó Brasil y el mundo, Macedo es un artista reconocido por su autenticidad y hoy uno de los nombres más aclamados por el público. Con hits como &quot;Balango Dango&quot;, &quot;Joia de Lotus&quot;, &quot;Abdução Remix&quot; y &quot;Cascavel do Deserto&quot;, Macedo suma millones de reproducciones en todo el mundo.</p><p>Vivir un set de Macedo es garantía de muchas emociones y alegrías. Con una energía única en sus presentaciones, el artista crea una atmósfera inolvidable por donde pasa.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="press-bloco">
+      <h3 class="sub-titulo">Logos</h3>
+      <p class="nota">PNG com fundo transparente.</p>
+      <ul class="press-logos">
+          <li class="press-logo press-logo--escuro">
+            <a href="assets/press/macedo-logo-branco.png" download>
+              <img src="assets/press/macedo-logo-branco.png" alt="" loading="lazy" decoding="async" width="2621" height="558">
+              <span class="press-logo-nome">Logo branco</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><span>PNG · 56 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--claro">
+            <a href="assets/press/macedo-logo-preto.png" download>
+              <img src="assets/press/macedo-logo-preto.png" alt="" loading="lazy" decoding="async" width="2621" height="558">
+              <span class="press-logo-nome">Logo preto</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><span>PNG · 48 KB</span></span>
+            </a>
+          </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <svg class="smiley rodape-smiley" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47.5" fill="#ffd21a" stroke="#161514" stroke-width="2"/><ellipse cx="33" cy="36" rx="7.2" ry="13.5" transform="rotate(10 33 36)" fill="#161514"/><ellipse cx="56" cy="29.5" rx="7.2" ry="13.5" transform="rotate(10 56 29.5)" fill="#161514"/><path d="M13.5 52.5C20 84 60 96 81 31" fill="none" stroke="#161514" stroke-width="2.6" stroke-linecap="round"/></svg>
+  <p class="rodape-lema">Apenas o essencial faz a vida valer a pena.</p>
+  <img class="rodape-logo" src="assets/img/logo.webp" srcset="assets/img/logo-m.webp 560w, assets/img/logo.webp 1400w" sizes="(max-width: 700px) 86vw, 700px" width="1400" height="298" alt="Macedo" loading="lazy" decoding="async">
+  <ul class="rodape-redes"><li><a href="https://www.instagram.com/macedo.music/" target="_blank" rel="noopener">Instagram<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a></li><li><a href="https://soundcloud.com/macedobr" target="_blank" rel="noopener">SoundCloud<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a></li><li><a href="https://open.spotify.com/artist/37U5pvV4z0yigOZUOiN0Xa" target="_blank" rel="noopener">Spotify<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a></li><li><a href="https://www.youtube.com/@djmacedopsy" target="_blank" rel="noopener">YouTube<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a></li><li><a href="https://www.instagram.com/channel/AbY1D-Qb9jq6CANf/" target="_blank" rel="noopener">Bonde do Macedinho<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a></li></ul>
+  <div class="rodape-fim">
+    <p>Fotos, logo e músicas: Macedo.</p>
+    <p class="rodape-ass">Site feito por Amplitude Lab</p>
+  </div>
+</footer>
+
+<aside class="gaveta" id="gaveta" hidden aria-labelledby="gaveta-t">
+  <div class="gaveta-cab">
+    <p class="gaveta-rotulo" id="gaveta-t">Tocando do SoundCloud</p>
+    <p class="gaveta-titulo notranslate" translate="no"></p>
+    <a class="gaveta-abrir" href="https://soundcloud.com/macedobr" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11v11M19 5 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+    <button class="gaveta-fechar" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+  </div>
+  <div class="gaveta-player"></div>
+</aside>
+
+<dialog class="janela" id="janela" aria-labelledby="janela-t">
+  <div class="janela-cab">
+    <p class="janela-titulo" id="janela-t"></p>
+    <button class="janela-fechar" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+  </div>
+  <div class="janela-palco"></div>
+</dialog>
+
+<audio id="audio" preload="none" data-src="assets/audio/balango-dango.m4a" data-entrada="0" data-drop="6.672" data-drops="6.672,46.672,140.005,233.338,286.672" data-bpm="144" data-fase="0.005" data-duracao="326.66"></audio>
+<script src="js/app.js" defer></script>
+</body>
+</html>
