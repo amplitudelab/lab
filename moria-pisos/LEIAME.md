@@ -1,7 +1,11 @@
 # Moriá Pisos
 
-Site e identidade nova da **Moriá Pisos** (@moriapisos1), loja de pisos vinílicos, laminados e
-reformas no Tatuapé, São Paulo, desde 2012. Endereço: `amplitudelab.github.io/lab/moria-pisos/`.
+Site da **Moriá Pisos** (@moriapisos1), loja de pisos vinílicos, laminados e reformas no Tatuapé,
+São Paulo, desde 2012. Endereço: `amplitudelab.github.io/lab/moria-pisos/`.
+
+A **identidade visual** (manual em PDF, logos, capas de destaque, foto de perfil, modelos de post e
+vídeos) foi entregue direto ao cliente e **não fica no site nem no repositório**. Aqui ficam só os
+logos que o site usa (`img/logo-*.svg`, `img/monograma-*.svg`) e o código que gera as peças.
 
 ## Páginas
 
@@ -9,7 +13,6 @@ reformas no Tatuapé, São Paulo, desde 2012. Endereço: `amplitudelab.github.io
 |---|---|
 | `index.html` | Site: soluções, obras com filtro e visor, vinílico ou laminado, como trabalhamos, loja |
 | `pedido/` | Aba de pedido: piso, paginação, tom, ambientes com medidas, escadas, serviços e dados. Envia tudo escrito para o WhatsApp |
-| `marca/` | Plano visual: diagnóstico, direção, logo, cores, Instagram (bio, destaques, grade), peças animadas e implantação |
 
 ## De onde veio cada coisa
 
@@ -27,30 +30,29 @@ reformas no Tatuapé, São Paulo, desde 2012. Endereço: `amplitudelab.github.io
 
 ## Logo
 
-`marca/gerar-logo.js` desenha o monograma (quatro réguas em chevron formando o M) e converte o
-nome em curvas, gerando os SVGs de `marca/logos/` em cinco cores (claro, escuro, latão,
-nogueira, branco) e três formatos (vertical, horizontal, monograma). Precisa de `opentype.js` e
-dos pacotes `@fontsource/cormorant-garamond` e `@fontsource/manrope` numa pasta de ferramentas:
+`remotion/gerar-logo.js` desenha o monograma (quatro réguas em chevron formando o M), converte o
+nome em curvas e grava os SVGs em `remotion/out/logos/` (cinco cores, três formatos), mais o
+`geo.json` com a geometria do M. Precisa de `opentype.js` e dos pacotes
+`@fontsource/cormorant-garamond` e `@fontsource/manrope` numa pasta de ferramentas:
 
 ```bash
-TOOLS=<pasta com node_modules/opentype.js e fontes/> node marca/gerar-logo.js marca/logos
+TOOLS=<pasta com node_modules/opentype.js e fontes/> node moria-pisos/remotion/gerar-logo.js
 ```
 
-O mesmo arquivo grava `geo.json` (a geometria do M), que o Remotion usa: depois de mudar o
-desenho, copie para `remotion/src/geo.json` e tire o `geo.json` de `marca/logos/`.
+Se o desenho mudar: copie o `geo.json` para `remotion/src/` e os quatro SVGs que o site usa para `img/`.
 
 ## Remotion (`remotion/`)
 
-Peças: `Abertura` e `AberturaVertical` (vinheta do logo), `ReelObra` (Reels “Obra entregue”, 15 s),
-`Fundo` (janela da primeira tela do site, 16 s em loop), `Perfil` (foto de perfil), 10 capas de
-destaque e 3 modelos de post. Para outra obra no Reels, troque `FOTOS_OBRA` e `FICHA_OBRA` em
-`src/Reel.jsx`.
+`Fundo` é a janela da primeira tela do site (16 s em loop) e é a única peça que vai para o site
+(`video/fundo.mp4` e `fundo-m.mp4`). As outras (`Abertura`, `AberturaVertical`, `ReelObra`,
+`Perfil`, `Destaque-*` e `Post*`) são da identidade do cliente e ficam em `out/`. Para outra obra
+no Reels, troque `FOTOS_OBRA` e `FICHA_OBRA` em `src/Reel.jsx`.
 
 ```bash
 cd moria-pisos/remotion
 node preparar.js          # copia fontes e fotos do site para public/ (fora do repositório)
 node render.mjs tudo      # stills e vídeos em out/ (--novo-bundle depois de mudar src/)
-node finalizar.js         # leva tudo para video/ e marca/pecas/ em tamanho de web
+node finalizar.js         # leva o fundo para video/ em tamanho de web
 ```
 
 Neste PC o Chrome do Remotion não responde: use
@@ -63,11 +65,6 @@ ARCANNE (mesma versão 4.0.545).
 parte e mostra o total com perda de corte: 10% em réguas retas, 15% em espinha de peixe ou
 diagonal. Links do site pré-escolhem o piso ou o serviço (`pedido/?piso=laminado`,
 `?servico=escada`). O rascunho fica no `localStorage` do aparelho (`moria-pedido:v1`).
-
-## Pacotes `.zip`
-
-`marca/pecas/moria-kit-marca.zip` (logos em SVG e PNG) e `marca/pecas/moria-capas-destaques.zip`
-(foto de perfil e as 10 capas) são feitos à mão: refaça se mudar o logo ou as capas.
 
 ## Regras do grupo
 

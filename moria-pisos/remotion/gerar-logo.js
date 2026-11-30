@@ -75,7 +75,7 @@ const COR={
   nogueira:{planks:['#2B1F17'],nome:'#2B1F17',sub:'#2B1F17',desde:'#2B1F17'},
   branco:{planks:['#FFFFFF'],nome:'#FFFFFF',sub:'#FFFFFF',desde:'#FFFFFF'},
 };
-const out=process.argv[2]||'out';fs.mkdirSync(out,{recursive:true});
+const out=process.argv[2]||path.join(__dirname,'out/logos');fs.mkdirSync(out,{recursive:true});
 const svg=(w,h,body,bg)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w.toFixed(1)} ${h.toFixed(1)}" width="${w.toFixed(0)}" height="${h.toFixed(0)}">${bg?`<rect width="100%" height="100%" fill="${bg}"/>`:''}${body}</svg>`;
 for(const [k,c] of Object.entries(COR)){
   const v=lockV(c),h=lockH(c);

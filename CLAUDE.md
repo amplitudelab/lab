@@ -210,16 +210,16 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     cada drop solta confete. Identidade própria: breu, verde ácido, magenta e ouro de lâmpada, com
     Bungee, Bungee Shade e Rye. Sem contato: o booking só copia o pedido até chegar e-mail, WhatsApp
     ou Instagram. Inventário em `catzz/INVENTARIO.md`, o resto em `catzz/LEIAME.md`.
-  - `moria-pisos/`: site e identidade nova da **Moriá Pisos** (@moriapisos1), loja de pisos vinílicos,
-    laminados e reformas no Tatuapé, desde 2012. Primeiro cliente fora da música e **sem gerador**: o
-    HTML é editado à mão. Três páginas: o site (`index.html`), a aba **Fazer pedido** (`pedido/`, soma os
-    m² de cada ambiente com perda de corte e manda o pedido escrito para o WhatsApp da loja) e o **plano
-    visual** (`marca/`: diagnóstico do Instagram, direção, logo, cores, bio, destaques, grade e
-    implantação). Logo novo: um M de quatro réguas em chevron, desenhado por `marca/gerar-logo.js` (nome
-    em curvas, SVGs em `marca/logos/`). Paleta linho, nogueira, carvalho e latão; Cormorant Garamond e
-    Manrope. Peças do **Remotion** em `moria-pisos/remotion/` (vinheta do logo, Reels "Obra entregue",
-    fundo da primeira tela, foto de perfil, 10 capas de destaque e 3 modelos de post); `preparar.js`,
-    `render.mjs` e `finalizar.js` estão no LEIAME. Textos e números só do Instagram da loja, sem preço.
+  - `moria-pisos/`: site da **Moriá Pisos** (@moriapisos1), loja de pisos vinílicos, laminados e
+    reformas no Tatuapé, desde 2012. Primeiro cliente fora da música e **sem gerador**: o HTML é editado
+    à mão. Duas páginas: o site (`index.html`) e a aba **Fazer pedido** (`pedido/`, soma os m² de cada
+    ambiente com perda de corte e manda o pedido escrito para o WhatsApp da loja). A **identidade
+    visual** (manual em PDF, logos, capas de destaque, perfil, posts e vídeos) foi entregue direto ao
+    cliente e **não vai para o site nem para o repositório**; o site guarda só os logos que usa, em
+    `img/`. Logo: um M de quatro réguas em chevron, desenhado por `remotion/gerar-logo.js`. Paleta
+    linho, nogueira, carvalho e latão; Cormorant Garamond e Manrope. **Remotion** em
+    `moria-pisos/remotion/`: só o `Fundo` (janela da primeira tela) vai para o site; as outras peças
+    ficam em `out/`. Como rodar está no LEIAME. Textos e números só do Instagram da loja, sem preço.
     O WhatsApp `5511947079887` veio das legendas (`js/contato.js`): **confirmar com a loja**. CSP
     `script-src 'self'` e `style-src 'self'`. O resto em `moria-pisos/LEIAME.md`.
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
