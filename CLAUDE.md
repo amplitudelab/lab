@@ -226,8 +226,9 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     `@macedo.music`). **Três línguas**: `node macedo/gerar.js` gera PT, `en/` e `es/` (o press kit veio
     marcado "MX") a partir de `dados.json` e `locales/`. Identidade: o *Almanaque do Macedo*, um fanzine
     impresso em risografia (papel, azul, rosa fluorescente, o amarelo do smiley do logo e preto; fontes
-    Anybody, Dela Gothic One e Martian Mono). Os retratos são **retícula desenhada em `<canvas>`** pelo
-    `app.js` a partir da foto (duas chapas que saem de registro no grave). O centro é a frase dele sobre
+    Anybody, Dela Gothic One e Martian Mono). As fotos ficam **em cores, coladas como lambe-lambe** (borda
+    rasgada e vincos de cola em CSS); a retícula por cima das fotos foi recusada pelo dono, não volte com
+    ela. O pulso do grave só é escrito nos blocos `data-pulso` visíveis. O centro é a frase dele sobre
     os nomes das músicas: os 25 títulos do SoundCloud (`soundcloud.faixas`) viram um mural que toca na
     gaveta do SoundCloud. Booking pela **BRZ Talent** (WhatsApp do Instagram dele). A música da página é
     "Balango Dango" (download gratuito oficial). **Remotion** em `macedo/remotion/`: Abertura, Prensa (a

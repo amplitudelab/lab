@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { AbsoluteFill, continueRender, delayRender, Img, staticFile } from 'remotion';
-import G from './grades.json';
+import { AbsoluteFill, continueRender, delayRender, Img, random, staticFile } from 'remotion';
 import { COR } from './ritmo';
 
 // Fontes do site (as mesmas da pasta ../fonts).
@@ -12,67 +11,44 @@ Promise.all([
   new FontFace('Martian Mono', `url(${staticFile('martian-mono.woff2')})`, { weight: '100 800', stretch: '75% 112.5%' }).load(),
 ]).then((fs) => { fs.forEach((f) => document.fonts.add(f)); continueRender(espera); }).catch(() => continueRender(espera));
 
-// Grades de luminância das fotos (120 × 180, 0 a 255), decodificadas uma vez.
-const GRADES = {};
-for (const [id, b64] of Object.entries(G.grades)) {
-  const bin = atob(b64);
-  const a = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
-  GRADES[id] = a;
-}
-export const COLS = G.cols, ROWS = G.rows;
-
 // Grão do papel (o mesmo do site).
 const GRAO = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")`;
 export const Papel = ({ cor = COR.papel }) => <AbsoluteFill style={{ background: `${GRAO}, ${cor}` }} />;
 
-// Tintas da retícula: azul a 45° nas sombras, rosa fluorescente a 15° nos meios-tons.
-export const TINTAS = {
-  azul: { ang: 45, cor: COR.azul, dens: (l) => Math.pow(Math.min(1, Math.max(0, (0.95 - l) / 0.95)), 1.5) * 0.8 },
-  rosa: { ang: 15, cor: COR.rosa, dens: (l) => Math.min(1, Math.max(0, 1 - Math.abs(l - 0.5) / 0.5)) * 0.78 + (l < 0.2 ? 0.14 : 0.04) },
+// Borda rasgada do lambe-lambe: pontos a cada ~3% em cada lado, mordida irregular para dentro.
+export const rasgo = (semente) => {
+  let n = 0;
+  const r = () => random(`${semente}-${n++}`);
+  const fundo = () => (r() < 0.15 ? 1.6 + r() * 1.6 : r() * 1.1);
+  const p = [];
+  for (let x = 0; x <= 100; x += 2.5 + r() * 2) p.push(`${x.toFixed(1)}% ${fundo().toFixed(2)}%`);
+  for (let y = 0; y <= 100; y += 2 + r() * 1.6) p.push(`${(100 - fundo() * 0.9).toFixed(2)}% ${y.toFixed(1)}%`);
+  for (let x = 100; x >= 0; x -= 2.5 + r() * 2) p.push(`${x.toFixed(1)}% ${(100 - fundo()).toFixed(2)}%`);
+  for (let y = 100; y >= 0; y -= 2 + r() * 1.6) p.push(`${(fundo() * 0.9).toFixed(2)}% ${y.toFixed(1)}%`);
+  return `polygon(${p.join(', ')})`;
 };
+// Os vincos da cola e a textura do papel (os mesmos do site).
+const VINCOS = `linear-gradient(96deg, transparent 0 18%, rgba(255,255,255,.3) 19%, transparent 21.5% 57%, rgba(0,0,0,.16) 58%, transparent 60%),
+  linear-gradient(4deg, transparent 0 34%, rgba(255,255,255,.22) 35%, transparent 37% 71%, rgba(0,0,0,.12) 72%, transparent 73.5%),
+  linear-gradient(130deg, rgba(255,255,255,.16), transparent 42%, rgba(0,0,0,.1)), ${GRAO}`;
 
-// Retrato impresso em retícula, desenhado num canvas a cada quadro.
-// fotos: [idA, idB], mistura: 0..1 entre elas; desvio: deslocamento de cada chapa (fora de registro);
-// cresce: 0..1 (os pontos nascem na abertura); alinhaY: 0 = topo da foto.
-export const Reticula = ({ w, h, fotos, mistura = 0, passo = 12, desvio = { azul: [0, 0], rosa: [0, 0] }, cresce = 1, chapas = ['azul', 'rosa'], alinhaY = 0.15, zoom = 1, style }) => {
-  const ref = useRef(null);
-  useLayoutEffect(() => {
-    const cv = ref.current;
-    cv.width = w; cv.height = h;
-    const g = cv.getContext('2d');
-    g.clearRect(0, 0, w, h);
-    const A = GRADES[fotos[0]], B = GRADES[fotos[1] || fotos[0]];
-    const k = Math.max(w / COLS, h / ROWS) * zoom;
-    const ox = (w - COLS * k) / 2, oy = (h - ROWS * k) * alinhaY;
-    const lum = (x, y) => {
-      const gx = Math.floor((x - ox) / k), gy = Math.floor((y - oy) / k);
-      if (gx < 0 || gy < 0 || gx >= COLS || gy >= ROWS) return 0.02;
-      const i = gy * COLS + gx;
-      return (A[i] * (1 - mistura) + B[i] * mistura) / 255;
-    };
-    const diag = Math.sqrt(w * w + h * h) / 2;
-    g.globalCompositeOperation = 'multiply';
-    for (const nome of chapas) {
-      const t = TINTAS[nome];
-      const [dx, dy] = desvio[nome] || [0, 0];
-      const a = (t.ang * Math.PI) / 180, co = Math.cos(a), si = Math.sin(a);
-      g.fillStyle = t.cor;
-      g.beginPath();
-      for (let u = -diag; u <= diag; u += passo) {
-        for (let v = -diag; v <= diag; v += passo) {
-          const x = w / 2 + u * co - v * si, y = h / 2 + u * si + v * co;
-          if (x < -passo || y < -passo || x > w + passo || y > h + passo) continue;
-          const r = passo * 0.6 * Math.sqrt(t.dens(lum(x, y))) * cresce;
-          if (r < 0.4) continue;
-          g.moveTo(x + dx + r, y + dy);
-          g.arc(x + dx, y + dy, r, 0, Math.PI * 2);
-        }
-      }
-      g.fill();
-    }
-  });
-  return <canvas ref={ref} style={{ position: 'absolute', width: w, height: h, mixBlendMode: 'multiply', ...style }} />;
+// Foto colada como lambe-lambe. revela: 0..1, a folha desce do topo com a faixa brilhante do pincel de cola.
+export const Lambe = ({ foto, w, h, semente = 'a', revela = 1, posicao = '50% 14%', style }) => {
+  const corte = (1 - revela) * 100;
+  return (
+    <div style={{ position: 'absolute', width: w, height: h, filter: 'drop-shadow(5px 8px 0 rgba(22,21,20,.22))', ...style }}>
+      <div style={{ position: 'absolute', inset: 0, clipPath: `inset(0 0 ${corte}% 0)` }}>
+        <div style={{ position: 'absolute', inset: 0, clipPath: rasgo(semente), background: '#f5f0e4', padding: Math.round(w * 0.018) }}>
+          <Img src={staticFile(`fotos/${foto}.jpg`)} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: posicao }} />
+          <div style={{ position: 'absolute', inset: 0, opacity: 0.55, background: VINCOS, backgroundSize: 'auto, auto, auto, 180px' }} />
+        </div>
+      </div>
+      {revela > 0 && revela < 1 && (
+        <div style={{ position: 'absolute', left: -w * 0.04, right: -w * 0.04, top: h * revela - h * 0.05, height: h * 0.07,
+          background: 'linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,.55) 70%, rgba(255,255,255,.15))', transform: 'rotate(-1.5deg)' }} />
+      )}
+    </div>
+  );
 };
 
 // Disco amarelo em retícula (o sol do smiley), raio em pixels.

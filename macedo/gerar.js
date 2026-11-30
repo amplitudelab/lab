@@ -11,7 +11,8 @@ const crypto = require('crypto');
 const RAIZ = __dirname;
 const D = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados.json'), 'utf8'));
 // O script de idioma roda antes de tudo: vai embutido no <head> e a CSP libera só o hash dele.
-const IDIOMA_JS = fs.readFileSync(path.join(RAIZ, 'js/idioma.js'), 'utf8').trim();
+// O HTML transforma CRLF em LF: o hash tem de ser calculado sobre o texto com LF.
+const IDIOMA_JS = fs.readFileSync(path.join(RAIZ, 'js/idioma.js'), 'utf8').replace(/\r\n/g, '\n').trim();
 const IDIOMA_HASH = crypto.createHash('sha256').update(IDIOMA_JS, 'utf8').digest('base64');
 const IDIOMAS = ['pt-BR', 'en', 'es'].map((l) => JSON.parse(fs.readFileSync(path.join(RAIZ, 'locales', l + '.json'), 'utf8')));
 const PT = IDIOMAS[0];
@@ -57,12 +58,11 @@ function img(R, rel, alt, cls = '', tam = '100vw', extra = '') {
   const srcset = wm && wm !== w ? ` srcset="${R}${m} ${wm}w, ${R}${rel} ${w}w" sizes="${tam}"` : '';
   return `<img class="${cls}" src="${R}${rel}"${srcset} width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"${extra}>`;
 }
-// Retrato em risografia: a foto em cores fica embaixo e o app.js imprime por cima duas chapas
-// de retícula (azul a 45°, rosa a 15°) em <canvas>. Sem script, fica a foto.
-function riso(R, id, alt, cls = '', tam = '50vw', extra = '') {
-  return `<div class="riso ${cls}" data-foto="${R}${foto(id)}" data-foto-m="${R}${fotoM(id)}"${extra}>
-          ${img(R, foto(id), alt, 'riso-cor', tam)}
-          <canvas class="placa placa--azul" aria-hidden="true"></canvas><canvas class="placa placa--rosa" aria-hidden="true"></canvas>
+// Foto colada como lambe-lambe: a foto em cores numa folha fina de papel, com a borda rasgada
+// (seis recortes diferentes em css/site.css, .rasgo-0 a .rasgo-5) e os vincos da cola por cima.
+function lambe(R, id, alt, cls = '', tam = '50vw', rasgo = 0) {
+  return `<div class="lambe rasgo-${rasgo % 6} ${cls}">
+          <div class="lambe-papel">${img(R, foto(id), alt, 'lambe-foto', tam)}</div>
         </div>`;
 }
 
@@ -164,7 +164,7 @@ function pagina(L) {
           <g class="mandala-centro"><g transform="translate(308 308) scale(1.84)">${SMILEY().replace('<svg class="smiley " viewBox="0 0 100 100" aria-hidden="true">', '').replace('</svg>', '')}</g></g>
         </svg>`;
 
-  /* ---------- Lambe-lambe: um cartaz por noite ---------- */
+  /* ---------- Ao vivo: um cartaz colado por noite ---------- */
   const tintas = ['amarelo', 'rosa', 'azul', 'papel', 'rosa'];
   const cartazes = D.pista.noites.map((n, i) => {
     const acao = n.youtube
@@ -172,22 +172,23 @@ function pagina(L) {
       : n.soundcloud ? `<button class="cartaz-acao" type="button" data-soundcloud="${esc(n.soundcloud)}" data-titulo="${esc(n.festa)}">${ICONE.play}<span>${esc(L.pista.ouvir_set)}</span></button>` : '';
     return `
         <article class="cartaz cartaz--${tintas[i % tintas.length]}" data-k="${i}">
-          ${riso(R, n.foto, '', 'cartaz-foto', '(min-width: 900px) 24vw, 80vw')}
-          <div class="cartaz-texto">
-            <h3 class="cartaz-festa notranslate" translate="no">${esc(n.festa)}</h3>
-            <p class="cartaz-onde">${[n.ano, n.lugar].filter(Boolean).map(esc).join(' · ')}${n.festa === 'After do Pedrinho' ? `<span class="cartaz-extra">${esc(L.pista.pedrinho)}</span>` : ''}</p>
-            ${acao}
+          <div class="cartaz-folha rasgo-${(i + 2) % 6}">
+            <div class="cartaz-foto">${img(R, foto(n.foto), '', 'cartaz-img', '(min-width: 900px) 24vw, 46vw')}</div>
+            <div class="cartaz-texto">
+              <h3 class="cartaz-festa notranslate" translate="no">${esc(n.festa)}</h3>
+              <p class="cartaz-onde">${[n.ano, n.lugar].filter(Boolean).map(esc).join(' · ')}${n.festa === 'After do Pedrinho' ? `<span class="cartaz-extra">${esc(L.pista.pedrinho)}</span>` : ''}</p>
+              ${acao}
+            </div>
           </div>
         </article>`;
   }).join('');
   const prox = D.pista.proximo;
 
-  /* ---------- Varal de retratos ---------- */
+  /* ---------- Retratos colados na parede ---------- */
   const varal = D.fotos.varal.map((id, i) => `
           <li class="retrato" data-k="${i}">
-            <span class="prendedor" aria-hidden="true"></span>
             <button class="retrato-botao" type="button" data-ampliar="${R}${foto(id)}" data-alt="${esc(L.retratos.alt[id])}" aria-label="${esc(L.ui.ampliar)} · ${esc(L.retratos.alt[id])}">
-              ${riso(R, id, L.retratos.alt[id], 'retrato-riso', '(min-width: 900px) 26vw, 72vw')}
+              ${lambe(R, id, L.retratos.alt[id], 'retrato-lambe', '(min-width: 900px) 26vw, 72vw', i)}
             </button>
             <span class="retrato-n" aria-hidden="true">${dois(i + 1)}/${dois(D.fotos.varal.length)}</span>
           </li>`).join('');
@@ -301,13 +302,13 @@ ${outros.map((x) => `<meta property="og:locale:alternate" content="${x.og_locale
     </ul>
   </nav>
   <div class="topo-acoes">
-    <button class="som" type="button" aria-pressed="false" aria-label="${esc(L.ui.som_ligar)}" data-ligar="${esc(L.ui.som_ligar)}" data-desligar="${esc(L.ui.som_desligar)}">${BARRAS}<span class="som-texto">${esc(L.ui.som_ligar)}</span></button>
+    <button class="som" data-pulso type="button" aria-pressed="false" aria-label="${esc(L.ui.som_ligar)}" data-ligar="${esc(L.ui.som_ligar)}" data-desligar="${esc(L.ui.som_desligar)}">${BARRAS}<span class="som-texto">${esc(L.ui.som_ligar)}</span></button>
     <div class="idiomas" role="group" aria-label="${esc(L.ui.idioma_aria)}">${idiomas}</div>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-abrir="${esc(L.ui.menu)}" data-fechar="${esc(L.ui.fechar_menu)}"><span class="menu-botao-linhas" aria-hidden="true"></span><span class="sr">${esc(L.ui.menu)}</span></button>
   </div>
 </header>
 
-<div class="hud" role="group" aria-label="${esc(L.ui.hud_aria)}">
+<div class="hud" data-pulso role="group" aria-label="${esc(L.ui.hud_aria)}">
   ${SMILEY('hud-smiley')}
   <span class="hud-bpm" aria-hidden="true"><b>${fx.bpm}</b> BPM</span>
   <span class="hud-faixa notranslate" translate="no">${esc(fx.titulo)}</span>
@@ -317,7 +318,7 @@ ${outros.map((x) => `<meta property="og:locale:alternate" content="${x.og_locale
 
 <main id="conteudo">
 
-  <section class="capa" id="capa" aria-labelledby="capa-t">
+  <section class="capa" data-pulso id="capa" aria-labelledby="capa-t">
     <div class="capa-arte" aria-hidden="true">
       ${capaCover}
       <video class="capa-video" muted loop playsinline preload="none" tabindex="-1" data-src="${R}${D.midia.prensa}" data-src-m="${R}${D.midia.prensa_m}"></video>
@@ -356,8 +357,7 @@ ${outros.map((x) => `<meta property="og:locale:alternate" content="${x.og_locale
       </div>
       <div class="mineiro-arte">
         <figure class="colado">
-          <span class="fita-crepe fita-crepe--a" aria-hidden="true"></span><span class="fita-crepe fita-crepe--b" aria-hidden="true"></span>
-          ${riso(R, D.fotos.mineiro, L.retratos.alt[D.fotos.mineiro], 'mineiro-riso', '(min-width: 900px) 34vw, 86vw')}
+          ${lambe(R, D.fotos.mineiro, L.retratos.alt[D.fotos.mineiro], 'mineiro-lambe', '(min-width: 900px) 34vw, 86vw', 1)}
         </figure>
         <div class="recortes" role="list" aria-label="${esc(L.mineiro.recortes_titulo)}">
           ${L.mineiro.recortes.map(([q, a], i) => `<blockquote class="recorte" role="listitem" data-k="${i}"><p>${esc(q)}</p><footer>${esc(a)}</footer></blockquote>`).join('\n          ')}
@@ -385,14 +385,14 @@ ${outros.map((x) => `<meta property="og:locale:alternate" content="${x.og_locale
       <p class="nomes-texto">${esc(L.nomes.texto)}</p>
     </header>
     <div class="filtros" role="group" aria-label="${esc(L.nomes.filtros_aria)}">${filtros}</div>
-    <ol class="nomes-mural">${nomes}
+    <ol class="nomes-mural" data-pulso>${nomes}
     </ol>
     <p class="nomes-pe"><span>${esc(L.nomes.gratis)}</span><a class="botao botao--papel" href="${esc(D.soundcloud.perfil)}" target="_blank" rel="noopener">${esc(L.nomes.perfil)}${ICONE.fora}</a></p>
   </section>
 
   <section class="shiva" id="shiva" aria-labelledby="shiva-t">
     <div class="shiva-grade">
-      <div class="shiva-mandala">${mandala}</div>
+      <div class="shiva-mandala" data-pulso>${mandala}</div>
       <div class="shiva-texto">
         <p class="rotulo">${esc(L.shiva.rotulo)}</p>
         <h2 class="shiva-titulo notranslate" id="shiva-t" translate="no"><span>Beijo</span> <span>de</span> <span>Shiva</span></h2>
@@ -424,7 +424,7 @@ ${outros.map((x) => `<meta property="og:locale:alternate" content="${x.og_locale
     </div>
     <div class="pista-video">
       <button class="video-capa" type="button" data-youtube="${esc(D.pista.video.youtube)}" data-titulo="${esc(L.video.titulo)}">
-        ${riso(R, D.pista.video.foto, '', 'video-riso', '(min-width: 900px) 60vw, 92vw')}
+        ${lambe(R, D.pista.video.foto, '', 'video-lambe', '(min-width: 900px) 60vw, 92vw', 4)}
         <span class="video-rotulo"><span class="rotulo">${esc(L.pista.video_rotulo)}</span><span class="video-titulo notranslate" translate="no">${esc(D.pista.video.titulo)}</span><span class="video-play">${ICONE.play}${esc(L.pista.video_botao)}</span></span>
       </button>
       <p class="nota">${esc(L.pista.video_aviso)}</p>
@@ -508,7 +508,7 @@ ${outros.map((x) => `<meta property="og:locale:alternate" content="${x.og_locale
   </section>
 </main>
 
-<footer class="rodape">
+<footer class="rodape" data-pulso>
   ${SMILEY('rodape-smiley')}
   <p class="rodape-lema">${esc(L.rodape.lema)}</p>
   <img class="rodape-logo" src="${R}assets/img/logo.webp" srcset="${R}assets/img/logo-m.webp 560w, ${R}assets/img/logo.webp ${dimensoes('assets/img/logo.webp')[0]}w" sizes="(max-width: 700px) 86vw, 700px" width="${dimensoes('assets/img/logo.webp')[0]}" height="${dimensoes('assets/img/logo.webp')[1]}" alt="Macedo" loading="lazy" decoding="async">

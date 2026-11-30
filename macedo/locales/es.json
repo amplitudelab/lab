@@ -57,9 +57,18 @@
     "linha1": "Psytrance sin fronteras",
     "linha2": "DJ & productor · Belo Horizonte, Brasil",
     "chamadas": [
-      ["#nomes", "Los nombres que se volvieron firma"],
-      ["#shiva", "Beijo de Shiva, el nuevo trancazo"],
-      ["#pista", "Próxima parada: Universo Paralello"]
+      [
+        "#nomes",
+        "Los nombres que se volvieron firma"
+      ],
+      [
+        "#shiva",
+        "Beijo de Shiva, el nuevo trancazo"
+      ],
+      [
+        "#pista",
+        "Próxima parada: Universo Paralello"
+      ]
     ],
     "ouvir": "Escuchar los nombres",
     "booking": "Booking",
@@ -78,9 +87,18 @@
     "lema": "Solo lo esencial hace que la vida valga la pena.",
     "recortes_titulo": "Recortes de su Instagram",
     "recortes": [
-      ["El psytrance también es respirar hondo en medio del caos.", "@macedo.music"],
-      ["¿Y qué pasa cuando 1 minero se conecta con 8 mil paraenses?", "sobre el After do Pedrinho"],
-      ["El norte de Brasil ya es un hogar para mí.", "@macedo.music"]
+      [
+        "El psytrance también es respirar hondo en medio del caos.",
+        "@macedo.music"
+      ],
+      [
+        "¿Y qué pasa cuando 1 minero se conecta con 8 mil paraenses?",
+        "sobre el After do Pedrinho"
+      ],
+      [
+        "El norte de Brasil ya es un hogar para mí.",
+        "@macedo.music"
+      ]
     ],
     "numeros_titulo": "En números",
     "numero_instagram": "seguidores en Instagram",
@@ -98,7 +116,12 @@
     "filtro_faixa": "Tracks",
     "filtro_parceria": "Colaboraciones y remixes",
     "filtro_set": "Sets",
-    "tipo": { "faixa": "track", "parceria": "colab", "remix": "remix", "set": "set" },
+    "tipo": {
+      "faixa": "track",
+      "parceria": "colab",
+      "remix": "remix",
+      "set": "set"
+    },
     "com": "con",
     "de": "de",
     "hit": "hit",
@@ -116,9 +139,9 @@
     "mandala_aria": "Mandala con el mantra Om Namah Shivaya y los nombres de los tracks de Macedo girando."
   },
   "pista": {
-    "rotulo": "04 · En vivo",
-    "titulo": "Carteles de pista.",
-    "texto": "Por dónde ha pasado Macedo, y hacia dónde va.",
+    "rotulo": "04 · Agenda y sets",
+    "titulo": "En vivo.",
+    "texto": "La próxima fecha y los sets que ya sonaron.",
     "proximo_rotulo": "Próxima parada",
     "proximo_texto": "Mainfloor, b2b con el maestro",
     "video_rotulo": "Set completo en YouTube",
@@ -131,8 +154,8 @@
   },
   "retratos": {
     "rotulo": "05 · Retratos",
-    "titulo": "Tendedero de retratos.",
-    "texto": "Impresos en dos tintas, saliéndose de registro con el bajo. Toca para ver la foto a color.",
+    "titulo": "Retratos.",
+    "texto": "Las fotos del press kit, pegadas como carteles. Toca para verlas en grande.",
     "dica": "Desliza hacia el lado",
     "alt": {
       "01": "Macedo con camiseta negra, manos juntas en oración, sonriendo.",
@@ -173,8 +196,15 @@
     "bio_completa": "Biografía",
     "logos_titulo": "Logos",
     "logos_nota": "PNG con fondo transparente.",
-    "logo_nomes": { "branco": "Logo blanco", "preto": "Logo negro" },
-    "lingua": { "pt": "Português", "en": "English", "es": "Español" }
+    "logo_nomes": {
+      "branco": "Logo blanco",
+      "preto": "Logo negro"
+    },
+    "lingua": {
+      "pt": "Português",
+      "en": "English",
+      "es": "Español"
+    }
   },
   "rodape": {
     "direitos": "Fotos, logo y música: Macedo.",

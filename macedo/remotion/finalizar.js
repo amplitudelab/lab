@@ -12,7 +12,7 @@ fs.mkdirSync(V, { recursive: true });
 const ff = (a) => execFileSync(FF, ['-v', 'error', '-y', ...a], { stdio: 'inherit' });
 const kb = (f) => Math.round(fs.statSync(f).size / 1024) + ' KB';
 
-// [master, saída, largura, crf, teto de bitrate]. A retícula é ponto fino: crf mais baixo que o normal.
+// [master, saída, largura, crf, teto de bitrate]. A foto colada aguenta crf mais alto; a abertura fica mais nítida.
 const pecas = [
   ['Abertura.mp4', 'abertura.mp4', 1920, 24, '5M'],
   ['AberturaVertical.mp4', 'abertura-v.mp4', 720, 27, '2.4M'],

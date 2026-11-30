@@ -1,5 +1,5 @@
 import { AbsoluteFill } from 'remotion';
-import { BarraCores, DiscoAmarelo, LogoPreto, Papel, Registro, Reticula, Slug, Smiley } from './comum';
+import { BarraCores, DiscoAmarelo, Lambe, LogoPreto, Papel, Registro, Slug, Smiley } from './comum';
 import { COR } from './ritmo';
 
 // Imagem para redes (1200 × 630): a capa do almanaque.
@@ -9,9 +9,8 @@ export const Compartilhar = () => {
     <AbsoluteFill>
       <Papel />
       <DiscoAmarelo tam={760} raio={270} passo={13} style={{ left: 860 - 380, top: 330 - 380 }} />
-      <div style={{ position: 'absolute', left: 640, top: 40, width: 440, height: 590, isolation: 'isolate' }}>
-        <Reticula w={440} h={590} fotos={['05']} passo={8} desvio={{ azul: [-4, 2], rosa: [3, -2] }} alinhaY={0.1} />
-      </div>
+      <Lambe foto="03" w={400} h={560} semente="c3" style={{ left: 700, top: 50, transform: 'rotate(2deg)' }} />
+      <Lambe foto="05" w={420} h={580} semente="c5" style={{ left: 650, top: 30, transform: 'rotate(-1.6deg)' }} />
       <Registro x={620} y={60} tam={26} />
       <Registro x={1100} y={60} tam={26} />
       <LogoPreto largura={600} style={{ left: 48, top: 70 }} />
