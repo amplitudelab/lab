@@ -1,0 +1,156 @@
+{
+  "lang": "en",
+  "caminho": "en/",
+  "og_locale": "en_US",
+  "meta": {
+    "titulo": "Catzz · DJ · Hard Dance and Hard Bounce",
+    "descricao": "Catzz is the Hard Dance project of Gabriel Catão: Hard Bounce with heavy kicks, nostalgic vocals and high-impact drops. Let's Hard Dance!!",
+    "og_alt": "Catzz logo, with two hands making the rock sign"
+  },
+  "ui": {
+    "pular_conteudo": "Skip to content",
+    "topo": "home",
+    "nav_aria": "Sections",
+    "menu": "Open menu",
+    "fechar_menu": "Close menu",
+    "som_ligar": "Sound on",
+    "som_desligar": "Sound off",
+    "idioma_aria": "Language",
+    "fechar": "Close",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "hud_aria": "Page music",
+    "hud_pausar": "Pause motion",
+    "hud_seguir": "Resume motion",
+    "assistir": "Watch with sound",
+    "tocar": "Play",
+    "pausar": "Pause",
+    "s": "s",
+    "min": "min"
+  },
+  "nav": {
+    "montanha": "Dark Carnival",
+    "apresentador": "About",
+    "roda": "Cities",
+    "trem": "Live",
+    "press": "Press kit",
+    "booking": "Booking"
+  },
+  "entrada": {
+    "rotulo": "Hard Dance · Hard Bounce",
+    "ingresso": "Ticket",
+    "admite": "Admit one",
+    "atracao": "Main attraction",
+    "titulo": "The carnival is about to begin.",
+    "botao": "Tear the ticket",
+    "botao_sub": "and enter with sound",
+    "fone": "Turn it up: heavy kicks ahead.",
+    "sem_som": "Enter without sound",
+    "numero": "No. 168 BPM"
+  },
+  "inicio": {
+    "rotulo": "DJ · Hard Dance · Hard Bounce",
+    "linha1": "Heavy kicks. Nostalgic vocals.",
+    "linha2": "High-impact drops.",
+    "ouvir": "Ride the roller coaster",
+    "booking": "Book the attraction",
+    "agora": "Now playing: Dark Carnival, by Catzz.",
+    "agora_mudo": "Turn the sound on: the music of this page is Dark Carnival, by Catzz.",
+    "rolar": "Scroll"
+  },
+  "montanha": {
+    "rotulo": "The track of this page",
+    "titulo": "Dark Carnival",
+    "texto": "The roller coaster is the music itself: every climb is energy, every plunge is a drop. The cart rides in time with what is playing.",
+    "texto_mudo": "The roller coaster is the music itself: every climb is energy, every plunge is a drop. Turn the sound on and the cart rides along.",
+    "queda": "Drop",
+    "dica": "Tap a drop to jump straight to it.",
+    "agora": "Now",
+    "bpm": "BPM"
+  },
+  "apresentador": {
+    "rotulo": "The ringmaster",
+    "titulo": "Gabriel Catão is Catzz",
+    "frases": [
+      "The Hard Dance project focused on Hard Bounce",
+      "with one mission: to turn every set into an intense, energetic and memorable experience.",
+      "Heavy kicks, nostalgic vocals and high-impact drops,",
+      "with influences from Frenchcore and Hard Techno."
+    ],
+    "fecho": "Technique, creativity and a lot of intensity.",
+    "cartaz_hoje": "Tonight",
+    "cartaz_sub": "The king of Hard Bounce",
+    "estilos": "In the sound"
+  },
+  "espelhos": {
+    "rotulo": "House of mirrors",
+    "titulo": "Who is that in the mirror?",
+    "dica": "Walk past the mirrors: they straighten out as you get close."
+  },
+  "roda": {
+    "rotulo": "Ferris wheel",
+    "titulo": "Where Catzz has brought the energy",
+    "texto": "Sets across the state of São Paulo. The next cabin could be your city.",
+    "vaga": "Your city?",
+    "estado": "SP"
+  },
+  "trem": {
+    "rotulo": "Ghost train",
+    "titulo": "Live, on the floor",
+    "intro": "Recordings of Catzz's sets, with the sound of each night.",
+    "dica": "Scroll to ride the train.",
+    "player_titulo": "Live",
+    "filmes": {
+      "telao": "In front of the screen",
+      "roxo": "Under the purple lights",
+      "parede": "At the psychedelic wall",
+      "neon": "Among the neon lights",
+      "balcao": "Behind the bar"
+    }
+  },
+  "letreiro": {
+    "frase": "Let's Hard Dance!!"
+  },
+  "fotos": {
+    "01": "Catzz in white glasses and a light jacket, opening the jacket, dark background",
+    "02": "Catzz in a yellow beanie, adjusting his dark glasses, grey background",
+    "03": "Catzz in dark glasses making the rock sign with both hands, green background"
+  },
+  "booking": {
+    "rotulo": "Booking",
+    "titulo": "Book the attraction",
+    "texto": "Dates, parties and clubs. Tell us what you are planning and the request comes out ready.",
+    "press": "Download press kit",
+    "form_titulo": "Booking request",
+    "form_nota": "When you send it, the request text is copied. Just paste it into your chat with Catzz.",
+    "campo_nome": "Your name",
+    "campo_evento": "Event or venue",
+    "campo_cidade": "City",
+    "campo_data": "Date",
+    "campo_msg": "Message",
+    "enviar": "Copy request",
+    "msg_ola": "Hi, Catzz! Booking request from the website:",
+    "enviado": "Request copied. Just paste it into the chat.",
+    "enviado_sem_copia": "Could not copy automatically: the text is right below, just copy it."
+  },
+  "press": {
+    "rotulo": "Press kit",
+    "titulo": "Press and promoters",
+    "zip": "Full press kit",
+    "zip_inclui": "3 high-resolution photos, the logo in white and black and the bio in Portuguese and English",
+    "bio_curta": "Short bio",
+    "bio_completa": "Full bio",
+    "lingua_pt": "Portuguese",
+    "lingua_en": "English",
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG with a transparent background.",
+    "logo_nomes": {
+      "branco": "Catzz white, for dark backgrounds",
+      "preto": "Catzz black, for light backgrounds"
+    }
+  },
+  "rodape": {
+    "direitos": "Catzz · Gabriel Catão",
+    "feito": "Website by"
+  }
+}

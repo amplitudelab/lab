@@ -1,0 +1,170 @@
+{
+  "lang": "pt-BR",
+  "caminho": "",
+  "og_locale": "pt_BR",
+  "meta": {
+    "titulo": "Catzz · DJ · Hard Dance e Hard Bounce",
+    "descricao": "Catzz é o projeto de Hard Dance de Gabriel Catão: Hard Bounce com kicks pesados, vocais nostálgicos e drops de alto impacto. Let's Hard Dance!!",
+    "og_alt": "Logo do Catzz, com as duas mãos fazendo o sinal do rock"
+  },
+  "ui": {
+    "pular_conteudo": "Pular para o conteúdo",
+    "topo": "início",
+    "nav_aria": "Seções",
+    "menu": "Abrir menu",
+    "fechar_menu": "Fechar menu",
+    "som_ligar": "Ligar som",
+    "som_desligar": "Desligar som",
+    "idioma_aria": "Idioma",
+    "fechar": "Fechar",
+    "copiar": "Copiar",
+    "copiado": "Copiado",
+    "hud_aria": "Música da página",
+    "hud_pausar": "Pausar o movimento",
+    "hud_seguir": "Voltar o movimento",
+    "assistir": "Assistir com som",
+    "tocar": "Tocar",
+    "pausar": "Pausar",
+    "s": "s",
+    "min": "min"
+  },
+  "nav": {
+    "montanha": "Dark Carnival",
+    "apresentador": "Quem é",
+    "roda": "Cidades",
+    "trem": "Ao vivo",
+    "press": "Press kit",
+    "booking": "Booking"
+  },
+  "entrada": {
+    "rotulo": "Hard Dance · Hard Bounce",
+    "ingresso": "Ingresso",
+    "admite": "Admite um",
+    "atracao": "Atração principal",
+    "titulo": "O carnaval vai começar.",
+    "botao": "Rasgar o ingresso",
+    "botao_sub": "e entrar com som",
+    "fone": "Aumente o volume: tem kick pesado.",
+    "sem_som": "Entrar sem som",
+    "numero": "Nº 168 BPM"
+  },
+  "inicio": {
+    "rotulo": "DJ · Hard Dance · Hard Bounce",
+    "linha1": "Kicks pesados. Vocais nostálgicos.",
+    "linha2": "Drops de alto impacto.",
+    "ouvir": "Andar na montanha-russa",
+    "booking": "Contratar a atração",
+    "agora": "Tocando agora: Dark Carnival, do Catzz.",
+    "agora_mudo": "Ligue o som: a música da página é Dark Carnival, do Catzz.",
+    "rolar": "Role"
+  },
+  "montanha": {
+    "rotulo": "A faixa da página",
+    "titulo": "Dark Carnival",
+    "texto": "A montanha-russa é a própria música: cada subida é energia, cada queda é um drop. O carrinho anda no tempo do que está tocando.",
+    "texto_mudo": "A montanha-russa é a própria música: cada subida é energia, cada queda é um drop. Ligue o som e o carrinho anda junto.",
+    "queda": "Queda",
+    "dica": "Toque numa queda para pular direto para o drop.",
+    "agora": "Agora",
+    "bpm": "BPM"
+  },
+  "apresentador": {
+    "rotulo": "O apresentador",
+    "titulo": "Gabriel Catão é o Catzz",
+    "frases": [
+      "O projeto de Hard Dance com foco no Hard Bounce",
+      "e uma missão: transformar cada apresentação em uma experiência intensa, energética e memorável.",
+      "Kicks pesados, vocais nostálgicos e drops de alto impacto,",
+      "com influências de Frenchcore e Hard Techno."
+    ],
+    "fecho": "Técnica, criatividade e muita intensidade.",
+    "cartaz_hoje": "Hoje",
+    "cartaz_sub": "O rei do Hard Bounce",
+    "estilos": "No som"
+  },
+  "espelhos": {
+    "rotulo": "Casa dos espelhos",
+    "titulo": "Quem é esse no espelho?",
+    "dica": "Passe pelos espelhos: eles endireitam quando você chega perto."
+  },
+  "roda": {
+    "rotulo": "Roda-gigante",
+    "titulo": "Onde o Catzz já levou a energia",
+    "texto": "Apresentações pelo estado de São Paulo. A próxima cabine pode ser a sua cidade.",
+    "vaga": "Sua cidade?",
+    "estado": "SP"
+  },
+  "trem": {
+    "rotulo": "Trem fantasma",
+    "titulo": "Ao vivo, na pista",
+    "intro": "Gravações dos sets do Catzz, com o som de cada noite.",
+    "dica": "Role para andar no trem.",
+    "player_titulo": "Ao vivo",
+    "filmes": {
+      "telao": "Diante do telão",
+      "roxo": "Na luz roxa",
+      "parede": "Na parede psicodélica",
+      "neon": "Entre os neons",
+      "balcao": "Atrás do balcão"
+    }
+  },
+  "letreiro": {
+    "frase": "Let's Hard Dance!!"
+  },
+  "fotos": {
+    "01": "Catzz de óculos brancos e jaqueta clara, abrindo a jaqueta, fundo escuro",
+    "02": "Catzz de gorro amarelo, ajustando os óculos escuros, fundo cinza",
+    "03": "Catzz de óculos escuros fazendo o sinal do rock com as duas mãos, fundo verde"
+  },
+  "booking": {
+    "rotulo": "Booking",
+    "titulo": "Contrate a atração",
+    "texto": "Datas, festas e clubes. Conte o que você planeja e o pedido sai pronto.",
+    "press": "Baixar press kit",
+    "form_titulo": "Pedido de booking",
+    "form_nota": "Ao enviar, o texto do pedido é copiado. É só colar na conversa com o Catzz.",
+    "campo_nome": "Seu nome",
+    "campo_evento": "Evento ou casa",
+    "campo_cidade": "Cidade",
+    "campo_data": "Data",
+    "campo_msg": "Mensagem",
+    "enviar": "Copiar pedido",
+    "msg_ola": "Olá, Catzz! Pedido de booking pelo site:",
+    "enviado": "Pedido copiado. É só colar na conversa.",
+    "enviado_sem_copia": "Não deu para copiar sozinho: o texto está aqui embaixo, é só copiar."
+  },
+  "press": {
+    "rotulo": "Press kit",
+    "titulo": "Imprensa e produtores",
+    "zip": "Press kit completo",
+    "zip_inclui": "3 fotos em alta, logo em branco e em preto e a bio em português e inglês",
+    "bio_curta": "Bio curta",
+    "bio_completa": "Bio completa",
+    "lingua_pt": "Português",
+    "lingua_en": "Inglês",
+    "curta_pt": "Catzz é o projeto de Hard Dance de Gabriel Catão. Hard Bounce com kicks pesados, vocais nostálgicos e drops de alto impacto, com influências de Frenchcore e Hard Techno. Let's Hard Dance!!",
+    "curta_en": "Catzz is the Hard Dance project of Gabriel Catão. Hard Bounce with heavy kicks, nostalgic vocals and high-impact drops, influenced by Frenchcore and Hard Techno. Let's Hard Dance!!",
+    "release_pt": [
+      "Catzz é o projeto de Hard Dance de Gabriel Catão, com foco no Hard Bounce e na missão de transformar cada apresentação em uma experiência intensa, energética e memorável. Com uma identidade marcada por kicks pesados, vocais nostálgicos e drops de alto impacto, seus sets incorporam influências de Frenchcore e Hard Techno, criando uma sonoridade moderna, envolvente e cheia de personalidade.",
+      "Catzz já levou sua energia para diferentes regiões do estado de São Paulo, com apresentações em Itapetininga, Salto, Sorocaba e Barueri, expandindo sua trajetória e consolidando sua presença em eventos da cena.",
+      "Sempre em constante evolução, Catzz busca unir técnica, criatividade e muita intensidade para entregar apresentações marcantes, conectando o público através da energia contagiante do Hard Bounce e de referências que transformam cada drop em um momento inesquecível.",
+      "Let's Hard Dance!!"
+    ],
+    "release_en": [
+      "Catzz is the Hard Dance project of Gabriel Catão, focused on Hard Bounce and on a mission to turn every set into an intense, energetic and memorable experience. With an identity of heavy kicks, nostalgic vocals and high-impact drops, his sets bring in influences from Frenchcore and Hard Techno, creating a modern, gripping sound full of personality.",
+      "Catzz has taken his energy to different regions of the state of São Paulo, with sets in Itapetininga, Salto, Sorocaba and Barueri, growing his path and building his presence at events in the scene.",
+      "Always evolving, Catzz brings together technique, creativity and a lot of intensity to deliver striking sets, connecting the crowd through the contagious energy of Hard Bounce and references that turn every drop into an unforgettable moment.",
+      "Let's Hard Dance!!"
+    ],
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG com fundo transparente.",
+    "logo_nomes": {
+      "branco": "Catzz branco, para fundo escuro",
+      "preto": "Catzz preto, para fundo claro"
+    }
+  },
+  "rodape": {
+    "direitos": "Catzz · Gabriel Catão",
+    "feito": "Site feito por"
+  }
+}

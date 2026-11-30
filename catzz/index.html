@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="pt-BR" data-idioma="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BOK47Yk/sdRerrCN3alZFG3ISqzxDsOgcScdN8pT1Nw='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script>// Escolhe a versão do site antes de desenhar a página.
+// 1. Escolha manual guardada (botão PT/EN) vale sempre.
+// 2. Sem escolha, só a raiz em português redireciona: lê os idiomas preferidos do navegador
+//    na ordem; o primeiro que for pt ou en decide. Se nenhum for, o fuso horário desempata
+//    (fuso do Brasil ou de Portugal fica em português; o resto vai para o inglês).
+//    Sem nenhum sinal, fica em português. Nunca pede localização.
+// 3. Robôs de busca e testes (?idioma=fixo) não são redirecionados.
+(function () {
+  'use strict';
+  var CHAVE = 'catzz:idioma';
+  var raiz = document.documentElement;
+  // Chegou com #seção: layout completo desde o começo (ver content-visibility no CSS).
+  if (location.hash.length > 1) raiz.classList.add('tudo-visivel');
+  var atual = raiz.getAttribute('data-idioma') === 'en' ? 'en' : 'pt';
+  var params = new URLSearchParams(location.search);
+  if (params.get('idioma') === 'fixo') return;
+  if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
+
+  var guardado = null;
+  try { guardado = localStorage.getItem(CHAVE); } catch (e) { /* modo privado */ }
+
+  function detectar() {
+    var lista = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+    for (var i = 0; i < lista.length; i++) {
+      var l = String(lista[i] || '').toLowerCase();
+      if (l.indexOf('pt') === 0) return 'pt';
+      if (l.indexOf('en') === 0) return 'en';
+    }
+    if (!lista[0]) return 'pt';
+    var fuso = '';
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* sem Intl */ }
+    if (/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Noronha|Eirunepe)$/.test(fuso) || /^(Europe\/Lisbon|Atlantic\/(Azores|Madeira))$/.test(fuso)) return 'pt';
+    return 'en';
+  }
+
+  var alvo = guardado === 'pt' || guardado === 'en' ? guardado : (atual === 'pt' ? detectar() : atual);
+  if (alvo === atual) return;
+  var base = location.pathname.replace(/index\.html$/, '');
+  var destino = atual === 'pt' ? base + 'en/' : base.replace(/en\/$/, '');
+  location.replace(destino + location.search + location.hash);
+})();</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Catzz · DJ · Hard Dance e Hard Bounce</title>
+<meta name="description" content="Catzz é o projeto de Hard Dance de Gabriel Catão: Hard Bounce com kicks pesados, vocais nostálgicos e drops de alto impacto. Let's Hard Dance!!">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://amplitudelab.github.io/lab/catzz/">
+<link rel="alternate" hreflang="pt-BR" href="https://amplitudelab.github.io/lab/catzz/">
+<link rel="alternate" hreflang="en" href="https://amplitudelab.github.io/lab/catzz/en/">
+<link rel="alternate" hreflang="x-default" href="https://amplitudelab.github.io/lab/catzz/">
+<meta name="theme-color" content="#0b0a0d">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Catzz">
+<meta property="og:title" content="Catzz · DJ · Hard Dance e Hard Bounce">
+<meta property="og:description" content="Catzz é o projeto de Hard Dance de Gabriel Catão: Hard Bounce com kicks pesados, vocais nostálgicos e drops de alto impacto. Let's Hard Dance!!">
+<meta property="og:url" content="https://amplitudelab.github.io/lab/catzz/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://amplitudelab.github.io/lab/catzz/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo do Catzz, com as duas mãos fazendo o sinal do rock">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="preload" href="fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Catzz","url":"https://amplitudelab.github.io/lab/catzz/","image":"https://amplitudelab.github.io/lab/catzz/assets/img/compartilhar.jpg","logo":"https://amplitudelab.github.io/lab/catzz/assets/img/icone-512.png","description":"Catzz é o projeto de Hard Dance de Gabriel Catão: Hard Bounce com kicks pesados, vocais nostálgicos e drops de alto impacto. Let's Hard Dance!!","genre":["Hard Dance","Hard Bounce"],"member":{"@type":"Person","name":"Gabriel Catão"},"track":{"@type":"MusicRecording","name":"Dark Carnival","byArtist":"Catzz"}}</script>
+</head>
+<body>
+<a class="pular sr-foco" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="entrada" id="entrada" hidden role="dialog" aria-modal="true" aria-labelledby="entrada-t">
+  <div class="entrada-raios" aria-hidden="true"></div>
+  <div class="entrada-corpo">
+    <p class="rotulo entrada-rotulo">Hard Dance · Hard Bounce</p>
+    <h2 class="entrada-titulo" id="entrada-t">O carnaval vai começar.</h2>
+    <div class="ingresso">
+      <div class="ingresso-corpo">
+        <p class="ingresso-tipo">Ingresso · Admite um</p>
+        <img class="ingresso-logo" src="assets/img/logo.webp" width="969" height="364" alt="Catzz">
+        <p class="ingresso-faixa notranslate" translate="no">Dark Carnival</p>
+        <p class="ingresso-atracao">Atração principal</p>
+      </div>
+      <div class="ingresso-canhoto" aria-hidden="true"><span>Nº 168 BPM</span></div>
+    </div>
+    <button class="entrada-botao" type="button" data-entrar="som"><span class="entrada-botao-txt">Rasgar o ingresso</span><span class="entrada-botao-sub">e entrar com som</span></button>
+    <p class="entrada-fone">Aumente o volume: tem kick pesado.</p>
+    <button class="entrada-sem-som" type="button" data-entrar="mudo">Entrar sem som</button>
+  </div>
+</div>
+
+<div class="abertura" id="abertura" hidden data-src="assets/video/abertura.mp4" data-src-v="assets/video/abertura-v.mp4">
+  <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+</div>
+
+<div class="confete" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <a class="topo-marca" href="#picadeiro" aria-label="Catzz · início"><img src="assets/img/logo-m.webp" width="560" height="210" alt=""></a>
+  <nav class="topo-nav" id="menu" aria-label="Seções">
+    <ul>
+      <li><a href="#montanha">Dark Carnival</a></li>
+      <li><a href="#apresentador">Quem é</a></li>
+      <li><a href="#roda">Cidades</a></li>
+      <li><a href="#trem">Ao vivo</a></li>
+      <li><a href="#press">Press kit</a></li>
+      <li><a class="topo-booking" href="#booking">Booking</a></li>
+    </ul>
+  </nav>
+  <div class="topo-acoes">
+    <button class="som" type="button" aria-pressed="false" aria-label="Ligar som" data-ligar="Ligar som" data-desligar="Desligar som"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som-texto">Ligar som</span></button>
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <span class="idioma idioma--atual" aria-current="true" lang="pt-BR">PT</span><span class="idioma-sep" aria-hidden="true">/</span><a class="idioma" href="en/" hreflang="en" lang="en" data-idioma-para="en" aria-label="EN · English">EN</a>
+    </div>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-abrir="Abrir menu" data-fechar="Fechar menu"><span class="menu-botao-linhas" aria-hidden="true"></span><span class="sr">Abrir menu</span></button>
+  </div>
+</header>
+
+<div class="hud" role="group" aria-label="Música da página">
+  <span class="hud-bpm" aria-hidden="true"><i></i><b>168</b> BPM</span>
+  <span class="hud-faixa notranslate" translate="no">Dark Carnival</span>
+  <span class="hud-tempo" aria-hidden="true">0:00</span>
+  <button class="hud-movimento" type="button" aria-pressed="false" data-pausar="Pausar o movimento" data-seguir="Voltar o movimento"><span class="sr">Pausar o movimento</span><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+</div>
+
+<main id="conteudo">
+
+  <section class="picadeiro" id="picadeiro" aria-labelledby="picadeiro-t">
+    <div class="cena" aria-hidden="true">
+      <picture><source media="(max-width: 899px)" srcset="assets/img/picadeiro-m.webp" width="720" height="1280"><img class="cena-capa" src="assets/img/picadeiro.webp" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture>
+      <video class="cena-video" muted loop playsinline preload="none" tabindex="-1" data-src="assets/video/picadeiro.mp4" data-src-m="assets/video/picadeiro-m.mp4"></video>
+    </div>
+    <div class="picadeiro-corpo">
+      <p class="rotulo">DJ · Hard Dance · Hard Bounce</p>
+      <h1 class="picadeiro-titulo" id="picadeiro-t"><span class="sr">Catzz</span><img class="picadeiro-logo" src="assets/img/logo.webp" srcset="assets/img/logo-m.webp 560w, assets/img/logo.webp 969w" sizes="(max-width: 899px) 90vw, 54vw" width="969" height="364" alt="" fetchpriority="high"></h1>
+      <p class="picadeiro-linhas"><span>Kicks pesados. Vocais nostálgicos.</span><span>Drops de alto impacto.</span></p>
+      <div class="acoes">
+        <a class="botao botao--acido" href="#montanha">Andar na montanha-russa<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        <a class="botao botao--linha" href="#booking">Contratar a atração</a>
+      </div>
+      <p class="picadeiro-agora"><span class="so-com-som">Tocando agora: Dark Carnival, do Catzz.</span><span class="so-sem-som">Ligue o som: a música da página é Dark Carnival, do Catzz.</span></p>
+    </div>
+    <p class="picadeiro-rolar" aria-hidden="true">Role</p>
+  </section>
+
+  <div class="faixa-luz" aria-hidden="true"><div class="faixa-luz-trilho"><span>LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  </span><span>LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  </span></div></div>
+
+  <section class="montanha" id="montanha" aria-labelledby="montanha-t">
+    <header class="secao-cab">
+      <p class="rotulo">A faixa da página</p>
+      <h2 class="montanha-titulo notranslate" id="montanha-t" translate="no">Dark Carnival</h2>
+      <p class="secao-intro"><span class="so-com-som">A montanha-russa é a própria música: cada subida é energia, cada queda é um drop. O carrinho anda no tempo do que está tocando.</span><span class="so-sem-som">A montanha-russa é a própria música: cada subida é energia, cada queda é um drop. Ligue o som e o carrinho anda junto.</span></p>
+    </header>
+    <div class="montanha-palco" data-duracao="305.7" data-ys="208.6,208.7,209,209.4,209.4,186,165.3,146.5,169.1,190.3,213.6,214,216.1,214.9,199.2,167.1,131.3,113.1,112.8,112.7,110.1,106.9,114.6,115.9,113.9,109.9,116,115.5,113,109.7,117.4,119.4,117,112,128.1,160.8,208.5,240.1,255.2,255.8,255.2,255.7,224,171.1,125,128.6,176.1,230,257.5,257,256.9,241.4,225.1,205.9,209.8,213.7,223.3,225,228.2,227.6,227,228.9,230.9,229.1,225.3,225.8,205.2,162.9,117.9,99.1,104.8,103,101,87.5,92.9,89.6,95.7,89.8,97.7,94.3,105.9,104.2,117.9,109.9,116.4,113.1,128.3,124.2,127.6,126.1,142.9,144.3,142.3,134.8,148.3,162.1,164.6,141.6,130.3,139.9,182.5,217.1,237.5,236.1,237,238.4,240.2,241.7,241.7,241.6,240.5,240.8,240.4,227,213.3,201.2,215.1,229.4,242.9,242.7,241.7,242,241.4,241.9,241.7,242.7,242.7,243.1,242,241.5,220.1,181.8,148.1,150.7,189.2,230.6,252.2,253.3,253.2,253.3,252.3,253.6,253.8,254.2,253.4,254.4,254.3,254.4,252.8,252.9,252.5,252.5,251.9,251.8,252.1,252.2,251.9,251.4,251.2,251.1,250.9,250.7,250.5,223.3,193.1,161.7,173.4,189.8,210.8,210.9,210.9,211.1,212.1,213.6,215.6,216.3,217.1,216.7,217.4,217.3,217.9,217.4,217.5,216.7,216.8,216.3,217,216.6,217.1,216.4,216.6,216.1,216.6,216.2,216.8,216.2,216.7,216.1,216.7,216.3,216.8,216.3,217,216.3,197.2,157.9,109.8,80.4,69.8,67.8,69.5,67.3,67.5,63.6" data-mw="2140" data-mh="300">
+      <div class="montanha-rolo">
+        <svg class="montanha-svg" viewBox="0 0 2140 300" preserveAspectRatio="none" aria-hidden="true">
+          <g class="dormentes"><line x1="0" y1="208.6" x2="0" y2="300"/><line x1="20" y1="209" x2="20" y2="300"/><line x1="40" y1="209.4" x2="40" y2="300"/><line x1="60" y1="165.3" x2="60" y2="300"/><line x1="80" y1="169.1" x2="80" y2="300"/><line x1="100" y1="213.6" x2="100" y2="300"/><line x1="120" y1="216.1" x2="120" y2="300"/><line x1="140" y1="199.2" x2="140" y2="300"/><line x1="160" y1="131.3" x2="160" y2="300"/><line x1="180" y1="112.8" x2="180" y2="300"/><line x1="200" y1="110.1" x2="200" y2="300"/><line x1="220" y1="114.6" x2="220" y2="300"/><line x1="240" y1="113.9" x2="240" y2="300"/><line x1="260" y1="116" x2="260" y2="300"/><line x1="280" y1="113" x2="280" y2="300"/><line x1="300" y1="117.4" x2="300" y2="300"/><line x1="320" y1="117" x2="320" y2="300"/><line x1="340" y1="128.1" x2="340" y2="300"/><line x1="360" y1="208.5" x2="360" y2="300"/><line x1="380" y1="255.2" x2="380" y2="300"/><line x1="400" y1="255.2" x2="400" y2="300"/><line x1="420" y1="224" x2="420" y2="300"/><line x1="440" y1="125" x2="440" y2="300"/><line x1="460" y1="176.1" x2="460" y2="300"/><line x1="480" y1="257.5" x2="480" y2="300"/><line x1="500" y1="256.9" x2="500" y2="300"/><line x1="520" y1="225.1" x2="520" y2="300"/><line x1="540" y1="209.8" x2="540" y2="300"/><line x1="560" y1="223.3" x2="560" y2="300"/><line x1="580" y1="228.2" x2="580" y2="300"/><line x1="600" y1="227" x2="600" y2="300"/><line x1="620" y1="230.9" x2="620" y2="300"/><line x1="640" y1="225.3" x2="640" y2="300"/><line x1="660" y1="205.2" x2="660" y2="300"/><line x1="680" y1="117.9" x2="680" y2="300"/><line x1="700" y1="104.8" x2="700" y2="300"/><line x1="720" y1="101" x2="720" y2="300"/><line x1="740" y1="92.9" x2="740" y2="300"/><line x1="760" y1="95.7" x2="760" y2="300"/><line x1="780" y1="97.7" x2="780" y2="300"/><line x1="800" y1="105.9" x2="800" y2="300"/><line x1="820" y1="117.9" x2="820" y2="300"/><line x1="840" y1="116.4" x2="840" y2="300"/><line x1="860" y1="128.3" x2="860" y2="300"/><line x1="880" y1="127.6" x2="880" y2="300"/><line x1="900" y1="142.9" x2="900" y2="300"/><line x1="920" y1="142.3" x2="920" y2="300"/><line x1="940" y1="148.3" x2="940" y2="300"/><line x1="960" y1="164.6" x2="960" y2="300"/><line x1="980" y1="130.3" x2="980" y2="300"/><line x1="1000" y1="182.5" x2="1000" y2="300"/><line x1="1020" y1="237.5" x2="1020" y2="300"/><line x1="1040" y1="237" x2="1040" y2="300"/><line x1="1060" y1="240.2" x2="1060" y2="300"/><line x1="1080" y1="241.7" x2="1080" y2="300"/><line x1="1100" y1="240.5" x2="1100" y2="300"/><line x1="1120" y1="240.4" x2="1120" y2="300"/><line x1="1140" y1="213.3" x2="1140" y2="300"/><line x1="1160" y1="215.1" x2="1160" y2="300"/><line x1="1180" y1="242.9" x2="1180" y2="300"/><line x1="1200" y1="241.7" x2="1200" y2="300"/><line x1="1220" y1="241.4" x2="1220" y2="300"/><line x1="1240" y1="241.7" x2="1240" y2="300"/><line x1="1260" y1="242.7" x2="1260" y2="300"/><line x1="1280" y1="242" x2="1280" y2="300"/><line x1="1300" y1="220.1" x2="1300" y2="300"/><line x1="1320" y1="148.1" x2="1320" y2="300"/><line x1="1340" y1="189.2" x2="1340" y2="300"/><line x1="1360" y1="252.2" x2="1360" y2="300"/><line x1="1380" y1="253.2" x2="1380" y2="300"/><line x1="1400" y1="252.3" x2="1400" y2="300"/><line x1="1420" y1="253.8" x2="1420" y2="300"/><line x1="1440" y1="253.4" x2="1440" y2="300"/><line x1="1460" y1="254.3" x2="1460" y2="300"/><line x1="1480" y1="252.8" x2="1480" y2="300"/><line x1="1500" y1="252.5" x2="1500" y2="300"/><line x1="1520" y1="251.9" x2="1520" y2="300"/><line x1="1540" y1="252.1" x2="1540" y2="300"/><line x1="1560" y1="251.9" x2="1560" y2="300"/><line x1="1580" y1="251.2" x2="1580" y2="300"/><line x1="1600" y1="250.9" x2="1600" y2="300"/><line x1="1620" y1="250.5" x2="1620" y2="300"/><line x1="1640" y1="193.1" x2="1640" y2="300"/><line x1="1660" y1="173.4" x2="1660" y2="300"/><line x1="1680" y1="210.8" x2="1680" y2="300"/><line x1="1700" y1="210.9" x2="1700" y2="300"/><line x1="1720" y1="212.1" x2="1720" y2="300"/><line x1="1740" y1="215.6" x2="1740" y2="300"/><line x1="1760" y1="217.1" x2="1760" y2="300"/><line x1="1780" y1="217.4" x2="1780" y2="300"/><line x1="1800" y1="217.9" x2="1800" y2="300"/><line x1="1820" y1="217.5" x2="1820" y2="300"/><line x1="1840" y1="216.8" x2="1840" y2="300"/><line x1="1860" y1="217" x2="1860" y2="300"/><line x1="1880" y1="217.1" x2="1880" y2="300"/><line x1="1900" y1="216.6" x2="1900" y2="300"/><line x1="1920" y1="216.6" x2="1920" y2="300"/><line x1="1940" y1="216.8" x2="1940" y2="300"/><line x1="1960" y1="216.7" x2="1960" y2="300"/><line x1="1980" y1="216.7" x2="1980" y2="300"/><line x1="2000" y1="216.8" x2="2000" y2="300"/><line x1="2020" y1="217" x2="2020" y2="300"/><line x1="2040" y1="197.2" x2="2040" y2="300"/><line x1="2060" y1="109.8" x2="2060" y2="300"/><line x1="2080" y1="69.8" x2="2080" y2="300"/><line x1="2100" y1="69.5" x2="2100" y2="300"/><line x1="2120" y1="67.5" x2="2120" y2="300"/></g>
+          <path class="trilho trilho--fundo" d="M0 208.6 C5 208.6 5 208.7 10 208.7 C15 208.7 15 209 20 209 C25 209 25 209.4 30 209.4 C35 209.4 35 209.4 40 209.4 C45 209.4 45 186 50 186 C55 186 55 165.3 60 165.3 C65 165.3 65 146.5 70 146.5 C75 146.5 75 169.1 80 169.1 C85 169.1 85 190.3 90 190.3 C95 190.3 95 213.6 100 213.6 C105 213.6 105 214 110 214 C115 214 115 216.1 120 216.1 C125 216.1 125 214.9 130 214.9 C135 214.9 135 199.2 140 199.2 C145 199.2 145 167.1 150 167.1 C155 167.1 155 131.3 160 131.3 C165 131.3 165 113.1 170 113.1 C175 113.1 175 112.8 180 112.8 C185 112.8 185 112.7 190 112.7 C195 112.7 195 110.1 200 110.1 C205 110.1 205 106.9 210 106.9 C215 106.9 215 114.6 220 114.6 C225 114.6 225 115.9 230 115.9 C235 115.9 235 113.9 240 113.9 C245 113.9 245 109.9 250 109.9 C255 109.9 255 116 260 116 C265 116 265 115.5 270 115.5 C275 115.5 275 113 280 113 C285 113 285 109.7 290 109.7 C295 109.7 295 117.4 300 117.4 C305 117.4 305 119.4 310 119.4 C315 119.4 315 117 320 117 C325 117 325 112 330 112 C335 112 335 128.1 340 128.1 C345 128.1 345 160.8 350 160.8 C355 160.8 355 208.5 360 208.5 C365 208.5 365 240.1 370 240.1 C375 240.1 375 255.2 380 255.2 C385 255.2 385 255.8 390 255.8 C395 255.8 395 255.2 400 255.2 C405 255.2 405 255.7 410 255.7 C415 255.7 415 224 420 224 C425 224 425 171.1 430 171.1 C435 171.1 435 125 440 125 C445 125 445 128.6 450 128.6 C455 128.6 455 176.1 460 176.1 C465 176.1 465 230 470 230 C475 230 475 257.5 480 257.5 C485 257.5 485 257 490 257 C495 257 495 256.9 500 256.9 C505 256.9 505 241.4 510 241.4 C515 241.4 515 225.1 520 225.1 C525 225.1 525 205.9 530 205.9 C535 205.9 535 209.8 540 209.8 C545 209.8 545 213.7 550 213.7 C555 213.7 555 223.3 560 223.3 C565 223.3 565 225 570 225 C575 225 575 228.2 580 228.2 C585 228.2 585 227.6 590 227.6 C595 227.6 595 227 600 227 C605 227 605 228.9 610 228.9 C615 228.9 615 230.9 620 230.9 C625 230.9 625 229.1 630 229.1 C635 229.1 635 225.3 640 225.3 C645 225.3 645 225.8 650 225.8 C655 225.8 655 205.2 660 205.2 C665 205.2 665 162.9 670 162.9 C675 162.9 675 117.9 680 117.9 C685 117.9 685 99.1 690 99.1 C695 99.1 695 104.8 700 104.8 C705 104.8 705 103 710 103 C715 103 715 101 720 101 C725 101 725 87.5 730 87.5 C735 87.5 735 92.9 740 92.9 C745 92.9 745 89.6 750 89.6 C755 89.6 755 95.7 760 95.7 C765 95.7 765 89.8 770 89.8 C775 89.8 775 97.7 780 97.7 C785 97.7 785 94.3 790 94.3 C795 94.3 795 105.9 800 105.9 C805 105.9 805 104.2 810 104.2 C815 104.2 815 117.9 820 117.9 C825 117.9 825 109.9 830 109.9 C835 109.9 835 116.4 840 116.4 C845 116.4 845 113.1 850 113.1 C855 113.1 855 128.3 860 128.3 C865 128.3 865 124.2 870 124.2 C875 124.2 875 127.6 880 127.6 C885 127.6 885 126.1 890 126.1 C895 126.1 895 142.9 900 142.9 C905 142.9 905 144.3 910 144.3 C915 144.3 915 142.3 920 142.3 C925 142.3 925 134.8 930 134.8 C935 134.8 935 148.3 940 148.3 C945 148.3 945 162.1 950 162.1 C955 162.1 955 164.6 960 164.6 C965 164.6 965 141.6 970 141.6 C975 141.6 975 130.3 980 130.3 C985 130.3 985 139.9 990 139.9 C995 139.9 995 182.5 1000 182.5 C1005 182.5 1005 217.1 1010 217.1 C1015 217.1 1015 237.5 1020 237.5 C1025 237.5 1025 236.1 1030 236.1 C1035 236.1 1035 237 1040 237 C1045 237 1045 238.4 1050 238.4 C1055 238.4 1055 240.2 1060 240.2 C1065 240.2 1065 241.7 1070 241.7 C1075 241.7 1075 241.7 1080 241.7 C1085 241.7 1085 241.6 1090 241.6 C1095 241.6 1095 240.5 1100 240.5 C1105 240.5 1105 240.8 1110 240.8 C1115 240.8 1115 240.4 1120 240.4 C1125 240.4 1125 227 1130 227 C1135 227 1135 213.3 1140 213.3 C1145 213.3 1145 201.2 1150 201.2 C1155 201.2 1155 215.1 1160 215.1 C1165 215.1 1165 229.4 1170 229.4 C1175 229.4 1175 242.9 1180 242.9 C1185 242.9 1185 242.7 1190 242.7 C1195 242.7 1195 241.7 1200 241.7 C1205 241.7 1205 242 1210 242 C1215 242 1215 241.4 1220 241.4 C1225 241.4 1225 241.9 1230 241.9 C1235 241.9 1235 241.7 1240 241.7 C1245 241.7 1245 242.7 1250 242.7 C1255 242.7 1255 242.7 1260 242.7 C1265 242.7 1265 243.1 1270 243.1 C1275 243.1 1275 242 1280 242 C1285 242 1285 241.5 1290 241.5 C1295 241.5 1295 220.1 1300 220.1 C1305 220.1 1305 181.8 1310 181.8 C1315 181.8 1315 148.1 1320 148.1 C1325 148.1 1325 150.7 1330 150.7 C1335 150.7 1335 189.2 1340 189.2 C1345 189.2 1345 230.6 1350 230.6 C1355 230.6 1355 252.2 1360 252.2 C1365 252.2 1365 253.3 1370 253.3 C1375 253.3 1375 253.2 1380 253.2 C1385 253.2 1385 253.3 1390 253.3 C1395 253.3 1395 252.3 1400 252.3 C1405 252.3 1405 253.6 1410 253.6 C1415 253.6 1415 253.8 1420 253.8 C1425 253.8 1425 254.2 1430 254.2 C1435 254.2 1435 253.4 1440 253.4 C1445 253.4 1445 254.4 1450 254.4 C1455 254.4 1455 254.3 1460 254.3 C1465 254.3 1465 254.4 1470 254.4 C1475 254.4 1475 252.8 1480 252.8 C1485 252.8 1485 252.9 1490 252.9 C1495 252.9 1495 252.5 1500 252.5 C1505 252.5 1505 252.5 1510 252.5 C1515 252.5 1515 251.9 1520 251.9 C1525 251.9 1525 251.8 1530 251.8 C1535 251.8 1535 252.1 1540 252.1 C1545 252.1 1545 252.2 1550 252.2 C1555 252.2 1555 251.9 1560 251.9 C1565 251.9 1565 251.4 1570 251.4 C1575 251.4 1575 251.2 1580 251.2 C1585 251.2 1585 251.1 1590 251.1 C1595 251.1 1595 250.9 1600 250.9 C1605 250.9 1605 250.7 1610 250.7 C1615 250.7 1615 250.5 1620 250.5 C1625 250.5 1625 223.3 1630 223.3 C1635 223.3 1635 193.1 1640 193.1 C1645 193.1 1645 161.7 1650 161.7 C1655 161.7 1655 173.4 1660 173.4 C1665 173.4 1665 189.8 1670 189.8 C1675 189.8 1675 210.8 1680 210.8 C1685 210.8 1685 210.9 1690 210.9 C1695 210.9 1695 210.9 1700 210.9 C1705 210.9 1705 211.1 1710 211.1 C1715 211.1 1715 212.1 1720 212.1 C1725 212.1 1725 213.6 1730 213.6 C1735 213.6 1735 215.6 1740 215.6 C1745 215.6 1745 216.3 1750 216.3 C1755 216.3 1755 217.1 1760 217.1 C1765 217.1 1765 216.7 1770 216.7 C1775 216.7 1775 217.4 1780 217.4 C1785 217.4 1785 217.3 1790 217.3 C1795 217.3 1795 217.9 1800 217.9 C1805 217.9 1805 217.4 1810 217.4 C1815 217.4 1815 217.5 1820 217.5 C1825 217.5 1825 216.7 1830 216.7 C1835 216.7 1835 216.8 1840 216.8 C1845 216.8 1845 216.3 1850 216.3 C1855 216.3 1855 217 1860 217 C1865 217 1865 216.6 1870 216.6 C1875 216.6 1875 217.1 1880 217.1 C1885 217.1 1885 216.4 1890 216.4 C1895 216.4 1895 216.6 1900 216.6 C1905 216.6 1905 216.1 1910 216.1 C1915 216.1 1915 216.6 1920 216.6 C1925 216.6 1925 216.2 1930 216.2 C1935 216.2 1935 216.8 1940 216.8 C1945 216.8 1945 216.2 1950 216.2 C1955 216.2 1955 216.7 1960 216.7 C1965 216.7 1965 216.1 1970 216.1 C1975 216.1 1975 216.7 1980 216.7 C1985 216.7 1985 216.3 1990 216.3 C1995 216.3 1995 216.8 2000 216.8 C2005 216.8 2005 216.3 2010 216.3 C2015 216.3 2015 217 2020 217 C2025 217 2025 216.3 2030 216.3 C2035 216.3 2035 197.2 2040 197.2 C2045 197.2 2045 157.9 2050 157.9 C2055 157.9 2055 109.8 2060 109.8 C2065 109.8 2065 80.4 2070 80.4 C2075 80.4 2075 69.8 2080 69.8 C2085 69.8 2085 67.8 2090 67.8 C2095 67.8 2095 69.5 2100 69.5 C2105 69.5 2105 67.3 2110 67.3 C2115 67.3 2115 67.5 2120 67.5 C2125 67.5 2125 63.6 2130 63.6"/>
+          <path class="trilho trilho--luz" d="M0 208.6 C5 208.6 5 208.7 10 208.7 C15 208.7 15 209 20 209 C25 209 25 209.4 30 209.4 C35 209.4 35 209.4 40 209.4 C45 209.4 45 186 50 186 C55 186 55 165.3 60 165.3 C65 165.3 65 146.5 70 146.5 C75 146.5 75 169.1 80 169.1 C85 169.1 85 190.3 90 190.3 C95 190.3 95 213.6 100 213.6 C105 213.6 105 214 110 214 C115 214 115 216.1 120 216.1 C125 216.1 125 214.9 130 214.9 C135 214.9 135 199.2 140 199.2 C145 199.2 145 167.1 150 167.1 C155 167.1 155 131.3 160 131.3 C165 131.3 165 113.1 170 113.1 C175 113.1 175 112.8 180 112.8 C185 112.8 185 112.7 190 112.7 C195 112.7 195 110.1 200 110.1 C205 110.1 205 106.9 210 106.9 C215 106.9 215 114.6 220 114.6 C225 114.6 225 115.9 230 115.9 C235 115.9 235 113.9 240 113.9 C245 113.9 245 109.9 250 109.9 C255 109.9 255 116 260 116 C265 116 265 115.5 270 115.5 C275 115.5 275 113 280 113 C285 113 285 109.7 290 109.7 C295 109.7 295 117.4 300 117.4 C305 117.4 305 119.4 310 119.4 C315 119.4 315 117 320 117 C325 117 325 112 330 112 C335 112 335 128.1 340 128.1 C345 128.1 345 160.8 350 160.8 C355 160.8 355 208.5 360 208.5 C365 208.5 365 240.1 370 240.1 C375 240.1 375 255.2 380 255.2 C385 255.2 385 255.8 390 255.8 C395 255.8 395 255.2 400 255.2 C405 255.2 405 255.7 410 255.7 C415 255.7 415 224 420 224 C425 224 425 171.1 430 171.1 C435 171.1 435 125 440 125 C445 125 445 128.6 450 128.6 C455 128.6 455 176.1 460 176.1 C465 176.1 465 230 470 230 C475 230 475 257.5 480 257.5 C485 257.5 485 257 490 257 C495 257 495 256.9 500 256.9 C505 256.9 505 241.4 510 241.4 C515 241.4 515 225.1 520 225.1 C525 225.1 525 205.9 530 205.9 C535 205.9 535 209.8 540 209.8 C545 209.8 545 213.7 550 213.7 C555 213.7 555 223.3 560 223.3 C565 223.3 565 225 570 225 C575 225 575 228.2 580 228.2 C585 228.2 585 227.6 590 227.6 C595 227.6 595 227 600 227 C605 227 605 228.9 610 228.9 C615 228.9 615 230.9 620 230.9 C625 230.9 625 229.1 630 229.1 C635 229.1 635 225.3 640 225.3 C645 225.3 645 225.8 650 225.8 C655 225.8 655 205.2 660 205.2 C665 205.2 665 162.9 670 162.9 C675 162.9 675 117.9 680 117.9 C685 117.9 685 99.1 690 99.1 C695 99.1 695 104.8 700 104.8 C705 104.8 705 103 710 103 C715 103 715 101 720 101 C725 101 725 87.5 730 87.5 C735 87.5 735 92.9 740 92.9 C745 92.9 745 89.6 750 89.6 C755 89.6 755 95.7 760 95.7 C765 95.7 765 89.8 770 89.8 C775 89.8 775 97.7 780 97.7 C785 97.7 785 94.3 790 94.3 C795 94.3 795 105.9 800 105.9 C805 105.9 805 104.2 810 104.2 C815 104.2 815 117.9 820 117.9 C825 117.9 825 109.9 830 109.9 C835 109.9 835 116.4 840 116.4 C845 116.4 845 113.1 850 113.1 C855 113.1 855 128.3 860 128.3 C865 128.3 865 124.2 870 124.2 C875 124.2 875 127.6 880 127.6 C885 127.6 885 126.1 890 126.1 C895 126.1 895 142.9 900 142.9 C905 142.9 905 144.3 910 144.3 C915 144.3 915 142.3 920 142.3 C925 142.3 925 134.8 930 134.8 C935 134.8 935 148.3 940 148.3 C945 148.3 945 162.1 950 162.1 C955 162.1 955 164.6 960 164.6 C965 164.6 965 141.6 970 141.6 C975 141.6 975 130.3 980 130.3 C985 130.3 985 139.9 990 139.9 C995 139.9 995 182.5 1000 182.5 C1005 182.5 1005 217.1 1010 217.1 C1015 217.1 1015 237.5 1020 237.5 C1025 237.5 1025 236.1 1030 236.1 C1035 236.1 1035 237 1040 237 C1045 237 1045 238.4 1050 238.4 C1055 238.4 1055 240.2 1060 240.2 C1065 240.2 1065 241.7 1070 241.7 C1075 241.7 1075 241.7 1080 241.7 C1085 241.7 1085 241.6 1090 241.6 C1095 241.6 1095 240.5 1100 240.5 C1105 240.5 1105 240.8 1110 240.8 C1115 240.8 1115 240.4 1120 240.4 C1125 240.4 1125 227 1130 227 C1135 227 1135 213.3 1140 213.3 C1145 213.3 1145 201.2 1150 201.2 C1155 201.2 1155 215.1 1160 215.1 C1165 215.1 1165 229.4 1170 229.4 C1175 229.4 1175 242.9 1180 242.9 C1185 242.9 1185 242.7 1190 242.7 C1195 242.7 1195 241.7 1200 241.7 C1205 241.7 1205 242 1210 242 C1215 242 1215 241.4 1220 241.4 C1225 241.4 1225 241.9 1230 241.9 C1235 241.9 1235 241.7 1240 241.7 C1245 241.7 1245 242.7 1250 242.7 C1255 242.7 1255 242.7 1260 242.7 C1265 242.7 1265 243.1 1270 243.1 C1275 243.1 1275 242 1280 242 C1285 242 1285 241.5 1290 241.5 C1295 241.5 1295 220.1 1300 220.1 C1305 220.1 1305 181.8 1310 181.8 C1315 181.8 1315 148.1 1320 148.1 C1325 148.1 1325 150.7 1330 150.7 C1335 150.7 1335 189.2 1340 189.2 C1345 189.2 1345 230.6 1350 230.6 C1355 230.6 1355 252.2 1360 252.2 C1365 252.2 1365 253.3 1370 253.3 C1375 253.3 1375 253.2 1380 253.2 C1385 253.2 1385 253.3 1390 253.3 C1395 253.3 1395 252.3 1400 252.3 C1405 252.3 1405 253.6 1410 253.6 C1415 253.6 1415 253.8 1420 253.8 C1425 253.8 1425 254.2 1430 254.2 C1435 254.2 1435 253.4 1440 253.4 C1445 253.4 1445 254.4 1450 254.4 C1455 254.4 1455 254.3 1460 254.3 C1465 254.3 1465 254.4 1470 254.4 C1475 254.4 1475 252.8 1480 252.8 C1485 252.8 1485 252.9 1490 252.9 C1495 252.9 1495 252.5 1500 252.5 C1505 252.5 1505 252.5 1510 252.5 C1515 252.5 1515 251.9 1520 251.9 C1525 251.9 1525 251.8 1530 251.8 C1535 251.8 1535 252.1 1540 252.1 C1545 252.1 1545 252.2 1550 252.2 C1555 252.2 1555 251.9 1560 251.9 C1565 251.9 1565 251.4 1570 251.4 C1575 251.4 1575 251.2 1580 251.2 C1585 251.2 1585 251.1 1590 251.1 C1595 251.1 1595 250.9 1600 250.9 C1605 250.9 1605 250.7 1610 250.7 C1615 250.7 1615 250.5 1620 250.5 C1625 250.5 1625 223.3 1630 223.3 C1635 223.3 1635 193.1 1640 193.1 C1645 193.1 1645 161.7 1650 161.7 C1655 161.7 1655 173.4 1660 173.4 C1665 173.4 1665 189.8 1670 189.8 C1675 189.8 1675 210.8 1680 210.8 C1685 210.8 1685 210.9 1690 210.9 C1695 210.9 1695 210.9 1700 210.9 C1705 210.9 1705 211.1 1710 211.1 C1715 211.1 1715 212.1 1720 212.1 C1725 212.1 1725 213.6 1730 213.6 C1735 213.6 1735 215.6 1740 215.6 C1745 215.6 1745 216.3 1750 216.3 C1755 216.3 1755 217.1 1760 217.1 C1765 217.1 1765 216.7 1770 216.7 C1775 216.7 1775 217.4 1780 217.4 C1785 217.4 1785 217.3 1790 217.3 C1795 217.3 1795 217.9 1800 217.9 C1805 217.9 1805 217.4 1810 217.4 C1815 217.4 1815 217.5 1820 217.5 C1825 217.5 1825 216.7 1830 216.7 C1835 216.7 1835 216.8 1840 216.8 C1845 216.8 1845 216.3 1850 216.3 C1855 216.3 1855 217 1860 217 C1865 217 1865 216.6 1870 216.6 C1875 216.6 1875 217.1 1880 217.1 C1885 217.1 1885 216.4 1890 216.4 C1895 216.4 1895 216.6 1900 216.6 C1905 216.6 1905 216.1 1910 216.1 C1915 216.1 1915 216.6 1920 216.6 C1925 216.6 1925 216.2 1930 216.2 C1935 216.2 1935 216.8 1940 216.8 C1945 216.8 1945 216.2 1950 216.2 C1955 216.2 1955 216.7 1960 216.7 C1965 216.7 1965 216.1 1970 216.1 C1975 216.1 1975 216.7 1980 216.7 C1985 216.7 1985 216.3 1990 216.3 C1995 216.3 1995 216.8 2000 216.8 C2005 216.8 2005 216.3 2010 216.3 C2015 216.3 2015 217 2020 217 C2025 217 2025 216.3 2030 216.3 C2035 216.3 2035 197.2 2040 197.2 C2045 197.2 2045 157.9 2050 157.9 C2055 157.9 2055 109.8 2060 109.8 C2065 109.8 2065 80.4 2070 80.4 C2075 80.4 2075 69.8 2080 69.8 C2085 69.8 2085 67.8 2090 67.8 C2095 67.8 2095 69.5 2100 69.5 C2105 69.5 2105 67.3 2110 67.3 C2115 67.3 2115 67.5 2120 67.5 C2125 67.5 2125 63.6 2130 63.6" pathLength="1000"/>
+        </svg>
+        <span class="carrinho" aria-hidden="true"><img src="assets/img/mao.webp" width="200" height="150" alt=""></span>
+        <button class="queda" type="button" data-ir="51.471" data-x="16.84" aria-label="Queda 1 · 0:51"><span class="queda-n">1</span><span class="queda-txt">Queda · 0:51</span></button><button class="queda" type="button" data-ir="65.756" data-x="21.51" aria-label="Queda 2 · 1:06"><span class="queda-n">2</span><span class="queda-txt">Queda · 1:06</span></button><button class="queda" type="button" data-ir="142.899" data-x="46.74" aria-label="Queda 3 · 2:23"><span class="queda-n">3</span><span class="queda-txt">Queda · 2:23</span></button><button class="queda" type="button" data-ir="191.471" data-x="62.63" aria-label="Queda 4 · 3:11"><span class="queda-n">4</span><span class="queda-txt">Queda · 3:11</span></button><button class="queda" type="button" data-ir="237.185" data-x="77.59" aria-label="Queda 5 · 3:57"><span class="queda-n">5</span><span class="queda-txt">Queda · 3:57</span></button>
+      </div>
+    </div>
+    <div class="montanha-controles">
+      <button class="montanha-play" type="button" aria-label="Tocar · Dark Carnival" data-tocar="Tocar · Dark Carnival" data-pausar="Pausar · Dark Carnival"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+      <p class="montanha-tempo"><span class="montanha-agora">0:00</span> / 5:06</p>
+      <p class="montanha-bpm"><b>168</b> BPM</p>
+      <p class="nota">Toque numa queda para pular direto para o drop.</p>
+    </div>
+  </section>
+
+  <section class="apresentador" id="apresentador" data-cena="apresentador" aria-labelledby="apresentador-t">
+    <div class="palco">
+      <div class="raios raios--lento" aria-hidden="true"></div>
+      <figure class="cartaz">
+        <p class="cartaz-hoje" aria-hidden="true">Hoje</p>
+        <div class="cartaz-foto"><img class="cartaz-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 30vw, 70vw" width="1100" height="1650" alt="Catzz de óculos escuros fazendo o sinal do rock com as duas mãos, fundo verde" loading="lazy" decoding="async"></div>
+        <figcaption class="cartaz-sub">O rei do Hard Bounce</figcaption>
+      </figure>
+      <div class="apresentador-corpo">
+        <header class="secao-cab">
+          <p class="rotulo">O apresentador</p>
+          <h2 class="secao-titulo" id="apresentador-t">Gabriel Catão é o Catzz</h2>
+        </header>
+        <div class="frases">
+          <p class="frase" data-f="0"><span class="palavra">O</span> <span class="palavra">projeto</span> <span class="palavra">de</span> <span class="palavra">Hard</span> <span class="palavra">Dance</span> <span class="palavra">com</span> <span class="palavra">foco</span> <span class="palavra">no</span> <span class="palavra">Hard</span> <span class="palavra">Bounce</span></p>
+          <p class="frase" data-f="1"><span class="palavra">e</span> <span class="palavra">uma</span> <span class="palavra">missão:</span> <span class="palavra">transformar</span> <span class="palavra">cada</span> <span class="palavra">apresentação</span> <span class="palavra">em</span> <span class="palavra">uma</span> <span class="palavra">experiência</span> <span class="palavra">intensa,</span> <span class="palavra">energética</span> <span class="palavra">e</span> <span class="palavra">memorável.</span></p>
+          <p class="frase" data-f="2"><span class="palavra">Kicks</span> <span class="palavra">pesados,</span> <span class="palavra">vocais</span> <span class="palavra">nostálgicos</span> <span class="palavra">e</span> <span class="palavra">drops</span> <span class="palavra">de</span> <span class="palavra">alto</span> <span class="palavra">impacto,</span></p>
+          <p class="frase" data-f="3"><span class="palavra">com</span> <span class="palavra">influências</span> <span class="palavra">de</span> <span class="palavra">Frenchcore</span> <span class="palavra">e</span> <span class="palavra">Hard</span> <span class="palavra">Techno.</span></p>
+        </div>
+        <p class="apresentador-fecho">Técnica, criatividade e muita intensidade.</p>
+        <p class="rotulo apresentador-estilos-t">No som</p>
+        <ul class="estilos"><li class="notranslate" translate="no">Hard Bounce</li><li class="notranslate" translate="no">Frenchcore</li><li class="notranslate" translate="no">Hard Techno</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="espelhos" id="espelhos" data-cena="espelhos" aria-labelledby="espelhos-t">
+    <header class="secao-cab">
+      <p class="rotulo">Casa dos espelhos</p>
+      <h2 class="secao-titulo" id="espelhos-t">Quem é esse no espelho?</h2>
+      <p class="secao-intro">Passe pelos espelhos: eles endireitam quando você chega perto.</p>
+    </header>
+    <div class="espelhos-sala">
+        <figure class="espelho" data-k="0">
+          <div class="espelho-moldura">
+            <div class="espelho-vidro" role="img" aria-label="Catzz de óculos brancos e jaqueta clara, abrindo a jaqueta, fundo escuro" data-w="1100" data-h="1601"><span class="tira" data-t="0"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="1"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="2"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="3"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="4"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="5"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="6"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="7"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="8"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span></div>
+          </div>
+          <figcaption class="espelho-n">01</figcaption>
+        </figure>
+        <figure class="espelho" data-k="1">
+          <div class="espelho-moldura">
+            <div class="espelho-vidro" role="img" aria-label="Catzz de gorro amarelo, ajustando os óculos escuros, fundo cinza" data-w="1100" data-h="1570"><span class="tira" data-t="0"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="1"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="2"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="3"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="4"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="5"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="6"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="7"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="8"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span></div>
+          </div>
+          <figcaption class="espelho-n">02</figcaption>
+        </figure>
+        <figure class="espelho" data-k="2">
+          <div class="espelho-moldura">
+            <div class="espelho-vidro" role="img" aria-label="Catzz de óculos escuros fazendo o sinal do rock com as duas mãos, fundo verde" data-w="1100" data-h="1650"><span class="tira" data-t="0"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="1"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="2"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="3"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="4"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="5"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="6"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="7"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="8"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span></div>
+          </div>
+          <figcaption class="espelho-n">03</figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <div class="faixa-luz" aria-hidden="true"><div class="faixa-luz-trilho"><span>DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  </span><span>DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  </span></div></div>
+
+  <section class="roda" id="roda" data-cena="roda" aria-labelledby="roda-t">
+    <div class="palco">
+      <header class="roda-cab">
+        <p class="rotulo">Roda-gigante</p>
+        <h2 class="secao-titulo" id="roda-t">Onde o Catzz já levou a energia</h2>
+        <p class="secao-intro">Apresentações pelo estado de São Paulo. A próxima cabine pode ser a sua cidade.</p>
+      </header>
+      <div class="roda-mundo">
+        <div class="roda-gira">
+          <div class="roda-aro" aria-hidden="true"></div>
+          <div class="roda-raios" aria-hidden="true"><i data-r="0"></i><i data-r="1"></i><i data-r="2"></i><i data-r="3"></i><i data-r="4"></i><i data-r="5"></i><i data-r="6"></i><i data-r="7"></i></div>
+          <ul class="cabines"><li class="cabine" data-c="0"><span class="cabine-nome notranslate" translate="no">Itapetininga</span><span class="cabine-uf">SP</span></li><li class="cabine cabine--vaga" data-c="1"><a class="cabine-link" href="#booking">Sua cidade?</a></li><li class="cabine" data-c="2"><span class="cabine-nome notranslate" translate="no">Salto</span><span class="cabine-uf">SP</span></li><li class="cabine cabine--vaga" data-c="3"><a class="cabine-link" href="#booking">Sua cidade?</a></li><li class="cabine" data-c="4"><span class="cabine-nome notranslate" translate="no">Sorocaba</span><span class="cabine-uf">SP</span></li><li class="cabine cabine--vaga" data-c="5"><a class="cabine-link" href="#booking">Sua cidade?</a></li><li class="cabine" data-c="6"><span class="cabine-nome notranslate" translate="no">Barueri</span><span class="cabine-uf">SP</span></li><li class="cabine cabine--vaga" data-c="7"><a class="cabine-link" href="#booking">Sua cidade?</a></li></ul>
+          <img class="roda-centro" src="assets/img/mao.webp" width="200" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        </div>
+        <div class="roda-pe" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trem" id="trem" aria-labelledby="trem-t">
+    <header class="secao-cab">
+      <p class="rotulo">Trem fantasma</p>
+      <h2 class="secao-titulo" id="trem-t">Ao vivo, na pista</h2>
+      <p class="secao-intro">Gravações dos sets do Catzz, com o som de cada noite.</p>
+    </header>
+    <div class="trem-tunel" data-cena="trem">
+      <div class="trem-palco">
+        <p class="trem-dica" aria-hidden="true">Role para andar no trem.</p>
+        <div class="trem-trilho">
+        <article class="vagao" data-k="0" aria-labelledby="vagao-t-telao">
+          <div class="vagao-janela">
+            <video class="vagao-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/capa-telao.jpg" data-src="assets/video/trem/telao.mp4" data-src-m="assets/video/trem/telao-m.mp4"></video>
+          </div>
+          <div class="vagao-placa">
+            <p class="vagao-n">01 / 05</p>
+            <h3 class="vagao-titulo" id="vagao-t-telao">Diante do telão</h3>
+            <button class="botao botao--neon" type="button" data-filme="assets/video/filmes/telao.mp4" data-capa="assets/img/quadros/capa-telao.jpg" data-titulo="Diante do telão"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som · 58 s</span></button>
+          </div>
+        </article>
+        <article class="vagao" data-k="1" aria-labelledby="vagao-t-roxo">
+          <div class="vagao-janela">
+            <video class="vagao-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/capa-roxo.jpg" data-src="assets/video/trem/roxo.mp4" data-src-m="assets/video/trem/roxo-m.mp4"></video>
+          </div>
+          <div class="vagao-placa">
+            <p class="vagao-n">02 / 05</p>
+            <h3 class="vagao-titulo" id="vagao-t-roxo">Na luz roxa</h3>
+            <button class="botao botao--neon" type="button" data-filme="assets/video/filmes/roxo.mp4" data-capa="assets/img/quadros/capa-roxo.jpg" data-titulo="Na luz roxa"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som · 1 min 39 s</span></button>
+          </div>
+        </article>
+        <article class="vagao" data-k="2" aria-labelledby="vagao-t-parede">
+          <div class="vagao-janela">
+            <video class="vagao-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/capa-parede.jpg" data-src="assets/video/trem/parede.mp4" data-src-m="assets/video/trem/parede-m.mp4"></video>
+          </div>
+          <div class="vagao-placa">
+            <p class="vagao-n">03 / 05</p>
+            <h3 class="vagao-titulo" id="vagao-t-parede">Na parede psicodélica</h3>
+            <button class="botao botao--neon" type="button" data-filme="assets/video/filmes/parede.mp4" data-capa="assets/img/quadros/capa-parede.jpg" data-titulo="Na parede psicodélica"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som · 45 s</span></button>
+          </div>
+        </article>
+        <article class="vagao" data-k="3" aria-labelledby="vagao-t-neon">
+          <div class="vagao-janela">
+            <video class="vagao-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/capa-neon.jpg" data-src="assets/video/trem/neon.mp4" data-src-m="assets/video/trem/neon-m.mp4"></video>
+          </div>
+          <div class="vagao-placa">
+            <p class="vagao-n">04 / 05</p>
+            <h3 class="vagao-titulo" id="vagao-t-neon">Entre os neons</h3>
+            <button class="botao botao--neon" type="button" data-filme="assets/video/filmes/neon.mp4" data-capa="assets/img/quadros/capa-neon.jpg" data-titulo="Entre os neons"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som · 41 s</span></button>
+          </div>
+        </article>
+        <article class="vagao" data-k="4" aria-labelledby="vagao-t-balcao">
+          <div class="vagao-janela">
+            <video class="vagao-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/capa-balcao.jpg" data-src="assets/video/trem/balcao.mp4" data-src-m="assets/video/trem/balcao-m.mp4"></video>
+          </div>
+          <div class="vagao-placa">
+            <p class="vagao-n">05 / 05</p>
+            <h3 class="vagao-titulo" id="vagao-t-balcao">Atrás do balcão</h3>
+            <button class="botao botao--neon" type="button" data-filme="assets/video/filmes/balcao.mp4" data-capa="assets/img/quadros/capa-balcao.jpg" data-titulo="Atrás do balcão"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir com som · 33 s</span></button>
+          </div>
+        </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="letreiro" id="letreiro" aria-label="Let's Hard Dance!!">
+    <p class="letreiro-frase" aria-hidden="true"><span class="letreiro-palavra"><span class="lampada-letra" data-i="0">L</span><span class="lampada-letra" data-i="1">e</span><span class="lampada-letra" data-i="2">t</span><span class="lampada-letra" data-i="3">'</span><span class="lampada-letra" data-i="4">s</span></span> <span class="letreiro-palavra"><span class="lampada-letra" data-i="5">H</span><span class="lampada-letra" data-i="6">a</span><span class="lampada-letra" data-i="7">r</span><span class="lampada-letra" data-i="8">d</span></span> <span class="letreiro-palavra"><span class="lampada-letra" data-i="9">D</span><span class="lampada-letra" data-i="10">a</span><span class="lampada-letra" data-i="11">n</span><span class="lampada-letra" data-i="12">c</span><span class="lampada-letra" data-i="13">e</span><span class="lampada-letra" data-i="14">!</span><span class="lampada-letra" data-i="15">!</span></span></p>
+  </section>
+
+  <section class="booking" id="booking" aria-labelledby="booking-t">
+    <div class="booking-grade">
+      <div class="booking-texto">
+        <p class="rotulo">Booking</p>
+        <h2 class="booking-titulo" id="booking-t">Contrate a atração</h2>
+        <p class="booking-lead">Datas, festas e clubes. Conte o que você planeja e o pedido sai pronto.</p>
+        <div class="acoes">
+          
+          <a class="botao botao--linha" href="#press">Baixar press kit</a>
+        </div>
+      </div>
+      <form class="pedido" data-canal="" data-ola="Olá, Catzz! Pedido de booking pelo site:" data-ok="Pedido copiado. É só colar na conversa." data-ok-sem-copia="Não deu para copiar sozinho: o texto está aqui embaixo, é só copiar." novalidate>
+        <h3 class="sub-titulo">Pedido de booking</h3>
+        <p class="nota">Ao enviar, o texto do pedido é copiado. É só colar na conversa com o Catzz.</p>
+        <div class="campos">
+          <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" maxlength="80"></label>
+          <label class="campo"><span>Evento ou casa</span><input name="evento" maxlength="120"></label>
+          <label class="campo"><span>Cidade</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+          <label class="campo"><span>Data</span><input name="data" type="date"></label>
+          <label class="campo campo--largo"><span>Mensagem</span><textarea name="msg" rows="3" maxlength="800"></textarea></label>
+        </div>
+        <button class="botao botao--acido" type="submit">Copiar pedido<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+        <p class="pedido-status" role="status" aria-live="polite"></p>
+        <pre class="pedido-texto" hidden></pre>
+      </form>
+    </div>
+  </section>
+
+  <section class="press" id="press" aria-labelledby="press-t">
+    <header class="secao-cab">
+      <p class="rotulo">Press kit</p>
+      <h2 class="secao-titulo" id="press-t">Imprensa e produtores</h2>
+    </header>
+    <a class="press-zip" href="assets/press/catzz-presskit.zip" download>
+      <span class="press-zip-texto"><span class="press-zip-titulo">Press kit completo</span><span class="press-zip-inclui">3 fotos em alta, logo em branco e em preto e a bio em português e inglês</span></span>
+      <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>ZIP · 1,7 MB</span>
+    </a>
+    <div class="press-bios">
+      <div class="press-bio press-bio--curta">
+        <h3 class="sub-titulo">Bio curta</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Português</span><button class="copiar" type="button" data-copiar="#bio-curta-pt" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-pt"><p>Catzz é o projeto de Hard Dance de Gabriel Catão. Hard Bounce com kicks pesados, vocais nostálgicos e drops de alto impacto, com influências de Frenchcore e Hard Techno. Let's Hard Dance!!</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">Inglês</span><button class="copiar" type="button" data-copiar="#bio-curta-en" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-en"><p>Catzz is the Hard Dance project of Gabriel Catão. Hard Bounce with heavy kicks, nostalgic vocals and high-impact drops, influenced by Frenchcore and Hard Techno. Let's Hard Dance!!</p></div>
+        </div>
+      </div>
+      <div class="press-bio press-bio--completa">
+        <h3 class="sub-titulo">Bio completa</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Português</span><button class="copiar" type="button" data-copiar="#bio-completa-pt" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-pt" tabindex="0" role="region" aria-label="Bio completa · Português"><p>Catzz é o projeto de Hard Dance de Gabriel Catão, com foco no Hard Bounce e na missão de transformar cada apresentação em uma experiência intensa, energética e memorável. Com uma identidade marcada por kicks pesados, vocais nostálgicos e drops de alto impacto, seus sets incorporam influências de Frenchcore e Hard Techno, criando uma sonoridade moderna, envolvente e cheia de personalidade.</p><p>Catzz já levou sua energia para diferentes regiões do estado de São Paulo, com apresentações em Itapetininga, Salto, Sorocaba e Barueri, expandindo sua trajetória e consolidando sua presença em eventos da cena.</p><p>Sempre em constante evolução, Catzz busca unir técnica, criatividade e muita intensidade para entregar apresentações marcantes, conectando o público através da energia contagiante do Hard Bounce e de referências que transformam cada drop em um momento inesquecível.</p><p>Let's Hard Dance!!</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">Inglês</span><button class="copiar" type="button" data-copiar="#bio-completa-en" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-en" tabindex="0" role="region" aria-label="Bio completa · Inglês"><p>Catzz is the Hard Dance project of Gabriel Catão, focused on Hard Bounce and on a mission to turn every set into an intense, energetic and memorable experience. With an identity of heavy kicks, nostalgic vocals and high-impact drops, his sets bring in influences from Frenchcore and Hard Techno, creating a modern, gripping sound full of personality.</p><p>Catzz has taken his energy to different regions of the state of São Paulo, with sets in Itapetininga, Salto, Sorocaba and Barueri, growing his path and building his presence at events in the scene.</p><p>Always evolving, Catzz brings together technique, creativity and a lot of intensity to deliver striking sets, connecting the crowd through the contagious energy of Hard Bounce and references that turn every drop into an unforgettable moment.</p><p>Let's Hard Dance!!</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="press-bloco">
+      <h3 class="sub-titulo">Logos</h3>
+      <p class="nota">PNG com fundo transparente.</p>
+      <ul class="press-logos">
+          <li class="press-logo press-logo--escuro">
+            <a href="assets/press/catzz-logo-branco.png" download>
+              <img src="assets/press/catzz-logo-branco.png" alt="" loading="lazy" decoding="async" width="969" height="364">
+              <span class="press-logo-nome">Catzz branco, para fundo escuro</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><span>PNG · 42 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--claro">
+            <a href="assets/press/catzz-logo-preto.png" download>
+              <img src="assets/press/catzz-logo-preto.png" alt="" loading="lazy" decoding="async" width="969" height="364">
+              <span class="press-logo-nome">Catzz preto, para fundo claro</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><span>PNG · 87 KB</span></span>
+            </a>
+          </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="faixa-luz" aria-hidden="true"><div class="faixa-luz-trilho"><span>LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  </span><span>LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  </span></div></div>
+  <img class="rodape-logo" src="assets/img/logo.webp" srcset="assets/img/logo-m.webp 560w, assets/img/logo.webp 969w" sizes="(max-width: 700px) 80vw, 560px" width="969" height="364" alt="Catzz" loading="lazy" decoding="async">
+  
+  <div class="rodape-fim">
+    <p>Catzz · Gabriel Catão</p>
+    <p class="rodape-ass">Site feito por Amplitude Lab</p>
+  </div>
+</footer>
+
+<dialog class="player" id="player" aria-labelledby="player-t">
+  <div class="player-cab">
+    <p class="player-titulo" id="player-t">Ao vivo</p>
+    <button class="player-fechar" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></button>
+  </div>
+  <div class="player-palco"></div>
+</dialog>
+
+<audio id="audio" preload="none" data-src="assets/audio/dark-carnival.m4a" data-entrada="45.757" data-drop="51.471" data-drops="51.471,65.756,142.899,191.471,237.185" data-bpm="168" data-fase="0.042"></audio>
+<script src="js/app.js" defer></script>
+</body>
+</html>

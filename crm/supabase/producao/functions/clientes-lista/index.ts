@@ -68,6 +68,15 @@ const SITES = [
     cor: "#c9a8ff",
     fundo: "#07070c",
   },
+  {
+    nome: "Catzz",
+    sobre: "DJ · Hard Dance e Hard Bounce · nov 2026",
+    url: "../catzz/",
+    endereco: "amplitudelab.github.io/lab/catzz/",
+    inicial: "CZ",
+    cor: "#7dff3a",
+    fundo: "#0b0a0d",
+  },
 ];
 
 const SLUG = "amplitudelab";
