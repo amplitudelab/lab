@@ -77,6 +77,15 @@ const SITES = [
     cor: "#7dff3a",
     fundo: "#0b0a0d",
   },
+  {
+    nome: "Moriá Pisos",
+    sobre: "Loja · pisos vinílicos, laminados e reformas · nov 2026",
+    url: "../moria-pisos/",
+    endereco: "amplitudelab.github.io/lab/moria-pisos/",
+    inicial: "MP",
+    cor: "#c9a86a",
+    fundo: "#2b1f17",
+  },
 ];
 
 const SLUG = "amplitudelab";

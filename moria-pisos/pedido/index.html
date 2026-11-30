@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<title>Fazer pedido · Moriá Pisos</title>
+<meta name="description" content="Monte o seu pedido de piso vinílico ou laminado com medidas e serviços e envie direto para o WhatsApp da Moriá Pisos.">
+<meta name="theme-color" content="#f3eee6">
+<link rel="icon" href="../img/monograma-claro.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<script src="../js/contato.js" defer></script>
+<script src="../js/site.js" defer></script>
+<script src="../js/pedido.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o pedido</a>
+
+<header class="topo" id="topo">
+  <div class="caixa">
+    <a class="logo" href="../index.html" aria-label="Moriá Pisos, início"><img src="../img/logo-horizontal-claro.svg" alt="Moriá Pisos" width="156" height="40"></a>
+    <button class="abre-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="../index.html#solucoes">Soluções</a>
+      <a href="../index.html#obras">Obras</a>
+      <a href="../index.html#como">Como trabalhamos</a>
+      <a href="../index.html#loja">Loja</a>
+      <a class="aba-pedido" href="index.html" aria-current="page">Fazer pedido</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <div class="caixa pedido-topo">
+    <span class="rotulo">Pedido</span>
+    <h1>Monte o seu <em>pedido</em>.</h1>
+    <p class="lead">Preencha o que souber, sem compromisso. A gente confere as medidas antes de fechar o orçamento, e o pedido vai direto para o nosso WhatsApp.</p>
+  </div>
+
+  <form class="caixa pedido" id="pedido" novalidate>
+    <div>
+      <fieldset class="etapa">
+        <legend><i>01</i><span>O que você precisa?</span></legend>
+        <div class="opcoes tres">
+          <label class="op"><input type="radio" name="modo" value="Material e instalação" checked><span class="cartao texto"><b>Material e instalação</b><small>Piso, base, instalação e acabamento</small></span></label>
+          <label class="op"><input type="radio" name="modo" value="Só o material"><span class="cartao texto"><b>Só o material</b><small>Compra no nosso estoque</small></span></label>
+          <label class="op"><input type="radio" name="modo" value="Só a instalação"><span class="cartao texto"><b>Só a instalação</b><small>Você já tem o piso</small></span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="etapa">
+        <legend><i>02</i><span>Qual piso?</span></legend>
+        <div class="opcoes" id="pisos">
+          <label class="op"><input type="radio" name="piso" value="Vinílico colado 2 mm" data-id="vinilico-colado"><span class="cartao"><img src="../img/apto-nobile-p.webp" alt="" loading="lazy" width="640" height="765"><b>Vinílico colado</b><small>2 mm, o mais pedido</small></span></label>
+          <label class="op"><input type="radio" name="piso" value="Vinílico clicado" data-id="vinilico-clicado"><span class="cartao"><img src="../img/apto-claro-p.webp" alt="" loading="lazy" width="640" height="640"><b>Vinílico clicado</b><small>Encaixe, até 5 mm</small></span></label>
+          <label class="op"><input type="radio" name="piso" value="Vinílico em placas" data-id="vinilico-placas"><span class="cartao"><img src="../img/escritorio-p.webp" alt="" loading="lazy" width="640" height="361"><b>Vinílico em placas</b><small>Pedra e concreto, 91 × 91</small></span></label>
+          <label class="op"><input type="radio" name="piso" value="Laminado Quick-Step" data-id="laminado"><span class="cartao"><img src="../img/sala-sanca-p.webp" alt="" loading="lazy" width="640" height="640"><b>Laminado</b><small>Quick-Step, resistente à água</small></span></label>
+          <label class="op"><input type="radio" name="piso" value="Quero indicação" data-id="indicacao"><span class="cartao"><span class="sem"><img src="../img/monograma-escuro.svg" alt="" width="116" height="96"></span><b>Me ajudem a escolher</b><small>Indicamos pelo ambiente</small></span></label>
+        </div>
+
+        <p class="sub">Paginação</p>
+        <div class="opcoes tres">
+          <label class="op"><input type="radio" name="paginacao" value="réguas retas" checked><span class="cartao texto"><b>Réguas retas</b><small>Clássica, menos perda</small></span></label>
+          <label class="op"><input type="radio" name="paginacao" value="espinha de peixe"><span class="cartao texto"><b>Espinha de peixe</b><small>A mais sofisticada</small></span></label>
+          <label class="op"><input type="radio" name="paginacao" value="diagonal"><span class="cartao texto"><b>Diagonal</b><small>Amplia o ambiente</small></span></label>
+        </div>
+
+        <p class="sub">Tom</p>
+        <div class="tons">
+          <label class="tom claro"><input type="radio" name="tom" value="claro"><span>Claro</span></label>
+          <label class="tom mel"><input type="radio" name="tom" value="mel"><span>Mel</span></label>
+          <label class="tom medio"><input type="radio" name="tom" value="médio"><span>Médio</span></label>
+          <label class="tom escuro"><input type="radio" name="tom" value="escuro"><span>Escuro</span></label>
+          <label class="tom cinza"><input type="radio" name="tom" value="acinzentado"><span>Acinzentado</span></label>
+          <label class="tom nao"><input type="radio" name="tom" value="ainda não sei" checked><span>Ainda não sei</span></label>
+        </div>
+        <div class="campo" id="campo-linha">
+          <p class="sub"><label for="linha">Linha ou cor que viu (opcional)</label></p>
+          <input id="linha" name="linha" type="text" maxlength="80" placeholder="Ex.: Ruffino coleção Nobre, Quick-Step Smart" autocomplete="off">
+        </div>
+      </fieldset>
+
+      <fieldset class="etapa">
+        <legend><i>03</i><span>Ambientes e medidas</span></legend>
+        <p class="dica">Medidas em metros (pode usar vírgula). Se já sabe a área, escolha “Já sei a área”. Somamos a perda de corte no total.</p>
+        <div class="ambientes" id="ambientes"></div>
+        <div class="amb-acoes">
+          <button class="btn btn-linha btn-peq" type="button" id="mais-amb">+ Ambiente</button>
+          <button class="btn btn-linha btn-peq" type="button" id="mais-escada">+ Escada</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="etapa">
+        <legend><i>04</i><span>Serviços</span></legend>
+        <div class="checks">
+          <label class="chk"><input type="checkbox" name="servico" value="massa autonivelante" data-id="autonivelante"><span><b>Massa autonivelante</b><small>Base lisa para o vinílico colado</small></span></label>
+          <label class="chk"><input type="checkbox" name="servico" value="rodapé" data-id="rodape" id="chk-rodape"><span><b>Rodapé</b><small>MDF ou polietileno</small></span></label>
+          <label class="chk"><input type="checkbox" name="servico" value="retirada do piso antigo" data-id="retirada"><span><b>Retirar o piso antigo</b><small>Carpete, laminado ou vinílico</small></span></label>
+          <label class="chk"><input type="checkbox" name="servico" value="manta vinílica para clínica ou hospital" data-id="manta"><span><b>Manta vinílica</b><small>Clínicas, hospitais e laboratórios</small></span></label>
+          <label class="chk"><input type="checkbox" name="servico" value="deck de madeira plástica" data-id="deck"><span><b>Deck de madeira plástica</b><small>Área externa e piscina</small></span></label>
+          <label class="chk"><input type="checkbox" name="servico" value="reforma (forro, elétrica, pintura)" data-id="reforma"><span><b>Reforma</b><small>Forro de gesso, elétrica e pintura</small></span></label>
+          <label class="chk"><input type="checkbox" name="servico" value="painel ripado" data-id="painel"><span><b>Painel ripado</b><small>Parede de TV e cabeceira</small></span></label>
+          <label class="chk"><input type="checkbox" name="servico" value="fechamento de sacada em vidro" data-id="sacada"><span><b>Sacada em vidro</b><small>Fechamento e box</small></span></label>
+        </div>
+        <div class="campo rodape-tipo" id="rodape-tipo" hidden>
+          <label for="rodape">Rodapé de</label>
+          <select id="rodape" name="rodape">
+            <option>MDF branco</option>
+            <option>MDF preto</option>
+            <option>polietileno</option>
+            <option>a definir</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="etapa">
+        <legend><i>05</i><span>Seus dados</span></legend>
+        <div class="grade2">
+          <div class="campo"><label for="nome">Nome *</label><input id="nome" name="nome" type="text" maxlength="80" autocomplete="name" required></div>
+          <div class="campo"><label for="local">Bairro e cidade *</label><input id="local" name="local" type="text" maxlength="80" autocomplete="address-level2" placeholder="Ex.: Tatuapé, São Paulo" required></div>
+          <div class="campo"><label for="imovel">Imóvel</label>
+            <select id="imovel" name="imovel"><option>Apartamento</option><option>Casa</option><option>Comercial</option><option>Obra nova</option></select>
+          </div>
+          <div class="campo"><label for="prazo">Quando quer fazer?</label>
+            <select id="prazo" name="prazo"><option>O quanto antes</option><option>Nos próximos 30 dias</option><option>Em 2 ou 3 meses</option><option>Estou pesquisando</option></select>
+          </div>
+          <div class="campo largo"><label for="obs">Observações</label><textarea id="obs" name="obs" maxlength="600" placeholder="Ex.: o piso atual é cerâmica; prefiro instalação aos sábados; tenho a planta do apartamento."></textarea></div>
+        </div>
+      </fieldset>
+    </div>
+
+    <aside class="resumo" id="resumo" aria-live="polite">
+      <span class="rotulo">Seu pedido</span>
+      <h2>Resumo</h2>
+      <div class="total"><b id="total-m2">0 m²</b><span id="total-detalhe">Some os ambientes do pedido</span></div>
+      <dl id="resumo-lista"></dl>
+      <button class="btn btn-latao" type="submit" id="enviar">Enviar pelo WhatsApp</button>
+      <button class="btn btn-linha" type="button" id="copiar">Copiar pedido</button>
+      <p class="aviso" id="aviso" role="status"></p>
+      <p class="nota">O pedido abre no WhatsApp da Moriá, (11) 94707-9887, já escrito. Nada fica guardado no site: o rascunho fica só neste aparelho.</p>
+      <button class="limpa" type="button" id="limpar">Limpar pedido</button>
+    </aside>
+  </form>
+</main>
+
+<div class="barra-pedido" id="barra">
+  <div><b id="barra-m2">0 m²</b><span id="barra-txt">no pedido</span></div>
+  <a class="btn btn-latao" href="#resumo">Ver e enviar</a>
+</div>
+
+<template id="tpl-amb">
+  <div class="amb">
+    <div class="campo qual"><label>Ambiente</label>
+      <select class="nome-amb">
+        <option>Sala</option><option>Quarto</option><option>Suíte</option><option>Cozinha</option><option>Corredor</option><option>Escritório</option><option>Área comercial</option><option>Academia</option><option>Área externa</option><option>Outro</option><option value="__direta">Já sei a área (m²)</option>
+      </select>
+    </div>
+    <div class="campo med"><label>Largura (m)</label><input class="larg" type="text" inputmode="decimal" placeholder="3,20" autocomplete="off"></div>
+    <div class="campo med"><label>Comprimento (m)</label><input class="comp" type="text" inputmode="decimal" placeholder="4,50" autocomplete="off"></div>
+    <div class="campo direta-campo"><label>Área (m²)</label><input class="m2" type="text" inputmode="decimal" placeholder="35" autocomplete="off"></div>
+    <div class="campo deg"><label>Degraus</label><input class="degraus" type="text" inputmode="numeric" placeholder="15" autocomplete="off"></div>
+    <div class="area" aria-live="polite">0 m²</div>
+    <button class="tira" type="button" aria-label="Tirar este ambiente">×</button>
+  </div>
+</template>
+
+<footer class="rodape escuro">
+  <div class="caixa">
+    <div>
+      <img src="../img/logo-horizontal-escuro.svg" alt="Moriá Pisos" width="180" height="46" loading="lazy">
+      <p class="lead">Pisos vinílicos, laminados e reformas desde 2012.</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <p><a href="#" data-whats>WhatsApp <span data-whats-texto>(11) 94707-9887</span></a></p>
+      <p><a href="https://www.instagram.com/moriapisos1/" target="_blank" rel="noopener">Instagram @moriapisos1</a></p>
+    </div>
+    <div>
+      <h4>Loja</h4>
+      <p>Rua Tijuco Preto, 532<br>Tatuapé · São Paulo, SP<br>CEP 03316-000</p>
+    </div>
+    <div class="fim"><span>© Moriá Pisos</span><span>Site feito por Amplitude Lab</span></div>
+  </div>
+</footer>
+</body>
+</html>
