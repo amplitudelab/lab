@@ -7,22 +7,23 @@ fica nesta pasta (fontes, fotos, vídeos, áudio), sem CDN e sem nada de fora.
 **A ideia:** a faixa da página se chama "Dark Carnival", então o site é um parque de diversões
 sombrio onde cada seção é uma atração: a **bilheteria** (o ingresso que se rasga para entrar), o
 **picadeiro** (a primeira tela), a **montanha-russa** (a própria música), o **apresentador** (a bio),
-a **casa dos espelhos** (as fotos), a **roda-gigante** (as cidades), o **trem fantasma** (os vídeos)
-e o **letreiro** "Let's Hard Dance!!". Como o material é pouco (3 fotos, 5 vídeos de celular, o
+os **sons do Catzz** (o SoundCloud dele), as **fotos**, as **cidades** (ingressos), o **trem
+fantasma** (os vídeos) e o **letreiro** "Let's Hard Dance!!". Atrás da página inteira, os vídeos
+dele passam um atrás do outro (o **fundo vivo**). Como o material é pouco (3 fotos, 5 vídeos de celular, o
 logo e a bio), quase tudo o que preenche a página é grafismo feito aqui: a lona girando, os
-holofotes, as lâmpadas que correm, o confete, os espelhos que entortam e a roda-gigante. E tudo
+holofotes, as lâmpadas que correm, o confete e a montanha-russa. E tudo
 **quica** no kick de 168 BPM: o logo, os botões e os cartazes achatam e esticam a cada batida.
 
 ## Como mexer
 
 | Quero mudar… | Onde |
 |---|---|
-| Contatos, redes, cidades, estilos, vídeos do trem, fotos | `dados.json` |
+| Contatos, redes, cidades, estilos, vídeos do trem e do fundo, fotos, faixas do SoundCloud | `dados.json` |
 | Textos em português | `locales/pt-BR.json` |
 | Textos em inglês | `locales/en.json` |
 | Estrutura da página (HTML) | `gerar.js` |
 | Visual | `css/site.css` |
-| Comportamento (ingresso, som, montanha-russa, espelhos, roda, trem, confete) | `js/app.js` |
+| Comportamento (ingresso, som, montanha-russa, trem, fundo vivo, SoundCloud, confete) | `js/app.js` |
 | Escolha de idioma na chegada | `js/idioma.js` |
 | Perfil da montanha-russa (um valor por compasso) | `onda.json` |
 
@@ -42,9 +43,8 @@ Regras de conteúdo: campo vazio não aparece, nada é inventado. Todo texto sai
 
 1. **Contato de booking** (e-mail, WhatsApp ou Instagram). Sem nenhum, o formulário só monta e
    copia o pedido. Preencha `contato` em `dados.json`.
-2. **Redes** (Instagram, SoundCloud…): `redes` em `dados.json`, aparecem no rodapé.
+2. **Outras redes** (Instagram…): `redes` em `dados.json`, aparecem no rodapé. O SoundCloud já está.
 3. **Nomes dos eventos** dos vídeos (hoje os títulos descrevem o que aparece).
-4. Se "Dark Carnival" for lançada, o link da faixa.
 
 ## Som
 
@@ -65,6 +65,16 @@ Regras de conteúdo: campo vazio não aparece, nada é inventado. Todo texto sai
   logo) anda no tempo do que está tocando e o trilho acende atrás dele. As bolinhas magenta são os
   drops: tocar numa pula para 4 batidas antes dela. No celular o trilho é mais largo que a tela e a
   janela acompanha o carrinho.
+- **SoundCloud**: o perfil do Catzz é `soundcloud.com/gabriel-catao-357482104` (o da
+  `soundcloud.com/gabrielcatao` é o BigCato, o projeto de House dele; `soundcloud.com/catzz` é de
+  outra pessoa, vazio). "Dark Carnival" saiu lá em 30/09/2026. A lista de sets e contests fica em
+  `soundcloud.faixas` de `dados.json` (lida em 29/11/2026, a mais nova primeiro): para incluir um
+  set novo, acrescente uma linha e rode o gerador. O player do SoundCloud só carrega quando a
+  pessoa aperta "ouvir aqui" (CSP `frame-src https://w.soundcloud.com`), e a música da página para.
+- **Fundo vivo**: os cinco cortes do trem (`assets/video/trem/`, versão `-m` no celular) passam
+  atrás da página inteira, dois elementos `<video>` se revezando com corte cruzado. Começa depois
+  da entrada, para com a aba escondida ou com o movimento parado e não existe com
+  `prefers-reduced-motion`. As seções têm fundo translúcido (`--veu`) para os vídeos aparecerem.
 - **Parar o movimento** (botão do HUD) congela pulso, animações e vídeos.
 
 ## Remotion

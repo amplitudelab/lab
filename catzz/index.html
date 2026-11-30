@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BOK47Yk/sdRerrCN3alZFG3ISqzxDsOgcScdN8pT1Nw='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BOK47Yk/sdRerrCN3alZFG3ISqzxDsOgcScdN8pT1Nw='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>// Escolhe a versão do site antes de desenhar a página.
 // 1. Escolha manual guardada (botão PT/EN) vale sempre.
 // 2. Sem escolha, só a raiz em português redireciona: lê os idiomas preferidos do navegador
@@ -71,7 +71,7 @@
 <link rel="apple-touch-icon" href="assets/img/icone-180.png">
 <link rel="preload" href="fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Catzz","url":"https://amplitudelab.github.io/lab/catzz/","image":"https://amplitudelab.github.io/lab/catzz/assets/img/compartilhar.jpg","logo":"https://amplitudelab.github.io/lab/catzz/assets/img/icone-512.png","description":"Catzz é o projeto de Hard Dance de Gabriel Catão: Hard Bounce com kicks pesados, vocais nostálgicos e drops de alto impacto. Let's Hard Dance!!","genre":["Hard Dance","Hard Bounce"],"member":{"@type":"Person","name":"Gabriel Catão"},"track":{"@type":"MusicRecording","name":"Dark Carnival","byArtist":"Catzz"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Catzz","url":"https://amplitudelab.github.io/lab/catzz/","image":"https://amplitudelab.github.io/lab/catzz/assets/img/compartilhar.jpg","logo":"https://amplitudelab.github.io/lab/catzz/assets/img/icone-512.png","description":"Catzz é o projeto de Hard Dance de Gabriel Catão: Hard Bounce com kicks pesados, vocais nostálgicos e drops de alto impacto. Let's Hard Dance!!","genre":["Hard Dance","Hard Bounce"],"member":{"@type":"Person","name":"Gabriel Catão"},"track":{"@type":"MusicRecording","name":"Dark Carnival","byArtist":"Catzz"},"sameAs":["https://soundcloud.com/gabriel-catao-357482104"]}</script>
 </head>
 <body>
 <a class="pular sr-foco" href="#conteudo">Pular para o conteúdo</a>
@@ -102,13 +102,16 @@
 
 <div class="confete" aria-hidden="true"></div>
 
+<div class="fundo-vivo" aria-hidden="true" data-videos="assets/video/trem/telao.mp4|assets/video/trem/telao-m.mp4,assets/video/trem/roxo.mp4|assets/video/trem/roxo-m.mp4,assets/video/trem/parede.mp4|assets/video/trem/parede-m.mp4,assets/video/trem/neon.mp4|assets/video/trem/neon-m.mp4,assets/video/trem/balcao.mp4|assets/video/trem/balcao-m.mp4"><video class="fundo-vivo-video" muted playsinline preload="none" tabindex="-1"></video><video class="fundo-vivo-video" muted playsinline preload="none" tabindex="-1"></video></div>
+
 <header class="topo" id="topo">
   <a class="topo-marca" href="#picadeiro" aria-label="Catzz · início"><img src="assets/img/logo-m.webp" width="560" height="210" alt=""></a>
   <nav class="topo-nav" id="menu" aria-label="Seções">
     <ul>
       <li><a href="#montanha">Dark Carnival</a></li>
       <li><a href="#apresentador">Quem é</a></li>
-      <li><a href="#roda">Cidades</a></li>
+      <li><a href="#soundcloud">Faixas</a></li>
+      <li><a href="#cidades">Cidades</a></li>
       <li><a href="#trem">Ao vivo</a></li>
       <li><a href="#press">Press kit</a></li>
       <li><a class="topo-booking" href="#booking">Booking</a></li>
@@ -174,6 +177,7 @@
       <p class="montanha-tempo"><span class="montanha-agora">0:00</span> / 5:06</p>
       <p class="montanha-bpm"><b>168</b> BPM</p>
       <p class="nota">Toque numa queda para pular direto para o drop.</p>
+      <a class="montanha-sc" href="https://soundcloud.com/gabriel-catao-357482104/dark-carnival-1" target="_blank" rel="noopener">Abrir no SoundCloud<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
     </div>
   </section>
 
@@ -203,60 +207,163 @@
     </div>
   </section>
 
-  <section class="espelhos" id="espelhos" data-cena="espelhos" aria-labelledby="espelhos-t">
+  <section class="soundcloud" id="soundcloud" aria-labelledby="soundcloud-t">
     <header class="secao-cab">
-      <p class="rotulo">Casa dos espelhos</p>
-      <h2 class="secao-titulo" id="espelhos-t">Quem é esse no espelho?</h2>
-      <p class="secao-intro">Passe pelos espelhos: eles endireitam quando você chega perto.</p>
+      <p class="rotulo">SoundCloud</p>
+      <h2 class="secao-titulo" id="soundcloud-t">Os sons do Catzz</h2>
+      <p class="secao-intro">O projeto vem conquistando espaço na cena Hard com DJ Contests e sets no SoundCloud. Ouça aqui mesmo ou abra no SoundCloud.</p>
     </header>
-    <div class="espelhos-sala">
-        <figure class="espelho" data-k="0">
-          <div class="espelho-moldura">
-            <div class="espelho-vidro" role="img" aria-label="Catzz de óculos brancos e jaqueta clara, abrindo a jaqueta, fundo escuro" data-w="1100" data-h="1601"><span class="tira" data-t="0"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="1"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="2"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="3"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="4"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="5"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="6"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="7"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="8"><img class="tira-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1601" alt="" loading="lazy" decoding="async" aria-hidden="true"></span></div>
-          </div>
-          <figcaption class="espelho-n">01</figcaption>
-        </figure>
-        <figure class="espelho" data-k="1">
-          <div class="espelho-moldura">
-            <div class="espelho-vidro" role="img" aria-label="Catzz de gorro amarelo, ajustando os óculos escuros, fundo cinza" data-w="1100" data-h="1570"><span class="tira" data-t="0"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="1"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="2"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="3"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="4"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="5"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="6"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="7"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="8"><img class="tira-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1570" alt="" loading="lazy" decoding="async" aria-hidden="true"></span></div>
-          </div>
-          <figcaption class="espelho-n">02</figcaption>
-        </figure>
-        <figure class="espelho" data-k="2">
-          <div class="espelho-moldura">
-            <div class="espelho-vidro" role="img" aria-label="Catzz de óculos escuros fazendo o sinal do rock com as duas mãos, fundo verde" data-w="1100" data-h="1650"><span class="tira" data-t="0"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="1"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="2"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="3"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="4"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="5"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="6"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="7"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span><span class="tira" data-t="8"><img class="tira-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 28vw, 80vw" width="1100" height="1650" alt="" loading="lazy" decoding="async" aria-hidden="true"></span></div>
-          </div>
-          <figcaption class="espelho-n">03</figcaption>
-        </figure>
+    <div class="sc-grade">
+      <article class="sc-destaque">
+        <p class="rotulo">Lançamento · set de 2026</p>
+        <h3 class="sc-destaque-titulo notranslate" translate="no">Dark Carnival</h3>
+        <p class="sc-destaque-texto">A faixa que está tocando nesta página. Hard Bounce de kick pesado, feita pelo próprio Catzz.</p>
+        <div class="acoes">
+          <button class="botao botao--acido" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/dark-carnival-1" data-titulo="Dark Carnival"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ouvir aqui</span></button>
+          <a class="botao botao--linha" href="https://soundcloud.com/gabriel-catao-357482104/dark-carnival-1" target="_blank" rel="noopener">Abrir no SoundCloud<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+        </div>
+        <p class="nota">O player do SoundCloud só carrega quando você toca, e a música da página para.</p>
+        <div class="sc-caixa" hidden></div>
+      </article>
+      <div class="sc-lista-caixa">
+        <h3 class="sub-titulo">Sets e contests</h3>
+        <ol class="sc-lista">
+        <li class="sc-faixa">
+          <span class="sc-n">01</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Catzz - Kalix Contest</span>
+            <span class="sc-meta"><span>DJ Contest</span><span>jun de 2026</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/catzz-kalix-contest" data-titulo="Catzz - Kalix Contest" aria-label="Ouvir aqui · Catzz - Kalix Contest"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/catzz-kalix-contest" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Catzz - Kalix Contest (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">02</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Catzz - Contest Sumatra</span>
+            <span class="sc-meta"><span>Hard Bounce</span><span>DJ Contest</span><span>mai de 2026</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/catzz-contest-sumatra" data-titulo="Catzz - Contest Sumatra" aria-label="Ouvir aqui · Catzz - Contest Sumatra"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/catzz-contest-sumatra" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Catzz - Contest Sumatra (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">03</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Catzz - Bounce Sessions</span>
+            <span class="sc-meta"><span>Hard Bounce</span><span>Set</span><span>fev de 2026</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/catzz-bounce-sessions" data-titulo="Catzz - Bounce Sessions" aria-label="Ouvir aqui · Catzz - Bounce Sessions"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/catzz-bounce-sessions" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Catzz - Bounce Sessions (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">04</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Catzz - Bunnker Sessions</span>
+            <span class="sc-meta"><span>Hardtech</span><span>Set</span><span>dez de 2025</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/bunnker-sessions" data-titulo="Catzz - Bunnker Sessions" aria-label="Ouvir aqui · Catzz - Bunnker Sessions"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/bunnker-sessions" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Catzz - Bunnker Sessions (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">05</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Catzz - Paradise Luau</span>
+            <span class="sc-meta"><span>Hardtech</span><span>Set</span><span>nov de 2025</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/catzz-paradise-luau" data-titulo="Catzz - Paradise Luau" aria-label="Ouvir aqui · Catzz - Paradise Luau"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/catzz-paradise-luau" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Catzz - Paradise Luau (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">06</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">This is CATZZ</span>
+            <span class="sc-meta"><span>Frenchcore</span><span>Set</span><span>nov de 2025</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/this-is-catzz" data-titulo="This is CATZZ" aria-label="Ouvir aqui · This is CATZZ"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/this-is-catzz" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · This is CATZZ (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">07</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Catzz - PV Sessions</span>
+            <span class="sc-meta"><span>Hardtech</span><span>Set</span><span>set de 2025</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/catzz-pv-sessions-20" data-titulo="Catzz - PV Sessions" aria-label="Ouvir aqui · Catzz - PV Sessions"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/catzz-pv-sessions-20" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Catzz - PV Sessions (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">08</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Tupã Trance - A Origem da Vida (DJ Contest)</span>
+            <span class="sc-meta"><span>Hardtech</span><span>DJ Contest</span><span>abr de 2025</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/tupa-trance-a-origem-da-vida-dj-contest" data-titulo="Tupã Trance - A Origem da Vida (DJ Contest)" aria-label="Ouvir aqui · Tupã Trance - A Origem da Vida (DJ Contest)"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/tupa-trance-a-origem-da-vida-dj-contest" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Tupã Trance - A Origem da Vida (DJ Contest) (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">09</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Catzz - Contest Hardmonics</span>
+            <span class="sc-meta"><span>Frenchcore</span><span>DJ Contest</span><span>set de 2024</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/catzz-contest-hardmonics" data-titulo="Catzz - Contest Hardmonics" aria-label="Ouvir aqui · Catzz - Contest Hardmonics"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/catzz-contest-hardmonics" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Catzz - Contest Hardmonics (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        <li class="sc-faixa">
+          <span class="sc-n">10</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">Catzz - Go Hard Or Get Out</span>
+            <span class="sc-meta"><span>Hardtech</span><span>Set</span><span>set de 2024</span></span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="https://soundcloud.com/gabriel-catao-357482104/catzz-go-hard-or-get-out" data-titulo="Catzz - Go Hard Or Get Out" aria-label="Ouvir aqui · Catzz - Go Hard Or Get Out"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+          <a class="sc-abrir" href="https://soundcloud.com/gabriel-catao-357482104/catzz-go-hard-or-get-out" target="_blank" rel="noopener" aria-label="Abrir no SoundCloud · Catzz - Go Hard Or Get Out (abre em nova aba)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+          <div class="sc-caixa" hidden></div>
+        </li>
+        </ol>
+        <a class="botao botao--neon sc-perfil" href="https://soundcloud.com/gabriel-catao-357482104" target="_blank" rel="noopener">Ver tudo no SoundCloud<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></a>
+      </div>
     </div>
   </section>
 
   <div class="faixa-luz" aria-hidden="true"><div class="faixa-luz-trilho"><span>DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  </span><span>DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  DARK CARNIVAL  ★  </span></div></div>
 
-  <section class="roda" id="roda" data-cena="roda" aria-labelledby="roda-t">
-    <div class="palco">
-      <header class="roda-cab">
-        <p class="rotulo">Roda-gigante</p>
-        <h2 class="secao-titulo" id="roda-t">Onde o Catzz já levou a energia</h2>
-        <p class="secao-intro">Apresentações pelo estado de São Paulo. A próxima cabine pode ser a sua cidade.</p>
-      </header>
-      <div class="roda-mundo">
-        <div class="roda-gira">
-          <div class="roda-aro" aria-hidden="true"></div>
-          <div class="roda-raios" aria-hidden="true"><i data-r="0"></i><i data-r="1"></i><i data-r="2"></i><i data-r="3"></i><i data-r="4"></i><i data-r="5"></i><i data-r="6"></i><i data-r="7"></i></div>
-          <ul class="cabines"><li class="cabine" data-c="0"><span class="cabine-nome notranslate" translate="no">Itapetininga</span><span class="cabine-uf">SP</span></li><li class="cabine cabine--vaga" data-c="1"><a class="cabine-link" href="#booking">Sua cidade?</a></li><li class="cabine" data-c="2"><span class="cabine-nome notranslate" translate="no">Salto</span><span class="cabine-uf">SP</span></li><li class="cabine cabine--vaga" data-c="3"><a class="cabine-link" href="#booking">Sua cidade?</a></li><li class="cabine" data-c="4"><span class="cabine-nome notranslate" translate="no">Sorocaba</span><span class="cabine-uf">SP</span></li><li class="cabine cabine--vaga" data-c="5"><a class="cabine-link" href="#booking">Sua cidade?</a></li><li class="cabine" data-c="6"><span class="cabine-nome notranslate" translate="no">Barueri</span><span class="cabine-uf">SP</span></li><li class="cabine cabine--vaga" data-c="7"><a class="cabine-link" href="#booking">Sua cidade?</a></li></ul>
-          <img class="roda-centro" src="assets/img/mao.webp" width="200" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        </div>
-        <div class="roda-pe" aria-hidden="true"></div>
-      </div>
+  <section class="fotos" id="fotos" aria-label="Fotos">
+    <div class="fotos-grade">
+        <figure class="foto" data-k="0">
+          <img class="foto-img" src="assets/img/fotos/01.webp" srcset="assets/img/fotos/01-m.webp 600w, assets/img/fotos/01.webp 1100w" sizes="(min-width: 900px) 30vw, 86vw" width="1100" height="1601" alt="Catzz de óculos brancos e jaqueta clara, abrindo a jaqueta, fundo escuro" loading="lazy" decoding="async">
+        </figure>
+        <figure class="foto" data-k="1">
+          <img class="foto-img" src="assets/img/fotos/02.webp" srcset="assets/img/fotos/02-m.webp 600w, assets/img/fotos/02.webp 1100w" sizes="(min-width: 900px) 30vw, 86vw" width="1100" height="1570" alt="Catzz de gorro amarelo, ajustando os óculos escuros, fundo cinza" loading="lazy" decoding="async">
+        </figure>
+        <figure class="foto" data-k="2">
+          <img class="foto-img" src="assets/img/fotos/03.webp" srcset="assets/img/fotos/03-m.webp 600w, assets/img/fotos/03.webp 1100w" sizes="(min-width: 900px) 30vw, 86vw" width="1100" height="1650" alt="Catzz de óculos escuros fazendo o sinal do rock com as duas mãos, fundo verde" loading="lazy" decoding="async">
+        </figure>
     </div>
   </section>
+
+  <section class="cidades" id="cidades" aria-labelledby="cidades-t">
+    <header class="secao-cab">
+      <p class="rotulo">Por onde passou</p>
+      <h2 class="secao-titulo" id="cidades-t">Onde o Catzz já levou a energia</h2>
+      <p class="secao-intro">Apresentações pelo estado de São Paulo.</p>
+    </header>
+    <ol class="cidades-lista"><li class="cidade" data-k="0"><span class="cidade-n">01</span><span class="cidade-nome notranslate" translate="no">Itapetininga</span><span class="cidade-uf">SP</span></li><li class="cidade" data-k="1"><span class="cidade-n">02</span><span class="cidade-nome notranslate" translate="no">Salto</span><span class="cidade-uf">SP</span></li><li class="cidade" data-k="2"><span class="cidade-n">03</span><span class="cidade-nome notranslate" translate="no">Sorocaba</span><span class="cidade-uf">SP</span></li><li class="cidade" data-k="3"><span class="cidade-n">04</span><span class="cidade-nome notranslate" translate="no">Barueri</span><span class="cidade-uf">SP</span></li><li class="cidade cidade--vaga"><a href="#booking"><span class="cidade-n">05</span><span class="cidade-nome">Sua cidade?</span></a></li></ol>
+  </section>
+
 
   <section class="trem" id="trem" aria-labelledby="trem-t">
     <header class="secao-cab">
       <p class="rotulo">Trem fantasma</p>
       <h2 class="secao-titulo" id="trem-t">Ao vivo, na pista</h2>
-      <p class="secao-intro">Gravações dos sets do Catzz, com o som de cada noite.</p>
     </header>
     <div class="trem-tunel" data-cena="trem">
       <div class="trem-palco">
@@ -408,7 +515,7 @@
 <footer class="rodape">
   <div class="faixa-luz" aria-hidden="true"><div class="faixa-luz-trilho"><span>LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  </span><span>LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  LET'S HARD DANCE!!  ★  </span></div></div>
   <img class="rodape-logo" src="assets/img/logo.webp" srcset="assets/img/logo-m.webp 560w, assets/img/logo.webp 969w" sizes="(max-width: 700px) 80vw, 560px" width="969" height="364" alt="Catzz" loading="lazy" decoding="async">
-  
+  <ul class="rodape-redes"><li><a href="https://soundcloud.com/gabriel-catao-357482104" target="_blank" rel="noopener">SoundCloud</a></li></ul>
   <div class="rodape-fim">
     <p>Catzz · Gabriel Catão</p>
     <p class="rodape-ass">Site feito por Amplitude Lab</p>

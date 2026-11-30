@@ -204,8 +204,9 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     (168 BPM, primeiro drop em 51,471 s), e o site é um parque de diversões sombrio: bilheteria (o
     ingresso que se rasga liga o som 16 batidas antes do drop junto com a abertura do Remotion),
     picadeiro, montanha-russa (o trilho é o perfil de energia da faixa e o carrinho anda no tempo
-    do som), casa dos espelhos (as fotos em tiras que entortam), roda-gigante (as cidades da bio),
-    trem fantasma (os vídeos) e o letreiro "Let's Hard Dance!!". Tudo quica no kick (`--quica`) e
+    do som), os sons do Catzz (o SoundCloud dele, `soundcloud.com/gabriel-catao-357482104`, com os
+    sets em `soundcloud.faixas` de `dados.json`), fotos, cidades em ingressos, trem fantasma (os
+    vídeos) e o letreiro "Let's Hard Dance!!". Os vídeos dele também passam atrás da página toda. Tudo quica no kick (`--quica`) e
     cada drop solta confete. Identidade própria: breu, verde ácido, magenta e ouro de lâmpada, com
     Bungee, Bungee Shade e Rye. Sem contato: o booking só copia o pedido até chegar e-mail, WhatsApp
     ou Instagram. Inventário em `catzz/INVENTARIO.md`, o resto em `catzz/LEIAME.md`.

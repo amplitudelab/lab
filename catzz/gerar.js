@@ -108,26 +108,31 @@ function pagina(L) {
   const frases = L.apresentador.frases.map((f, i) => `<p class="frase" data-f="${i}">${f.split(' ').map((w) => `<span class="palavra">${esc(w)}</span>`).join(' ')}</p>`).join('\n          ');
   const estilos = D.estilos.map((e) => `<li class="notranslate" translate="no">${esc(e)}</li>`).join('');
 
-  // Casa dos espelhos: cada foto em tiras que se deformam e endireitam.
-  const TIRAS = 9;
-  const espelhos = D.fotos.espelhos.map((id, k) => {
-    const [w, h] = dimensoes(foto(id));
-    const tiras = Array.from({ length: TIRAS }, (_, i) => `<span class="tira" data-t="${i}">${img(R, foto(id), '', 'tira-img', '(min-width: 900px) 28vw, 80vw', ' aria-hidden="true"')}</span>`).join('');
-    return `
-        <figure class="espelho" data-k="${k}">
-          <div class="espelho-moldura">
-            <div class="espelho-vidro" role="img" aria-label="${esc(L.fotos[id])}" data-w="${w}" data-h="${h}">${tiras}</div>
-          </div>
-          <figcaption class="espelho-n">${dois(k + 1)}</figcaption>
-        </figure>`;
-  }).join('');
+  // Fotos: os três cartazes lado a lado, cada um inclinado para um lado.
+  const fotosCartaz = D.fotos.galeria.map((id, k) => `
+        <figure class="foto" data-k="${k}">
+          ${img(R, foto(id), L.fotos[id], 'foto-img', '(min-width: 900px) 30vw, 86vw')}
+        </figure>`).join('');
 
-  // Roda-gigante: as quatro cidades da bio e quatro cabines vagas.
-  const cabines = [];
-  for (let i = 0; i < 8; i++) {
-    const c = i % 2 === 0 ? D.cidades[i / 2] : null;
-    cabines.push(`<li class="cabine${c ? '' : ' cabine--vaga'}" data-c="${i}">${c ? `<span class="cabine-nome notranslate" translate="no">${esc(c)}</span><span class="cabine-uf">${esc(L.roda.estado)}</span>` : `<a class="cabine-link" href="#booking">${esc(L.roda.vaga)}</a>`}</li>`);
-  }
+  // Cidades: um ingresso por cidade da bio.
+  const cidades = D.cidades.map((c, i) => `<li class="cidade" data-k="${i}"><span class="cidade-n">${dois(i + 1)}</span><span class="cidade-nome notranslate" translate="no">${esc(c)}</span><span class="cidade-uf">${esc(L.cidades.estado)}</span></li>`).join('');
+
+  // SoundCloud: as faixas lançadas, a mais nova primeiro. O player só carrega quando pedem.
+  const mesAno = (d) => { const [a, m] = d.split('-').map(Number); return new Date(a, m - 1, 15).toLocaleDateString(L.lang, { month: 'short', year: 'numeric' }).replace('.', ''); };
+  const faixasSc = D.soundcloud.faixas.map((f, i) => `
+        <li class="sc-faixa">
+          <span class="sc-n">${dois(i + 1)}</span>
+          <span class="sc-info">
+            <span class="sc-titulo notranslate" translate="no">${esc(f.titulo)}</span>
+            <span class="sc-meta">${[f.genero, f.contest ? L.soundcloud.contest : L.soundcloud.set, mesAno(f.data)].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join('')}</span>
+          </span>
+          <button class="sc-tocar" type="button" data-soundcloud="${esc(f.url)}" data-titulo="${esc(f.titulo)}" aria-label="${esc(L.soundcloud.ouvir_aqui)} · ${esc(f.titulo)}">${ICONE.play}</button>
+          <a class="sc-abrir" href="${esc(f.url)}" target="_blank" rel="noopener" aria-label="${esc(L.soundcloud.abrir)} · ${esc(f.titulo)} (${esc(L.soundcloud.nova_aba)})">${ICONE.seta}</a>
+          <div class="sc-caixa" hidden></div>
+        </li>`).join('');
+
+  // Fundo vivo: os vídeos das noites passam, um atrás do outro, atrás da página inteira.
+  const fundoVivo = D.trem.filter((v) => existe(v.loop)).map((v) => `${R}${v.loop}|${R}${v.loop_m}`).join(',');
 
   const vagoes = D.trem.filter((v) => existe(v.loop)).map((v, i) => {
     const titulo = L.trem.filmes[v.id];
@@ -170,7 +175,7 @@ function pagina(L) {
     "media-src 'self'",
     "font-src 'self'",
     "connect-src 'self'",
-    "frame-src 'none'",
+    'frame-src https://w.soundcloud.com',
     "object-src 'none'",
     "base-uri 'none'",
     "form-action 'none'",
@@ -241,13 +246,16 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 
 <div class="confete" aria-hidden="true"></div>
 
+<div class="fundo-vivo" aria-hidden="true" data-videos="${esc(fundoVivo)}"><video class="fundo-vivo-video" muted playsinline preload="none" tabindex="-1"></video><video class="fundo-vivo-video" muted playsinline preload="none" tabindex="-1"></video></div>
+
 <header class="topo" id="topo">
   <a class="topo-marca" href="#picadeiro" aria-label="Catzz · ${esc(L.ui.topo)}"><img src="${R}assets/img/logo-m.webp" width="${dimensoes('assets/img/logo-m.webp')[0]}" height="${dimensoes('assets/img/logo-m.webp')[1]}" alt=""></a>
   <nav class="topo-nav" id="menu" aria-label="${esc(L.ui.nav_aria)}">
     <ul>
       <li><a href="#montanha">${esc(L.nav.montanha)}</a></li>
       <li><a href="#apresentador">${esc(L.nav.apresentador)}</a></li>
-      <li><a href="#roda">${esc(L.nav.roda)}</a></li>
+      <li><a href="#soundcloud">${esc(L.nav.faixas)}</a></li>
+      <li><a href="#cidades">${esc(L.nav.cidades)}</a></li>
       <li><a href="#trem">${esc(L.nav.trem)}</a></li>
       <li><a href="#press">${esc(L.nav.press)}</a></li>
       <li><a class="topo-booking" href="#booking">${esc(L.nav.booking)}</a></li>
@@ -313,6 +321,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
       <p class="montanha-tempo"><span class="montanha-agora">0:00</span> / ${mmss(fx.duracao)}</p>
       <p class="montanha-bpm"><b>${fx.bpm}</b> ${esc(L.montanha.bpm)}</p>
       <p class="nota">${esc(L.montanha.dica)}</p>
+      ${fx.soundcloud ? `<a class="montanha-sc" href="${esc(fx.soundcloud)}" target="_blank" rel="noopener">${esc(L.soundcloud.abrir)}${ICONE.seta}</a>` : ''}
     </div>
   </section>
 
@@ -339,42 +348,54 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
     </div>
   </section>
 
-  <section class="espelhos" id="espelhos" data-cena="espelhos" aria-labelledby="espelhos-t">
+  <section class="soundcloud" id="soundcloud" aria-labelledby="soundcloud-t">
     <header class="secao-cab">
-      <p class="rotulo">${esc(L.espelhos.rotulo)}</p>
-      <h2 class="secao-titulo" id="espelhos-t">${esc(L.espelhos.titulo)}</h2>
-      <p class="secao-intro">${esc(L.espelhos.dica)}</p>
+      <p class="rotulo">${esc(L.soundcloud.rotulo)}</p>
+      <h2 class="secao-titulo" id="soundcloud-t">${esc(L.soundcloud.titulo)}</h2>
+      <p class="secao-intro">${esc(L.soundcloud.texto)}</p>
     </header>
-    <div class="espelhos-sala">${espelhos}
+    <div class="sc-grade">
+      <article class="sc-destaque">
+        <p class="rotulo">${esc(L.soundcloud.lancamento)} · ${esc(mesAno(fx.lancada.slice(0, 7)))}</p>
+        <h3 class="sc-destaque-titulo notranslate" translate="no">${esc(fx.titulo)}</h3>
+        <p class="sc-destaque-texto">${esc(L.soundcloud.destaque)}</p>
+        <div class="acoes">
+          <button class="botao botao--acido" type="button" data-soundcloud="${esc(fx.soundcloud)}" data-titulo="${esc(fx.titulo)}">${ICONE.play}<span>${esc(L.soundcloud.ouvir_aqui)}</span></button>
+          <a class="botao botao--linha" href="${esc(fx.soundcloud)}" target="_blank" rel="noopener">${esc(L.soundcloud.abrir)}${ICONE.seta}</a>
+        </div>
+        <p class="nota">${esc(L.soundcloud.aviso)}</p>
+        <div class="sc-caixa" hidden></div>
+      </article>
+      <div class="sc-lista-caixa">
+        <h3 class="sub-titulo">${esc(L.soundcloud.lista)}</h3>
+        <ol class="sc-lista">${faixasSc}
+        </ol>
+        <a class="botao botao--neon sc-perfil" href="${esc(D.soundcloud.perfil)}" target="_blank" rel="noopener">${esc(L.soundcloud.perfil)}${ICONE.seta}</a>
+      </div>
     </div>
   </section>
 
   ${FAIXA_LUZ('DARK CARNIVAL')}
 
-  <section class="roda" id="roda" data-cena="roda" aria-labelledby="roda-t">
-    <div class="palco">
-      <header class="roda-cab">
-        <p class="rotulo">${esc(L.roda.rotulo)}</p>
-        <h2 class="secao-titulo" id="roda-t">${esc(L.roda.titulo)}</h2>
-        <p class="secao-intro">${esc(L.roda.texto)}</p>
-      </header>
-      <div class="roda-mundo">
-        <div class="roda-gira">
-          <div class="roda-aro" aria-hidden="true"></div>
-          <div class="roda-raios" aria-hidden="true">${Array.from({ length: 8 }, (_, i) => `<i data-r="${i}"></i>`).join('')}</div>
-          <ul class="cabines">${cabines.join('')}</ul>
-          <img class="roda-centro" src="${R}assets/img/mao.webp" width="200" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        </div>
-        <div class="roda-pe" aria-hidden="true"></div>
-      </div>
+  <section class="fotos" id="fotos" aria-label="${esc(L.fotos_secao.rotulo)}">
+    <div class="fotos-grade">${fotosCartaz}
     </div>
   </section>
+
+  <section class="cidades" id="cidades" aria-labelledby="cidades-t">
+    <header class="secao-cab">
+      <p class="rotulo">${esc(L.cidades.rotulo)}</p>
+      <h2 class="secao-titulo" id="cidades-t">${esc(L.cidades.titulo)}</h2>
+      <p class="secao-intro">${esc(L.cidades.texto)}</p>
+    </header>
+    <ol class="cidades-lista">${cidades}<li class="cidade cidade--vaga"><a href="#booking"><span class="cidade-n">${dois(D.cidades.length + 1)}</span><span class="cidade-nome">${esc(L.cidades.vaga)}</span></a></li></ol>
+  </section>
+
 
   <section class="trem" id="trem" aria-labelledby="trem-t">
     <header class="secao-cab">
       <p class="rotulo">${esc(L.trem.rotulo)}</p>
       <h2 class="secao-titulo" id="trem-t">${esc(L.trem.titulo)}</h2>
-      <p class="secao-intro">${esc(L.trem.intro)}</p>
     </header>
     <div class="trem-tunel" data-cena="trem">
       <div class="trem-palco">

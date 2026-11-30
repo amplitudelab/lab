@@ -7,9 +7,19 @@
   "artista": {
     "nome": "Catzz",
     "pessoa": "Gabriel Catão",
-    "generos": ["Hard Dance", "Hard Bounce"]
+    "generos": [
+      "Hard Dance",
+      "Hard Bounce"
+    ]
   },
-  "redes": [],
+  "redes": [
+    {
+      "id": "soundcloud",
+      "nome": "SoundCloud",
+      "rotulo": "Catzz",
+      "url": "https://soundcloud.com/gabriel-catao-357482104"
+    }
+  ],
   "contato": {
     "email": "",
     "whatsapp": "",
@@ -21,9 +31,17 @@
     "duracao": 305.7,
     "bpm": 168,
     "fase": 0.042,
-    "drops": [51.471, 65.756, 142.899, 191.471, 237.185],
+    "drops": [
+      51.471,
+      65.756,
+      142.899,
+      191.471,
+      237.185
+    ],
     "entrada": 45.757,
-    "onda": "onda.json"
+    "onda": "onda.json",
+    "soundcloud": "https://soundcloud.com/gabriel-catao-357482104/dark-carnival-1",
+    "lancada": "2026-09-30"
   },
   "midia": {
     "abertura": "assets/video/abertura.mp4",
@@ -33,24 +51,155 @@
     "picadeiro_capa": "assets/img/picadeiro.webp",
     "picadeiro_capa_m": "assets/img/picadeiro-m.webp"
   },
-  "cidades": ["Itapetininga", "Salto", "Sorocaba", "Barueri"],
-  "estilos": ["Hard Bounce", "Frenchcore", "Hard Techno"],
+  "cidades": [
+    "Itapetininga",
+    "Salto",
+    "Sorocaba",
+    "Barueri"
+  ],
+  "estilos": [
+    "Hard Bounce",
+    "Frenchcore",
+    "Hard Techno"
+  ],
   "trem": [
-    { "id": "telao", "loop": "assets/video/trem/telao.mp4", "loop_m": "assets/video/trem/telao-m.mp4", "capa": "assets/img/quadros/capa-telao.jpg", "filme": "assets/video/filmes/telao.mp4", "duracao": 58 },
-    { "id": "roxo", "loop": "assets/video/trem/roxo.mp4", "loop_m": "assets/video/trem/roxo-m.mp4", "capa": "assets/img/quadros/capa-roxo.jpg", "filme": "assets/video/filmes/roxo.mp4", "duracao": 99 },
-    { "id": "parede", "loop": "assets/video/trem/parede.mp4", "loop_m": "assets/video/trem/parede-m.mp4", "capa": "assets/img/quadros/capa-parede.jpg", "filme": "assets/video/filmes/parede.mp4", "duracao": 45 },
-    { "id": "neon", "loop": "assets/video/trem/neon.mp4", "loop_m": "assets/video/trem/neon-m.mp4", "capa": "assets/img/quadros/capa-neon.jpg", "filme": "assets/video/filmes/neon.mp4", "duracao": 41 },
-    { "id": "balcao", "loop": "assets/video/trem/balcao.mp4", "loop_m": "assets/video/trem/balcao-m.mp4", "capa": "assets/img/quadros/capa-balcao.jpg", "filme": "assets/video/filmes/balcao.mp4", "duracao": 33 }
+    {
+      "id": "telao",
+      "loop": "assets/video/trem/telao.mp4",
+      "loop_m": "assets/video/trem/telao-m.mp4",
+      "capa": "assets/img/quadros/capa-telao.jpg",
+      "filme": "assets/video/filmes/telao.mp4",
+      "duracao": 58
+    },
+    {
+      "id": "roxo",
+      "loop": "assets/video/trem/roxo.mp4",
+      "loop_m": "assets/video/trem/roxo-m.mp4",
+      "capa": "assets/img/quadros/capa-roxo.jpg",
+      "filme": "assets/video/filmes/roxo.mp4",
+      "duracao": 99
+    },
+    {
+      "id": "parede",
+      "loop": "assets/video/trem/parede.mp4",
+      "loop_m": "assets/video/trem/parede-m.mp4",
+      "capa": "assets/img/quadros/capa-parede.jpg",
+      "filme": "assets/video/filmes/parede.mp4",
+      "duracao": 45
+    },
+    {
+      "id": "neon",
+      "loop": "assets/video/trem/neon.mp4",
+      "loop_m": "assets/video/trem/neon-m.mp4",
+      "capa": "assets/img/quadros/capa-neon.jpg",
+      "filme": "assets/video/filmes/neon.mp4",
+      "duracao": 41
+    },
+    {
+      "id": "balcao",
+      "loop": "assets/video/trem/balcao.mp4",
+      "loop_m": "assets/video/trem/balcao-m.mp4",
+      "capa": "assets/img/quadros/capa-balcao.jpg",
+      "filme": "assets/video/filmes/balcao.mp4",
+      "duracao": 33
+    }
   ],
   "fotos": {
     "cartaz": "03",
-    "espelhos": ["01", "02", "03"]
+    "galeria": [
+      "01",
+      "02",
+      "03"
+    ]
   },
   "press": {
     "zip": "assets/press/catzz-presskit.zip",
     "logos": [
-      { "id": "branco", "arquivo": "assets/press/catzz-logo-branco.png", "fundo": "escuro" },
-      { "id": "preto", "arquivo": "assets/press/catzz-logo-preto.png", "fundo": "claro" }
+      {
+        "id": "branco",
+        "arquivo": "assets/press/catzz-logo-branco.png",
+        "fundo": "escuro"
+      },
+      {
+        "id": "preto",
+        "arquivo": "assets/press/catzz-logo-preto.png",
+        "fundo": "claro"
+      }
+    ]
+  },
+  "soundcloud": {
+    "perfil": "https://soundcloud.com/gabriel-catao-357482104",
+    "faixas": [
+      {
+        "titulo": "Catzz - Kalix Contest",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/catzz-kalix-contest",
+        "data": "2026-06",
+        "genero": "",
+        "contest": true
+      },
+      {
+        "titulo": "Catzz - Contest Sumatra",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/catzz-contest-sumatra",
+        "data": "2026-05",
+        "genero": "Hard Bounce",
+        "contest": true
+      },
+      {
+        "titulo": "Catzz - Bounce Sessions",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/catzz-bounce-sessions",
+        "data": "2026-02",
+        "genero": "Hard Bounce",
+        "contest": false
+      },
+      {
+        "titulo": "Catzz - Bunnker Sessions",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/bunnker-sessions",
+        "data": "2025-12",
+        "genero": "Hardtech",
+        "contest": false
+      },
+      {
+        "titulo": "Catzz - Paradise Luau",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/catzz-paradise-luau",
+        "data": "2025-11",
+        "genero": "Hardtech",
+        "contest": false
+      },
+      {
+        "titulo": "This is CATZZ",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/this-is-catzz",
+        "data": "2025-11",
+        "genero": "Frenchcore",
+        "contest": false
+      },
+      {
+        "titulo": "Catzz - PV Sessions",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/catzz-pv-sessions-20",
+        "data": "2025-09",
+        "genero": "Hardtech",
+        "contest": false
+      },
+      {
+        "titulo": "Tupã Trance - A Origem da Vida (DJ Contest)",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/tupa-trance-a-origem-da-vida-dj-contest",
+        "data": "2025-04",
+        "genero": "Hardtech",
+        "contest": true
+      },
+      {
+        "titulo": "Catzz - Contest Hardmonics",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/catzz-contest-hardmonics",
+        "data": "2024-09",
+        "genero": "Frenchcore",
+        "contest": true
+      },
+      {
+        "titulo": "Catzz - Go Hard Or Get Out",
+        "url": "https://soundcloud.com/gabriel-catao-357482104/catzz-go-hard-or-get-out",
+        "data": "2024-09",
+        "genero": "Hardtech",
+        "contest": false
+      }
     ]
   }
 }
