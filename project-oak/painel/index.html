@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0a08">
+<title>Painel da agenda · Oak</title>
+<link rel="icon" type="image/png" href="../assets/img/icone.png">
+<link rel="stylesheet" href="../css/oak.css">
+<link rel="stylesheet" href="painel.css">
+<script src="../js/agenda-config.js"></script>
+<script src="painel.js" defer></script>
+</head>
+<body class="painel">
+<header class="p-topo">
+  <img src="../assets/img/logo.webp" alt="Oak" width="1018" height="542">
+  <span class="p-rotulo">Painel da agenda</span>
+</header>
+
+<main class="p-main">
+  <section id="p-sem-chave" class="p-aviso" hidden>
+    <h1>Link privado</h1>
+    <p>Abra este painel pelo link completo que a Amplitude Lab te mandou (ele termina com <code>#</code> e uma sequência de letras e números). Sem a chave não dá para editar.</p>
+  </section>
+
+  <section id="p-app" hidden>
+    <h1>Suas datas</h1>
+    <p class="p-intro">As datas que você salvar aparecem na seção <b>Agenda</b> do seu site. Datas que já passaram saem sozinhas do site.</p>
+
+    <p id="p-estado" class="p-estado" role="status"></p>
+
+    <ol id="p-lista" class="p-lista"></ol>
+
+    <div class="p-acoes">
+      <button type="button" class="botao botao-linha" id="p-add">+ Adicionar data</button>
+      <button type="button" class="botao botao-linha" id="p-limpa" hidden>Tirar datas que já passaram</button>
+    </div>
+
+    <div class="p-rodape">
+      <button type="button" class="botao botao-claro" id="p-salva">Salvar e publicar</button>
+      <a class="p-ver" href="../#agenda" target="_blank" rel="noopener">Ver no site ↗</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

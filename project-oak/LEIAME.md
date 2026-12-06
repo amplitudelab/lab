@@ -129,6 +129,13 @@ precisa de licença paga (remotion.pro).
   conferir se abre no navegador.
 - Domínio próprio, para tirar o `noindex`.
 
+## Agenda e painel privado
+
+- **Site** (`#agenda`): as datas são só tipografia (dia enorme, mês, nome do evento, cidade e UF) sobre a foto dele na floresta (`assets/img/agenda-oak.webp`) e a arte do saxofonista (`agenda-sax.webp`). Mostra só datas de hoje em diante, em ordem, e muda de idioma com a página. Sem datas: "Novas datas em breve". Código em `js/agenda.js`.
+- **Painel** (`/lab/project-oak/painel/`, `noindex`): o Oak entra pelo **link privado** `.../painel/#<chave>`, adiciona, edita e remove datas e toca em "Salvar e publicar"; o site muda na hora. A chave vai depois do `#` (o navegador não manda essa parte ao servidor), fica só na aba e sai do endereço. Sem a chave, o painel mostra um aviso e não abre.
+- **Banco** (`agenda-backend.sql`): fica no Supabase `amplitude-crm`, mas só com objetos novos de nome `oak_agenda*` (duas tabelas e duas funções; nenhuma tabela do CRM é tocada). Leitura pública; gravação só pela função `oak_agenda_salvar`, que confere a chave. O banco guarda só o **hash** da chave; a chave em si nunca entra no repositório (é entregue por chat). Para trocar a chave, atualize `oak_agenda_chave` (comando no fim do SQL). A URL e a chave pública (`anon`) do projeto estão em `js/agenda-config.js`; essa chave pública só lê (o próprio banco impede escrever ou ler a tabela da chave). Com a URL vazia, o site usa `agenda.json` (só leitura) e o painel avisa que não está ligado.
+- **Testes**: o banco real foi testado pela API pública (ler, tentar escrever direto, chave errada, link inválido, salvar, limpar) e, antes dele, um servidor de teste que imita o contrato provou o caminho completo: chave errada bloqueia, salvar publica, datas passadas somem e o site mostra em PT e EN.
+
 ## Alterações pedidas pelo cliente (02 a 06/12/2026)
 
 Vieram por WhatsApp (textos, áudios e prints). Foram feitas:
@@ -142,6 +149,6 @@ Vieram por WhatsApp (textos, áudios e prints). Foram feitas:
 - Grupo de fãs **Oak Society** (WhatsApp) e fotos novas na galeria.
 - Sem granulado: o véu de ruído sobre a página saiu e todos os vídeos e fotos foram refeitos em qualidade alta (eventos em 864×1080, aftermovies em 720×1280).
 
-Ainda faltam (mídia que está só em links do Google Drive do artista): **Brasília (DF) · Moonshine** e **Euphoria · Alfenas (MG)**. Quando os arquivos chegarem, é só acrescentar um `<li class="noite">` no corredor de eventos e o vídeo em `assets/video/noites/`. O contador se ajusta sozinho.
+Brasília (DF) · Moonshine e Euphoria · Alfenas (MG) vieram de links do Drive do artista e entraram depois. Para incluir outro evento: um `<li class="noite">` no corredor e o vídeo em `assets/video/noites/`; o contador e o comprimento da rolagem se ajustam sozinhos.
 
 Dúvida aberta: o artista mandou duas imagens (a arte do saxofonista em PNG e uma foto grande) com "acho que essas 2 ficam massa", logo depois de falar de um efeito de site de uma referência; falta saber onde ele quer usá-las.

@@ -1,0 +1,34 @@
+/* Painel da agenda do Oak: simples, grande e feito para usar no celular. */
+body.painel { min-height: 100vh; }
+.p-topo { display: flex; align-items: center; gap: 16px; padding: 18px var(--lado); border-bottom: 1px solid var(--linha); }
+.p-topo img { width: 64px; }
+.p-rotulo { font: 400 .75rem/1 var(--f-mono); letter-spacing: .2em; text-transform: uppercase; color: var(--latao); }
+.p-main { max-width: 860px; margin: 0 auto; padding: 36px var(--lado) 80px; }
+.p-main h1 { margin: 0 0 8px; font: italic 600 clamp(2rem, 6vw, 3.2rem)/1.05 var(--f-serif); }
+.p-intro { margin: 0 0 22px; color: var(--fumaca-2); }
+.p-aviso { padding: 24px; border: 1px solid var(--linha); border-radius: 10px; background: var(--noite-2); }
+.p-aviso code { font-family: var(--f-mono); color: var(--latao-claro); }
+.p-estado { min-height: 1.6em; margin: 0 0 18px; font: 400 .875rem/1.5 var(--f-mono); color: var(--latao-claro); }
+.p-estado.erro { color: #ff9b86; }
+.p-estado.ok { color: #9bdc9b; }
+.p-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.p-item { position: relative; display: grid; gap: 12px; padding: 18px; border: 1px solid var(--linha); border-radius: 10px; background: linear-gradient(160deg, rgba(29, 26, 21, .9), rgba(20, 18, 15, .9)); }
+.p-item.passou { opacity: .55; }
+.p-item.passou::after { content: 'já passou'; position: absolute; right: 64px; top: 20px; font: 400 .6875rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--fumaca-3); }
+.p-linha { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.p-linha.tres { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.p-item label { display: grid; gap: 6px; min-width: 0; font: 400 .6875rem/1.3 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fumaca-2); }
+.p-item input, .p-item select { width: 100%; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid var(--linha); border-radius: 6px; background: var(--noite); font: 400 1rem/1.2 var(--f-sans); letter-spacing: 0; text-transform: none; color: var(--fumaca); color-scheme: dark; }
+.p-item input:focus, .p-item select:focus { border-color: var(--latao); outline: none; }
+.p-item [aria-invalid="true"] { border-color: #e2725b; }
+.p-tira { position: absolute; right: 12px; top: 12px; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--linha); border-radius: 50%; background: rgba(11, 10, 8, .6); font-size: 1.1rem; line-height: 1; }
+.p-tira:hover { border-color: #e2725b; color: #ff9b86; }
+.p-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
+.p-rodape { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; padding: 16px 0 calc(16px + env(safe-area-inset-bottom, 0px)); background: linear-gradient(0deg, var(--noite) 70%, transparent); }
+.p-ver { font: 400 .75rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--fumaca-2); text-decoration: none; border-bottom: 1px solid var(--linha); }
+.p-ver:hover { color: var(--latao-claro); }
+.p-vazio { padding: 26px; border: 1px dashed var(--linha); border-radius: 10px; color: var(--fumaca-2); text-align: center; }
+@media (max-width: 560px) {
+  .p-linha, .p-linha.tres { grid-template-columns: 1fr; }
+  .p-item.passou::after { right: 60px; }
+}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com; img-src 'self' data: https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; media-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com; frame-src https://open.spotify.com https://translate.google.com https://translate.googleapis.com data:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://www.gstatic.com https://translate.googleapis.com; img-src 'self' data: https://www.gstatic.com https://www.google.com https://translate.google.com https://translate.googleapis.com https://fonts.gstatic.com; media-src 'self'; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co https://translate.googleapis.com https://translate-pa.googleapis.com https://translate.google.com; frame-src https://open.spotify.com https://translate.google.com https://translate.googleapis.com data:; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="robots" content="noindex">
 <title>Oak · Psicodelia de alta classe</title>
 <meta name="description" content="Oak é o projeto de João Victor de Carvalho: progressive, techno, psytechno e jazz numa atmosfera cinematográfica e psicodélica. Som, eventos, aftermovies e booking.">
@@ -16,7 +16,9 @@
 <link rel="preload" href="fonts/BodoniModa-Italic-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/InstrumentSans-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/oak.css">
+<script src="js/agenda-config.js"></script>
 <script src="js/booking.js" defer></script>
+<script src="js/agenda.js" defer></script>
 <script src="js/oak.js" defer></script>
 </head>
 <body>
@@ -32,6 +34,7 @@
   <nav class="menu" id="menu" aria-label="Seções">
     <a href="#som" data-i="m_som">Som</a>
     <a href="#noites" data-i="m_noites">Eventos</a>
+    <a href="#agenda" data-i="m_agenda">Agenda</a>
     <a href="#ao-vivo" data-i="m_aovivo">Aftermovies</a>
     <a href="#historia" data-i="m_historia">História</a>
     <a href="#press" data-i="m_press">Press kit</a>
@@ -142,7 +145,7 @@
       <div class="noites-cab">
         <p class="rotulo" data-i="no_rotulo">Eventos</p>
         <h2 id="noites-titulo" class="titulo"><em data-i="no_titulo">Por onde o Oak passou</em></h2>
-        <p class="noites-contador notranslate" translate="no"><b id="noite-atual">01</b> / <span id="noite-total">08</span></p>
+        <p class="noites-contador notranslate" translate="no"><b id="noite-atual">01</b> / <span id="noite-total">10</span></p>
       </div>
       <ol class="noites-trilho" id="noites-trilho">
         <li class="noite"><video muted playsinline loop preload="none" poster="assets/img/noite-amazonia-30.jpg" data-src="assets/video/noites/amazonia-30.mp4" data-src-m="assets/video/noites/amazonia-30-m.mp4" aria-hidden="true"></video><h3 class="notranslate" translate="no">Amazônia 30° <small>Rondônia (RO)</small></h3></li>
@@ -153,11 +156,28 @@
         <li class="noite"><video muted playsinline loop preload="none" poster="assets/img/noite-sintetika.jpg" data-src="assets/video/noites/sintetika.mp4" data-src-m="assets/video/noites/sintetika-m.mp4" aria-hidden="true"></video><h3 class="notranslate" translate="no">Sintetika <small>Belo Horizonte (MG)</small></h3></li>
         <li class="noite"><video muted playsinline loop preload="none" poster="assets/img/noite-horus.jpg" data-src="assets/video/noites/horus.mp4" data-src-m="assets/video/noites/horus-m.mp4" aria-hidden="true"></video><h3 class="notranslate" translate="no">Horus <small>Belo Horizonte (MG)</small></h3></li>
         <li class="noite"><video muted playsinline loop preload="none" poster="assets/img/noite-ohana-trip.jpg" data-src="assets/video/noites/ohana-trip.mp4" data-src-m="assets/video/noites/ohana-trip-m.mp4" aria-hidden="true"></video><h3 class="notranslate" translate="no">Ohana Trip <small>Caraguatatuba (SP)</small></h3></li>
+        <li class="noite"><video muted playsinline loop preload="none" poster="assets/img/noite-moonshine.jpg" data-src="assets/video/noites/moonshine.mp4" data-src-m="assets/video/noites/moonshine-m.mp4" aria-hidden="true"></video><h3 class="notranslate" translate="no">Moonshine <small>Brasília (DF)</small></h3></li>
+        <li class="noite"><video muted playsinline loop preload="none" poster="assets/img/noite-euphoria.jpg" data-src="assets/video/noites/euphoria.mp4" data-src-m="assets/video/noites/euphoria-m.mp4" aria-hidden="true"></video><h3 class="notranslate" translate="no">Euphoria <small>Alfenas (MG)</small></h3></li>
       </ol>
     </div>
   </section>
 
-  <!-- 5. Aftermovies -->
+  <!-- 5. Agenda: as datas são só tipografia, sobre a foto dele; o painel privado muda a lista. -->
+  <section class="agenda" id="agenda" aria-labelledby="agenda-titulo">
+    <div class="agenda-fundo" aria-hidden="true">
+      <img class="agenda-foto" src="assets/img/agenda-oak.webp" alt="" width="1800" height="2116" loading="lazy">
+      <img class="agenda-sax" src="assets/img/agenda-sax.webp" alt="" width="941" height="1672" loading="lazy">
+    </div>
+    <div class="secao-cab">
+      <p class="rotulo" data-i="ag_rotulo">Agenda</p>
+      <h2 id="agenda-titulo" class="titulo"><em data-i="ag_titulo">Próximas datas</em></h2>
+    </div>
+    <ol class="agenda-lista" id="agenda-lista" aria-live="polite">
+      <li class="agenda-vazio" data-i="ag_vazio">Novas datas em breve.</li>
+    </ol>
+  </section>
+
+  <!-- 6. Aftermovies -->
   <section class="aovivo" id="ao-vivo" aria-labelledby="aovivo-titulo">
     <div class="secao-cab">
       <p class="rotulo" data-i="av_rotulo">Aftermovies</p>
@@ -188,7 +208,7 @@
     </ul>
   </section>
 
-  <!-- 6. Fotos -->
+  <!-- 7. Fotos -->
   <section class="retratos" aria-labelledby="retratos-titulo">
     <h2 id="retratos-titulo" class="sr" data-i="re_titulo">Fotos</h2>
     <div class="mosaico">
@@ -208,7 +228,7 @@
     </div>
   </section>
 
-  <!-- 7. Grupo de fãs -->
+  <!-- 8. Grupo de fãs -->
   <section class="fas" aria-labelledby="fas-titulo">
     <div class="fas-in">
       <p class="rotulo" data-i="fa_rotulo">Grupo de fãs</p>
@@ -218,7 +238,7 @@
     </div>
   </section>
 
-  <!-- 8. Booking -->
+  <!-- 9. Booking -->
   <section class="booking" id="booking" aria-labelledby="booking-titulo">
     <div class="booking-texto">
       <p class="rotulo" data-i="bk_rotulo">Booking</p>
@@ -256,7 +276,7 @@
     </form>
   </section>
 
-  <!-- 9. Press kit (travado: quem libera é a booker, depois da contratação) -->
+  <!-- 10. Press kit (travado: quem libera é a booker, depois da contratação) -->
   <section class="press" id="press" aria-labelledby="press-titulo">
     <div class="secao-cab">
       <p class="rotulo" data-i="pr_rotulo">Press kit</p>

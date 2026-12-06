@@ -11,7 +11,7 @@
     _title: 'Oak · High-class psychedelia',
     _desc: 'Oak is the project of João Victor de Carvalho: progressive, techno, psytechno and jazz in a cinematic, psychedelic atmosphere. Music, events, aftermovies and booking.',
     pular_conteudo: 'Skip to content',
-    m_som: 'Music', m_noites: 'Events', m_aovivo: 'Aftermovies', m_historia: 'Story', m_press: 'Press kit', m_booking: 'Booking',
+    m_som: 'Music', m_noites: 'Events', m_agenda: 'Dates', m_aovivo: 'Aftermovies', m_historia: 'Story', m_press: 'Press kit', m_booking: 'Booking',
     som_liga: 'Sound on', som_desliga: 'Sound off',
     outros_rotulo: 'Other languages (automatic translation)', outros_op: '🌐 +', menu: 'Menu',
     nota_trad: 'Portuguese and English were written for this site. Other languages use Google Translate.',
@@ -25,6 +25,7 @@
     so_rotulo: 'Music', so_titulo: 'This is not jazz.',
     so_intro: 'Four tracks by Oak. Press play: the whole page follows the beat.',
     sp_rotulo: 'On Spotify', sp_abre: 'Open the Spotify player', sp_nota: 'The player belongs to Spotify and only loads when you ask for it.',
+    ag_rotulo: 'Dates', ag_titulo: 'Upcoming dates', ag_vazio: 'New dates coming soon.',
     no_rotulo: 'Events', no_titulo: 'Where Oak has played',
     av_rotulo: 'Aftermovies', av_titulo: 'Watch up close', av_intro: 'Tap a film to watch it in full, with sound.',
     av_principal: 'Main aftermovie', av_ver: 'Watch with sound', av_outro: 'Another angle', av_fechar: 'Close',
@@ -356,6 +357,7 @@
     var cards = Array.prototype.slice.call(trilho.children);
     var contador = document.getElementById('noite-atual');
     var total = document.getElementById('noite-total'); if (total) total.textContent = ('0' + cards.length).slice(-2);
+    noites.style.setProperty('--n', cards.length);
     var foto = document.querySelector('.historia-foto');
     var mosaico = Array.prototype.slice.call(document.querySelectorAll('.mosaico img'));
     var hero = document.querySelector('.inicio-fundo');
