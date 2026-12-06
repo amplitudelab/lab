@@ -159,7 +159,7 @@ html.com-abertura { overflow: hidden; }
 .links-som { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* ---------- noites (corredor horizontal) ---------- */
-.noites { position: relative; height: calc(100vh + 8 * 55vh); }
+.noites { position: relative; height: calc(100vh + var(--n, 8) * 55vh); }
 .noites-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 24px; padding-top: 72px; }
 .noites-cab { padding: 0 var(--lado); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; max-width: 1400px; width: 100%; margin: 0 auto; }
 .noites-cab .rotulo { width: 100%; margin: 0; }
@@ -269,7 +269,7 @@ html.com-abertura { overflow: hidden; }
   .noite { width: min(80vw, calc((100svh - 300px) * .8)); }
   .filmes li:first-child { grid-column: 1 / -1; }
   .filme-principal { aspect-ratio: 4 / 5; }
-  .noites { height: calc(100vh + 8 * 45vh); }
+  .noites { height: calc(100vh + var(--n, 8) * 45vh); }
   .filmes { gap: 10px; }
   .bk-linha { grid-template-columns: 1fr; }
   .mosaico { column-count: 2; column-gap: 10px; }
@@ -286,4 +286,30 @@ html.com-abertura { overflow: hidden; }
   .noites-fixo { position: relative; height: auto; padding: 100px 0; }
   .noites-trilho { overflow-x: auto; transform: none; scroll-snap-type: x mandatory; padding-bottom: 12px; }
   .noite { scroll-snap-align: start; }
+}
+
+/* ---------- agenda: só tipografia sobre a foto dele ---------- */
+.agenda { position: relative; padding: 120px 0 130px; overflow: hidden; isolation: isolate; min-height: 80vh; }
+.agenda-fundo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.agenda-foto { position: absolute; right: -4%; top: 0; height: 100%; width: auto; max-width: none; object-fit: cover; opacity: .62; filter: brightness(1.55) contrast(1.06) saturate(.9); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%, #000 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%, #000 100%); }
+.agenda-sax { position: absolute; left: -3%; bottom: -6%; height: 78%; width: auto; max-width: none; opacity: .26; mix-blend-mode: screen; -webkit-mask-image: linear-gradient(0deg, transparent 0%, #000 22%); mask-image: linear-gradient(0deg, transparent 0%, #000 22%); }
+.agenda::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--noite) 0%, rgba(11, 10, 8, .15) 22%, rgba(11, 10, 8, .15) 78%, var(--noite) 100%); pointer-events: none; }
+.agenda-lista { list-style: none; max-width: 1200px; margin: 56px auto 0; padding: 0 var(--lado); display: grid; gap: 0; }
+.data { position: relative; display: grid; grid-template-columns: minmax(150px, 22%) minmax(0, 1fr) auto; align-items: center; gap: 8px clamp(16px, 4vw, 56px); padding: clamp(18px, 3vw, 30px) 0; border-top: 1px solid var(--linha); }
+.data:last-child { border-bottom: 1px solid var(--linha); }
+.data-dia { display: grid; line-height: .9; }
+.data-dia b { font: italic 600 clamp(4.2rem, 11vw, 9rem)/.85 var(--f-serif); letter-spacing: -.03em; color: var(--fumaca); text-shadow: 0 2px 30px rgba(11, 10, 8, .55); }
+.data-dia span { margin-top: 10px; font: 400 .75rem/1.2 var(--f-mono); letter-spacing: .22em; color: var(--latao); }
+.data-info h3 { margin: 0; font: italic 600 clamp(1.6rem, 4.2vw, 3.2rem)/1.02 var(--f-serif); text-shadow: 0 2px 24px rgba(11, 10, 8, .6); }
+.data-info p { margin: 8px 0 0; font: 300 clamp(.8rem, 1.3vw, 1rem)/1.3 var(--f-sans); letter-spacing: .18em; text-transform: uppercase; color: var(--fumaca-2); }
+.data-link { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--linha); border-radius: 50%; text-decoration: none; font-size: 1.1rem; background: rgba(11, 10, 8, .4); transition: border-color .25s, color .25s; }
+.data-link:hover { border-color: var(--latao); color: var(--latao-claro); }
+.agenda-vazio { padding: 40px 0; border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); font: italic 500 clamp(1.4rem, 3vw, 2.2rem)/1.2 var(--f-serif); color: var(--fumaca-2); text-shadow: 0 2px 24px rgba(11, 10, 8, .6); }
+@media (max-width: 640px) {
+  .agenda { padding: 90px 0 100px; }
+  .agenda-foto { right: -38%; opacity: .5; }
+  .agenda-sax { opacity: .2; left: -20%; }
+  .data { grid-template-columns: minmax(96px, 30%) minmax(0, 1fr) auto; gap: 8px 14px; }
+  .data-dia b { font-size: clamp(3.4rem, 17vw, 5rem); }
+  .data-dia span { letter-spacing: .14em; font-size: .6875rem; }
 }
