@@ -166,7 +166,7 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     Som são vídeos feitos no **Remotion** (`project-oak/remotion/`, 138 BPM, o andamento do
     trecho preferido); como refazer está em `project-oak/LEIAME.md`. Booking pelo WhatsApp com
     `js/booking.js` (o mesmo da página `djs/`); o número `5511958008632` veio da bio do
-    Instagram dele, não do press kit: **confirmar com o artista**. O site não tem script inline, mas a CSP
+    Instagram dele, não do press kit, e é da booker do Oak: **confirmar com o artista**. O press kit não é publicado: o botão fica travado (cadeado) e quem libera é a booker, depois da contratação. O corredor de eventos (`#noites`, rótulo "Eventos") mostra cidade e UF em fonte fina; falta a mídia de Brasília (Moonshine) e Euphoria (Alfenas), que estão em links do Drive do artista. Sem véu de grão sobre a página e com vídeos e fotos em qualidade alta: pedido do cliente. O site não tem script inline, mas a CSP
     leva `'unsafe-inline'` e `frame-src data:` porque o Google Tradutor cria um iframe `data:` com
     script embutido, que herda a CSP (detalhes no LEIAME).
   - `impactgroove/`: site do DJ e produtor **Impact Groove** (Marcello Souza, @impactgroove),
