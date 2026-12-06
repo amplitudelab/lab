@@ -121,7 +121,7 @@ export const Abertura = () => {
     <AbsoluteFill style={{ backgroundColor: COR.noite }}>
       {/* Do outro lado da gravata: a pista. */}
       <AbsoluteFill style={{ opacity: pista }}>
-        <Trecho src="gg.mp4" at={1} from={b(6)} dur={b(7)} name="GG Showcase · lasers" />
+        <Trecho src="fogo.mp4" at={2} from={b(6)} dur={b(7)} name="Aftermovie principal · Green Garden" />
         <AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, transparent 40%, rgba(11,10,8,.55) 100%)' }} />
       </AbsoluteFill>
       <AbsoluteFill style={{ scale: String(zoom), transformOrigin: `${ox}px ${oy}px` }}>

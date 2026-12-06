@@ -9,40 +9,44 @@
 
   var EN = {
     _title: 'Oak · High-class psychedelia',
-    _desc: 'Oak is the project of João Victor Carvalho: dark progressive, techno, psytechno and jazz in a cinematic, psychedelic atmosphere. Music, nights, aftermovies, press kit and booking.',
+    _desc: 'Oak is the project of João Victor de Carvalho: progressive, techno, psytechno and jazz in a cinematic, psychedelic atmosphere. Music, events, aftermovies and booking.',
     pular_conteudo: 'Skip to content',
-    m_som: 'Music', m_noites: 'Nights', m_aovivo: 'Aftermovies', m_historia: 'Story', m_press: 'Press kit', m_booking: 'Booking',
+    m_som: 'Music', m_noites: 'Events', m_aovivo: 'Aftermovies', m_historia: 'Story', m_press: 'Press kit', m_booking: 'Booking',
     som_liga: 'Sound on', som_desliga: 'Sound off',
     outros_rotulo: 'Other languages (automatic translation)', outros_op: '🌐 +', menu: 'Menu',
     nota_trad: 'Portuguese and English were written for this site. Other languages use Google Translate.',
-    in_rotulo: 'DJ and producer · since 2022', in_lema: 'High-class psychedelia', in_ouvir: 'Listen', in_booking: 'Booking', in_role: 'Scroll',
+    in_rotulo: 'DJ, producer, mentor and event producer', in_lema: 'High-class psychedelia', in_ouvir: 'Listen', in_booking: 'Booking',
     hi_rotulo: 'The story', hi_titulo: 'The story of Oak',
-    hi_1: '<span class="notranslate" translate="no">João Victor Carvalho</span> is the mind behind Oak.',
-    hi_2: 'He has always been in love with the psychedelic scene, and in 2022 he started the project with a unique, original vision.',
-    hi_3: 'His productions draw on dark progressive, techno, psytechno and jazz.',
-    hi_4: 'Immersive, hypnotic sounds meet explosive, danceable ones. Every set tells a story, in a cinematic and psychedelic atmosphere.',
-    hi_5: 'Organizer of <span class="notranslate" translate="no">Green Garden pvt</span> and <span class="notranslate" translate="no">Progstyle</span>, and partner at <span class="notranslate" translate="no">Green Garden Festival</span>.',
+    hi_1: 'Oak is the project of the DJ and producer from Minas Gerais <span class="notranslate" translate="no">João Victor de Carvalho</span>, who has been making a name in the psytrance scene with a sexy, elegant and cinematic sound that blends elements of jazz with references to techno, psytechno and dark prog.',
+    hi_2: 'The project has been standing out on social media and streaming platforms, adding up to 400K+ streams, with tracks like <span class="notranslate" translate="no">This is not Jazz</span> and <span class="notranslate" translate="no">Dialogue in the void</span> that won the fans’ hearts.',
+    hi_3: 'After playing the main psytrance festivals in Minas Gerais, Oak took his sound to dance floors across Brazil. Between shows played and confirmed dates, the project has already reached at least eight states and the Federal District.',
+    hi_4: 'He is also one of the organizers behind <span class="notranslate" translate="no">Green Garden Festival</span>, a festival with more than 14 years of history.',
+    hi_5: 'It was the fans who came up with the phrase “rebolar lentinho” (“slow wiggle”), a way of describing how the dance floor moves to Oak’s sound. The phrase took over social media and became the project’s trademark, the real thing: high-class psychedelia!',
     so_rotulo: 'Music', so_titulo: 'This is not jazz.',
-    so_intro: 'Four excerpts he picked for his press kit. Press play: the whole page follows the beat.',
-    fx_1: 'Press kit excerpt · Oak’s favorite', fx_2: 'Press kit excerpt', fx_3: 'Press kit excerpt', fx_4: 'Press kit excerpt',
+    so_intro: 'Four tracks by Oak. Press play: the whole page follows the beat.',
     sp_rotulo: 'On Spotify', sp_abre: 'Open the Spotify player', sp_nota: 'The player belongs to Spotify and only loads when you ask for it.',
-    no_rotulo: 'Nights', no_titulo: 'Where Oak has played',
+    no_rotulo: 'Events', no_titulo: 'Where Oak has played',
     av_rotulo: 'Aftermovies', av_titulo: 'Watch up close', av_intro: 'Tap a film to watch it in full, with sound.',
     av_principal: 'Main aftermovie', av_ver: 'Watch with sound', av_outro: 'Another angle', av_fechar: 'Close',
-    re_titulo: 'Portraits',
+    re_titulo: 'Photos',
     re_a1: 'Oak in the booth, lit by psychedelic projections', re_a2: 'Oak in a black shirt on a road at night',
     re_a3: 'Oak playing with headphones and round sunglasses', re_a4: 'View from the booth to the dance floor of an open-air festival',
     re_a5: 'Oak among pine trees, wearing the logo T-shirt', re_a6: 'Oak in a top hat, smiling',
-    bk_rotulo: 'Booking', bk_titulo: 'Bring Oak to your night',
-    bk_intro: 'Fill this in and the request goes straight to Oak’s WhatsApp, ready to send. Festival, club, private or open air.',
+    re_a7: 'Oak in a hat, playing a golden saxophone', re_a8: 'Oak in profile blowing smoke, with warm light on his outline',
+    re_a9: 'Oak in headphones and sunglasses in the booth, with a giant flower in the foreground', re_a10: 'Oak in sunglasses and the logo T-shirt, in a greenish garage',
+    re_a11: 'Oak in a top hat in front of a mirror, in warm light', re_a12: 'Oak in a top hat, looking sideways, with filament bulbs behind him',
+    re_a13: 'Oak backlit, with smoke and orange light on his shoulders',
+    fa_rotulo: 'Fan group', fa_intro: 'Join Oak’s official fan group on WhatsApp.', fa_entrar: 'Join the group',
+    bk_rotulo: 'Booking', bk_titulo: 'Bring Oak to your event',
+    bk_intro: 'Fill this in and the request goes straight to the WhatsApp of Oak’s booker, ready to send. Festival, club, private or open air.',
+    bk_booker: 'WhatsApp of Oak’s booker',
     f_nome: 'Your name', f_contato: 'Contact (WhatsApp or email)', f_data: 'Date', f_cidade: 'City',
     f_local: 'Venue / event type', f_local_ph: 'Festival, club, private, open air…', f_duracao: 'Set length',
     f_dur_0: 'To be discussed', f_dur_1: '1 hour', f_dur_2: '1h30', f_dur_3: '2 hours', f_dur_4: 'More than 2 hours',
-    f_orcamento: 'Budget', f_orc_ph: 'Optional', f_enviar: 'Send via WhatsApp',
-    pr_rotulo: 'Press kit', pr_titulo: 'For promoters and press',
-    pr_zip: 'Full press kit', pr_zip_d: 'Bio, five high-res photos and the Oak and Bantuh Records logos (ZIP)',
-    pr_logo_b: 'White logo (PNG)', pr_logo_p: 'Black logo (PNG)',
-    ro_selo: 'Label', ro_topo: 'Back to top ↑',
+    f_enviar: 'Send via WhatsApp',
+    pr_rotulo: 'Press kit', pr_titulo: 'For promoters and press', pr_botao: 'Press kit',
+    pr_aviso: 'The press kit is released by Oak’s booker only after booking is confirmed.',
+    ro_topo: 'Back to top ↑',
   };
   var PT_EXTRA = { som_liga: 'Ligar som', som_desliga: 'Desligar som' };
 
@@ -351,6 +355,7 @@
     var trilho = document.getElementById('noites-trilho');
     var cards = Array.prototype.slice.call(trilho.children);
     var contador = document.getElementById('noite-atual');
+    var total = document.getElementById('noite-total'); if (total) total.textContent = ('0' + cards.length).slice(-2);
     var foto = document.querySelector('.historia-foto');
     var mosaico = Array.prototype.slice.call(document.querySelectorAll('.mosaico img'));
     var hero = document.querySelector('.inicio-fundo');

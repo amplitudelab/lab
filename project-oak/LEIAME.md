@@ -16,7 +16,7 @@ escolhe um idioma além de PT e EN).
 | Textos em português | direto no `index.html` (cada texto tem `data-i="<chave>"`) |
 | Textos em inglês | objeto `EN` no topo de `js/oak.js`, mesmas chaves |
 | Visual | `css/oak.css` |
-| Comportamento (abertura, som, corredor das noites, aftermovies) | `js/oak.js` |
+| Comportamento (abertura, som, corredor dos eventos, aftermovies) | `js/oak.js` |
 | Número do booking | `data-whats` no `<form data-booking>` e os links `wa.me` do `index.html` |
 | Vídeos feitos por nós (abertura, fundo, túnel, teaser) | `remotion/` (ver abaixo) |
 
@@ -32,10 +32,8 @@ pessoas levam `class="notranslate" translate="no"`. Textos alternativos de image
   `@project_oak_` (lida em 24/11/2026: "Contrate 11 95800-8632", "Sócio proprietário:
   @greengarden.festival"). O press kit não traz contato.
 - **Faixas do Spotify**: lista "Top tracks" do player do Spotify do artista (24/11/2026).
-- **Selo**: a pasta "LOGOS GRAVADORA (obrigatório)" do press kit traz o logo da Bantuh
-  Records; ele aparece no rodapé, no press kit e no fim do teaser.
-- Os quatro trechos de música do press kit não têm nome; o site chama de "Trecho do press
-  kit" e marca o 01 como o preferido do artista (é o arquivo marcado como preferência).
+- **Selo da gravadora**: o cliente pediu para tirar o selo (Bantuh Records) do rodapé; ele não aparece mais no site.
+- **Músicas**: as quatro faixas que o artista mandou em 02/12/2026 (WAV e MP3 já cortados por ele), na ordem que ele pediu: This Is Not Jazz, Swing, Baby, Baba Yaga (Oak & Alicid) e Addicted. No site saem em AAC 224 kbps.
 
 ## Idioma
 
@@ -59,9 +57,9 @@ não tem script inline.
 ## Seções
 
 Abertura (vídeo) → primeira tela (mandala em vídeo, canhão de luz que segue o mouse) →
-história (frases que acendem palavra por palavra) → som (trechos, Spotify) → noites
+história (frases que acendem palavra por palavra) → som (as quatro faixas, Spotify) → eventos
 (corredor: a rolagem vertical anda na horizontal por sete festas) → aftermovies (cartões em
-loop; o toque abre o filme inteiro com som) → retratos → booking → press kit → rodapé.
+loop; o toque abre o filme inteiro com som) → fotos → grupo de fãs → booking → press kit (travado) → rodapé.
 
 - A abertura toca sempre que a página abre, sem botões (pedido do dono): muda, para o
   navegador deixar tocar sozinha, e no fim entra no site. Se o vídeo der erro, for bloqueado
@@ -82,9 +80,8 @@ loop; o toque abre o filme inteiro com som) → retratos → booking → press k
 | `assets/video/noites/<festa>.mp4`, `-m.mp4` | Corte de 6 s de cada festa (4:5), capas em `assets/img/noite-<festa>.jpg` |
 | `assets/video/after/<filme>-loop.mp4` | Corte de 6 s de cada aftermovie para o cartão |
 | `assets/video/after/<filme>.mp4` | Aftermovie inteiro, com som (540×960, H.264 + AAC) |
-| `assets/audio/trecho-1..4.m4a` | Os quatro trechos do press kit (AAC 160 kbps) |
-| `assets/img/` | Fotos em WebP (versão cheia e `-m`), logo, selo, capas, ícone e `og.jpg` |
-| `assets/press/` | `oak-presskit.zip` (release, cinco fotos em alta, logos do Oak e da Bantuh) e os logos em PNG |
+| `assets/audio/faixa-N-*.m4a` | As quatro faixas do artista (AAC 224 kbps) |
+| `assets/img/` | Fotos em WebP q90 sem ampliar (versão cheia e `-m`), logo, capas, ícone e `og.jpg` |
 
 Os cortes das festas e dos aftermovies foram feitos com o ffmpeg que vem no projeto de
 vídeo (`remotion/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe`): H.264, CRF
@@ -131,3 +128,20 @@ precisa de licença paga (remotion.pro).
 - Endereço final do SoundCloud: o link curto do release não abriu para leitura automática;
   conferir se abre no navegador.
 - Domínio próprio, para tirar o `noindex`.
+
+## Alterações pedidas pelo cliente (02 a 06/12/2026)
+
+Vieram por WhatsApp (textos, áudios e prints). Foram feitas:
+
+- Abertura e fundo da primeira tela passam a usar o **aftermovie principal** (Green Garden), que tem mais qualidade.
+- "Dark progressive" virou "Progressive" (o techno ficou); a linha de cima virou "DJ, produtor, mentor e produtor de eventos" (sem "desde 2022"); saíram o "138 BPM" e o "Role".
+- Foto de cartola em resolução cheia; biografia nova; quatro faixas novas; links novos do SoundCloud e do Spotify.
+- "Noites" virou **Eventos**, com cidade e estado ao lado do nome, em fonte menor e fina. Entraram Amazônia 30° (Rondônia), Ohana Trip (Caraguatatuba) e saiu o GG Showcase.
+- Booking: "noite" virou "evento", o número é da booker do Oak e o campo Orçamento saiu.
+- Press kit: botão travado com cadeado; quem libera é a booker, depois da contratação. O ZIP e os logos deixaram de ser publicados.
+- Grupo de fãs **Oak Society** (WhatsApp) e fotos novas na galeria.
+- Sem granulado: o véu de ruído sobre a página saiu e todos os vídeos e fotos foram refeitos em qualidade alta (eventos em 864×1080, aftermovies em 720×1280).
+
+Ainda faltam (mídia que está só em links do Google Drive do artista): **Brasília (DF) · Moonshine** e **Euphoria · Alfenas (MG)**. Quando os arquivos chegarem, é só acrescentar um `<li class="noite">` no corredor de eventos e o vídeo em `assets/video/noites/`. O contador se ajusta sozinho.
+
+Dúvida aberta: o artista mandou duas imagens (a arte do saxofonista em PNG e uma foto grande) com "acho que essas 2 ficam massa", logo depois de falar de um efeito de site de uma referência; falta saber onde ele quer usá-las.

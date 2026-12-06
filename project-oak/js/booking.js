@@ -10,17 +10,17 @@
     pt: {
       titulo: '*Pedido de booking*',
       nome: 'Nome', data: 'Data', cidade: 'Cidade', local: 'Local / tipo de evento',
-      duracao: 'Duração do set', orcamento: 'Orçamento', contato: 'Contato',
+      duracao: 'Duração do set', contato: 'Contato',
       vazio: 'a combinar', falta: 'Preencha: ', abriu: 'Abrimos o WhatsApp com o pedido pronto. Se não abriu, copie a mensagem abaixo.',
     },
     en: {
       titulo: '*Booking request*',
       nome: 'Name', data: 'Date', cidade: 'City', local: 'Venue / event type',
-      duracao: 'Set length', orcamento: 'Budget', contato: 'Contact',
+      duracao: 'Set length', contato: 'Contact',
       vazio: 'to be discussed', falta: 'Please fill in: ', abriu: 'We opened WhatsApp with your request ready. If it did not open, copy the message below.',
     },
   };
-  var CAMPOS = ['nome', 'data', 'cidade', 'local', 'duracao', 'orcamento', 'contato'];
+  var CAMPOS = ['nome', 'data', 'cidade', 'local', 'duracao', 'contato'];
 
   function lingua() { return (document.documentElement.lang || 'pt').toLowerCase().indexOf('en') === 0 ? 'en' : 'pt'; }
 

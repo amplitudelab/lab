@@ -2,7 +2,7 @@
 // Uso: node render.mjs [stills|videos|tudo] [--so=Id1,Id2] [--novo-bundle]
 // Precisa dos trechos em public/ (ver ../LEIAME.md, seção "Vídeos").
 import { bundle } from '@remotion/bundler';
-import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
+import { openBrowser, renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
@@ -16,6 +16,12 @@ fs.mkdirSync(out, { recursive: true });
 
 // Se o Chrome que vem com o renderizador não abrir, aponte outro em REMOTION_CHROME.
 const browserExecutable = process.env.REMOTION_CHROME || null;
+// Em PC lento o navegador demora mais que os 25 s do renderizador para abrir: abre aqui, com tentativas, e reaproveita.
+let puppeteerInstance;
+for (let i = 0; i < 8 && !puppeteerInstance; i++) {
+  try { puppeteerInstance = await openBrowser('chrome', { browserExecutable, logLevel: 'error' }); } catch (e) { console.log('navegador demorou, tentando de novo', i + 1); }
+}
+if (!puppeteerInstance) throw new Error('nao foi possivel abrir o navegador');
 const t0 = Date.now();
 const marca = path.join(out, 'bundle.txt');
 let serveUrl = !args.includes('--novo-bundle') && fs.existsSync(marca) ? fs.readFileSync(marca, 'utf8').trim() : '';
@@ -25,7 +31,7 @@ if (!serveUrl || !fs.existsSync(serveUrl)) {
 }
 console.log('bundle', ((Date.now() - t0) / 1000).toFixed(0) + 's');
 
-const pega = (id) => selectComposition({ serveUrl, id, browserExecutable, timeoutInMilliseconds: 120000 });
+const pega = (id) => selectComposition({ serveUrl, id, browserExecutable, puppeteerInstance, timeoutInMilliseconds: 120000 });
 const quer = (id) => !so.length || so.includes(id);
 
 if (modo === 'stills' || modo === 'tudo') {
@@ -42,7 +48,7 @@ if (modo === 'stills' || modo === 'tudo') {
     const composition = await pega(id);
     for (const frame of quadros) {
       const arq = path.join(out, `${id}-${frame}.jpg`);
-      await renderStill({ composition, serveUrl, output: arq, frame, imageFormat: 'jpeg', jpegQuality: 80, scale: 0.4, browserExecutable, timeoutInMilliseconds: 120000 });
+      await renderStill({ composition, serveUrl, output: arq, frame, imageFormat: 'jpeg', jpegQuality: 80, scale: 0.4, browserExecutable, puppeteerInstance, timeoutInMilliseconds: 120000 });
       console.log('still', path.basename(arq));
     }
   }
@@ -55,11 +61,12 @@ if (modo === 'videos' || modo === 'tudo') {
     const arq = path.join(out, `${id}.mp4`);
     const t = Date.now();
     await renderMedia({
-      composition, serveUrl, codec: 'h264', crf: 16, muted: id !== 'Teaser', outputLocation: arq, concurrency: Number(process.env.CONCORRENCIA || 2), browserExecutable,
+      composition, serveUrl, codec: 'h264', crf: 16, muted: id !== 'Teaser', outputLocation: arq, concurrency: Number(process.env.CONCORRENCIA || 2), browserExecutable, puppeteerInstance,
       timeoutInMilliseconds: 600000,
       onProgress: ({ progress }) => process.stdout.write(`${id} ${Math.round(progress * 100)}%   \r`),
     });
     console.log(`\nvideo ${id} ${((Date.now() - t) / 1000).toFixed(0)}s`);
   }
 }
+await puppeteerInstance.close({ silent: true });
 console.log('FIM', ((Date.now() - t0) / 1000).toFixed(0) + 's');

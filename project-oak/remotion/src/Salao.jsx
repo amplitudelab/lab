@@ -8,10 +8,10 @@ import { b, bumbo, COR } from './ritmo';
 export const LOOP_SALAO = b(16);
 
 const CENAS = [
+  { src: 'fogo.mp4', at: 2, name: 'Aftermovie principal · Green Garden' },
   { src: 'dreamon.mp4', at: 1, name: 'Dream On · palco' },
   { src: 'infinity.mp4', at: 1, name: 'Infinity · lasers' },
   { src: 'horus.mp4', at: 1.5, name: 'Horus · pista' },
-  { src: 'gg.mp4', at: 1, name: 'GG Showcase · lasers' },
 ];
 
 const Cena = ({ src, at, k, rot }) => {
