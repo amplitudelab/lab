@@ -50,7 +50,7 @@
       return fetch('agenda.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { return j.datas || []; });
     };
     var p = C.url
-      ? fetch(C.url + '/rest/v1/agenda?select=id,data,evento,cidade,uf,local,link&order=data.asc', { headers: { apikey: C.anon, Authorization: 'Bearer ' + C.anon }, cache: 'no-store' })
+      ? fetch(C.url + '/rest/v1/oak_agenda?select=id,data,evento,cidade,uf,local,link&order=data.asc', { headers: { apikey: C.anon, Authorization: 'Bearer ' + C.anon }, cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }).catch(reserva)
       : reserva();
     p.then(function (d) { dados = d; desenha(); }).catch(function () { dados = []; desenha(); });

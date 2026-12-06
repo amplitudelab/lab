@@ -1,7 +1,7 @@
 /* Painel da agenda do Oak.
    A chave vem no link, depois do # (o navegador não manda essa parte para o servidor). Ela é guardada só
    nesta aba (sessionStorage) e tirada do endereço. O banco só guarda o hash dela e só aceita gravar
-   pela função agenda_salvar, que confere a chave. */
+   pela função oak_agenda_salvar, que confere a chave. */
 (function () {
   'use strict';
   var C = window.OAK_AGENDA || {};
@@ -77,13 +77,13 @@
     lerTela();
     if (!valida()) { estado('Falta preencher a data e o nome do evento (ou o link precisa começar com https://).', 'erro'); return; }
     var b = $('p-salva'); b.disabled = true; estado('Salvando…');
-    rpc('agenda_salvar', { p_chave: chave, p_itens: itens.map(function (x) { return { data: x.data, evento: x.evento, cidade: x.cidade || null, uf: x.uf || null, local: x.local || null, link: x.link || null }; }) })
+    rpc('oak_agenda_salvar', { p_chave: chave, p_itens: itens.map(function (x) { return { data: x.data, evento: x.evento, cidade: x.cidade || null, uf: x.uf || null, local: x.local || null, link: x.link || null }; }) })
       .then(function () { sujo = false; estado('Publicado! O site já mostra as datas novas.', 'ok'); return carregar(); })
       .catch(function (e) { estado('Não consegui salvar: ' + e.message, 'erro'); })
       .then(function () { b.disabled = false; });
   }
   function carregar() {
-    return fetch(C.url + '/rest/v1/agenda?select=data,evento,cidade,uf,local,link&order=data.asc', { headers: cab(), cache: 'no-store' })
+    return fetch(C.url + '/rest/v1/oak_agenda?select=data,evento,cidade,uf,local,link&order=data.asc', { headers: cab(), cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('erro ' + r.status); return r.json(); })
       .then(function (d) { itens = d.map(function (x) { return { data: x.data, evento: x.evento || '', cidade: x.cidade || '', uf: x.uf || '', local: x.local || '', link: x.link || '' }; }); desenha(); });
   }
@@ -96,7 +96,7 @@
     $('p-app').hidden = false; liga();
     if (!C.url) { estado('O painel ainda não está ligado ao banco de dados. Avise a Amplitude Lab.', 'erro'); $('p-salva').disabled = true; $('p-add').disabled = true; return; }
     estado('Conferindo a chave…');
-    rpc('agenda_checar', { p_chave: chave }).then(function (ok) {
+    rpc('oak_agenda_checar', { p_chave: chave }).then(function (ok) {
       if (!ok) { estado('Esta chave não vale (ou foi trocada). Peça um link novo à Amplitude Lab.', 'erro'); $('p-salva').disabled = true; $('p-add').disabled = true; try { sessionStorage.removeItem('oak:chave'); } catch (e) {} return; }
       estado(''); return carregar();
     }).catch(function (e) { estado('Não consegui falar com o banco: ' + e.message, 'erro'); });
