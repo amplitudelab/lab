@@ -1,0 +1,128 @@
+# Angel D-Nix · site oficial
+
+Site da DJ e produtora **Angel D-Nix** (Daniela Lima), Progressive Trance, no grupo "Sites de
+clientes" da Amplitude Lab: `amplitudelab.github.io/lab/angel-dnix/` (português) e
+`.../angel-dnix/en/` (inglês). Tudo fica nesta pasta (fontes, fotos, vídeos e áudio), sem CDN, sem
+biblioteca e sem nada de fora.
+
+**A ideia: luz e pista.** O site abre claro, em porcelana e no azul-gelo do logo (o mesmo branco do
+ensaio de estúdio), e o triângulo do símbolo vira uma janela para a pista do Ted à noite, filmada em
+4K. A rolagem abre o triângulo até a pista tomar a tela: é a passagem do estúdio para a noite. O
+site depois vai escurecendo (Faixas, Na pista) e amanhece de novo nos Retratos, no Booking e no Press
+kit. O destaque dela como mulher na cena vem do remix **"God is a Woman"**: a seção mostra a pista
+por dentro das letras gigantes.
+
+| Seção | O que é |
+|---|---|
+| Entrada | O símbolo 3D é o botão: liga "Sayná" 16 batidas antes do primeiro drop |
+| Abertura | Vídeo do Remotion: três feixes desenham o triângulo, o logo se revela e o clarão cai no drop |
+| Início | O triângulo-janela com o vídeo do Ted no mesmo segundo da música; abre com a rolagem |
+| 01 · Quem é | A bio do release, a frase em destaque acendendo palavra por palavra |
+| 02 · O remix | "God is a Woman" com o vídeo por dentro das letras |
+| 03 · Faixas | Sayná inteira e prévias de 40 s de Aria, Samaya, God is a Woman e Drogas e Rosas |
+| 04 · Na pista | Cinema (Ted à noite, Horus de dia), as noites com os aftermovies e os palcos |
+| 05 · Retratos | Ensaio de 2026 e fotos de evento; o toque abre a foto grande |
+| 06 · Booking | Pedido de data pronto para copiar (sem contato por enquanto) |
+| 07 · Press kit | ZIP, bios em português e inglês, logos |
+
+## Como mexer
+
+| Quero mudar… | Onde |
+|---|---|
+| Faixas, vídeos, noites, fotos, contato, redes, agência | `dados.json` |
+| Textos | `locales/pt-BR.json`, `locales/en.json` |
+| Formas de onda das faixas | `onda.json` (energia dos graves por compasso ou batida) |
+| Estrutura da página (HTML) | `gerar.js` |
+| Visual | `css/site.css` |
+| Comportamento (entrada, som, sincronia, triângulo, faixas, retratos, pedido) | `js/app.js` |
+| Escolha de idioma na chegada | `js/idioma.js` |
+
+Depois de mudar `dados.json`, `onda.json`, `locales/` ou `gerar.js`, rode:
+
+```bash
+node angel-dnix/gerar.js
+```
+
+Ele reescreve os dois `index.html`, `sitemap.xml` e `robots.txt`. **Não edite os `index.html` à
+mão.** O único script inline é o `js/idioma.js`, que o gerador embute no `<head>` e cujo hash ele
+mesmo calcula para a CSP. A CSP é `style-src 'self'`: nada de `style=""` no HTML (valores por
+elemento vão em `data-*` e o `app.js` passa para variáveis CSS).
+
+Regras de conteúdo: campo vazio não aparece e nada é inventado. Todo texto sai do release. Nomes de
+faixas, festas e pessoas não se traduzem.
+
+**Contato.** Quando a artista mandar e-mail, WhatsApp ou Instagram, preencha `contato` (e `redes`)
+em `dados.json` e rode o gerador. O formulário passa a abrir o canal com o pedido escrito.
+
+## Qualidade de imagem e vídeo
+
+Pedido do dono: nada granulado nem com qualidade reduzida. Por isso:
+
+- Todos os cortes partem dos originais em 4K e são reduzidos com `lanczos`, em H.264 (`preset slow`,
+  `tune film`, **crf 22**, teto de 5 Mb/s). Comparando quadro a quadro, crf 22 não se distingue do
+  original na tela.
+- A primeira tela usa 1920×1080 no computador e um recorte quadrado de 1080×1080 no celular, sempre
+  tirados do 4K (o celular não recebe uma versão "pior", recebe um enquadramento próprio).
+- Os aftermovies vão em 1080×1920, crf 23 com teto de 3,8 Mb/s e áudio AAC de 160 kb/s.
+- As noites são clipes verticais de 6 s em 720×1280 a 30 quadros, só de fundo.
+- Fotos em 2400 px (celular 1200 px), WebP q86.
+- Vídeos em HDR HLG ficaram de fora: convertidos, ficavam lavados.
+
+Tudo sai de um comando só, que lê a pasta do press kit extraída:
+
+```bash
+node angel-dnix/midia.js "<pasta>/Angel D-Nix PressKit"            # tudo
+node angel-dnix/midia.js "<pasta>/Angel D-Nix PressKit" --so=heroi,audio
+```
+
+Ids de `--so`: `audio`, `heroi`, `god`, `ted`, `horus`, `noites`, `filmes`. Use o `ffmpeg` que vem
+com o Remotion (`remotion/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe`); o script já
+procura por ele.
+
+## Sincronia do som com o vídeo
+
+O vídeo da pista do Ted (`12_sayna.mp4`) tem o master de Sayná no áudio, a 34,665 s de diferença
+(tempo do vídeo = tempo da faixa + 34,665 s, por correlação dos graves). O corte `heroi.mp4` começa
+16 batidas antes do drop, então:
+
+- antes de 20,14 s de corte: tempo do vídeo = tempo da faixa − 36,996 s;
+- depois: o vídeo repete as 32 batidas do drop (de 6,713 s a 20,140 s do corte), seguindo a faixa.
+
+O `app.js` confere a diferença a cada 200 ms. Diferença pequena (acima de 30 ms) se corrige
+acelerando ou freando o vídeo em 7%, sem pulo visível; só acima de 0,4 s (ou na emenda do laço) ele
+busca o ponto certo. Medido no teste: fica em torno de 20 ms. Sem som, o vídeo repete o laço do drop
+sozinho. A abertura segue o mesmo relógio: o clarão cai no drop.
+
+## Pulso
+
+Com o som ligado, um `AnalyserNode` lê os graves e escreve `--bumbo` só nos blocos `[data-pulso]`
+que estão na tela. Sem som, um pulso sintético em 143 BPM; no celular sem som, nenhum pulso. O botão
+do canto (HUD) para o movimento, e `prefers-reduced-motion` desliga abertura, vídeos e pulso.
+
+## Remotion
+
+Em `remotion/` (Remotion 4, 143 BPM, andamento em `src/ritmo.js`):
+
+| Peça | Formato | Uso |
+|---|---|---|
+| `Abertura` | 1920×1080 | Abertura no computador |
+| `AberturaVertical` | 1080×1920 | Abertura no celular |
+| `Compartilhar` | 1200×630 (imagem) | Imagem de compartilhamento |
+
+```bash
+cd angel-dnix/remotion
+npm install
+node render.mjs stills      # quadros de conferência em out/
+node render.mjs             # renderiza tudo em out/
+node finalizar.js           # codifica para assets/video e copia a imagem para assets/img
+```
+
+Se o Chrome do Remotion não abrir, aponte `REMOTION_CHROME` para um Chrome headless (por exemplo o
+do Playwright). `public/` e `out/` não vão para o repositório; `render.mjs` copia para `public/` o que
+precisa de `assets/` e `fonts/`.
+
+## Press kit
+
+`assets/press/angel-dnix-presskit.zip` é montado à mão com os seis logos em PNG, seis fotos em alta e
+o release em português e inglês (`release-pt.txt`, `release-en.txt`). Refaça se trocar logo, foto ou
+release.

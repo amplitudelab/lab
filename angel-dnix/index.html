@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="pt-BR" data-idioma="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-WmkdduoR73wzhqCSs0F6pJy61jNxbHmwdOTRm/KMO9M='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<script>// Escolhe a versão do site antes de desenhar a página.
+// 1. Escolha manual guardada (botão PT/EN) vale sempre.
+// 2. Sem escolha, só a raiz em português redireciona: lê os idiomas preferidos do navegador
+//    na ordem; o primeiro que for pt ou en decide. Se nenhum for, o fuso horário desempata
+//    (fuso do Brasil ou de Portugal fica em português; o resto vai para o inglês).
+//    Sem nenhum sinal, fica em português. Nunca pede localização.
+// 3. Robôs de busca e testes (?idioma=fixo) não são redirecionados.
+(function () {
+  'use strict';
+  var CHAVE = 'angel-dnix:idioma';
+  var raiz = document.documentElement;
+  // Chegou com #seção: layout completo desde o começo (ver content-visibility no CSS).
+  if (location.hash.length > 1) raiz.classList.add('tudo-visivel');
+  var atual = raiz.getAttribute('data-idioma') === 'en' ? 'en' : 'pt';
+  var params = new URLSearchParams(location.search);
+  if (params.get('idioma') === 'fixo') return;
+  if (/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview/i.test(navigator.userAgent)) return;
+
+  var guardado = null;
+  try { guardado = localStorage.getItem(CHAVE); } catch (e) { /* modo privado */ }
+
+  function detectar() {
+    var lista = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']);
+    for (var i = 0; i < lista.length; i++) {
+      var l = String(lista[i] || '').toLowerCase();
+      if (l.indexOf('pt') === 0) return 'pt';
+      if (l.indexOf('en') === 0) return 'en';
+    }
+    if (!lista[0]) return 'pt';
+    var fuso = '';
+    try { fuso = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { /* sem Intl */ }
+    if (/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Araguaina|Santarem|Noronha|Eirunepe)$/.test(fuso) || /^(Europe\/Lisbon|Atlantic\/(Azores|Madeira))$/.test(fuso)) return 'pt';
+    return 'en';
+  }
+
+  var alvo = guardado === 'pt' || guardado === 'en' ? guardado : (atual === 'pt' ? detectar() : atual);
+  if (alvo === atual) return;
+  var base = location.pathname.replace(/index\.html$/, '');
+  var destino = atual === 'pt' ? base + 'en/' : base.replace(/en\/$/, '');
+  location.replace(destino + location.search + location.hash);
+})();</script>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Angel D-Nix · Progressive Trance</title>
+<meta name="description" content="Angel D-Nix é o projeto de Progressive Trance de Daniela Lima: sets alegres e explosivos, psytrance e techno, presença de palco marcante. Faixas, vídeos, retratos, booking e press kit.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://amplitudelab.github.io/lab/angel-dnix/">
+<link rel="alternate" hreflang="pt-BR" href="https://amplitudelab.github.io/lab/angel-dnix/">
+<link rel="alternate" hreflang="en" href="https://amplitudelab.github.io/lab/angel-dnix/en/">
+<link rel="alternate" hreflang="x-default" href="https://amplitudelab.github.io/lab/angel-dnix/">
+<meta name="theme-color" content="#f3f6fa">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Angel D-Nix">
+<meta property="og:title" content="Angel D-Nix · Progressive Trance">
+<meta property="og:description" content="Angel D-Nix é o projeto de Progressive Trance de Daniela Lima: sets alegres e explosivos, psytrance e techno, presença de palco marcante. Faixas, vídeos, retratos, booking e press kit.">
+<meta property="og:url" content="https://amplitudelab.github.io/lab/angel-dnix/">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://amplitudelab.github.io/lab/angel-dnix/assets/img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Angel D-Nix: o símbolo do triângulo em azul-gelo, o nome e o retrato de Daniela Lima">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="preload" href="fonts/Fraunces-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSans-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Angel D-Nix","url":"https://amplitudelab.github.io/lab/angel-dnix/","image":"https://amplitudelab.github.io/lab/angel-dnix/assets/img/compartilhar.jpg","logo":"https://amplitudelab.github.io/lab/angel-dnix/assets/img/icone-512.png","description":"Angel D-Nix é o projeto de Progressive Trance de Daniela Lima: sets alegres e explosivos, psytrance e techno, presença de palco marcante. Faixas, vídeos, retratos, booking e press kit.","genre":["Progressive Trance","Psytrance","Techno"],"member":{"@type":"Person","name":"Daniela Lima"},"track":[{"@type":"MusicRecording","name":"Sayná (Original Mix)","byArtist":"Angel D-Nix"},{"@type":"MusicRecording","name":"Aria","byArtist":"Angel D-Nix"},{"@type":"MusicRecording","name":"Samaya","byArtist":"Angel D-Nix & Drop"},{"@type":"MusicRecording","name":"God is a Woman (Angel D-Nix Remix)","byArtist":"Ariana Grande"},{"@type":"MusicRecording","name":"Drogas e Rosas (Arcanne & Angel D-Nix Remix)","byArtist":"Angel D-Nix"}]}</script>
+</head>
+<body>
+<a class="pular sr-foco" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="entrada" id="entrada" hidden role="dialog" aria-modal="true" aria-labelledby="entrada-t">
+  <div class="entrada-luz" aria-hidden="true"></div>
+  <div class="entrada-corpo">
+    <p class="rotulo entrada-rotulo">Angel D-Nix · Progressive Trance</p>
+    <button class="entrada-botao" type="button" data-entrar="som" aria-label="Entrar com som: tocar Sayná">
+      <img class="entrada-simbolo" src="assets/img/marca/simbolo-3d-m.webp" srcset="assets/img/marca/simbolo-3d-m.webp 640w, assets/img/marca/simbolo-3d.webp 1600w" sizes="(max-width: 700px) 56vw, 300px" width="1600" height="1389" alt="">
+    </button>
+    <h2 class="entrada-titulo" id="entrada-t">Toque no triângulo</h2>
+    <p class="entrada-sub">para ligar Sayná (Original Mix)</p>
+    <p class="entrada-fone">Melhor com fones. A música começa 16 batidas antes do drop.</p>
+    <button class="entrada-sem-som" type="button" data-entrar="mudo">Entrar sem som</button>
+  </div>
+</div>
+
+<div class="abertura" id="abertura" hidden data-src="assets/video/abertura.mp4" data-src-v="assets/video/abertura-v.mp4">
+  <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+</div>
+
+<header class="topo" id="topo">
+  <a class="topo-marca" href="#inicio" aria-label="Angel D-Nix · voltar ao início"><svg class="i i-tri" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 0l-4.2 7.4 23.4 40.4 4.3-7.3zM23.7 15h8.3L13.3 47.8 9 55.5H0zM13.3 47.8h46.5L64 55.5H17.6zM32 30l6.2 10.6H25.8z"/></svg><img src="assets/img/marca/logo-preto-m.webp" width="640" height="70" alt=""></a>
+  <nav class="topo-nav" id="menu" aria-label="Seções">
+    <ul>
+      <li><a href="#quem">Quem é</a></li>
+      <li><a href="#faixas">Faixas</a></li>
+      <li><a href="#pista">Na pista</a></li>
+      <li><a href="#retratos">Retratos</a></li>
+      <li><a href="#press">Press kit</a></li>
+      <li><a class="topo-booking" href="#booking">Booking</a></li>
+    </ul>
+  </nav>
+  <div class="topo-acoes">
+    <button class="som" type="button" aria-pressed="false" aria-label="Ligar o som" data-ligar="Ligar o som" data-desligar="Desligar o som"><span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="som-texto">Ligar o som</span></button>
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <span class="idioma idioma--atual" aria-current="true" lang="pt-BR">PT</span><span class="idioma-sep" aria-hidden="true">/</span><a class="idioma" href="en/" hreflang="en" lang="en" data-idioma-para="en" aria-label="EN · English">EN</a>
+    </div>
+    <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu" data-abrir="Abrir o menu" data-fechar="Fechar o menu"><span class="menu-botao-linhas" aria-hidden="true"></span><span class="sr">Abrir o menu</span></button>
+  </div>
+</header>
+
+<div class="hud" role="group" aria-label="O que está tocando" data-pulso>
+  <span class="hud-tri" aria-hidden="true"><svg class="i i-tri" viewBox="0 0 64 56" aria-hidden="true"><path d="M32 0l-4.2 7.4 23.4 40.4 4.3-7.3zM23.7 15h8.3L13.3 47.8 9 55.5H0zM13.3 47.8h46.5L64 55.5H17.6zM32 30l6.2 10.6H25.8z"/></svg></span>
+  <span class="hud-bpm" aria-hidden="true"><b>143</b> BPM</span>
+  <span class="hud-faixa notranslate" translate="no">Sayná</span>
+  <span class="hud-tempo" aria-hidden="true">0:00</span>
+  <button class="hud-movimento" type="button" aria-pressed="false" data-pausar="Parar o movimento" data-seguir="Voltar o movimento"><span class="sr">Parar o movimento</span><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
+</div>
+
+<main id="conteudo">
+
+  <section class="inicio" id="inicio" aria-labelledby="inicio-t" data-cena="inicio">
+    <div class="inicio-palco">
+      <div class="inicio-luz" aria-hidden="true"><div class="inicio-raios"></div></div>
+      <div class="inicio-janela" aria-hidden="true">
+        <picture><source media="(max-width: 899px)" srcset="assets/img/quadros/heroi-m.jpg" width="1080" height="1080"><img class="inicio-capa" src="assets/img/quadros/heroi.jpg" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture>
+        <video class="inicio-video" muted playsinline preload="none" tabindex="-1" data-src="assets/video/heroi.mp4" data-src-m="assets/video/heroi-m.mp4" data-entrada="36.996" data-laco-ini="6.713" data-laco-dur="13.427"></video>
+        <div class="inicio-veu"></div>
+      </div>
+      <svg class="inicio-contorno" aria-hidden="true" data-pulso><polygon points="0,0 0,0 0,0"/></svg>
+      <div class="inicio-corpo">
+        <p class="rotulo inicio-rotulo">Progressive Trance · DJ e produtora · Brasil</p>
+        <h1 class="inicio-titulo" id="inicio-t"><span class="sr">Angel D-Nix</span><img class="inicio-logo" src="assets/img/marca/logo-preto.webp" srcset="assets/img/marca/logo-preto-m.webp 640w, assets/img/marca/logo-preto.webp 1600w" sizes="(max-width: 899px) 86vw, 46vw" width="1600" height="174" alt="" fetchpriority="high"></h1>
+        <p class="inicio-frase">Sets alegres e explosivos.</p>
+        <p class="inicio-sub">Ritmos envolventes, melodias cativantes e vocais surpreendentes, entre o psytrance e o techno.</p>
+        <div class="acoes">
+          <a class="botao botao--tinta" href="#faixas">Ouvir as faixas<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></a>
+          <a class="botao botao--linha" href="#booking">Booking</a>
+        </div>
+      </div>
+      <p class="inicio-agora"><span class="so-com-som">Tocando agora: Sayná, no mesmo segundo do vídeo</span><span class="so-sem-som">Sayná, ao vivo no Ted</span></p>
+      <p class="inicio-rolar" aria-hidden="true">Role para entrar na pista</p>
+      <p class="inicio-legenda" aria-hidden="true"><span>Ted, à noite</span><span class="notranslate" translate="no">Sayná · Original Mix</span></p>
+    </div>
+  </section>
+
+  <section class="quem" id="quem" aria-labelledby="quem-t">
+    <div class="quem-grade">
+      <figure class="quem-retrato">
+        <img class="quem-img" src="assets/img/fotos/01-m.webp" srcset="assets/img/fotos/01-m.webp 852w, assets/img/fotos/01.webp 1704w" sizes="(min-width: 900px) 42vw, 92vw" width="1704" height="2400" alt="Daniela Lima de frente para a câmera, mão no ombro, blusa preta transparente" loading="lazy" decoding="async">
+      </figure>
+      <div class="quem-texto">
+        <p class="rotulo">01 · Quem é</p>
+        <h2 class="quem-titulo" id="quem-t">Angel D-Nix é o projeto de Progressive Trance de <em>Daniela Lima.</em></h2>
+        <div class="quem-corpo">
+          <p>A brasileira vem encantando o público a cada apresentação, criando momentos inesquecíveis com sua presença de palco marcante e com seus sets alegres e explosivos.</p>
+          <p>A DJ e produtora traz consigo um jeito de fazer a pista dançar e mostrar o melhor da música eletrônica.</p>
+          <p>Na bagagem, ritmos envolventes, melodias cativantes e vocais surpreendentes, misturando psytrance e techno de um jeito capaz de fazer qualquer um acompanhá-la nessa viagem.</p>
+        </div>
+        <ul class="marcas"><li><span class="rotulo">Estilo</span><span class="marca-valor">Progressive Trance</span></li><li><span class="rotulo">Na mistura</span><span class="marca-valor">Psytrance e techno</span></li><li><span class="rotulo">Na cabine e no estúdio</span><span class="marca-valor">DJ e produtora</span></li></ul>
+      </div>
+    </div>
+    <blockquote class="destaque" data-cena="destaque"><p><span class="palavra">Presença</span> <span class="palavra">de</span> <span class="palavra">palco</span> <span class="palavra">marcante,</span> <span class="palavra">sets</span> <span class="palavra">alegres</span> <span class="palavra">e</span> <span class="palavra">explosivos.</span></p></blockquote>
+    <div class="quem-par">
+      <figure class="quem-par-foto"><img class="quem-par-img" src="assets/img/fotos/03-m.webp" srcset="assets/img/fotos/03-m.webp 800w, assets/img/fotos/03.webp 1600w" sizes="(min-width: 900px) 34vw, 46vw" width="1600" height="2400" alt="De moletom branco com uma borboleta azul, a mão aberta para a câmera, fundo azul" loading="lazy" decoding="async"></figure>
+      <figure class="quem-par-foto"><img class="quem-par-img" src="assets/img/fotos/04-m.webp" srcset="assets/img/fotos/04-m.webp 800w, assets/img/fotos/04.webp 1600w" sizes="(min-width: 900px) 34vw, 46vw" width="1600" height="2400" alt="De blusa preta bordada de estrelas, braço cruzado, olhando para o lado" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section class="god" id="god" aria-labelledby="god-t">
+    <p class="rotulo god-rotulo">02 · O remix</p>
+    <div class="god-palco">
+      <video class="god-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/god.jpg" data-src="assets/video/god.mp4" data-src-m="assets/video/god-m.mp4"></video>
+      <div class="god-mascara">
+        <h2 class="god-titulo notranslate" id="god-t" translate="no" lang="en"><span class="god-linha"><span class="god-letra">G</span><span class="god-letra">o</span><span class="god-letra">d</span><span class="god-espaco"> </span><span class="god-letra">i</span><span class="god-letra">s</span></span><span class="god-linha"><span class="god-letra">a</span><span class="god-espaco"> </span><span class="god-letra">W</span><span class="god-letra">o</span><span class="god-letra">m</span><span class="god-letra">a</span><span class="god-letra">n</span></span></h2>
+      </div>
+    </div>
+    <div class="god-rodape">
+      <p class="god-creditos notranslate" translate="no">Ariana Grande · God is a Woman (Angel D-Nix Remix)</p>
+      <p class="god-texto">O remix dela, em 143 BPM, e a pista do Ted por dentro das letras.</p>
+      <button class="botao botao--tinta" type="button" data-tocar-faixa="god"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Ouvir 40 s do remix</span></button>
+    </div>
+  </section>
+
+  <section class="faixas" id="faixas" aria-labelledby="faixas-t">
+    <div class="faixas-luz" aria-hidden="true"><div class="faixas-raios"></div></div>
+    <header class="secao-cab">
+      <p class="rotulo">03 · Faixas</p>
+      <h2 class="secao-titulo" id="faixas-t">Cinco faixas do press kit</h2>
+      <p class="secao-intro">Sayná é a música desta página e toca inteira. As outras tocam 40 segundos, a partir de 16 batidas antes do drop.</p>
+    </header>
+    <ol class="faixas-lista">
+        <li class="faixa faixa--principal" data-faixa="sayna" data-dur="317.2" data-bpm="143" data-pulso>
+          <button class="faixa-tocar" type="button" aria-pressed="false" data-ouvir="Ouvir · Sayná (Original Mix)" data-pausar="Pausar · Sayná (Original Mix)" aria-label="Ouvir · Sayná (Original Mix)"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+          <span class="faixa-n" aria-hidden="true">01</span>
+          <span class="faixa-info">
+            <span class="faixa-titulo notranslate" translate="no">Sayná <em>Original Mix</em></span>
+            <span class="faixa-meta"><span>Angel D-Nix</span><span>143 BPM</span><span>Faixa inteira · 5:17</span><span class="faixa-selo">A música desta página</span></span>
+          </span>
+          <span class="faixa-onda" data-drop="13.78"><svg class="onda" viewBox="0 0 752 40" preserveAspectRatio="none" aria-hidden="true"><path class="onda-fundo" d="M0 17h2.6v6h-2.6zM4 17h2.6v6h-2.6zM8 17h2.6v6h-2.6zM12 17.2h2.6v5.6h-2.6zM16 16.6h2.6v6.8h-2.6zM20 17.2h2.6v5.6h-2.6zM24 17.2h2.6v5.6h-2.6zM28 16.6h2.6v6.8h-2.6zM32 16.6h2.6v6.8h-2.6zM36 16.4h2.6v7.2h-2.6zM40 16.4h2.6v7.2h-2.6zM44 16h2.6v8h-2.6zM48 15.2h2.6v9.6h-2.6zM52 15.6h2.6v8.8h-2.6zM56 15.6h2.6v8.8h-2.6zM60 15.2h2.6v9.6h-2.6zM64 13.6h2.6v12.8h-2.6zM68 15.6h2.6v8.8h-2.6zM72 15.6h2.6v8.8h-2.6zM76 15.8h2.6v8.4h-2.6zM80 14.8h2.6v10.4h-2.6zM84 15h2.6v10h-2.6zM88 15h2.6v10h-2.6zM92 15.8h2.6v8.4h-2.6zM96 18.8h2.6v2.4h-2.6zM100 13.4h2.6v13.2h-2.6zM104 1h2.6v38h-2.6zM108 0.2h2.6v39.6h-2.6zM112 1h2.6v38h-2.6zM116 0.2h2.6v39.6h-2.6zM120 1h2.6v38h-2.6zM124 0.6h2.6v38.8h-2.6zM128 1h2.6v38h-2.6zM132 6h2.6v28h-2.6zM136 2h2.6v36h-2.6zM140 0.8h2.6v38.4h-2.6zM144 2h2.6v36h-2.6zM148 0.8h2.6v38.4h-2.6zM152 2h2.6v36h-2.6zM156 1h2.6v38h-2.6zM160 1.8h2.6v36.4h-2.6zM164 4.8h2.6v30.4h-2.6zM168 2h2.6v36h-2.6zM172 1h2.6v38h-2.6zM176 2h2.6v36h-2.6zM180 1.4h2.6v37.2h-2.6zM184 2.4h2.6v35.2h-2.6zM188 1.6h2.6v36.8h-2.6zM192 3.2h2.6v33.6h-2.6zM196 14.4h2.6v11.2h-2.6zM200 2.2h2.6v35.6h-2.6zM204 1.2h2.6v37.6h-2.6zM208 2.2h2.6v35.6h-2.6zM212 1.4h2.6v37.2h-2.6zM216 2.4h2.6v35.2h-2.6zM220 1.4h2.6v37.2h-2.6zM224 2.6h2.6v34.8h-2.6zM228 6.4h2.6v27.2h-2.6zM232 1.4h2.6v37.2h-2.6zM236 1.6h2.6v36.8h-2.6zM240 1.4h2.6v37.2h-2.6zM244 1.4h2.6v37.2h-2.6zM248 1.4h2.6v37.2h-2.6zM252 1.6h2.6v36.8h-2.6zM256 1.6h2.6v36.8h-2.6zM260 2.2h2.6v35.6h-2.6zM264 16.4h2.6v7.2h-2.6zM268 17h2.6v6h-2.6zM272 16.8h2.6v6.4h-2.6zM276 16h2.6v8h-2.6zM280 16.2h2.6v7.6h-2.6zM284 17.2h2.6v5.6h-2.6zM288 17.2h2.6v5.6h-2.6zM292 17h2.6v6h-2.6zM296 16h2.6v8h-2.6zM300 16h2.6v8h-2.6zM304 16.2h2.6v7.6h-2.6zM308 16.4h2.6v7.2h-2.6zM312 15.4h2.6v9.2h-2.6zM316 18.8h2.6v2.4h-2.6zM320 18.2h2.6v3.6h-2.6zM324 14.4h2.6v11.2h-2.6zM328 2h2.6v36h-2.6zM332 1.2h2.6v37.6h-2.6zM336 2h2.6v36h-2.6zM340 1.8h2.6v36.4h-2.6zM344 2h2.6v36h-2.6zM348 1.4h2.6v37.2h-2.6zM352 2h2.6v36h-2.6zM356 6.6h2.6v26.8h-2.6zM360 2.2h2.6v35.6h-2.6zM364 2.2h2.6v35.6h-2.6zM368 2h2.6v36h-2.6zM372 2h2.6v36h-2.6zM376 2.4h2.6v35.2h-2.6zM380 7.6h2.6v24.8h-2.6zM384 16.6h2.6v6.8h-2.6zM388 14.6h2.6v10.8h-2.6zM392 2.2h2.6v35.6h-2.6zM396 1.8h2.6v36.4h-2.6zM400 2.2h2.6v35.6h-2.6zM404 2h2.6v36h-2.6zM408 2h2.6v36h-2.6zM412 1.8h2.6v36.4h-2.6zM416 2h2.6v36h-2.6zM420 7.2h2.6v25.6h-2.6zM424 2.4h2.6v35.2h-2.6zM428 2.4h2.6v35.2h-2.6zM432 2.4h2.6v35.2h-2.6zM436 2.4h2.6v35.2h-2.6zM440 2.2h2.6v35.6h-2.6zM444 2h2.6v36h-2.6zM448 2.2h2.6v35.6h-2.6zM452 3.2h2.6v33.6h-2.6zM456 16.6h2.6v6.8h-2.6zM460 17.4h2.6v5.2h-2.6zM464 17.4h2.6v5.2h-2.6zM468 16.2h2.6v7.6h-2.6zM472 16.2h2.6v7.6h-2.6zM476 16.4h2.6v7.2h-2.6zM480 16.6h2.6v6.8h-2.6zM484 16.2h2.6v7.6h-2.6zM488 15.2h2.6v9.6h-2.6zM492 15.8h2.6v8.4h-2.6zM496 16h2.6v8h-2.6zM500 15.6h2.6v8.8h-2.6zM504 13.8h2.6v12.4h-2.6zM508 15.6h2.6v8.8h-2.6zM512 15.6h2.6v8.8h-2.6zM516 15.8h2.6v8.4h-2.6zM520 15h2.6v10h-2.6zM524 15h2.6v10h-2.6zM528 15h2.6v10h-2.6zM532 15.8h2.6v8.4h-2.6zM536 18h2.6v4h-2.6zM540 12.2h2.6v15.6h-2.6zM544 2.6h2.6v34.8h-2.6zM548 13.4h2.6v13.2h-2.6zM552 2.2h2.6v35.6h-2.6zM556 1.4h2.6v37.2h-2.6zM560 2.4h2.6v35.2h-2.6zM564 1.6h2.6v36.8h-2.6zM568 2.2h2.6v35.6h-2.6zM572 1.8h2.6v36.4h-2.6zM576 2.4h2.6v35.2h-2.6zM580 3.6h2.6v32.8h-2.6zM584 2.6h2.6v34.8h-2.6zM588 1.8h2.6v36.4h-2.6zM592 2.6h2.6v34.8h-2.6zM596 2h2.6v36h-2.6zM600 2.6h2.6v34.8h-2.6zM604 9.8h2.6v20.4h-2.6zM608 9.6h2.6v20.8h-2.6zM612 14.4h2.6v11.2h-2.6zM616 2.4h2.6v35.2h-2.6zM620 1.6h2.6v36.8h-2.6zM624 2.2h2.6v35.6h-2.6zM628 1.2h2.6v37.6h-2.6zM632 2.2h2.6v35.6h-2.6zM636 2h2.6v36h-2.6zM640 2.2h2.6v35.6h-2.6zM644 3.2h2.6v33.6h-2.6zM648 2.2h2.6v35.6h-2.6zM652 1.8h2.6v36.4h-2.6zM656 2.4h2.6v35.2h-2.6zM660 1.6h2.6v36.8h-2.6zM664 2.6h2.6v34.8h-2.6zM668 2.2h2.6v35.6h-2.6zM672 3.4h2.6v33.2h-2.6zM676 13.4h2.6v13.2h-2.6zM680 2.2h2.6v35.6h-2.6zM684 1.4h2.6v37.2h-2.6zM688 2.2h2.6v35.6h-2.6zM692 1.4h2.6v37.2h-2.6zM696 2.2h2.6v35.6h-2.6zM700 1.4h2.6v37.2h-2.6zM704 2.8h2.6v34.4h-2.6zM708 14.6h2.6v10.8h-2.6zM712 0h2.6v40h-2.6zM716 1.2h2.6v37.6h-2.6zM720 0.4h2.6v39.2h-2.6zM724 2h2.6v36h-2.6zM728 0.8h2.6v38.4h-2.6zM732 1.8h2.6v36.4h-2.6zM736 8.4h2.6v23.2h-2.6zM740 15.2h2.6v9.6h-2.6zM744 17.6h2.6v4.8h-2.6zM748 19h2.6v2h-2.6z"/><path class="onda-luz" d="M0 17h2.6v6h-2.6zM4 17h2.6v6h-2.6zM8 17h2.6v6h-2.6zM12 17.2h2.6v5.6h-2.6zM16 16.6h2.6v6.8h-2.6zM20 17.2h2.6v5.6h-2.6zM24 17.2h2.6v5.6h-2.6zM28 16.6h2.6v6.8h-2.6zM32 16.6h2.6v6.8h-2.6zM36 16.4h2.6v7.2h-2.6zM40 16.4h2.6v7.2h-2.6zM44 16h2.6v8h-2.6zM48 15.2h2.6v9.6h-2.6zM52 15.6h2.6v8.8h-2.6zM56 15.6h2.6v8.8h-2.6zM60 15.2h2.6v9.6h-2.6zM64 13.6h2.6v12.8h-2.6zM68 15.6h2.6v8.8h-2.6zM72 15.6h2.6v8.8h-2.6zM76 15.8h2.6v8.4h-2.6zM80 14.8h2.6v10.4h-2.6zM84 15h2.6v10h-2.6zM88 15h2.6v10h-2.6zM92 15.8h2.6v8.4h-2.6zM96 18.8h2.6v2.4h-2.6zM100 13.4h2.6v13.2h-2.6zM104 1h2.6v38h-2.6zM108 0.2h2.6v39.6h-2.6zM112 1h2.6v38h-2.6zM116 0.2h2.6v39.6h-2.6zM120 1h2.6v38h-2.6zM124 0.6h2.6v38.8h-2.6zM128 1h2.6v38h-2.6zM132 6h2.6v28h-2.6zM136 2h2.6v36h-2.6zM140 0.8h2.6v38.4h-2.6zM144 2h2.6v36h-2.6zM148 0.8h2.6v38.4h-2.6zM152 2h2.6v36h-2.6zM156 1h2.6v38h-2.6zM160 1.8h2.6v36.4h-2.6zM164 4.8h2.6v30.4h-2.6zM168 2h2.6v36h-2.6zM172 1h2.6v38h-2.6zM176 2h2.6v36h-2.6zM180 1.4h2.6v37.2h-2.6zM184 2.4h2.6v35.2h-2.6zM188 1.6h2.6v36.8h-2.6zM192 3.2h2.6v33.6h-2.6zM196 14.4h2.6v11.2h-2.6zM200 2.2h2.6v35.6h-2.6zM204 1.2h2.6v37.6h-2.6zM208 2.2h2.6v35.6h-2.6zM212 1.4h2.6v37.2h-2.6zM216 2.4h2.6v35.2h-2.6zM220 1.4h2.6v37.2h-2.6zM224 2.6h2.6v34.8h-2.6zM228 6.4h2.6v27.2h-2.6zM232 1.4h2.6v37.2h-2.6zM236 1.6h2.6v36.8h-2.6zM240 1.4h2.6v37.2h-2.6zM244 1.4h2.6v37.2h-2.6zM248 1.4h2.6v37.2h-2.6zM252 1.6h2.6v36.8h-2.6zM256 1.6h2.6v36.8h-2.6zM260 2.2h2.6v35.6h-2.6zM264 16.4h2.6v7.2h-2.6zM268 17h2.6v6h-2.6zM272 16.8h2.6v6.4h-2.6zM276 16h2.6v8h-2.6zM280 16.2h2.6v7.6h-2.6zM284 17.2h2.6v5.6h-2.6zM288 17.2h2.6v5.6h-2.6zM292 17h2.6v6h-2.6zM296 16h2.6v8h-2.6zM300 16h2.6v8h-2.6zM304 16.2h2.6v7.6h-2.6zM308 16.4h2.6v7.2h-2.6zM312 15.4h2.6v9.2h-2.6zM316 18.8h2.6v2.4h-2.6zM320 18.2h2.6v3.6h-2.6zM324 14.4h2.6v11.2h-2.6zM328 2h2.6v36h-2.6zM332 1.2h2.6v37.6h-2.6zM336 2h2.6v36h-2.6zM340 1.8h2.6v36.4h-2.6zM344 2h2.6v36h-2.6zM348 1.4h2.6v37.2h-2.6zM352 2h2.6v36h-2.6zM356 6.6h2.6v26.8h-2.6zM360 2.2h2.6v35.6h-2.6zM364 2.2h2.6v35.6h-2.6zM368 2h2.6v36h-2.6zM372 2h2.6v36h-2.6zM376 2.4h2.6v35.2h-2.6zM380 7.6h2.6v24.8h-2.6zM384 16.6h2.6v6.8h-2.6zM388 14.6h2.6v10.8h-2.6zM392 2.2h2.6v35.6h-2.6zM396 1.8h2.6v36.4h-2.6zM400 2.2h2.6v35.6h-2.6zM404 2h2.6v36h-2.6zM408 2h2.6v36h-2.6zM412 1.8h2.6v36.4h-2.6zM416 2h2.6v36h-2.6zM420 7.2h2.6v25.6h-2.6zM424 2.4h2.6v35.2h-2.6zM428 2.4h2.6v35.2h-2.6zM432 2.4h2.6v35.2h-2.6zM436 2.4h2.6v35.2h-2.6zM440 2.2h2.6v35.6h-2.6zM444 2h2.6v36h-2.6zM448 2.2h2.6v35.6h-2.6zM452 3.2h2.6v33.6h-2.6zM456 16.6h2.6v6.8h-2.6zM460 17.4h2.6v5.2h-2.6zM464 17.4h2.6v5.2h-2.6zM468 16.2h2.6v7.6h-2.6zM472 16.2h2.6v7.6h-2.6zM476 16.4h2.6v7.2h-2.6zM480 16.6h2.6v6.8h-2.6zM484 16.2h2.6v7.6h-2.6zM488 15.2h2.6v9.6h-2.6zM492 15.8h2.6v8.4h-2.6zM496 16h2.6v8h-2.6zM500 15.6h2.6v8.8h-2.6zM504 13.8h2.6v12.4h-2.6zM508 15.6h2.6v8.8h-2.6zM512 15.6h2.6v8.8h-2.6zM516 15.8h2.6v8.4h-2.6zM520 15h2.6v10h-2.6zM524 15h2.6v10h-2.6zM528 15h2.6v10h-2.6zM532 15.8h2.6v8.4h-2.6zM536 18h2.6v4h-2.6zM540 12.2h2.6v15.6h-2.6zM544 2.6h2.6v34.8h-2.6zM548 13.4h2.6v13.2h-2.6zM552 2.2h2.6v35.6h-2.6zM556 1.4h2.6v37.2h-2.6zM560 2.4h2.6v35.2h-2.6zM564 1.6h2.6v36.8h-2.6zM568 2.2h2.6v35.6h-2.6zM572 1.8h2.6v36.4h-2.6zM576 2.4h2.6v35.2h-2.6zM580 3.6h2.6v32.8h-2.6zM584 2.6h2.6v34.8h-2.6zM588 1.8h2.6v36.4h-2.6zM592 2.6h2.6v34.8h-2.6zM596 2h2.6v36h-2.6zM600 2.6h2.6v34.8h-2.6zM604 9.8h2.6v20.4h-2.6zM608 9.6h2.6v20.8h-2.6zM612 14.4h2.6v11.2h-2.6zM616 2.4h2.6v35.2h-2.6zM620 1.6h2.6v36.8h-2.6zM624 2.2h2.6v35.6h-2.6zM628 1.2h2.6v37.6h-2.6zM632 2.2h2.6v35.6h-2.6zM636 2h2.6v36h-2.6zM640 2.2h2.6v35.6h-2.6zM644 3.2h2.6v33.6h-2.6zM648 2.2h2.6v35.6h-2.6zM652 1.8h2.6v36.4h-2.6zM656 2.4h2.6v35.2h-2.6zM660 1.6h2.6v36.8h-2.6zM664 2.6h2.6v34.8h-2.6zM668 2.2h2.6v35.6h-2.6zM672 3.4h2.6v33.2h-2.6zM676 13.4h2.6v13.2h-2.6zM680 2.2h2.6v35.6h-2.6zM684 1.4h2.6v37.2h-2.6zM688 2.2h2.6v35.6h-2.6zM692 1.4h2.6v37.2h-2.6zM696 2.2h2.6v35.6h-2.6zM700 1.4h2.6v37.2h-2.6zM704 2.8h2.6v34.4h-2.6zM708 14.6h2.6v10.8h-2.6zM712 0h2.6v40h-2.6zM716 1.2h2.6v37.6h-2.6zM720 0.4h2.6v39.2h-2.6zM724 2h2.6v36h-2.6zM728 0.8h2.6v38.4h-2.6zM732 1.8h2.6v36.4h-2.6zM736 8.4h2.6v23.2h-2.6zM740 15.2h2.6v9.6h-2.6zM744 17.6h2.6v4.8h-2.6zM748 19h2.6v2h-2.6z"/></svg><span class="faixa-drop" aria-hidden="true">drop</span></span>
+          <span class="faixa-tempo" aria-hidden="true">0:00</span>
+        </li>
+        <li class="faixa" data-faixa="aria" data-audio="assets/audio/previa-aria.m4a" data-dur="40" data-bpm="143" data-pulso>
+          <button class="faixa-tocar" type="button" aria-pressed="false" data-ouvir="Ouvir · Aria" data-pausar="Pausar · Aria" aria-label="Ouvir · Aria"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+          <span class="faixa-n" aria-hidden="true">02</span>
+          <span class="faixa-info">
+            <span class="faixa-titulo notranslate" translate="no">Aria</span>
+            <span class="faixa-meta"><span>Angel D-Nix</span><span>143 BPM</span><span>Prévia de 40 s</span></span>
+          </span>
+          <span class="faixa-onda" data-drop="16.78"><svg class="onda" viewBox="0 0 380 40" preserveAspectRatio="none" aria-hidden="true"><path class="onda-fundo" d="M0 17.4h2.6v5.2h-2.6zM4 17.4h2.6v5.2h-2.6zM8 17.8h2.6v4.4h-2.6zM12 17.6h2.6v4.8h-2.6zM16 17.4h2.6v5.2h-2.6zM20 17.6h2.6v4.8h-2.6zM24 17.6h2.6v4.8h-2.6zM28 17.4h2.6v5.2h-2.6zM32 16.6h2.6v6.8h-2.6zM36 16.6h2.6v6.8h-2.6zM40 16.6h2.6v6.8h-2.6zM44 16.4h2.6v7.2h-2.6zM48 15.4h2.6v9.2h-2.6zM52 16.2h2.6v7.6h-2.6zM56 16.4h2.6v7.2h-2.6zM60 8.2h2.6v23.6h-2.6zM64 0h2.6v40h-2.6zM68 0.8h2.6v38.4h-2.6zM72 0h2.6v40h-2.6zM76 0.8h2.6v38.4h-2.6zM80 0h2.6v40h-2.6zM84 0.8h2.6v38.4h-2.6zM88 0h2.6v40h-2.6zM92 0h2.6v40h-2.6zM96 0h2.6v40h-2.6zM100 0.6h2.6v38.8h-2.6zM104 0h2.6v40h-2.6zM108 0.6h2.6v38.8h-2.6zM112 0h2.6v40h-2.6zM116 0.6h2.6v38.8h-2.6zM120 0h2.6v40h-2.6zM124 0h2.6v40h-2.6zM128 0h2.6v40h-2.6zM132 0.6h2.6v38.8h-2.6zM136 0h2.6v40h-2.6zM140 0.6h2.6v38.8h-2.6zM144 0h2.6v40h-2.6zM148 0.6h2.6v38.8h-2.6zM152 0h2.6v40h-2.6zM156 0.2h2.6v39.6h-2.6zM160 0h2.6v40h-2.6zM164 0.8h2.6v38.4h-2.6zM168 0.2h2.6v39.6h-2.6zM172 4.2h2.6v31.6h-2.6zM176 17.4h2.6v5.2h-2.6zM180 17.2h2.6v5.6h-2.6zM184 16h2.6v8h-2.6zM188 9h2.6v22h-2.6zM192 0.4h2.6v39.2h-2.6zM196 1h2.6v38h-2.6zM200 0.2h2.6v39.6h-2.6zM204 0.6h2.6v38.8h-2.6zM208 0h2.6v40h-2.6zM212 0.6h2.6v38.8h-2.6zM216 0.2h2.6v39.6h-2.6zM220 0.4h2.6v39.2h-2.6zM224 0.6h2.6v38.8h-2.6zM228 1h2.6v38h-2.6zM232 0.4h2.6v39.2h-2.6zM236 1h2.6v38h-2.6zM240 0.6h2.6v38.8h-2.6zM244 1h2.6v38h-2.6zM248 0.8h2.6v38.4h-2.6zM252 1h2.6v38h-2.6zM256 0.4h2.6v39.2h-2.6zM260 0.8h2.6v38.4h-2.6zM264 0.6h2.6v38.8h-2.6zM268 0.8h2.6v38.4h-2.6zM272 0.2h2.6v39.6h-2.6zM276 0.6h2.6v38.8h-2.6zM280 0.4h2.6v39.2h-2.6zM284 3.6h2.6v32.8h-2.6zM288 17.4h2.6v5.2h-2.6zM292 17.4h2.6v5.2h-2.6zM296 17.6h2.6v4.8h-2.6zM300 17.6h2.6v4.8h-2.6zM304 17h2.6v6h-2.6zM308 16.4h2.6v7.2h-2.6zM312 16h2.6v8h-2.6zM316 9h2.6v22h-2.6zM320 0.4h2.6v39.2h-2.6zM324 1.2h2.6v37.6h-2.6zM328 0.6h2.6v38.8h-2.6zM332 1.2h2.6v37.6h-2.6zM336 0.4h2.6v39.2h-2.6zM340 1.2h2.6v37.6h-2.6zM344 0.8h2.6v38.4h-2.6zM348 0.8h2.6v38.4h-2.6zM352 0.4h2.6v39.2h-2.6zM356 1.2h2.6v37.6h-2.6zM360 0.4h2.6v39.2h-2.6zM364 1h2.6v38h-2.6zM368 0.4h2.6v39.2h-2.6zM372 0.8h2.6v38.4h-2.6zM376 0.2h2.6v39.6h-2.6z"/><path class="onda-luz" d="M0 17.4h2.6v5.2h-2.6zM4 17.4h2.6v5.2h-2.6zM8 17.8h2.6v4.4h-2.6zM12 17.6h2.6v4.8h-2.6zM16 17.4h2.6v5.2h-2.6zM20 17.6h2.6v4.8h-2.6zM24 17.6h2.6v4.8h-2.6zM28 17.4h2.6v5.2h-2.6zM32 16.6h2.6v6.8h-2.6zM36 16.6h2.6v6.8h-2.6zM40 16.6h2.6v6.8h-2.6zM44 16.4h2.6v7.2h-2.6zM48 15.4h2.6v9.2h-2.6zM52 16.2h2.6v7.6h-2.6zM56 16.4h2.6v7.2h-2.6zM60 8.2h2.6v23.6h-2.6zM64 0h2.6v40h-2.6zM68 0.8h2.6v38.4h-2.6zM72 0h2.6v40h-2.6zM76 0.8h2.6v38.4h-2.6zM80 0h2.6v40h-2.6zM84 0.8h2.6v38.4h-2.6zM88 0h2.6v40h-2.6zM92 0h2.6v40h-2.6zM96 0h2.6v40h-2.6zM100 0.6h2.6v38.8h-2.6zM104 0h2.6v40h-2.6zM108 0.6h2.6v38.8h-2.6zM112 0h2.6v40h-2.6zM116 0.6h2.6v38.8h-2.6zM120 0h2.6v40h-2.6zM124 0h2.6v40h-2.6zM128 0h2.6v40h-2.6zM132 0.6h2.6v38.8h-2.6zM136 0h2.6v40h-2.6zM140 0.6h2.6v38.8h-2.6zM144 0h2.6v40h-2.6zM148 0.6h2.6v38.8h-2.6zM152 0h2.6v40h-2.6zM156 0.2h2.6v39.6h-2.6zM160 0h2.6v40h-2.6zM164 0.8h2.6v38.4h-2.6zM168 0.2h2.6v39.6h-2.6zM172 4.2h2.6v31.6h-2.6zM176 17.4h2.6v5.2h-2.6zM180 17.2h2.6v5.6h-2.6zM184 16h2.6v8h-2.6zM188 9h2.6v22h-2.6zM192 0.4h2.6v39.2h-2.6zM196 1h2.6v38h-2.6zM200 0.2h2.6v39.6h-2.6zM204 0.6h2.6v38.8h-2.6zM208 0h2.6v40h-2.6zM212 0.6h2.6v38.8h-2.6zM216 0.2h2.6v39.6h-2.6zM220 0.4h2.6v39.2h-2.6zM224 0.6h2.6v38.8h-2.6zM228 1h2.6v38h-2.6zM232 0.4h2.6v39.2h-2.6zM236 1h2.6v38h-2.6zM240 0.6h2.6v38.8h-2.6zM244 1h2.6v38h-2.6zM248 0.8h2.6v38.4h-2.6zM252 1h2.6v38h-2.6zM256 0.4h2.6v39.2h-2.6zM260 0.8h2.6v38.4h-2.6zM264 0.6h2.6v38.8h-2.6zM268 0.8h2.6v38.4h-2.6zM272 0.2h2.6v39.6h-2.6zM276 0.6h2.6v38.8h-2.6zM280 0.4h2.6v39.2h-2.6zM284 3.6h2.6v32.8h-2.6zM288 17.4h2.6v5.2h-2.6zM292 17.4h2.6v5.2h-2.6zM296 17.6h2.6v4.8h-2.6zM300 17.6h2.6v4.8h-2.6zM304 17h2.6v6h-2.6zM308 16.4h2.6v7.2h-2.6zM312 16h2.6v8h-2.6zM316 9h2.6v22h-2.6zM320 0.4h2.6v39.2h-2.6zM324 1.2h2.6v37.6h-2.6zM328 0.6h2.6v38.8h-2.6zM332 1.2h2.6v37.6h-2.6zM336 0.4h2.6v39.2h-2.6zM340 1.2h2.6v37.6h-2.6zM344 0.8h2.6v38.4h-2.6zM348 0.8h2.6v38.4h-2.6zM352 0.4h2.6v39.2h-2.6zM356 1.2h2.6v37.6h-2.6zM360 0.4h2.6v39.2h-2.6zM364 1h2.6v38h-2.6zM368 0.4h2.6v39.2h-2.6zM372 0.8h2.6v38.4h-2.6zM376 0.2h2.6v39.6h-2.6z"/></svg><span class="faixa-drop" aria-hidden="true">drop</span></span>
+          <span class="faixa-tempo" aria-hidden="true">0:00</span>
+        </li>
+        <li class="faixa" data-faixa="samaya" data-audio="assets/audio/previa-samaya.m4a" data-dur="40" data-bpm="143" data-pulso>
+          <button class="faixa-tocar" type="button" aria-pressed="false" data-ouvir="Ouvir · Samaya" data-pausar="Pausar · Samaya" aria-label="Ouvir · Samaya"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+          <span class="faixa-n" aria-hidden="true">03</span>
+          <span class="faixa-info">
+            <span class="faixa-titulo notranslate" translate="no">Samaya</span>
+            <span class="faixa-meta"><span>Angel D-Nix &amp; Drop</span><span>143 BPM</span><span>Prévia de 40 s</span></span>
+          </span>
+          <span class="faixa-onda" data-drop="16.78"><svg class="onda" viewBox="0 0 380 40" preserveAspectRatio="none" aria-hidden="true"><path class="onda-fundo" d="M0 15.2h2.6v9.6h-2.6zM4 15.8h2.6v8.4h-2.6zM8 16.2h2.6v7.6h-2.6zM12 16.4h2.6v7.2h-2.6zM16 17.2h2.6v5.6h-2.6zM20 17.4h2.6v5.2h-2.6zM24 17.4h2.6v5.2h-2.6zM28 17.2h2.6v5.6h-2.6zM32 16h2.6v8h-2.6zM36 17.6h2.6v4.8h-2.6zM40 18.2h2.6v3.6h-2.6zM44 18.2h2.6v3.6h-2.6zM48 18.2h2.6v3.6h-2.6zM52 17.8h2.6v4.4h-2.6zM56 17.6h2.6v4.8h-2.6zM60 9h2.6v22h-2.6zM64 0h2.6v40h-2.6zM68 0.2h2.6v39.6h-2.6zM72 0.2h2.6v39.6h-2.6zM76 0.2h2.6v39.6h-2.6zM80 0.2h2.6v39.6h-2.6zM84 0.2h2.6v39.6h-2.6zM88 0.2h2.6v39.6h-2.6zM92 0.2h2.6v39.6h-2.6zM96 0.2h2.6v39.6h-2.6zM100 0.2h2.6v39.6h-2.6zM104 0.2h2.6v39.6h-2.6zM108 0.4h2.6v39.2h-2.6zM112 0.2h2.6v39.6h-2.6zM116 0.4h2.6v39.2h-2.6zM120 0.4h2.6v39.2h-2.6zM124 0.4h2.6v39.2h-2.6zM128 0.4h2.6v39.2h-2.6zM132 0.4h2.6v39.2h-2.6zM136 0.4h2.6v39.2h-2.6zM140 0.6h2.6v38.8h-2.6zM144 0.4h2.6v39.2h-2.6zM148 0.6h2.6v38.8h-2.6zM152 0.6h2.6v38.8h-2.6zM156 0.8h2.6v38.4h-2.6zM160 0.6h2.6v38.8h-2.6zM164 0.6h2.6v38.8h-2.6zM168 0.6h2.6v38.8h-2.6zM172 0.6h2.6v38.8h-2.6zM176 0.6h2.6v38.8h-2.6zM180 3.4h2.6v33.2h-2.6zM184 15.8h2.6v8.4h-2.6zM188 9h2.6v22h-2.6zM192 0.6h2.6v38.8h-2.6zM196 0.8h2.6v38.4h-2.6zM200 0.8h2.6v38.4h-2.6zM204 0.8h2.6v38.4h-2.6zM208 0.8h2.6v38.4h-2.6zM212 0.8h2.6v38.4h-2.6zM216 0.8h2.6v38.4h-2.6zM220 1h2.6v38h-2.6zM224 0.8h2.6v38.4h-2.6zM228 1h2.6v38h-2.6zM232 1h2.6v38h-2.6zM236 1h2.6v38h-2.6zM240 0.8h2.6v38.4h-2.6zM244 1h2.6v38h-2.6zM248 1h2.6v38h-2.6zM252 1.2h2.6v37.6h-2.6zM256 1h2.6v38h-2.6zM260 1.2h2.6v37.6h-2.6zM264 1h2.6v38h-2.6zM268 1.2h2.6v37.6h-2.6zM272 1.2h2.6v37.6h-2.6zM276 1.2h2.6v37.6h-2.6zM280 1.2h2.6v37.6h-2.6zM284 1.6h2.6v36.8h-2.6zM288 1.4h2.6v37.2h-2.6zM292 1.8h2.6v36.4h-2.6zM296 6.8h2.6v26.4h-2.6zM300 15.2h2.6v9.6h-2.6zM304 17.4h2.6v5.2h-2.6zM308 17.4h2.6v5.2h-2.6zM312 15.6h2.6v8.8h-2.6zM316 9.2h2.6v21.6h-2.6zM320 1.6h2.6v36.8h-2.6zM324 1.6h2.6v36.8h-2.6zM328 1.6h2.6v36.8h-2.6zM332 1.6h2.6v36.8h-2.6zM336 1.6h2.6v36.8h-2.6zM340 1.6h2.6v36.8h-2.6zM344 1.6h2.6v36.8h-2.6zM348 1.8h2.6v36.4h-2.6zM352 1.6h2.6v36.8h-2.6zM356 1.6h2.6v36.8h-2.6zM360 1.6h2.6v36.8h-2.6zM364 1.8h2.6v36.4h-2.6zM368 1.6h2.6v36.8h-2.6zM372 1.8h2.6v36.4h-2.6zM376 1.8h2.6v36.4h-2.6z"/><path class="onda-luz" d="M0 15.2h2.6v9.6h-2.6zM4 15.8h2.6v8.4h-2.6zM8 16.2h2.6v7.6h-2.6zM12 16.4h2.6v7.2h-2.6zM16 17.2h2.6v5.6h-2.6zM20 17.4h2.6v5.2h-2.6zM24 17.4h2.6v5.2h-2.6zM28 17.2h2.6v5.6h-2.6zM32 16h2.6v8h-2.6zM36 17.6h2.6v4.8h-2.6zM40 18.2h2.6v3.6h-2.6zM44 18.2h2.6v3.6h-2.6zM48 18.2h2.6v3.6h-2.6zM52 17.8h2.6v4.4h-2.6zM56 17.6h2.6v4.8h-2.6zM60 9h2.6v22h-2.6zM64 0h2.6v40h-2.6zM68 0.2h2.6v39.6h-2.6zM72 0.2h2.6v39.6h-2.6zM76 0.2h2.6v39.6h-2.6zM80 0.2h2.6v39.6h-2.6zM84 0.2h2.6v39.6h-2.6zM88 0.2h2.6v39.6h-2.6zM92 0.2h2.6v39.6h-2.6zM96 0.2h2.6v39.6h-2.6zM100 0.2h2.6v39.6h-2.6zM104 0.2h2.6v39.6h-2.6zM108 0.4h2.6v39.2h-2.6zM112 0.2h2.6v39.6h-2.6zM116 0.4h2.6v39.2h-2.6zM120 0.4h2.6v39.2h-2.6zM124 0.4h2.6v39.2h-2.6zM128 0.4h2.6v39.2h-2.6zM132 0.4h2.6v39.2h-2.6zM136 0.4h2.6v39.2h-2.6zM140 0.6h2.6v38.8h-2.6zM144 0.4h2.6v39.2h-2.6zM148 0.6h2.6v38.8h-2.6zM152 0.6h2.6v38.8h-2.6zM156 0.8h2.6v38.4h-2.6zM160 0.6h2.6v38.8h-2.6zM164 0.6h2.6v38.8h-2.6zM168 0.6h2.6v38.8h-2.6zM172 0.6h2.6v38.8h-2.6zM176 0.6h2.6v38.8h-2.6zM180 3.4h2.6v33.2h-2.6zM184 15.8h2.6v8.4h-2.6zM188 9h2.6v22h-2.6zM192 0.6h2.6v38.8h-2.6zM196 0.8h2.6v38.4h-2.6zM200 0.8h2.6v38.4h-2.6zM204 0.8h2.6v38.4h-2.6zM208 0.8h2.6v38.4h-2.6zM212 0.8h2.6v38.4h-2.6zM216 0.8h2.6v38.4h-2.6zM220 1h2.6v38h-2.6zM224 0.8h2.6v38.4h-2.6zM228 1h2.6v38h-2.6zM232 1h2.6v38h-2.6zM236 1h2.6v38h-2.6zM240 0.8h2.6v38.4h-2.6zM244 1h2.6v38h-2.6zM248 1h2.6v38h-2.6zM252 1.2h2.6v37.6h-2.6zM256 1h2.6v38h-2.6zM260 1.2h2.6v37.6h-2.6zM264 1h2.6v38h-2.6zM268 1.2h2.6v37.6h-2.6zM272 1.2h2.6v37.6h-2.6zM276 1.2h2.6v37.6h-2.6zM280 1.2h2.6v37.6h-2.6zM284 1.6h2.6v36.8h-2.6zM288 1.4h2.6v37.2h-2.6zM292 1.8h2.6v36.4h-2.6zM296 6.8h2.6v26.4h-2.6zM300 15.2h2.6v9.6h-2.6zM304 17.4h2.6v5.2h-2.6zM308 17.4h2.6v5.2h-2.6zM312 15.6h2.6v8.8h-2.6zM316 9.2h2.6v21.6h-2.6zM320 1.6h2.6v36.8h-2.6zM324 1.6h2.6v36.8h-2.6zM328 1.6h2.6v36.8h-2.6zM332 1.6h2.6v36.8h-2.6zM336 1.6h2.6v36.8h-2.6zM340 1.6h2.6v36.8h-2.6zM344 1.6h2.6v36.8h-2.6zM348 1.8h2.6v36.4h-2.6zM352 1.6h2.6v36.8h-2.6zM356 1.6h2.6v36.8h-2.6zM360 1.6h2.6v36.8h-2.6zM364 1.8h2.6v36.4h-2.6zM368 1.6h2.6v36.8h-2.6zM372 1.8h2.6v36.4h-2.6zM376 1.8h2.6v36.4h-2.6z"/></svg><span class="faixa-drop" aria-hidden="true">drop</span></span>
+          <span class="faixa-tempo" aria-hidden="true">0:00</span>
+        </li>
+        <li class="faixa" data-faixa="god" data-audio="assets/audio/previa-god.m4a" data-dur="40" data-bpm="143" data-pulso>
+          <button class="faixa-tocar" type="button" aria-pressed="false" data-ouvir="Ouvir · God is a Woman (Angel D-Nix Remix)" data-pausar="Pausar · God is a Woman (Angel D-Nix Remix)" aria-label="Ouvir · God is a Woman (Angel D-Nix Remix)"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+          <span class="faixa-n" aria-hidden="true">04</span>
+          <span class="faixa-info">
+            <span class="faixa-titulo notranslate" translate="no">God is a Woman <em>Angel D-Nix Remix</em></span>
+            <span class="faixa-meta"><span>Ariana Grande</span><span>143 BPM</span><span>Prévia de 40 s</span></span>
+          </span>
+          <span class="faixa-onda" data-drop="16.78"><svg class="onda" viewBox="0 0 376 40" preserveAspectRatio="none" aria-hidden="true"><path class="onda-fundo" d="M0 8.2h2.6v23.6h-2.6zM4 8.2h2.6v23.6h-2.6zM8 8.2h2.6v23.6h-2.6zM12 8.2h2.6v23.6h-2.6zM16 8.4h2.6v23.2h-2.6zM20 8.4h2.6v23.2h-2.6zM24 11.8h2.6v16.4h-2.6zM28 16.8h2.6v6.4h-2.6zM32 17h2.6v6h-2.6zM36 17h2.6v6h-2.6zM40 17h2.6v6h-2.6zM44 16.6h2.6v6.8h-2.6zM48 16.6h2.6v6.8h-2.6zM52 15.8h2.6v8.4h-2.6zM56 6.6h2.6v26.8h-2.6zM60 0.8h2.6v38.4h-2.6zM64 0.6h2.6v38.8h-2.6zM68 1.8h2.6v36.4h-2.6zM72 1.4h2.6v37.2h-2.6zM76 1.6h2.6v36.8h-2.6zM80 1.2h2.6v37.6h-2.6zM84 1.4h2.6v37.2h-2.6zM88 0.2h2.6v39.6h-2.6zM92 0.2h2.6v39.6h-2.6zM96 1h2.6v38h-2.6zM100 1.4h2.6v37.2h-2.6zM104 1h2.6v38h-2.6zM108 1.4h2.6v37.2h-2.6zM112 1h2.6v38h-2.6zM116 1.4h2.6v37.2h-2.6zM120 0h2.6v40h-2.6zM124 0.2h2.6v39.6h-2.6zM128 0h2.6v40h-2.6zM132 1.4h2.6v37.2h-2.6zM136 1h2.6v38h-2.6zM140 1.4h2.6v37.2h-2.6zM144 1h2.6v38h-2.6zM148 3.6h2.6v32.8h-2.6zM152 0.2h2.6v39.6h-2.6zM156 0.2h2.6v39.6h-2.6zM160 1h2.6v38h-2.6zM164 1.4h2.6v37.2h-2.6zM168 1.2h2.6v37.6h-2.6zM172 1.4h2.6v37.2h-2.6zM176 7.6h2.6v24.8h-2.6zM180 17.6h2.6v4.8h-2.6zM184 5.8h2.6v28.4h-2.6zM188 0.4h2.6v39.2h-2.6zM192 0.2h2.6v39.6h-2.6zM196 1.4h2.6v37.2h-2.6zM200 1.4h2.6v37.2h-2.6zM204 1.4h2.6v37.2h-2.6zM208 1.2h2.6v37.6h-2.6zM212 1.4h2.6v37.2h-2.6zM216 0.4h2.6v39.2h-2.6zM220 0.4h2.6v39.2h-2.6zM224 1.4h2.6v37.2h-2.6zM228 1.4h2.6v37.2h-2.6zM232 1.4h2.6v37.2h-2.6zM236 1.6h2.6v36.8h-2.6zM240 1.2h2.6v37.6h-2.6zM244 1.6h2.6v36.8h-2.6zM248 0.2h2.6v39.6h-2.6zM252 0.4h2.6v39.2h-2.6zM256 0.2h2.6v39.6h-2.6zM260 1.4h2.6v37.2h-2.6zM264 1.4h2.6v37.2h-2.6zM268 1.6h2.6v36.8h-2.6zM272 1.4h2.6v37.2h-2.6zM276 1.4h2.6v37.2h-2.6zM280 0.8h2.6v38.4h-2.6zM284 0.6h2.6v38.8h-2.6zM288 2.2h2.6v35.6h-2.6zM292 2.2h2.6v35.6h-2.6zM296 2.2h2.6v35.6h-2.6zM300 11h2.6v18h-2.6zM304 15.6h2.6v8.8h-2.6zM308 17.2h2.6v5.6h-2.6zM312 5.6h2.6v28.8h-2.6zM316 0.8h2.6v38.4h-2.6zM320 0.2h2.6v39.6h-2.6zM324 2h2.6v36h-2.6zM328 1.4h2.6v37.2h-2.6zM332 2h2.6v36h-2.6zM336 1.4h2.6v37.2h-2.6zM340 2h2.6v36h-2.6zM344 0.4h2.6v39.2h-2.6zM348 0.8h2.6v38.4h-2.6zM352 1.4h2.6v37.2h-2.6zM356 2h2.6v36h-2.6zM360 1.6h2.6v36.8h-2.6zM364 2h2.6v36h-2.6zM368 1.4h2.6v37.2h-2.6zM372 1.8h2.6v36.4h-2.6z"/><path class="onda-luz" d="M0 8.2h2.6v23.6h-2.6zM4 8.2h2.6v23.6h-2.6zM8 8.2h2.6v23.6h-2.6zM12 8.2h2.6v23.6h-2.6zM16 8.4h2.6v23.2h-2.6zM20 8.4h2.6v23.2h-2.6zM24 11.8h2.6v16.4h-2.6zM28 16.8h2.6v6.4h-2.6zM32 17h2.6v6h-2.6zM36 17h2.6v6h-2.6zM40 17h2.6v6h-2.6zM44 16.6h2.6v6.8h-2.6zM48 16.6h2.6v6.8h-2.6zM52 15.8h2.6v8.4h-2.6zM56 6.6h2.6v26.8h-2.6zM60 0.8h2.6v38.4h-2.6zM64 0.6h2.6v38.8h-2.6zM68 1.8h2.6v36.4h-2.6zM72 1.4h2.6v37.2h-2.6zM76 1.6h2.6v36.8h-2.6zM80 1.2h2.6v37.6h-2.6zM84 1.4h2.6v37.2h-2.6zM88 0.2h2.6v39.6h-2.6zM92 0.2h2.6v39.6h-2.6zM96 1h2.6v38h-2.6zM100 1.4h2.6v37.2h-2.6zM104 1h2.6v38h-2.6zM108 1.4h2.6v37.2h-2.6zM112 1h2.6v38h-2.6zM116 1.4h2.6v37.2h-2.6zM120 0h2.6v40h-2.6zM124 0.2h2.6v39.6h-2.6zM128 0h2.6v40h-2.6zM132 1.4h2.6v37.2h-2.6zM136 1h2.6v38h-2.6zM140 1.4h2.6v37.2h-2.6zM144 1h2.6v38h-2.6zM148 3.6h2.6v32.8h-2.6zM152 0.2h2.6v39.6h-2.6zM156 0.2h2.6v39.6h-2.6zM160 1h2.6v38h-2.6zM164 1.4h2.6v37.2h-2.6zM168 1.2h2.6v37.6h-2.6zM172 1.4h2.6v37.2h-2.6zM176 7.6h2.6v24.8h-2.6zM180 17.6h2.6v4.8h-2.6zM184 5.8h2.6v28.4h-2.6zM188 0.4h2.6v39.2h-2.6zM192 0.2h2.6v39.6h-2.6zM196 1.4h2.6v37.2h-2.6zM200 1.4h2.6v37.2h-2.6zM204 1.4h2.6v37.2h-2.6zM208 1.2h2.6v37.6h-2.6zM212 1.4h2.6v37.2h-2.6zM216 0.4h2.6v39.2h-2.6zM220 0.4h2.6v39.2h-2.6zM224 1.4h2.6v37.2h-2.6zM228 1.4h2.6v37.2h-2.6zM232 1.4h2.6v37.2h-2.6zM236 1.6h2.6v36.8h-2.6zM240 1.2h2.6v37.6h-2.6zM244 1.6h2.6v36.8h-2.6zM248 0.2h2.6v39.6h-2.6zM252 0.4h2.6v39.2h-2.6zM256 0.2h2.6v39.6h-2.6zM260 1.4h2.6v37.2h-2.6zM264 1.4h2.6v37.2h-2.6zM268 1.6h2.6v36.8h-2.6zM272 1.4h2.6v37.2h-2.6zM276 1.4h2.6v37.2h-2.6zM280 0.8h2.6v38.4h-2.6zM284 0.6h2.6v38.8h-2.6zM288 2.2h2.6v35.6h-2.6zM292 2.2h2.6v35.6h-2.6zM296 2.2h2.6v35.6h-2.6zM300 11h2.6v18h-2.6zM304 15.6h2.6v8.8h-2.6zM308 17.2h2.6v5.6h-2.6zM312 5.6h2.6v28.8h-2.6zM316 0.8h2.6v38.4h-2.6zM320 0.2h2.6v39.6h-2.6zM324 2h2.6v36h-2.6zM328 1.4h2.6v37.2h-2.6zM332 2h2.6v36h-2.6zM336 1.4h2.6v37.2h-2.6zM340 2h2.6v36h-2.6zM344 0.4h2.6v39.2h-2.6zM348 0.8h2.6v38.4h-2.6zM352 1.4h2.6v37.2h-2.6zM356 2h2.6v36h-2.6zM360 1.6h2.6v36.8h-2.6zM364 2h2.6v36h-2.6zM368 1.4h2.6v37.2h-2.6zM372 1.8h2.6v36.4h-2.6z"/></svg><span class="faixa-drop" aria-hidden="true">drop</span></span>
+          <span class="faixa-tempo" aria-hidden="true">0:00</span>
+        </li>
+        <li class="faixa" data-faixa="drogas" data-audio="assets/audio/previa-drogas.m4a" data-dur="40" data-bpm="140" data-pulso>
+          <button class="faixa-tocar" type="button" aria-pressed="false" data-ouvir="Ouvir · Drogas e Rosas (Arcanne &amp; Angel D-Nix Remix)" data-pausar="Pausar · Drogas e Rosas (Arcanne &amp; Angel D-Nix Remix)" aria-label="Ouvir · Drogas e Rosas (Arcanne &amp; Angel D-Nix Remix)"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg></button>
+          <span class="faixa-n" aria-hidden="true">05</span>
+          <span class="faixa-info">
+            <span class="faixa-titulo notranslate" translate="no">Drogas e Rosas <em>Arcanne &amp; Angel D-Nix Remix</em></span>
+            <span class="faixa-meta"><span>140 BPM</span><span>Prévia de 40 s</span></span>
+          </span>
+          <span class="faixa-onda" data-drop="16.78"><svg class="onda" viewBox="0 0 372 40" preserveAspectRatio="none" aria-hidden="true"><path class="onda-fundo" d="M0 11.6h2.6v16.8h-2.6zM4 11.4h2.6v17.2h-2.6zM8 12h2.6v16h-2.6zM12 12.2h2.6v15.6h-2.6zM16 12.6h2.6v14.8h-2.6zM20 13h2.6v14h-2.6zM24 13.8h2.6v12.4h-2.6zM28 14.4h2.6v11.2h-2.6zM32 17.6h2.6v4.8h-2.6zM36 18.4h2.6v3.2h-2.6zM40 18.8h2.6v2.4h-2.6zM44 19h2.6v2h-2.6zM48 18h2.6v4h-2.6zM52 16.6h2.6v6.8h-2.6zM56 14.8h2.6v10.4h-2.6zM60 8.8h2.6v22.4h-2.6zM64 0.2h2.6v39.6h-2.6zM68 1.2h2.6v37.6h-2.6zM72 2.6h2.6v34.8h-2.6zM76 0.6h2.6v38.8h-2.6zM80 0.6h2.6v38.8h-2.6zM84 1h2.6v38h-2.6zM88 1.2h2.6v37.6h-2.6zM92 0.4h2.6v39.2h-2.6zM96 0h2.6v40h-2.6zM100 0.6h2.6v38.8h-2.6zM104 0.6h2.6v38.8h-2.6zM108 0.6h2.6v38.8h-2.6zM112 0.6h2.6v38.8h-2.6zM116 0.4h2.6v39.2h-2.6zM120 0.6h2.6v38.8h-2.6zM124 1.2h2.6v37.6h-2.6zM128 5.2h2.6v29.6h-2.6zM132 1h2.6v38h-2.6zM136 2.6h2.6v34.8h-2.6zM140 0.6h2.6v38.8h-2.6zM144 0.6h2.6v38.8h-2.6zM148 1h2.6v38h-2.6zM152 1h2.6v38h-2.6zM156 0.4h2.6v39.2h-2.6zM160 0h2.6v40h-2.6zM164 0.6h2.6v38.8h-2.6zM168 0.6h2.6v38.8h-2.6zM172 0.6h2.6v38.8h-2.6zM176 0.8h2.6v38.4h-2.6zM180 0.8h2.6v38.4h-2.6zM184 1.2h2.6v37.6h-2.6zM188 1.4h2.6v37.2h-2.6zM192 5.4h2.6v29.2h-2.6zM196 0.2h2.6v39.6h-2.6zM200 1.4h2.6v37.2h-2.6zM204 0.6h2.6v38.8h-2.6zM208 0.6h2.6v38.8h-2.6zM212 0.6h2.6v38.8h-2.6zM216 1.2h2.6v37.6h-2.6zM220 1h2.6v38h-2.6zM224 0.4h2.6v39.2h-2.6zM228 0h2.6v40h-2.6zM232 0.6h2.6v38.8h-2.6zM236 0.6h2.6v38.8h-2.6zM240 0.8h2.6v38.4h-2.6zM244 0.8h2.6v38.4h-2.6zM248 0.8h2.6v38.4h-2.6zM252 0.8h2.6v38.4h-2.6zM256 1.4h2.6v37.2h-2.6zM260 1.2h2.6v37.6h-2.6zM264 1.4h2.6v37.2h-2.6zM268 0.8h2.6v38.4h-2.6zM272 1.6h2.6v36.8h-2.6zM276 4h2.6v32h-2.6zM280 7.6h2.6v24.8h-2.6zM284 11h2.6v18h-2.6zM288 15h2.6v10h-2.6zM292 15.4h2.6v9.2h-2.6zM296 17h2.6v6h-2.6zM300 18.6h2.6v2.8h-2.6zM304 17.8h2.6v4.4h-2.6zM308 16.8h2.6v6.4h-2.6zM312 14.2h2.6v11.6h-2.6zM316 9h2.6v22h-2.6zM320 1.6h2.6v36.8h-2.6zM324 1.8h2.6v36.4h-2.6zM328 2.8h2.6v34.4h-2.6zM332 1h2.6v38h-2.6zM336 1h2.6v38h-2.6zM340 1.6h2.6v36.8h-2.6zM344 1.6h2.6v36.8h-2.6zM348 1h2.6v38h-2.6zM352 0.8h2.6v38.4h-2.6zM356 1.2h2.6v37.6h-2.6zM360 1.2h2.6v37.6h-2.6zM364 1h2.6v38h-2.6zM368 1h2.6v38h-2.6z"/><path class="onda-luz" d="M0 11.6h2.6v16.8h-2.6zM4 11.4h2.6v17.2h-2.6zM8 12h2.6v16h-2.6zM12 12.2h2.6v15.6h-2.6zM16 12.6h2.6v14.8h-2.6zM20 13h2.6v14h-2.6zM24 13.8h2.6v12.4h-2.6zM28 14.4h2.6v11.2h-2.6zM32 17.6h2.6v4.8h-2.6zM36 18.4h2.6v3.2h-2.6zM40 18.8h2.6v2.4h-2.6zM44 19h2.6v2h-2.6zM48 18h2.6v4h-2.6zM52 16.6h2.6v6.8h-2.6zM56 14.8h2.6v10.4h-2.6zM60 8.8h2.6v22.4h-2.6zM64 0.2h2.6v39.6h-2.6zM68 1.2h2.6v37.6h-2.6zM72 2.6h2.6v34.8h-2.6zM76 0.6h2.6v38.8h-2.6zM80 0.6h2.6v38.8h-2.6zM84 1h2.6v38h-2.6zM88 1.2h2.6v37.6h-2.6zM92 0.4h2.6v39.2h-2.6zM96 0h2.6v40h-2.6zM100 0.6h2.6v38.8h-2.6zM104 0.6h2.6v38.8h-2.6zM108 0.6h2.6v38.8h-2.6zM112 0.6h2.6v38.8h-2.6zM116 0.4h2.6v39.2h-2.6zM120 0.6h2.6v38.8h-2.6zM124 1.2h2.6v37.6h-2.6zM128 5.2h2.6v29.6h-2.6zM132 1h2.6v38h-2.6zM136 2.6h2.6v34.8h-2.6zM140 0.6h2.6v38.8h-2.6zM144 0.6h2.6v38.8h-2.6zM148 1h2.6v38h-2.6zM152 1h2.6v38h-2.6zM156 0.4h2.6v39.2h-2.6zM160 0h2.6v40h-2.6zM164 0.6h2.6v38.8h-2.6zM168 0.6h2.6v38.8h-2.6zM172 0.6h2.6v38.8h-2.6zM176 0.8h2.6v38.4h-2.6zM180 0.8h2.6v38.4h-2.6zM184 1.2h2.6v37.6h-2.6zM188 1.4h2.6v37.2h-2.6zM192 5.4h2.6v29.2h-2.6zM196 0.2h2.6v39.6h-2.6zM200 1.4h2.6v37.2h-2.6zM204 0.6h2.6v38.8h-2.6zM208 0.6h2.6v38.8h-2.6zM212 0.6h2.6v38.8h-2.6zM216 1.2h2.6v37.6h-2.6zM220 1h2.6v38h-2.6zM224 0.4h2.6v39.2h-2.6zM228 0h2.6v40h-2.6zM232 0.6h2.6v38.8h-2.6zM236 0.6h2.6v38.8h-2.6zM240 0.8h2.6v38.4h-2.6zM244 0.8h2.6v38.4h-2.6zM248 0.8h2.6v38.4h-2.6zM252 0.8h2.6v38.4h-2.6zM256 1.4h2.6v37.2h-2.6zM260 1.2h2.6v37.6h-2.6zM264 1.4h2.6v37.2h-2.6zM268 0.8h2.6v38.4h-2.6zM272 1.6h2.6v36.8h-2.6zM276 4h2.6v32h-2.6zM280 7.6h2.6v24.8h-2.6zM284 11h2.6v18h-2.6zM288 15h2.6v10h-2.6zM292 15.4h2.6v9.2h-2.6zM296 17h2.6v6h-2.6zM300 18.6h2.6v2.8h-2.6zM304 17.8h2.6v4.4h-2.6zM308 16.8h2.6v6.4h-2.6zM312 14.2h2.6v11.6h-2.6zM316 9h2.6v22h-2.6zM320 1.6h2.6v36.8h-2.6zM324 1.8h2.6v36.4h-2.6zM328 2.8h2.6v34.4h-2.6zM332 1h2.6v38h-2.6zM336 1h2.6v38h-2.6zM340 1.6h2.6v36.8h-2.6zM344 1.6h2.6v36.8h-2.6zM348 1h2.6v38h-2.6zM352 0.8h2.6v38.4h-2.6zM356 1.2h2.6v37.6h-2.6zM360 1.2h2.6v37.6h-2.6zM364 1h2.6v38h-2.6zM368 1h2.6v38h-2.6z"/></svg><span class="faixa-drop" aria-hidden="true">drop</span></span>
+          <span class="faixa-tempo" aria-hidden="true">0:00</span>
+        </li>
+    </ol>
+  </section>
+
+  <section class="pista" id="pista" aria-labelledby="pista-t">
+    <header class="secao-cab">
+      <p class="rotulo">04 · Na pista</p>
+      <h2 class="secao-titulo" id="pista-t">De noite e de dia, de frente para a pista.</h2>
+    </header>
+    <div class="cinema">
+        <figure class="tela" data-k="ted">
+          <video class="tela-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/ted.jpg" data-src="assets/video/ted.mp4" data-src-m="assets/video/ted-m.mp4"></video>
+          <figcaption class="tela-legenda"><span class="tela-titulo">Ted, à noite</span><span class="tela-sub">Aria, filmado em 4K</span></figcaption>
+        </figure>
+        <figure class="tela" data-k="horus">
+          <video class="tela-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/horus.jpg" data-src="assets/video/horus.mp4" data-src-m="assets/video/horus-m.mp4"></video>
+          <figcaption class="tela-legenda"><span class="tela-titulo">Horus, de dia</span><span class="tela-sub">Filmado em 4K</span></figcaption>
+        </figure>
+    </div>
+    <div class="noites-cab">
+      <h3 class="sub-titulo">Noites</h3>
+      <p class="nota noites-dica" aria-hidden="true">Arraste para o lado<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></p>
+    </div>
+    <ul class="noites" tabindex="0" aria-label="Noites">
+          <li class="noite" data-k="0">
+            <div class="noite-janela">
+              <video class="noite-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/anaya.jpg" data-src="assets/video/noites/anaya.mp4"></video>
+            </div>
+            <p class="noite-n" aria-hidden="true">01</p>
+            <h3 class="noite-titulo notranslate" translate="no">Anaya</h3>
+            <button class="noite-filme" type="button" data-filme="assets/video/filmes/anaya.mp4" data-capa="assets/img/quadros/filme-anaya.jpg" data-titulo="Aftermovie · Anaya"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir ao aftermovie · 1:04</span></button>
+          </li>
+          <li class="noite" data-k="1">
+            <div class="noite-janela">
+              <video class="noite-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/arcadia.jpg" data-src="assets/video/noites/arcadia.mp4"></video>
+            </div>
+            <p class="noite-n" aria-hidden="true">02</p>
+            <h3 class="noite-titulo notranslate" translate="no">Arcadia</h3>
+            <button class="noite-filme" type="button" data-filme="assets/video/filmes/arcadia.mp4" data-capa="assets/img/quadros/filme-arcadia.jpg" data-titulo="Aftermovie · Arcadia"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir ao aftermovie · 1:01</span></button>
+          </li>
+          <li class="noite" data-k="2">
+            <div class="noite-janela">
+              <video class="noite-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/clubin.jpg" data-src="assets/video/noites/clubin.mp4"></video>
+            </div>
+            <p class="noite-n" aria-hidden="true">03</p>
+            <h3 class="noite-titulo notranslate" translate="no">Clubin</h3>
+            <button class="noite-filme" type="button" data-filme="assets/video/filmes/clubin.mp4" data-capa="assets/img/quadros/filme-clubin.jpg" data-titulo="Aftermovie · Clubin"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span>Assistir ao aftermovie · 56 s</span></button>
+          </li>
+          <li class="noite" data-k="3">
+            <div class="noite-janela">
+              <video class="noite-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/arena.jpg" data-src="assets/video/noites/arena.mp4"></video>
+            </div>
+            <p class="noite-n" aria-hidden="true">04</p>
+            <h3 class="noite-titulo notranslate" translate="no">Arena Épico</h3>
+            
+          </li>
+          <li class="noite" data-k="4">
+            <div class="noite-janela">
+              <video class="noite-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/holli.jpg" data-src="assets/video/noites/holli.mp4"></video>
+            </div>
+            <p class="noite-n" aria-hidden="true">05</p>
+            <h3 class="noite-titulo notranslate" translate="no">Holli</h3>
+            
+          </li>
+          <li class="noite" data-k="5">
+            <div class="noite-janela">
+              <video class="noite-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="assets/img/quadros/ted-dia.jpg" data-src="assets/video/noites/ted-dia.mp4"></video>
+            </div>
+            <p class="noite-n" aria-hidden="true">06</p>
+            <h3 class="noite-titulo notranslate" translate="no">Ted · de dia</h3>
+            
+          </li>
+    </ul>
+    <div class="palcos">
+      <p class="rotulo">Palcos dos vídeos e fotos</p>
+      <ul class="palcos-lista"><li class="notranslate" translate="no">Anaya</li><li class="palco-sep" aria-hidden="true">${ICONE.tri}</li><li class="notranslate" translate="no">Arcadia</li><li class="palco-sep" aria-hidden="true">${ICONE.tri}</li><li class="notranslate" translate="no">Ted</li><li class="palco-sep" aria-hidden="true">${ICONE.tri}</li><li class="notranslate" translate="no">Horus</li><li class="palco-sep" aria-hidden="true">${ICONE.tri}</li><li class="notranslate" translate="no">Arena Épico</li><li class="palco-sep" aria-hidden="true">${ICONE.tri}</li><li class="notranslate" translate="no">Holli</li><li class="palco-sep" aria-hidden="true">${ICONE.tri}</li><li class="notranslate" translate="no">Clubin</li></ul>
+    </div>
+  </section>
+
+  <section class="retratos" id="retratos" aria-labelledby="retratos-t">
+    <header class="secao-cab">
+      <p class="rotulo">05 · Retratos</p>
+      <h2 class="secao-titulo" id="retratos-t">Retratos</h2>
+      <p class="secao-intro">Ensaio de 2026 e fotos de evento. Toque numa foto para ver em tamanho grande.</p>
+    </header>
+    <ul class="galeria">
+          <li class="retrato retrato--ensaio" data-k="0">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/02.webp" data-alt="Sentada, com o dedo no queixo e o olhar para cima" aria-label="Ver em tamanho grande: Sentada, com o dedo no queixo e o olhar para cima">
+              <img class="retrato-img" src="assets/img/fotos/02-m.webp" srcset="assets/img/fotos/02-m.webp 800w, assets/img/fotos/02.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1600" height="2400" alt="Sentada, com o dedo no queixo e o olhar para cima" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="1">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/06.webp" data-alt="Sentada, abraçando o joelho, mão no cabelo" aria-label="Ver em tamanho grande: Sentada, abraçando o joelho, mão no cabelo">
+              <img class="retrato-img" src="assets/img/fotos/06-m.webp" srcset="assets/img/fotos/06-m.webp 800w, assets/img/fotos/06.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1600" height="2400" alt="Sentada, abraçando o joelho, mão no cabelo" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="2">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/03.webp" data-alt="De moletom branco com uma borboleta azul, a mão aberta para a câmera, fundo azul" aria-label="Ver em tamanho grande: De moletom branco com uma borboleta azul, a mão aberta para a câmera, fundo azul">
+              <img class="retrato-img" src="assets/img/fotos/03-m.webp" srcset="assets/img/fotos/03-m.webp 800w, assets/img/fotos/03.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1600" height="2400" alt="De moletom branco com uma borboleta azul, a mão aberta para a câmera, fundo azul" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="3">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/10.webp" data-alt="De blusa de estrelas, olhando para a câmera" aria-label="Ver em tamanho grande: De blusa de estrelas, olhando para a câmera">
+              <img class="retrato-img" src="assets/img/fotos/10-m.webp" srcset="assets/img/fotos/10-m.webp 800w, assets/img/fotos/10.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1600" height="2400" alt="De blusa de estrelas, olhando para a câmera" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="4">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/05.webp" data-alt="De corpo inteiro, de botas e calça preta" aria-label="Ver em tamanho grande: De corpo inteiro, de botas e calça preta">
+              <img class="retrato-img" src="assets/img/fotos/05-m.webp" srcset="assets/img/fotos/05-m.webp 800w, assets/img/fotos/05.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1600" height="2400" alt="De corpo inteiro, de botas e calça preta" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="5">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/07.webp" data-alt="Mão no cabelo, rosto inclinado" aria-label="Ver em tamanho grande: Mão no cabelo, rosto inclinado">
+              <img class="retrato-img" src="assets/img/fotos/07-m.webp" srcset="assets/img/fotos/07-m.webp 800w, assets/img/fotos/07.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1600" height="2400" alt="Mão no cabelo, rosto inclinado" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="6">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/09.webp" data-alt="O cabelo cobrindo metade do rosto, mão no queixo" aria-label="Ver em tamanho grande: O cabelo cobrindo metade do rosto, mão no queixo">
+              <img class="retrato-img" src="assets/img/fotos/09-m.webp" srcset="assets/img/fotos/09-m.webp 659w, assets/img/fotos/09.webp 1318w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1318" height="2400" alt="O cabelo cobrindo metade do rosto, mão no queixo" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="7">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/04.webp" data-alt="De blusa preta bordada de estrelas, braço cruzado, olhando para o lado" aria-label="Ver em tamanho grande: De blusa preta bordada de estrelas, braço cruzado, olhando para o lado">
+              <img class="retrato-img" src="assets/img/fotos/04-m.webp" srcset="assets/img/fotos/04-m.webp 800w, assets/img/fotos/04.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1600" height="2400" alt="De blusa preta bordada de estrelas, braço cruzado, olhando para o lado" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="8">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/08.webp" data-alt="Sentada numa cadeira de madeira, perna cruzada" aria-label="Ver em tamanho grande: Sentada numa cadeira de madeira, perna cruzada">
+              <img class="retrato-img" src="assets/img/fotos/08-m.webp" srcset="assets/img/fotos/08-m.webp 800w, assets/img/fotos/08.webp 1600w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1600" height="2400" alt="Sentada numa cadeira de madeira, perna cruzada" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--ensaio" data-k="9">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/11.webp" data-alt="De jaqueta de couro preta, fundo cinza" aria-label="Ver em tamanho grande: De jaqueta de couro preta, fundo cinza">
+              <img class="retrato-img" src="assets/img/fotos/11-m.webp" srcset="assets/img/fotos/11-m.webp 674w, assets/img/fotos/11.webp 1349w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1349" height="2400" alt="De jaqueta de couro preta, fundo cinza" loading="lazy" decoding="async">
+            </button>
+          </li>
+    </ul>
+    <h3 class="sub-titulo retratos-eventos">Nos eventos</h3>
+    <ul class="galeria galeria--eventos">
+          <li class="retrato retrato--evento" data-k="10">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/e1.webp" data-alt="A pista lotada diante da cabine, com o painel do palco ao fundo" aria-label="Ver em tamanho grande: A pista lotada diante da cabine, com o painel do palco ao fundo">
+              <img class="retrato-img" src="assets/img/fotos/e1-m.webp" srcset="assets/img/fotos/e1-m.webp 1200w, assets/img/fotos/e1.webp 2400w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="2400" height="1600" alt="A pista lotada diante da cabine, com o painel do palco ao fundo" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--evento" data-k="11">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/e2.webp" data-alt="Na cabine, de fones e óculos escuros" aria-label="Ver em tamanho grande: Na cabine, de fones e óculos escuros">
+              <img class="retrato-img" src="assets/img/fotos/e2-m.webp" srcset="assets/img/fotos/e2-m.webp 1200w, assets/img/fotos/e2.webp 2000w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="2000" height="2000" alt="Na cabine, de fones e óculos escuros" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--evento" data-k="12">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/e3.webp" data-alt="De óculos escuros e fones, diante de um painel colorido" aria-label="Ver em tamanho grande: De óculos escuros e fones, diante de um painel colorido">
+              <img class="retrato-img" src="assets/img/fotos/e3-m.webp" srcset="assets/img/fotos/e3-m.webp 963w, assets/img/fotos/e3.webp 1440w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="1440" height="1795" alt="De óculos escuros e fones, diante de um painel colorido" loading="lazy" decoding="async">
+            </button>
+          </li>
+          <li class="retrato retrato--evento" data-k="13">
+            <button class="retrato-botao" type="button" data-grande="assets/img/fotos/e4.webp" data-alt="O palco decorado e a pista de dia" aria-label="Ver em tamanho grande: O palco decorado e a pista de dia">
+              <img class="retrato-img" src="assets/img/fotos/e4-m.webp" srcset="assets/img/fotos/e4-m.webp 1200w, assets/img/fotos/e4.webp 2000w" sizes="(min-width: 1100px) 30vw, (min-width: 700px) 46vw, 92vw" width="2000" height="1333" alt="O palco decorado e a pista de dia" loading="lazy" decoding="async">
+            </button>
+          </li>
+    </ul>
+  </section>
+
+  <section class="booking" id="booking" aria-labelledby="booking-t">
+    <div class="booking-grade">
+      <div class="booking-texto">
+        <p class="rotulo">06 · Booking</p>
+        <h2 class="booking-titulo" id="booking-t">Leve a Angel D-Nix para a sua pista.</h2>
+        <p class="booking-lead">Conte a data, a cidade e o evento. O pedido sai pronto, com tudo o que a produção precisa saber.</p>
+        <div class="acoes">
+          
+          <a class="botao botao--linha" href="#press">Ver o press kit</a>
+        </div>
+        <div class="agencia">
+          <img class="agencia-logo" src="assets/img/marca/snake.webp" width="480" height="530" alt="" loading="lazy" decoding="async">
+          <p><span class="rotulo">Agência</span><span class="agencia-nome notranslate" translate="no">Snake</span></p>
+        </div>
+      </div>
+      <form class="pedido" data-canal="" data-ola="Olá! Pedido de booking para Angel D-Nix:" data-ok="Pedido copiado. Agora é só colar na mensagem." data-ok-sem-copia="Pedido montado abaixo: selecione e copie." data-assunto="Booking · Angel D-Nix" novalidate>
+        <h3 class="sub-titulo">Pedido de data</h3>
+        <p class="nota">Ao enviar, o texto do pedido é copiado para você colar na mensagem.</p>
+        <div class="campos">
+          <label class="campo"><span>Seu nome</span><input name="nome" autocomplete="name" maxlength="80"></label>
+          <label class="campo"><span>Evento ou festa</span><input name="evento" maxlength="120"></label>
+          <label class="campo"><span>Cidade</span><input name="cidade" autocomplete="address-level2" maxlength="80"></label>
+          <label class="campo"><span>Data</span><input name="data" type="date"></label>
+          <label class="campo campo--largo"><span>Mensagem</span><textarea name="msg" rows="3" maxlength="800"></textarea></label>
+        </div>
+        <button class="botao botao--tinta" type="submit">Montar o pedido<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+        <p class="pedido-status" role="status" aria-live="polite"></p>
+        <pre class="pedido-texto" hidden></pre>
+      </form>
+    </div>
+  </section>
+
+  <section class="press" id="press" aria-labelledby="press-t">
+    <header class="secao-cab">
+      <p class="rotulo">07 · Press kit</p>
+      <h2 class="secao-titulo" id="press-t">Press kit</h2>
+    </header>
+    <a class="press-zip" href="assets/press/angel-dnix-presskit.zip" download>
+      <span class="press-zip-texto"><span class="press-zip-titulo">Baixar o press kit</span><span class="press-zip-inclui">Logos, 6 fotos em alta e release em português e inglês</span></span>
+      <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg>ZIP · 6,9 MB</span>
+    </a>
+    <div class="press-bios">
+      <div class="press-bio press-bio--curta">
+        <h3 class="sub-titulo">Bio curta</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Português</span><button class="copiar" type="button" data-copiar="#bio-curta-pt" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-pt"><p>Angel D-Nix é o projeto de Progressive Trance de Daniela Lima: presença de palco marcante, sets alegres e explosivos, psytrance e techno na mesma viagem.</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">English</span><button class="copiar" type="button" data-copiar="#bio-curta-en" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-curta-en"><p>Angel D-Nix is the progressive trance project of Daniela Lima: a striking stage presence, joyful and explosive sets, psytrance and techno on the same journey.</p></div>
+        </div>
+      </div>
+      <div class="press-bio press-bio--completa">
+        <h3 class="sub-titulo">Release</h3>
+        <div class="press-texto" lang="pt-BR">
+          <div class="press-texto-cab"><span class="rotulo">Português</span><button class="copiar" type="button" data-copiar="#bio-completa-pt" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-pt" tabindex="0" role="region" aria-label="Release · Português"><p>Angel D-Nix é o projeto de Progressive Trance de Daniela Lima.</p><p>A brasileira vem encantando o público a cada apresentação, criando momentos inesquecíveis com sua presença de palco marcante e com seus sets alegres e explosivos.</p><p>A DJ e produtora traz consigo um jeito de fazer a pista dançar e mostrar o melhor da música eletrônica.</p><p>Trazendo em sua bagagem ritmos envolventes, melodias cativantes e vocais surpreendentes, mistura psytrance e techno de uma maneira capaz de fazer qualquer um acompanhá-la nessa viagem.</p></div>
+        </div>
+        <div class="press-texto" lang="en">
+          <div class="press-texto-cab"><span class="rotulo">English</span><button class="copiar" type="button" data-copiar="#bio-completa-en" data-ok="Copiado">Copiar</button></div>
+          <div class="press-texto-corpo" id="bio-completa-en" tabindex="0" role="region" aria-label="Release · English"><p>Angel D-Nix is the progressive trance project of Daniela Lima.</p><p>The Brazilian artist has been enchanting crowds at every show, creating unforgettable moments with her striking stage presence and her joyful, explosive sets.</p><p>As a DJ and producer, she has a way of getting the dance floor moving and showing the best of electronic music.</p><p>With driving rhythms, captivating melodies and surprising vocals, she blends psytrance and techno in a way that makes anyone want to follow her on the journey.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="press-bloco">
+      <h3 class="sub-titulo">Logos</h3>
+      <p class="nota">PNG com fundo transparente.</p>
+      <ul class="press-logos">
+          <li class="press-logo press-logo--claro">
+            <a href="assets/press/angel-dnix-logo-preto.png" download>
+              <img src="assets/img/marca/logo-preto-m.webp" alt="" loading="lazy" decoding="async" width="2000" height="218">
+              <span class="press-logo-nome">Logotipo preto</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>PNG · 36 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--escuro">
+            <a href="assets/press/angel-dnix-logo-branco.png" download>
+              <img src="assets/img/marca/logo-branco-m.webp" alt="" loading="lazy" decoding="async" width="2000" height="218">
+              <span class="press-logo-nome">Logotipo branco</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>PNG · 34 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--claro">
+            <a href="assets/press/angel-dnix-simbolo-preto.png" download>
+              <img src="assets/img/marca/simbolo-preto-m.webp" alt="" loading="lazy" decoding="async" width="1882" height="1633">
+              <span class="press-logo-nome">Símbolo preto</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>PNG · 28 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--escuro">
+            <a href="assets/press/angel-dnix-simbolo-branco.png" download>
+              <img src="assets/img/marca/simbolo-branco-m.webp" alt="" loading="lazy" decoding="async" width="1882" height="1633">
+              <span class="press-logo-nome">Símbolo branco</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>PNG · 26 KB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--escuro">
+            <a href="assets/press/angel-dnix-simbolo-3d.png" download>
+              <img src="assets/img/marca/simbolo-3d-m.webp" alt="" loading="lazy" decoding="async" width="1914" height="1661">
+              <span class="press-logo-nome">Símbolo 3D</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>PNG · 1,9 MB</span></span>
+            </a>
+          </li>
+          <li class="press-logo press-logo--escuro">
+            <a href="assets/press/angel-dnix-logo-gelo.png" download>
+              <img src="assets/img/marca/logo-gelo-m.webp" alt="" loading="lazy" decoding="async" width="2000" height="216">
+              <span class="press-logo-nome">Logotipo azul-gelo</span>
+              <span class="press-dados"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>PNG · 66 KB</span></span>
+            </a>
+          </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img class="rodape-simbolo" src="assets/img/marca/simbolo-3d-m.webp" srcset="assets/img/marca/simbolo-3d-m.webp 640w, assets/img/marca/simbolo-3d.webp 1600w" sizes="160px" width="1600" height="1389" alt="" loading="lazy" decoding="async">
+  <img class="rodape-logo" src="assets/img/marca/logo-preto.webp" srcset="assets/img/marca/logo-preto-m.webp 640w, assets/img/marca/logo-preto.webp 1600w" sizes="(max-width: 700px) 80vw, 560px" width="1600" height="174" alt="Angel D-Nix" loading="lazy" decoding="async">
+  
+  <div class="rodape-fim">
+    <p>© 2026 Angel D-Nix. Todos os direitos reservados.</p>
+    <p class="rodape-ass">Site feito por Amplitude Lab</p>
+  </div>
+</footer>
+
+<dialog class="player" id="player" aria-labelledby="player-t">
+  <div class="player-cab">
+    <p class="player-titulo" id="player-t">Aftermovie</p>
+    <button class="player-fechar" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <div class="player-palco"></div>
+</dialog>
+
+<dialog class="lupa" id="lupa" aria-label="Retratos">
+  <button class="lupa-fechar" type="button" aria-label="Fechar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button class="lupa-antes" type="button" aria-label="Foto anterior"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <figure class="lupa-quadro"><img class="lupa-img" alt="" decoding="async"><figcaption class="lupa-legenda"></figcaption></figure>
+  <button class="lupa-depois" type="button" aria-label="Próxima foto"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+</dialog>
+
+<audio id="audio" preload="none" data-src="assets/audio/sayna.m4a" data-entrada="36.996" data-drop="43.709" data-drops="43.709,137.695,164.549,228.325,258.535" data-bpm="143" data-fase="0.073"></audio>
+<audio id="previa" preload="none"></audio>
+<script src="js/app.js" defer></script>
+</body>
+</html>

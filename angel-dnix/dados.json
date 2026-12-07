@@ -1,0 +1,87 @@
+{
+  "_leia": "Dados do site da Angel D-Nix. Campo vazio não aparece na página. Depois de mudar, rode: node angel-dnix/gerar.js",
+  "site": {
+    "base": "https://amplitudelab.github.io/lab/angel-dnix/",
+    "indexar": false
+  },
+  "artista": {
+    "nome": "Angel D-Nix",
+    "pessoa": "Daniela Lima",
+    "generos": ["Progressive Trance", "Psytrance", "Techno"]
+  },
+  "redes": [],
+  "contato": {
+    "email": "",
+    "whatsapp": "",
+    "instagram_dm": ""
+  },
+  "agencia": {
+    "nome": "Snake",
+    "logo": "assets/img/marca/snake.webp",
+    "url": ""
+  },
+  "faixa": {
+    "id": "sayna",
+    "titulo": "Sayná",
+    "versao": "Original Mix",
+    "audio": "assets/audio/sayna.m4a",
+    "duracao": 317.2,
+    "bpm": 143,
+    "fase": 0.073,
+    "drops": [43.709, 137.695, 164.549, 228.325, 258.535],
+    "entrada": 36.996,
+    "_heroi": "O vídeo da primeira tela começa em 'entrada' da faixa: o segundo 0 do vídeo é o 36,996 da música. Depois de 'laco_ini' o vídeo repete as 32 batidas do drop (laco_dur).",
+    "heroi_laco_ini": 6.713,
+    "heroi_laco_dur": 13.427
+  },
+  "faixas": [
+    { "id": "sayna", "titulo": "Sayná", "versao": "Original Mix", "artistas": "Angel D-Nix", "bpm": 143, "principal": true },
+    { "id": "aria", "titulo": "Aria", "versao": "", "artistas": "Angel D-Nix", "bpm": 143, "audio": "assets/audio/previa-aria.m4a" },
+    { "id": "samaya", "titulo": "Samaya", "versao": "", "artistas": "Angel D-Nix & Drop", "bpm": 143, "audio": "assets/audio/previa-samaya.m4a" },
+    { "id": "god", "titulo": "God is a Woman", "versao": "Angel D-Nix Remix", "artistas": "Ariana Grande", "bpm": 143, "audio": "assets/audio/previa-god.m4a" },
+    { "id": "drogas", "titulo": "Drogas e Rosas", "versao": "Arcanne & Angel D-Nix Remix", "artistas": "", "bpm": 140, "audio": "assets/audio/previa-drogas.m4a" }
+  ],
+  "previa": { "duracao": 40, "drop": 6.713 },
+  "midia": {
+    "abertura": "assets/video/abertura.mp4",
+    "abertura_v": "assets/video/abertura-v.mp4",
+    "heroi": "assets/video/heroi.mp4",
+    "heroi_m": "assets/video/heroi-m.mp4",
+    "heroi_capa": "assets/img/quadros/heroi.jpg",
+    "heroi_capa_m": "assets/img/quadros/heroi-m.jpg",
+    "god": "assets/video/god.mp4",
+    "god_m": "assets/video/god-m.mp4",
+    "god_capa": "assets/img/quadros/god.jpg"
+  },
+  "cinema": [
+    { "id": "ted", "video": "assets/video/ted.mp4", "video_m": "assets/video/ted-m.mp4", "capa": "assets/img/quadros/ted.jpg" },
+    { "id": "horus", "video": "assets/video/horus.mp4", "video_m": "assets/video/horus-m.mp4", "capa": "assets/img/quadros/horus.jpg" }
+  ],
+  "noites": [
+    { "id": "anaya", "evento": "Anaya", "loop": "assets/video/noites/anaya.mp4", "capa": "assets/img/quadros/anaya.jpg", "filme": "assets/video/filmes/anaya.mp4", "filme_capa": "assets/img/quadros/filme-anaya.jpg", "duracao": 64 },
+    { "id": "arcadia", "evento": "Arcadia", "loop": "assets/video/noites/arcadia.mp4", "capa": "assets/img/quadros/arcadia.jpg", "filme": "assets/video/filmes/arcadia.mp4", "filme_capa": "assets/img/quadros/filme-arcadia.jpg", "duracao": 61 },
+    { "id": "clubin", "evento": "Clubin", "loop": "assets/video/noites/clubin.mp4", "capa": "assets/img/quadros/clubin.jpg", "filme": "assets/video/filmes/clubin.mp4", "filme_capa": "assets/img/quadros/filme-clubin.jpg", "duracao": 56 },
+    { "id": "arena", "evento": "Arena Épico", "loop": "assets/video/noites/arena.mp4", "capa": "assets/img/quadros/arena.jpg" },
+    { "id": "holli", "evento": "Holli", "loop": "assets/video/noites/holli.mp4", "capa": "assets/img/quadros/holli.jpg" },
+    { "id": "ted-dia", "evento": "Ted", "loop": "assets/video/noites/ted-dia.mp4", "capa": "assets/img/quadros/ted-dia.jpg" }
+  ],
+  "palcos": ["Anaya", "Arcadia", "Ted", "Horus", "Arena Épico", "Holli", "Clubin"],
+  "fotos": {
+    "capa": "01-largo",
+    "quem": "01",
+    "quem_extra": ["03", "04"],
+    "galeria": ["02", "06", "03", "10", "05", "07", "09", "04", "08", "11"],
+    "eventos": ["e1", "e2", "e3", "e4"]
+  },
+  "press": {
+    "zip": "assets/press/angel-dnix-presskit.zip",
+    "logos": [
+      { "id": "logo-preto", "arquivo": "assets/press/angel-dnix-logo-preto.png", "fundo": "claro" },
+      { "id": "logo-branco", "arquivo": "assets/press/angel-dnix-logo-branco.png", "fundo": "escuro" },
+      { "id": "simbolo-preto", "arquivo": "assets/press/angel-dnix-simbolo-preto.png", "fundo": "claro" },
+      { "id": "simbolo-branco", "arquivo": "assets/press/angel-dnix-simbolo-branco.png", "fundo": "escuro" },
+      { "id": "simbolo-3d", "arquivo": "assets/press/angel-dnix-simbolo-3d.png", "fundo": "escuro" },
+      { "id": "logo-gelo", "arquivo": "assets/press/angel-dnix-logo-gelo.png", "fundo": "escuro" }
+    ]
+  }
+}
