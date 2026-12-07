@@ -104,6 +104,15 @@ const SITES = [
     cor: "#8fdcff",
     fundo: "#0b1220",
   },
+  {
+    nome: "Kay Massucato",
+    sobre: "DJ · Progressive Trance · dez 2026",
+    url: "../kay-massucato/",
+    endereco: "amplitudelab.github.io/lab/kay-massucato/",
+    inicial: "KM",
+    cor: "#f58ae6",
+    fundo: "#0b0609",
+  },
 ];
 
 const SLUG = "amplitudelab";
