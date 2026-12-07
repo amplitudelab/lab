@@ -70,11 +70,12 @@
     if (el.readyState >= 1) el.currentTime = t;
     else el.addEventListener('loadedmetadata', function () { el.currentTime = t; }, { once: true });
   }
+  var gesto = false, desligou = false;
   function tocar(desde) {
     paraPrevia();
     carregaFonte(true);
-    preparaAudio();
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    // o Web Audio (que lê os graves) só entra depois de um toque: antes disso ele nasce suspenso e emudeceria a música
+    if (gesto) { preparaAudio(); if (ctx && ctx.state === 'suspended') ctx.resume(); }
     if (typeof desde === 'number') vaiPara(audio, desde);
     var p = audio.play();
     return p && p.then ? p : Promise.resolve();
@@ -91,8 +92,8 @@
     marcaFaixas();
   }
   botaoSom.addEventListener('click', function () {
-    if (algumSom()) { audio.pause(); paraPrevia(); }
-    else tocar(audio.currentTime > 1 ? undefined : DROP - 8 * BATIDA);
+    if (algumSom()) { audio.pause(); paraPrevia(); desligou = true; }
+    else { desligou = false; botaoSom.classList.remove('som--chama'); tocar(audio.currentTime > 1 ? undefined : DROP - 8 * BATIDA); }
   });
   ['play', 'pause', 'ended'].forEach(function (ev) { audio.addEventListener(ev, estadoSom); previa.addEventListener(ev, estadoSom); });
   // No fim, Sayná volta para o primeiro drop.
@@ -263,18 +264,22 @@
   }, 200);
   audio.addEventListener('play', function () { if (heroiVisivel) ligaHeroi(); });
 
-  /* ================= Entrada (o triângulo) e abertura ================= */
-  var entrada = $('#entrada');
+  /* ================= Abertura: começa sozinha, já com a música ================= */
+  // O site abre direto na abertura e tenta ligar Sayná 16 batidas antes do drop. Quase todo navegador
+  // só deixa tocar som depois do primeiro toque: nesse caso a abertura segue muda, aparece "Toque para
+  // ligar o som", e o primeiro toque em qualquer lugar liga a música no ponto em que o vídeo está.
   var abertura = $('#abertura');
+  var avisoSom = $('.abertura-som', abertura);
   var depoisDaAbertura = [];
   var aberturaAtiva = false;
+  var videoAbertura = null;
   function liberaSite() {
     corpo.classList.remove('preso');
     hud.classList.add('visivel');
     aberturaAtiva = false;
+    if (!algumSom() && !desligou) botaoSom.classList.add('som--chama');
     depoisDaAbertura.splice(0).forEach(function (f) { f(); });
   }
-  var videoAbertura = null;
   function preparaAbertura() {
     if (videoAbertura) return videoAbertura;
     videoAbertura = $('video', abertura);
@@ -282,64 +287,80 @@
     videoAbertura.src = abertura.getAttribute(innerHeight > innerWidth ? 'data-src-v' : 'data-src');
     return videoAbertura;
   }
-  function rodaAbertura(comSom) {
+  function rodaAbertura() {
     if (reduz() || economia) { liberaSite(); return; }
     aberturaAtiva = true;
     var video = preparaAbertura();
     abertura.hidden = false;
     var fechado = false, limite, espera, prende;
+    function teclaFecha(e) { if (e.key === 'Escape' || e.key === 'ArrowDown' || e.key === 'PageDown') fechar(); }
     function fechar() {
       if (fechado) return;
       fechado = true;
       clearTimeout(limite); clearTimeout(espera); clearInterval(prende);
+      avisoSom.hidden = true;
       abertura.classList.add('saindo');
       liberaSite();
       setTimeout(function () { abertura.hidden = true; abertura.classList.remove('saindo'); video.removeAttribute('src'); video.load(); }, 900);
-      ['keydown', 'wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, fechar); });
+      ['wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, fechar); });
+      removeEventListener('keydown', teclaFecha);
     }
     video.addEventListener('ended', fechar);
     video.addEventListener('error', fechar);
-    abertura.addEventListener('click', fechar);
-    ['keydown', 'wheel', 'touchmove'].forEach(function (t) { addEventListener(t, fechar, { passive: true }); });
-    espera = setTimeout(function () { if (video.paused) fechar(); }, 4000);
-    limite = setTimeout(fechar, 10000);
-    // Com som, o vídeo segue o relógio da faixa: o clarão cai junto com o drop.
+    $('.abertura-pular', abertura).addEventListener('click', function (e) { e.stopPropagation(); fechar(); });
+    ['wheel', 'touchmove'].forEach(function (t) { addEventListener(t, fechar, { passive: true }); });
+    addEventListener('keydown', teclaFecha);
+    espera = setTimeout(function () { if (video.paused) fechar(); }, 5000);
+    limite = setTimeout(fechar, 12000);
+    // O vídeo segue o relógio da faixa sempre que ela estiver tocando: o clarão cai junto com o drop.
     var ultimaBusca = 0;
-    if (comSom) {
-      // começa já no ponto em que a música está
-      if (tocando() && audio.currentTime > ENTRADA) vaiPara(video, audio.currentTime - ENTRADA + 0.04);
-      prende = setInterval(function () {
-        if (video.paused || !tocando() || video.seeking || !video.duration) return;
-        var alvo = audio.currentTime - ENTRADA;
-        if (alvo > 0 && alvo < video.duration - 0.3) ultimaBusca = acerta(video, alvo, ultimaBusca, 0.4);
-      }, 150);
-    }
+    prende = setInterval(function () {
+      if (video.paused || !tocando() || video.seeking || !video.duration) return;
+      var alvo = audio.currentTime - ENTRADA;
+      if (alvo > 0 && alvo < video.duration - 0.3) ultimaBusca = acerta(video, alvo, ultimaBusca, 0.12);
+    }, 150);
     var p = video.play();
     if (p && p.catch) p.catch(fechar);
   }
-  function entrar(comSom) {
-    grava('angel-dnix:entrou', '1', true);
-    entrada.classList.add('tocou');
-    setTimeout(function () { entrada.classList.add('saindo'); }, 280);
-    setTimeout(function () { entrada.hidden = true; entrada.classList.remove('saindo', 'tocou'); }, 1000);
-    carregaHeroi();
-    if (comSom) tocar(ENTRADA).then(function () { rodaAbertura(true); }, function () { rodaAbertura(false); });
-    else rodaAbertura(false);
+  // Resultado de uma tentativa de ligar o som: some o aviso, ou ele aparece (abertura) / o botão chama (depois).
+  var tentando = false;
+  function tentaSom(desde) {
+    if (tentando || algumSom()) return;
+    tentando = true;
+    tocar(desde).then(function () {
+      tentando = false;
+      avisoSom.hidden = true;
+      botaoSom.classList.remove('som--chama');
+    }, function () {
+      tentando = false;
+      if (aberturaAtiva) avisoSom.hidden = false;
+      else botaoSom.classList.add('som--chama');
+    });
   }
+  // Dentro da abertura, liga no segundo em que o vídeo está; depois, 8 batidas antes do drop.
+  function ligaSomAgora() {
+    var v = videoAbertura;
+    tentaSom(aberturaAtiva && v && v.currentTime > 0 ? ENTRADA + v.currentTime + 0.05 : (audio.currentTime > 1 ? undefined : DROP - 8 * BATIDA));
+  }
+  // Primeiro toque (ou tecla) em qualquer lugar: liga a música, a não ser que a pessoa tenha desligado.
+  function primeiroToque(e) {
+    if (e.type === 'keydown' && (e.key === 'Escape' || e.key === 'Tab' || e.key === 'Shift' || e.altKey || e.ctrlKey || e.metaKey)) return;
+    gesto = true;
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    else if (!ctx && tocando()) preparaAudio();
+    if (desligou || algumSom()) return;
+    var alvo = e.target;
+    if (alvo && alvo.closest && alvo.closest('.som,.faixa-tocar,[data-tocar-faixa],[data-filme],.hud-movimento,.abertura-pular,dialog,.idioma')) return;
+    ligaSomAgora();
+  }
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (t) { addEventListener(t, primeiroToque, true); });
   (function () {
     var pular = params.has('semabertura') || (location.hash && location.hash !== '#inicio');
-    if (pular) { liberaSite(); return; }
-    entrada.hidden = false;
-    corpo.classList.add('preso');
-    var depoisDoLoad = function () {
-      carregaFonte();
-      if (!reduz() && !economia) { if (window.requestIdleCallback) requestIdleCallback(preparaAbertura, { timeout: 2000 }); else setTimeout(preparaAbertura, 300); }
-    };
-    if (document.readyState === 'complete') depoisDoLoad(); else addEventListener('load', depoisDoLoad, { once: true });
-    var bEntrar = $('[data-entrar="som"]', entrada);
-    setTimeout(function () { try { bEntrar.focus({ preventScroll: true }); } catch (e) { bEntrar.focus(); } }, 60);
-    bEntrar.addEventListener('click', function () { entrar(true); });
-    $('[data-entrar="mudo"]', entrada).addEventListener('click', function () { entrar(false); });
+    carregaHeroi();
+    if (!pular) { corpo.classList.add('preso'); rodaAbertura(); }
+    else liberaSite();
+    // tenta já com som; se o navegador bloquear, fica o aviso
+    if (!economia) tentaSom(pular ? DROP - 8 * BATIDA : ENTRADA);
   })();
 
   /* ================= Topo, menu e seção atual ================= */

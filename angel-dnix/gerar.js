@@ -65,6 +65,8 @@ const logo = (R, cor, cls, tam, extra = '') => `<img class="${cls}" src="${R}${m
 const simbolo = (R, cor, cls, tam, extra = '') => `<img class="${cls}" src="${R}${marca(cor + '-m')}" srcset="${R}${marca(cor + '-m')} 640w, ${R}${marca(cor)} ${SW}w" sizes="${tam}" width="${SW}" height="${SH}"${extra}>`;
 
 const ICONE = {
+  cadeado: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  som: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
   play: '<svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>',
   pausa: '<svg class="i i-pausa" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>',
   seta: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
@@ -124,27 +126,20 @@ function pagina(L) {
         </li>`;
   }).join('');
 
-  const cinema = D.cinema.filter((c) => existe(c.video)).map((c) => `
-        <figure class="tela" data-k="${c.id}">
-          <video class="tela-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="${R}${c.capa}" data-src="${R}${c.video}" data-src-m="${R}${c.video_m}"></video>
-          <figcaption class="tela-legenda"><span class="tela-titulo">${esc(L.pista.cinema[c.id].titulo)}</span><span class="tela-sub">${esc(L.pista.cinema[c.id].sub)}</span></figcaption>
-        </figure>`).join('');
-
-  const noites = D.noites.filter((n) => existe(n.loop)).map((n, i) => {
-    const dur = n.duracao ? (n.duracao < 60 ? n.duracao + ' ' + L.ui.s : mmss(n.duracao)) : '';
-    const titulo = n.evento + (n.id === 'ted-dia' ? ' · ' + L.pista.dia : '');
+  // Pista: os vídeos dela tocando, lado a lado. Os largos em cima; os verticais embaixo, alguns com aftermovie.
+  const pista = D.pista.filter((v) => existe(v.video)).map((v) => {
+    const dur = v.duracao ? (v.duracao < 60 ? v.duracao + ' ' + L.ui.s : mmss(v.duracao)) : '';
     return `
-          <li class="noite" data-k="${i}">
-            <div class="noite-janela">
-              <video class="noite-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="${R}${n.capa}" data-src="${R}${n.loop}"></video>
-            </div>
-            <p class="noite-n" aria-hidden="true">${dois(i + 1)}</p>
-            <h3 class="noite-titulo notranslate" translate="no">${esc(titulo)}</h3>
-            ${n.filme && existe(n.filme) ? `<button class="noite-filme" type="button" data-filme="${R}${n.filme}" data-capa="${R}${n.filme_capa}" data-titulo="${esc(L.pista.player_titulo)} · ${esc(n.evento)}">${ICONE.play}<span>${esc(L.pista.assistir)} · ${esc(dur)}</span></button>` : ''}
-          </li>`;
+        <li class="cena cena--${v.formato}" data-k="${esc(v.id)}">
+          <div class="cena-janela">
+            <video class="cena-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="${R}${v.capa}" data-src="${R}${v.video}"${v.video_m ? ` data-src-m="${R}${v.video_m}"` : ''}></video>
+          </div>
+          <div class="cena-rodape">
+            <h3 class="cena-titulo notranslate" translate="no">${esc(v.evento)}</h3>
+            ${v.filme && existe(v.filme) ? `<button class="cena-filme" type="button" data-filme="${R}${v.filme}" data-capa="${R}${v.filme_capa}" data-titulo="${esc(L.pista.player_titulo)} · ${esc(v.evento)}">${ICONE.play}<span>${esc(L.pista.assistir)} · ${esc(dur)}</span></button>` : ''}
+          </div>
+        </li>`;
   }).join('');
-
-  const palcos = D.palcos.map((p) => `<li class="notranslate" translate="no">${esc(p)}</li>`).join('<li class="palco-sep" aria-hidden="true">${ICONE.tri}</li>');
 
   // Retratos: a galeria do ensaio e, depois, as fotos de evento.
   const fotoGaleria = (id, k, grupo) => `
@@ -160,22 +155,12 @@ function pagina(L) {
   const marcas = L.quem.marcas.map(([r, v]) => `<li><span class="rotulo">${esc(r)}</span><span class="marca-valor">${esc(v)}</span></li>`).join('');
 
   const contatos = [
-    contato.email && `<a class="botao botao--tinta" href="mailto:${esc(contato.email)}">${esc(contato.email)}${ICONE.seta}</a>`,
     contato.whatsapp && `<a class="botao botao--tinta" href="https://wa.me/${esc(contato.whatsapp.replace(/\D/g, ''))}" target="_blank" rel="noopener">WhatsApp${ICONE.seta}</a>`,
+    contato.email && `<a class="botao botao--linha" href="mailto:${esc(contato.email)}">${esc(contato.email)}</a>`,
     contato.instagram_dm && `<a class="botao botao--tinta" href="${esc(contato.instagram_dm)}" target="_blank" rel="noopener">Instagram${ICONE.seta}</a>`,
   ].filter(Boolean).join('\n          ');
-  const canalPrincipal = contato.email ? `mailto:${contato.email}` : contato.whatsapp ? `https://wa.me/${contato.whatsapp.replace(/\D/g, '')}` : contato.instagram_dm;
-
-  const logosPress = D.press.logos.filter((l) => existe(l.arquivo)).map((l) => {
-    const [w, h] = dimensoes(l.arquivo);
-    return `<li class="press-logo press-logo--${l.fundo}">
-            <a href="${R}${l.arquivo}" download>
-              <img src="${R}${marca(l.id + '-m')}" alt="" loading="lazy" decoding="async" width="${w}" height="${h}">
-              <span class="press-logo-nome">${esc(L.press.logo_nomes[l.id])}</span>
-              <span class="press-dados">${ICONE.baixar}<span>PNG · ${tamanho(l.arquivo, L.lang)}</span></span>
-            </a>
-          </li>`;
-  }).join('\n          ');
+  // o pedido vai pronto para o WhatsApp de booking; sem ele, para o e-mail
+  const canalPrincipal = contato.whatsapp ? `https://wa.me/${contato.whatsapp.replace(/\D/g, '')}` : contato.email ? `mailto:${contato.email}` : contato.instagram_dm;
 
   const redes = D.redes.map((r) => `<li><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.nome)}</a></li>`).join('');
 
@@ -234,22 +219,11 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 <body>
 <a class="pular sr-foco" href="#conteudo">${esc(L.ui.pular_conteudo)}</a>
 
-<div class="entrada" id="entrada" hidden role="dialog" aria-modal="true" aria-labelledby="entrada-t">
-  <div class="entrada-luz" aria-hidden="true"></div>
-  <div class="entrada-corpo">
-    <p class="rotulo entrada-rotulo">${esc(L.entrada.rotulo)}</p>
-    <button class="entrada-botao" type="button" data-entrar="som" aria-label="${esc(L.entrada.botao_aria)}">
-      ${simbolo(R, 'simbolo-3d', 'entrada-simbolo', '(max-width: 700px) 56vw, 300px', ' alt=""')}
-    </button>
-    <h2 class="entrada-titulo" id="entrada-t">${esc(L.entrada.titulo)}</h2>
-    <p class="entrada-sub">${esc(L.entrada.sub)}</p>
-    <p class="entrada-fone">${esc(L.entrada.fone)}</p>
-    <button class="entrada-sem-som" type="button" data-entrar="mudo">${esc(L.entrada.sem_som)}</button>
-  </div>
-</div>
 
 <div class="abertura" id="abertura" hidden data-src="${R}${D.midia.abertura}" data-src-v="${R}${D.midia.abertura_v}">
   <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <button class="abertura-som" type="button" hidden>${ICONE.som}<span>${esc(L.abertura.som)}</span></button>
+  <button class="abertura-pular" type="button">${esc(L.abertura.pular)}</button>
 </div>
 
 <header class="topo" id="topo">
@@ -358,19 +332,10 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
     <header class="secao-cab">
       <p class="rotulo">${esc(L.pista.rotulo)}</p>
       <h2 class="secao-titulo" id="pista-t">${esc(L.pista.titulo)}</h2>
+      <p class="secao-intro">${esc(L.pista.texto)}</p>
     </header>
-    <div class="cinema">${cinema}
-    </div>
-    <div class="noites-cab">
-      <h3 class="sub-titulo">${esc(L.pista.noites_titulo)}</h3>
-      <p class="nota noites-dica" aria-hidden="true">${esc(L.pista.noites_dica)}${ICONE.seta}</p>
-    </div>
-    <ul class="noites" tabindex="0" aria-label="${esc(L.pista.noites_titulo)}">${noites}
+    <ul class="cenas">${pista}
     </ul>
-    <div class="palcos">
-      <p class="rotulo">${esc(L.pista.palcos_titulo)}</p>
-      <ul class="palcos-lista">${palcos}</ul>
-    </div>
   </section>
 
   <section class="retratos" id="retratos" aria-labelledby="retratos-t">
@@ -423,28 +388,13 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
       <p class="rotulo">${esc(L.press.rotulo)}</p>
       <h2 class="secao-titulo" id="press-t">${esc(L.press.titulo)}</h2>
     </header>
-    ${existe(D.press.zip) ? `<a class="press-zip" href="${R}${D.press.zip}" download>
-      <span class="press-zip-texto"><span class="press-zip-titulo">${esc(L.press.zip)}</span><span class="press-zip-inclui">${esc(L.press.zip_inclui)}</span></span>
-      <span class="press-dados">${ICONE.baixar}ZIP · ${tamanho(D.press.zip, L.lang)}</span>
-    </a>` : ''}
-    <div class="press-bios">
-      ${[['curta', L.press.bio_curta], ['completa', L.press.bio_completa]].map(([tipo, tit]) => `<div class="press-bio press-bio--${tipo}">
-        <h3 class="sub-titulo">${esc(tit)}</h3>
-        ${[['pt', L.press.lingua_pt, 'pt-BR'], ['en', L.press.lingua_en, 'en']].map(([lg, nome, lang]) => {
-          const texto = tipo === 'curta' ? [PT.press['curta_' + lg]] : PT.press['release_' + lg];
-          return `<div class="press-texto" lang="${lang}">
-          <div class="press-texto-cab"><span class="rotulo">${esc(nome)}</span><button class="copiar" type="button" data-copiar="#bio-${tipo}-${lg}" data-ok="${esc(L.ui.copiado)}">${esc(L.ui.copiar)}</button></div>
-          <div class="press-texto-corpo" id="bio-${tipo}-${lg}"${tipo === 'completa' ? ` tabindex="0" role="region" aria-label="${esc(tit)} · ${esc(nome)}"` : ''}>${texto.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
-        </div>`;
-        }).join('\n        ')}
-      </div>`).join('\n      ')}
-    </div>
-    <div class="press-bloco">
-      <h3 class="sub-titulo">${esc(L.press.logos_titulo)}</h3>
-      <p class="nota">${esc(L.press.logos_nota)}</p>
-      <ul class="press-logos">
-          ${logosPress}
-      </ul>
+    <div class="press-tranca">
+      <span class="press-cadeado" aria-hidden="true">${ICONE.cadeado}</span>
+      <div class="press-tranca-texto">
+        <p class="press-tranca-titulo">${esc(L.press.trancado)}</p>
+        <p>${esc(L.press.trancado_texto)}</p>
+      </div>
+      ${D.agencia.dm ? `<a class="botao botao--tinta" href="${esc(D.agencia.dm)}" target="_blank" rel="noopener">${esc(L.press.pedir)}${ICONE.seta}</a>` : ''}
     </div>
   </section>
 </main>

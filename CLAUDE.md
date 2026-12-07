@@ -241,12 +241,17 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     (porcelana e o azul-gelo do logo) e o triângulo do símbolo é uma janela para a pista do Ted à noite
     (4K). A faixa é **"Sayná"**, dela (143 BPM, primeiro drop em 43,709 s); o vídeo do Ted traz o mesmo
     master, então **o vídeo anda no mesmo segundo do som** (vídeo = faixa + 34,665 s, medido por
-    correlação). Com a rolagem o triângulo abre até a pista tomar a tela. Depois vêm Quem é, "God is a
+    correlação). **A abertura começa sozinha, já com a música**; se o navegador bloquear o som, ela segue
+    muda com "Toque para ligar o som" e o primeiro toque em qualquer lugar liga Sayná no ponto do vídeo.
+    Com a rolagem o triângulo abre até a pista tomar a tela. Depois vêm Quem é, "God is a
     Woman" (o remix dela, com o vídeo por dentro das letras gigantes), Faixas (Sayná inteira e prévias
-    de 40 s das outras quatro), Na pista, Retratos, Booking e Press kit. **Qualidade de vídeo é pedido
+    de 40 s das outras quatro), Pista (uma categoria só, ela na pista; sem "noite e dia"), Retratos,
+    Booking e Press kit. **O press kit é trancado: só a Agência Snake envia** (botão para a DM da Snake;
+    nada de ZIP no site). **Qualidade de vídeo é pedido
     do dono**: cortes em H.264 crf 22 a partir do 4K, aftermovies em 1080×1920 crf 23; nada de
-    granulado. Todos os cortes saem de `node angel-dnix/midia.js <pasta do press kit>`. Sem contato:
-    o booking só copia o pedido até chegar e-mail, WhatsApp ou Instagram. CSP `style-src 'self'`.
+    granulado. Todos os cortes saem de `node angel-dnix/midia.js <pasta do press kit>`. Booking pelo
+    WhatsApp e e-mail da bio do Instagram dela (`@angel_dnix`); **confirmar se o número é WhatsApp**.
+    Snake: `@agenciasnake`. CSP `style-src 'self'`.
     Remotion em `angel-dnix/remotion/`. Inventário em `angel-dnix/INVENTARIO.md`, o resto em
     `angel-dnix/LEIAME.md`.
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`

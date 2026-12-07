@@ -33,18 +33,14 @@
   "nav": {
     "quem": "Quem é",
     "faixas": "Faixas",
-    "pista": "Na pista",
+    "pista": "Pista",
     "retratos": "Retratos",
     "press": "Press kit",
     "booking": "Booking"
   },
-  "entrada": {
-    "rotulo": "Angel D-Nix · Progressive Trance",
-    "titulo": "Toque no triângulo",
-    "sub": "para ligar Sayná (Original Mix)",
-    "botao_aria": "Entrar com som: tocar Sayná",
-    "fone": "Melhor com fones. A música começa 16 batidas antes do drop.",
-    "sem_som": "Entrar sem som"
+  "abertura": {
+    "som": "Toque para ligar o som",
+    "pular": "Pular"
   },
   "inicio": {
     "rotulo": "Progressive Trance · DJ e produtora · Brasil",
@@ -55,7 +51,7 @@
     "agora": "Tocando agora: Sayná, no mesmo segundo do vídeo",
     "agora_mudo": "Sayná, ao vivo no Ted",
     "rolar": "Role para entrar na pista",
-    "legenda_local": "Ted, à noite",
+    "legenda_local": "Ted",
     "legenda_faixa": "Sayná · Original Mix"
   },
   "quem": {
@@ -69,9 +65,18 @@
     ],
     "destaque": "Presença de palco marcante, sets alegres e explosivos.",
     "marcas": [
-      ["Estilo", "Progressive Trance"],
-      ["Na mistura", "Psytrance e techno"],
-      ["Na cabine e no estúdio", "DJ e produtora"]
+      [
+        "Estilo",
+        "Progressive Trance"
+      ],
+      [
+        "Na mistura",
+        "Psytrance e techno"
+      ],
+      [
+        "Na cabine e no estúdio",
+        "DJ e produtora"
+      ]
     ]
   },
   "god": {
@@ -84,7 +89,7 @@
   },
   "faixas": {
     "rotulo": "03 · Faixas",
-    "titulo": "Cinco faixas do press kit",
+    "titulo": "Cinco faixas dela",
     "texto": "Sayná é a música desta página e toca inteira. As outras tocam 40 segundos, a partir de 16 batidas antes do drop.",
     "principal": "A música desta página",
     "inteira": "Faixa inteira",
@@ -93,18 +98,11 @@
     "tocando": "tocando"
   },
   "pista": {
-    "rotulo": "04 · Na pista",
-    "titulo": "De noite e de dia, de frente para a pista.",
-    "cinema": {
-      "ted": { "titulo": "Ted, à noite", "sub": "Aria, filmado em 4K" },
-      "horus": { "titulo": "Horus, de dia", "sub": "Filmado em 4K" }
-    },
-    "noites_titulo": "Noites",
-    "noites_dica": "Arraste para o lado",
+    "rotulo": "04 · Pista",
+    "titulo": "Pista",
+    "texto": "Um jeito de fazer a pista dançar e mostrar o melhor da música eletrônica.",
     "assistir": "Assistir ao aftermovie",
-    "player_titulo": "Aftermovie",
-    "palcos_titulo": "Palcos dos vídeos e fotos",
-    "dia": "de dia"
+    "player_titulo": "Aftermovie"
   },
   "retratos": {
     "rotulo": "05 · Retratos",
@@ -135,7 +133,7 @@
     "titulo": "Leve a Angel D-Nix para a sua pista.",
     "texto": "Conte a data, a cidade e o evento. O pedido sai pronto, com tudo o que a produção precisa saber.",
     "agencia": "Agência",
-    "press": "Ver o press kit",
+    "press": "Pedir o press kit",
     "form_titulo": "Pedido de data",
     "form_nota": "Ao enviar, o texto do pedido é copiado para você colar na mensagem.",
     "campo_nome": "Seu nome",
@@ -151,36 +149,9 @@
   "press": {
     "rotulo": "07 · Press kit",
     "titulo": "Press kit",
-    "zip": "Baixar o press kit",
-    "zip_inclui": "Logos, 6 fotos em alta e release em português e inglês",
-    "bio_curta": "Bio curta",
-    "bio_completa": "Release",
-    "lingua_pt": "Português",
-    "lingua_en": "English",
-    "curta_pt": "Angel D-Nix é o projeto de Progressive Trance de Daniela Lima: presença de palco marcante, sets alegres e explosivos, psytrance e techno na mesma viagem.",
-    "curta_en": "Angel D-Nix is the progressive trance project of Daniela Lima: a striking stage presence, joyful and explosive sets, psytrance and techno on the same journey.",
-    "release_pt": [
-      "Angel D-Nix é o projeto de Progressive Trance de Daniela Lima.",
-      "A brasileira vem encantando o público a cada apresentação, criando momentos inesquecíveis com sua presença de palco marcante e com seus sets alegres e explosivos.",
-      "A DJ e produtora traz consigo um jeito de fazer a pista dançar e mostrar o melhor da música eletrônica.",
-      "Trazendo em sua bagagem ritmos envolventes, melodias cativantes e vocais surpreendentes, mistura psytrance e techno de uma maneira capaz de fazer qualquer um acompanhá-la nessa viagem."
-    ],
-    "release_en": [
-      "Angel D-Nix is the progressive trance project of Daniela Lima.",
-      "The Brazilian artist has been enchanting crowds at every show, creating unforgettable moments with her striking stage presence and her joyful, explosive sets.",
-      "As a DJ and producer, she has a way of getting the dance floor moving and showing the best of electronic music.",
-      "With driving rhythms, captivating melodies and surprising vocals, she blends psytrance and techno in a way that makes anyone want to follow her on the journey."
-    ],
-    "logos_titulo": "Logos",
-    "logos_nota": "PNG com fundo transparente.",
-    "logo_nomes": {
-      "logo-preto": "Logotipo preto",
-      "logo-branco": "Logotipo branco",
-      "logo-gelo": "Logotipo azul-gelo",
-      "simbolo-preto": "Símbolo preto",
-      "simbolo-branco": "Símbolo branco",
-      "simbolo-3d": "Símbolo 3D"
-    }
+    "trancado": "O press kit é enviado pela Agência Snake",
+    "trancado_texto": "Release, fotos em alta e logos ficam com a agência. Peça pelo Instagram da Snake e o material chega direto para você.",
+    "pedir": "Pedir à Snake"
   },
   "rodape": {
     "direitos": "© 2026 Angel D-Nix. Todos os direitos reservados.",

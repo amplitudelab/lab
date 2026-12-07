@@ -10,12 +10,12 @@ versões otimizadas em `assets/`. Para refazer qualquer corte, extraia os ZIPs n
 | Pasta do press kit | Conteúdo | Uso no site |
 |---|---|---|
 | Foto | Ensaio de estúdio (fundo branco e um de fundo azul), ajustes e fotos de evento | 11 retratos + 4 de evento em `assets/img/fotos/` |
-| Logo Angel D-Nix | Logotipo e símbolo (triângulo) em branco, preto e 3D | `assets/img/marca/` e PNG em `assets/press/` |
+| Logo Angel D-Nix | Logotipo e símbolo (triângulo) em branco, preto e 3D | `assets/img/marca/` (os PNG não ficam no site: o press kit é com a Snake) |
 | Logo agência | Logo da Snake | `assets/img/marca/snake.webp` |
 | Músicas | Sayná, Aria, Samaya (Angel D-Nix & Drop), God is a Woman (remix), Drogas e Rosas (Arcanne & Angel D-Nix Remix) | Sayná inteira e prévias de 40 s das outras |
-| Release | Texto em português | Toda a bio do site e do press kit (o inglês foi traduzido daqui) |
-| Vídeos / AFTERMOVIE | Aftermovies de Anaya, Arcadia e Clubin | Os três abrem em tela cheia em "Na pista" |
-| Vídeos / VÍDEOS TOCANDO | Anaya, Arena épico, Horus, arcadia, holli, pista noite ted, ted | Primeira tela, God is a Woman, cinema e noites |
+| Release | Texto em português | Toda a bio do site (o inglês foi traduzido daqui) |
+| Vídeos / AFTERMOVIE | Aftermovies de Anaya, Arcadia e Clubin | Os três abrem em tela cheia na Pista |
+| Vídeos / VÍDEOS TOCANDO | Anaya, Arena épico, Horus, arcadia, holli, pista noite ted, ted | Primeira tela, God is a Woman e Pista |
 
 ## Fotos
 
@@ -66,13 +66,18 @@ drop (6,713 a 20,140 s do corte).
 - Dois vídeos do Ted (`IMG_1402` e `6688…`) estão em HDR HLG; convertidos para SDR ficavam
   lavados. Não entraram.
 
+## Contato e redes
+
+- Instagram dela (`instagram.com/angel_dnix`) e da Agência Snake (`instagram.com/agenciasnake`):
+  passados pelo dono.
+- E-mail e WhatsApp de booking: da bio do Instagram dela.
+- Press kit: só pela Snake (o botão abre a DM da agência).
+
 ## O que falta da artista
 
-- **Contato de booking**: e-mail, WhatsApp ou Instagram. Sem isso o formulário só monta e copia o
-  pedido (`contato` em `dados.json`).
-- **Redes**: Instagram, SoundCloud, Spotify. Nada público foi encontrado com segurança; `redes` está
-  vazio.
-- **Contato da agência Snake** (só veio o logo).
-- **Confirmar os nomes dos palcos e festas** que saíram dos nomes das pastas: Anaya, Arcadia, Ted,
-  Horus, Arena Épico, Holli, Clubin.
+- **Confirmar se o número de booking é WhatsApp** (veio da bio do Instagram).
+- **Contato direto da Agência Snake** (e-mail ou WhatsApp), se ela preferir a DM fora do Instagram.
+- SoundCloud e Spotify, se quiser na página (`redes` em `dados.json`).
+- **Confirmar os nomes das festas** que saíram dos nomes das pastas: Anaya, Arcadia, Ted, Horus,
+  Arena Épico, Holli, Clubin.
 - Fotos de evento com crédito do fotógrafo, se ela quiser creditar.

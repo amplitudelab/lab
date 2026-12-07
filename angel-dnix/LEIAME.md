@@ -8,33 +8,32 @@ biblioteca e sem nada de fora.
 **A ideia: luz e pista.** O site abre claro, em porcelana e no azul-gelo do logo (o mesmo branco do
 ensaio de estúdio), e o triângulo do símbolo vira uma janela para a pista do Ted à noite, filmada em
 4K. A rolagem abre o triângulo até a pista tomar a tela: é a passagem do estúdio para a noite. O
-site depois vai escurecendo (Faixas, Na pista) e amanhece de novo nos Retratos, no Booking e no Press
+site depois vai escurecendo (Faixas, Pista) e amanhece de novo nos Retratos, no Booking e no Press
 kit. O destaque dela como mulher na cena vem do remix **"God is a Woman"**: a seção mostra a pista
 por dentro das letras gigantes.
 
 | Seção | O que é |
 |---|---|
-| Entrada | O símbolo 3D é o botão: liga "Sayná" 16 batidas antes do primeiro drop |
-| Abertura | Vídeo do Remotion: três feixes desenham o triângulo, o logo se revela e o clarão cai no drop |
+| Abertura | Começa sozinha, já com "Sayná" 16 batidas antes do drop. Vídeo do Remotion: três feixes desenham o triângulo, o logo se revela e o clarão cai no drop |
 | Início | O triângulo-janela com o vídeo do Ted no mesmo segundo da música; abre com a rolagem |
 | 01 · Quem é | A bio do release, a frase em destaque acendendo palavra por palavra |
 | 02 · O remix | "God is a Woman" com o vídeo por dentro das letras |
 | 03 · Faixas | Sayná inteira e prévias de 40 s de Aria, Samaya, God is a Woman e Drogas e Rosas |
-| 04 · Na pista | Cinema (Ted à noite, Horus de dia), as noites com os aftermovies e os palcos |
+| 04 · Pista | Uma categoria só: ela na pista, em oito vídeos de sete festas (Ted, Horus, Anaya, Arcadia, Clubin, Arena Épico, Holli). Anaya, Arcadia e Clubin abrem o aftermovie |
 | 05 · Retratos | Ensaio de 2026 e fotos de evento; o toque abre a foto grande |
-| 06 · Booking | Pedido de data pronto para copiar (sem contato por enquanto) |
-| 07 · Press kit | ZIP, bios em português e inglês, logos |
+| 06 · Booking | Pedido de data que abre o WhatsApp com a mensagem pronta (e-mail como segunda opção) |
+| 07 · Press kit | Trancado: só a Agência Snake envia. O botão abre a DM da Snake no Instagram |
 
 ## Como mexer
 
 | Quero mudar… | Onde |
 |---|---|
-| Faixas, vídeos, noites, fotos, contato, redes, agência | `dados.json` |
+| Faixas, vídeos da pista, fotos, contato, redes, agência | `dados.json` |
 | Textos | `locales/pt-BR.json`, `locales/en.json` |
 | Formas de onda das faixas | `onda.json` (energia dos graves por compasso ou batida) |
 | Estrutura da página (HTML) | `gerar.js` |
 | Visual | `css/site.css` |
-| Comportamento (entrada, som, sincronia, triângulo, faixas, retratos, pedido) | `js/app.js` |
+| Comportamento (abertura, som, sincronia, triângulo, faixas, retratos, pedido) | `js/app.js` |
 | Escolha de idioma na chegada | `js/idioma.js` |
 
 Depois de mudar `dados.json`, `onda.json`, `locales/` ou `gerar.js`, rode:
@@ -51,8 +50,23 @@ elemento vão em `data-*` e o `app.js` passa para variáveis CSS).
 Regras de conteúdo: campo vazio não aparece e nada é inventado. Todo texto sai do release. Nomes de
 faixas, festas e pessoas não se traduzem.
 
-**Contato.** Quando a artista mandar e-mail, WhatsApp ou Instagram, preencha `contato` (e `redes`)
-em `dados.json` e rode o gerador. O formulário passa a abrir o canal com o pedido escrito.
+**Contato.** E-mail e WhatsApp vieram da bio do Instagram dela (Bookings), em `contato` de
+`dados.json`: **confirmar com a artista se o número é WhatsApp**. O formulário abre o WhatsApp com o
+pedido escrito; sem WhatsApp, abre o e-mail. Redes: Instagram dela e da Agência Snake (passados pelo
+dono).
+
+## Abertura com som
+
+A abertura roda sozinha ao chegar e tenta ligar Sayná no mesmo instante. Quase todo navegador só deixa
+tocar som depois do primeiro toque na página: nesse caso a abertura segue muda, aparece "Toque para
+ligar o som" no alto, e o primeiro toque (ou tecla) em qualquer lugar liga a música no segundo em que
+o vídeo está, então o clarão ainda cai no drop. Fechada a abertura sem som, o botão de som do topo
+pulsa e o primeiro toque liga a faixa 8 batidas antes do drop. Quem desliga o som no botão não é
+religado por toque nenhum.
+
+A abertura fecha com rolagem, Esc, seta para baixo, "Pular", no fim do vídeo ou em 12 s. `?semabertura`
+ou um `#seção` no endereço pulam a abertura. O `AudioContext` (que lê os graves) só nasce depois de um
+toque: criado antes, ele fica suspenso e emudece a música.
 
 ## Qualidade de imagem e vídeo
 
@@ -64,7 +78,7 @@ Pedido do dono: nada granulado nem com qualidade reduzida. Por isso:
 - A primeira tela usa 1920×1080 no computador e um recorte quadrado de 1080×1080 no celular, sempre
   tirados do 4K (o celular não recebe uma versão "pior", recebe um enquadramento próprio).
 - Os aftermovies vão em 1080×1920, crf 23 com teto de 3,8 Mb/s e áudio AAC de 160 kb/s.
-- As noites são clipes verticais de 6 s em 720×1280 a 30 quadros, só de fundo.
+- Os vídeos verticais da Pista são clipes de 6 s em 720×1280 a 30 quadros; Ted e Horus vão em 16:9.
 - Fotos em 2400 px (celular 1200 px), WebP q86.
 - Vídeos em HDR HLG ficaram de fora: convertidos, ficavam lavados.
 
@@ -75,7 +89,7 @@ node angel-dnix/midia.js "<pasta>/Angel D-Nix PressKit"            # tudo
 node angel-dnix/midia.js "<pasta>/Angel D-Nix PressKit" --so=heroi,audio
 ```
 
-Ids de `--so`: `audio`, `heroi`, `god`, `ted`, `horus`, `noites`, `filmes`. Use o `ffmpeg` que vem
+Ids de `--so`: `audio`, `heroi`, `god`, `ted`, `horus`, `noites` (os verticais da Pista), `filmes`. Use o `ffmpeg` que vem
 com o Remotion (`remotion/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe`); o script já
 procura por ele.
 
@@ -89,8 +103,8 @@ O vídeo da pista do Ted (`12_sayna.mp4`) tem o master de Sayná no áudio, a 34
 - depois: o vídeo repete as 32 batidas do drop (de 6,713 s a 20,140 s do corte), seguindo a faixa.
 
 O `app.js` confere a diferença a cada 200 ms. Diferença pequena (acima de 30 ms) se corrige
-acelerando ou freando o vídeo em 7%, sem pulo visível; só acima de 0,4 s (ou na emenda do laço) ele
-busca o ponto certo. Medido no teste: fica em torno de 20 ms. Sem som, o vídeo repete o laço do drop
+acelerando ou freando o vídeo em 7%, sem pulo visível; só acima de 0,4 s (0,12 s na abertura, ou na
+emenda do laço) ele busca o ponto certo. Medido no teste: fica em torno de 20 ms. Sem som, o vídeo repete o laço do drop
 sozinho. A abertura segue o mesmo relógio: o clarão cai no drop.
 
 ## Pulso
@@ -123,6 +137,7 @@ precisa de `assets/` e `fonts/`.
 
 ## Press kit
 
-`assets/press/angel-dnix-presskit.zip` é montado à mão com os seis logos em PNG, seis fotos em alta e
-o release em português e inglês (`release-pt.txt`, `release-en.txt`). Refaça se trocar logo, foto ou
-release.
+O press kit **não fica no site**: é enviado só pela Agência Snake. A seção mostra o aviso e o botão
+"Pedir à Snake", que abre a DM da agência no Instagram (`agencia.dm` em `dados.json`). O ZIP e os
+logos em PNG que ficavam em `assets/press/` saíram do site (o ZIP antigo ainda existe no histórico do
+git).
