@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kay Massucato — DJ · Progressive Trance</title>
+<meta name="description" content="Kay Massucato, DJ de Progressive Trance. Nascida do caos do pós-pandemia, transforma energia em experiência. Pista, fotos, press kit e contratação.">
+<meta name="theme-color" content="#0b0609">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:title" content="Kay Massucato — Progressive Trance">
+<meta property="og:description" content="Nascida do caos. Progressive Trance envolvente, provocante e repleto de drops hipnóticos.">
+<meta property="og:image" content="./assets/img/compartilhar.jpg">
+<link rel="icon" type="image/png" href="./assets/img/favicon.png">
+<link rel="apple-touch-icon" href="./assets/img/icone-180.png">
+<link rel="preload" href="./fonts/BodoniModa-Italic-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/Archivo-VF.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./css/site.css?v=1">
+</head>
+<body class="abrindo">
+<a class="pular" href="#historia">Pular para o conteúdo</a>
+
+<!-- PRIMEIRA TELA: começa no caos (partículas soltas) e, com a música, as partículas viram a fênix. -->
+<header class="heroi" id="inicio">
+  <canvas class="heroi__fx" id="fx" aria-hidden="true"></canvas>
+
+  <div class="heroi__grade">
+    <div class="heroi__marca">
+      <p class="rot heroi__rot">DJ · Progressive Trance</p>
+      <h1 class="heroi__logo" id="logo">
+        <img src="./assets/img/logo-rosa.webp" srcset="./assets/img/logo-rosa-m.webp 520w, ./assets/img/logo-rosa.webp 956w" sizes="(max-width: 760px) 86vw, 46vw" alt="Kay Massucato" width="956" height="820" decoding="async" fetchpriority="high">
+      </h1>
+      <p class="heroi__frase">Envolvente, provocante e repleto de <em>drops hipnóticos</em>.</p>
+      <div class="heroi__acoes">
+        <a class="btn btn--rosa" href="#booking">Convocar a loira</a>
+        <a class="btn btn--linha" href="#pista">Ver a pista</a>
+      </div>
+    </div>
+
+    <figure class="portal" aria-label="Kay Massucato tocando para a pista cheia">
+      <div class="portal__janela">
+        <video id="v-heroi" muted loop playsinline preload="metadata" poster="./assets/img/quadros/heroi.jpg" data-src="./assets/video/heroi.mp4" data-src-m="./assets/video/heroi-m.mp4"></video>
+      </div>
+      <figcaption class="rot">ao vivo · a pista inteira de frente</figcaption>
+    </figure>
+  </div>
+
+  <!-- Portão: some quando a pessoa entra -->
+  <div class="portao" id="portao">
+    <p class="portao__caos" aria-hidden="true">caos</p>
+    <p class="portao__texto">Nascida do caos.</p>
+    <div class="portao__botoes">
+      <button type="button" class="btn btn--rosa" data-entrar="som">Entrar com som</button>
+      <button type="button" class="btn btn--linha" data-entrar="mudo">Entrar em silêncio</button>
+    </div>
+    <p class="portao__nota">O som é uma faixa do press kit da Kay. Dá para ligar e desligar a qualquer momento.</p>
+  </div>
+</header>
+
+<!-- Controle do som, fixo no canto -->
+<button type="button" class="hud" id="hud" aria-pressed="false" hidden>
+  <span class="hud__bpm"><b id="hud-bpm">143</b> BPM</span>
+  <span class="hud__ondas" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span class="hud__rot" id="hud-rot">ligar o som</span>
+</button>
+
+<main id="conteudo">
+
+  <!-- DO CAOS: o release, em frases grandes -->
+  <section class="historia" id="historia" aria-labelledby="t-historia">
+    <p class="rot">01 · Do caos</p>
+    <h2 id="t-historia" class="historia__titulo" data-palavras>Nascida do caos do pós-pandemia, Kay Massucato é um projeto que transforma <em>energia</em> em <em>experiência</em>.</h2>
+
+    <div class="historia__corpo">
+      <figure class="historia__foto">
+        <img src="./assets/img/fotos/trench-p.webp" srcset="./assets/img/fotos/trench-p.webp 480w, ./assets/img/fotos/trench.webp 860w" sizes="(max-width: 760px) 80vw, 30vw" alt="Kay Massucato de casaco preto, sentada, olhando para a câmera" width="860" height="1225" loading="lazy" decoding="async">
+      </figure>
+      <div class="historia__texto">
+        <p>Com um Progressive Trance envolvente, provocante e repleto de drops hipnóticos, Kay conduz a pista por uma jornada intensa de vibração e emoção.</p>
+        <dl class="fatos">
+          <div><dt>4 anos</dt><dd>de carreira</dd></div>
+          <div><dt>Psytrance</dt><dd>grandes eventos da cena</dd></div>
+          <div><dt>Cena feminina</dt><dd>representando com força</dd></div>
+        </dl>
+        <p>Sua força e seu brilho vêm se destacando em grandes eventos do Psytrance, subindo no palco com diversos artistas renomados da cena.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PISTA: os vídeos se revezam no tempo da música -->
+  <section class="pista" id="pista" aria-labelledby="t-pista">
+    <div class="pista__cab">
+      <p class="rot">02 · Pista</p>
+      <h2 id="t-pista" class="titulo-largo">Presença<br>de palco</h2>
+    </div>
+
+    <div class="pista__palco">
+      <div class="pista__palavras" aria-hidden="true">
+        <span class="pista__palavra" data-palavra="0">magnética</span>
+        <span class="pista__palavra" data-palavra="1">carismática</span>
+        <span class="pista__palavra" data-palavra="2">identidade sonora marcante</span>
+        <span class="pista__palavra" data-palavra="3">mixagens que conectam</span>
+        <span class="pista__palavra" data-palavra="4">vibração</span>
+        <span class="pista__palavra" data-palavra="5">emoção</span>
+      </div>
+      <div class="pista__tela" id="pista-tela">
+        <video muted playsinline loop preload="none" class="ativo" poster="./assets/img/quadros/pista-1.jpg" data-src="./assets/video/pista-1.mp4" data-src-m="./assets/video/pista-1-m.mp4" aria-label="A pista vista da cabine, mão para o alto"></video>
+        <video muted playsinline loop preload="none" poster="./assets/img/quadros/pista-2.jpg" data-src="./assets/video/pista-2.mp4" data-src-m="./assets/video/pista-2-m.mp4" aria-label="Kay mixando, de rosa"></video>
+        <video muted playsinline loop preload="none" poster="./assets/img/quadros/pista-3.jpg" data-src="./assets/video/pista-3.mp4" data-src-m="./assets/video/pista-3-m.mp4" aria-label="Kay no palco, diante do painel pintado"></video>
+        <video muted playsinline loop preload="none" poster="./assets/img/quadros/pista-4.jpg" data-src="./assets/video/pista-4.mp4" data-src-m="./assets/video/pista-4-m.mp4" aria-label="Mão de paetê rosa sobre o mixer"></video>
+        <video muted playsinline loop preload="none" poster="./assets/img/quadros/pista-5.jpg" data-src="./assets/video/pista-5.mp4" data-src-m="./assets/video/pista-5-m.mp4" aria-label="O público dançando diante do palco"></video>
+        <video muted playsinline loop preload="none" poster="./assets/img/quadros/pista-6.jpg" data-src="./assets/video/pista-6.mp4" data-src-m="./assets/video/pista-6-m.mp4" aria-label="A pista à noite, luzes no teto"></video>
+        <span class="pista__contador rot" id="pista-cont">01 / 06</span>
+      </div>
+      <ol class="pista__miniaturas" id="pista-minis" aria-label="Escolher vídeo">
+        <li><button type="button" aria-label="Vídeo 1" aria-current="true"><img src="./assets/img/quadros/pista-1.jpg" alt="" width="360" height="640" loading="lazy"></button></li>
+        <li><button type="button" aria-label="Vídeo 2"><img src="./assets/img/quadros/pista-2.jpg" alt="" width="360" height="640" loading="lazy"></button></li>
+        <li><button type="button" aria-label="Vídeo 3"><img src="./assets/img/quadros/pista-3.jpg" alt="" width="360" height="640" loading="lazy"></button></li>
+        <li><button type="button" aria-label="Vídeo 4"><img src="./assets/img/quadros/pista-4.jpg" alt="" width="360" height="640" loading="lazy"></button></li>
+        <li><button type="button" aria-label="Vídeo 5"><img src="./assets/img/quadros/pista-5.jpg" alt="" width="360" height="640" loading="lazy"></button></li>
+        <li><button type="button" aria-label="Vídeo 6"><img src="./assets/img/quadros/pista-6.jpg" alt="" width="360" height="640" loading="lazy"></button></li>
+      </ol>
+    </div>
+
+    <div class="pista__pe">
+      <p>Presença de palco magnética e carismática, identidade sonora marcante e mixagens que conectam público e música de forma única.</p>
+      <button type="button" class="btn btn--rosa" id="abrir-after">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+        Assistir ao aftermovie <span class="btn__dur">1:33</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- RETRATOS: página clara, como revista -->
+  <section class="retratos" id="retratos" aria-labelledby="t-retratos">
+    <div class="retratos__cab">
+      <p class="rot">03 · Retratos</p>
+      <h2 id="t-retratos" class="retratos__titulo">Força <em>&amp;</em> brilho</h2>
+      <p class="retratos__nota">Fotos em alta no press kit. Toque para ampliar.</p>
+    </div>
+    <ul class="retratos__lista" id="retratos-lista">
+      <li><button type="button" data-ampliar="./assets/img/fotos/oculos.webp"><img src="./assets/img/fotos/oculos-p.webp" alt="Kay Massucato de óculos escuros, mãos no cabelo" width="480" height="642" loading="lazy" decoding="async"><span>01</span></button></li>
+      <li><button type="button" data-ampliar="./assets/img/fotos/fone.webp"><img src="./assets/img/fotos/fone-p.webp" alt="Kay Massucato de perfil, segurando o fone" width="480" height="681" loading="lazy" decoding="async"><span>02</span></button></li>
+      <li><button type="button" data-ampliar="./assets/img/fotos/prata.webp"><img src="./assets/img/fotos/prata-p.webp" alt="Kay Massucato com top de strass prata" width="480" height="721" loading="lazy" decoding="async"><span>03</span></button></li>
+      <li><button type="button" data-ampliar="./assets/img/fotos/gelo.webp"><img src="./assets/img/fotos/gelo-p.webp" alt="Kay Massucato com top de strass azul, de pé" width="480" height="666" loading="lazy" decoding="async"><span>04</span></button></li>
+      <li><button type="button" data-ampliar="./assets/img/fotos/trench.webp"><img src="./assets/img/fotos/trench-p.webp" alt="Kay Massucato de casaco preto, sentada" width="480" height="684" loading="lazy" decoding="async"><span>05</span></button></li>
+      <li><button type="button" data-ampliar="./assets/img/fotos/braco.webp"><img src="./assets/img/fotos/braco-p.webp" alt="Kay Massucato com o braço atrás da cabeça" width="480" height="666" loading="lazy" decoding="async"><span>06</span></button></li>
+    </ul>
+  </section>
+
+  <!-- KAYBAILE: o chamado e a contratação -->
+  <section class="booking" id="booking" aria-labelledby="t-booking">
+    <div class="letreiro" aria-hidden="true">
+      <div class="letreiro__trilho">
+        <span>Kaybaile</span><i>✦</i><span>Convoca a loira</span><i>✦</i><span>Kaybaile</span><i>✦</i><span>Convoca a loira</span><i>✦</i>
+      </div>
+    </div>
+
+    <div class="booking__grade">
+      <div class="booking__chamado">
+        <p class="rot">04 · Booking</p>
+        <h2 id="t-booking" class="booking__titulo">Se a pista pede energia, impacto e conexão real, <em>a chamada é clara</em>.</h2>
+        <p class="booking__sub">Representando com força a cena feminina de DJs, Kay Massucato vem ampliando seu network e consolidando seu nome através de talento, atitude e entrega total.</p>
+        <ul class="contatos">
+          <li><a href="mailto:kaymassucato.dj@gmail.com"><span class="rot">E-mail</span>kaymassucato.dj@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/kaymassucato/" target="_blank" rel="noopener"><span class="rot">Instagram</span>@kaymassucato</a></li>
+        </ul>
+      </div>
+
+      <form class="pedido" id="pedido" novalidate>
+        <p class="pedido__titulo">Pedido de data</p>
+        <label>Seu nome<input name="nome" autocomplete="name" required></label>
+        <label>Evento ou produtora<input name="evento" required></label>
+        <div class="pedido__linha">
+          <label>Cidade<input name="cidade" autocomplete="address-level2"></label>
+          <label>Data<input name="data" type="date"></label>
+        </div>
+        <label>Mensagem<textarea name="msg" rows="3" placeholder="Line-up, horário, tempo de set…"></textarea></label>
+        <div class="pedido__acoes">
+          <button type="submit" class="btn btn--rosa">Enviar por e-mail</button>
+          <button type="button" class="btn btn--linha" id="copiar-pedido">Copiar pedido</button>
+        </div>
+        <p class="pedido__aviso" id="pedido-aviso" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- PRESS KIT -->
+  <section class="kit" id="presskit" aria-labelledby="t-kit">
+    <div>
+      <p class="rot">05 · Press kit</p>
+      <h2 id="t-kit" class="titulo-largo">Press kit</h2>
+      <p>Release, seis fotos em alta e o logo da fênix em três versões (rosa, branco e preto e branco).</p>
+    </div>
+    <div class="kit__acoes">
+      <a class="btn btn--rosa" href="./assets/press/kay-massucato-presskit.zip" download>Baixar o press kit <span class="btn__dur">ZIP · 2,4 MB</span></a>
+      <button type="button" class="btn btn--linha" id="copiar-release">Copiar o release</button>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <img src="./assets/img/logo-branco-m.webp" alt="Kay Massucato" width="520" height="446" loading="lazy" class="rodape__logo">
+  <p><a href="https://www.instagram.com/kaymassucato/" target="_blank" rel="noopener">@kaymassucato</a> · <a href="mailto:kaymassucato.dj@gmail.com">kaymassucato.dj@gmail.com</a></p>
+  <p class="rodape__assina">Site feito por Amplitude Lab</p>
+</footer>
+
+<!-- Aftermovie e fotos ampliadas -->
+<dialog class="tela" id="tela-after" aria-label="Aftermovie">
+  <button type="button" class="tela__fechar" data-fechar aria-label="Fechar">×</button>
+  <video controls playsinline preload="none" poster="./assets/img/quadros/aftermovie.jpg" data-src="./assets/video/aftermovie.mp4"></video>
+</dialog>
+<dialog class="tela tela--foto" id="tela-foto" aria-label="Foto ampliada">
+  <button type="button" class="tela__fechar" data-fechar aria-label="Fechar">×</button>
+  <img alt="" id="foto-grande">
+</dialog>
+
+<audio id="som" preload="none" loop src="./assets/audio/kaybaile.m4a"></audio>
+<template id="release">Kay Massucato
+
+Nascida do caos do pós-pandemia, Kay Massucato é um projeto que transforma energia em experiência. Com um Progressive Trance envolvente, provocante e repleto de drops hipnóticos, Kay conduz a pista por uma jornada intensa de vibração e emoção.
+
+Com 4 anos de carreira, destaca-se pela presença de palco magnética e carismática, identidade sonora marcante e mixagens que conectam público e música de forma única. Sua força e seu brilho vêm se destacando em grandes eventos do Psytrance, subindo no palco com diversos artistas renomados da cena.
+
+Representando com força a cena feminina de DJs, Kay Massucato vem ampliando seu network e consolidando seu nome através de talento, atitude e entrega total. Se a pista pede energia, impacto e conexão real, a chamada é clara: convoca a loira e KAYBAILE.
+
+Instagram: @kaymassucato
+E-mail: kaymassucato.dj@gmail.com</template>
+<script src="./js/app.js?v=1" type="module"></script>
+</body>
+</html>

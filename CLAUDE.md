@@ -254,6 +254,20 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     Snake: `@agenciasnake`. CSP `style-src 'self'`.
     Remotion em `angel-dnix/remotion/`. Inventário em `angel-dnix/INVENTARIO.md`, o resto em
     `angel-dnix/LEIAME.md`.
+  - `kay-massucato/`: site da DJ **Kay Massucato** (@kaymassucato), Progressive Trance. Só em
+    português e **escrito à mão** (sem gerador): `index.html`, `css/site.css`, `js/app.js`. Todo texto
+    sai do release; nada inventado. Identidade "nascida do caos": breu, o rosa da fênix do logo e o
+    branco de estúdio das fotos (a seção Retratos é clara, de revista); Bodoni Moda, Archivo largo e
+    Martian Mono. A abertura é um campo de partículas soltas; com som, a página entra 16 batidas antes
+    do drop e as partículas formam a fênix (mapa em `assets/img/logo-mapa.png`) exatamente no drop,
+    depois viram brasas. A faixa é a "Track 2" do press kit (**título a confirmar com ela**), 142,9 BPM;
+    o trecho `assets/audio/kaybaile.m4a` tem o drop em 13,436 s. `--kick` vem do grave e a Pista troca
+    de vídeo a cada 8 batidas. Booking por e-mail (`kaymassucato.dj@gmail.com`, monta o pedido) e
+    Instagram; press kit em ZIP liberado. Vídeos, áudio e quadros saem de
+    `FFMPEG=<ffmpeg do Remotion> node kay-massucato/midia.js <pasta do press kit>` (o `IMG_2401.MOV` é HDR
+    e passa por tonemap); fotos, logos, ícone e a pasta do ZIP saem de `kay-massucato/imagens.js` (sharp
+    via `NODE_PATH`). Duas fotos vieram com a marca "Dola AI" no canto: o script corta a faixa de baixo.
+    CSP `script-src 'self'; style-src 'self'`. Inventário e pendências em `kay-massucato/LEIAME.md`.
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
@@ -376,7 +390,7 @@ node previa/previa.js limpar                                     # apaga as venc
 - Links internos usam `index.html` explícito quando a página precisa abrir também do
   disco (pacote .zip).
 - Pacote para enviar: `git archive` do `main` sem `voxel-realms*`, sem `previa/` e sem
-  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/`, `moria-pisos/`, `macedo/`, `angel-dnix/` e os
+  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/`, `moria-pisos/`, `macedo/`, `angel-dnix/`, `kay-massucato/` e os
   próximos que entrarem na lista), mais uma página `COMECE-AQUI.html` na raiz, zipado como
   `amplitude-lab-completo.zip`.
 - Pull requests só quando pedido. O dono costuma pedir PR + merge no fim.
