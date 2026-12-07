@@ -257,14 +257,17 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     Remotion em `angel-dnix/remotion/`. Inventário em `angel-dnix/INVENTARIO.md`, o resto em
     `angel-dnix/LEIAME.md`.
   - `kay-massucato/`: site da DJ **Kay Massucato** (@kaymassucato), Progressive Trance. Só em
-    português e **escrito à mão** (sem gerador): `index.html`, `css/site.css`, `js/app.js`. Todo texto
+    português e **escrito à mão** (sem gerador; vídeos de abertura e fundo no Remotion): `index.html`, `css/site.css`, `js/app.js`. Todo texto
     sai do release; nada inventado. Identidade "nascida do caos": breu, o rosa da fênix do logo e o
     branco de estúdio das fotos (a seção Retratos é clara, de revista); Bodoni Moda, Archivo largo e
-    Martian Mono. A abertura é um campo de partículas soltas; com som, a página entra 16 batidas antes
-    do drop e as partículas formam a fênix (mapa em `assets/img/logo-mapa.png`) exatamente no drop,
-    depois viram brasas. A faixa é a "Track 2" do press kit (**título a confirmar com ela**), 142,9 BPM;
-    o trecho `assets/audio/kaybaile.m4a` tem o drop em 13,436 s. `--kick` vem do grave e a Pista troca
-    de vídeo a cada 8 batidas. Booking por e-mail (`kaymassucato.dj@gmail.com`, monta o pedido) e
+    Martian Mono. **Nada emoldurado**: vídeos e fotos de borda a borda. A entrada é **segurar**: enquanto
+    a pessoa segura, toca a subida (8 batidas antes do drop) e as brasas formam a fênix (mapa em
+    `assets/img/logo-mapa.png`); soltar pausa. No drop entra a abertura do **Remotion**
+    (`kay-massucato/remotion/`, `abertura.mp4`, 16 batidas), que pousa no primeiro quadro do vídeo de
+    fundo (`fundo.mp4`, 32 batidas), que roda atrás do site inteiro preso ao tempo da faixa. Sem texto
+    de bastidor na entrada (pedido do dono). A faixa é a "Track 2" do press kit (**título a confirmar
+    com ela**), 142,9 BPM; o trecho `assets/audio/kaybaile.m4a` tem o drop em 13,436 s. `--kick` vem do
+    grave e a Pista troca de vídeo a cada 8 batidas. Booking por e-mail (`kaymassucato.dj@gmail.com`, monta o pedido) e
     Instagram; press kit em ZIP liberado. Vídeos, áudio e quadros saem de
     `FFMPEG=<ffmpeg do Remotion> node kay-massucato/midia.js <pasta do press kit>` (o `IMG_2401.MOV` é HDR
     e passa por tonemap); fotos, logos, ícone e a pasta do ZIP saem de `kay-massucato/imagens.js` (sharp
