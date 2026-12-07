@@ -47,9 +47,7 @@ const T_DUR = (32 + 448) * BAT;
 
 // [id, origem, início, duração, filtro, saída, crf, teto, gop]
 const cortes = [
-  // Primeira tela: a Kay de costas, de frente para a tenda cheia.
-  ['heroi', V('Aftermovie.mov'), 0.4, 8, EM_PE, 'video/heroi.mp4', 22, '3.5M', 60],
-  ['heroi', V('Aftermovie.mov'), 0.4, 8, EM_PE_M, 'video/heroi-m.mp4', 23, '2M', 60],
+  // (abertura e fundo do site saem do Remotion: remotion/)
   // Pista: seis laços de 6 s que se revezam no tempo da música.
   ['pista', V('Aftermovie.mov'), 19, 6, EM_PE, 'video/pista-1.mp4', 22, '3.5M', 60],
   ['pista', V('IMG_2401.MOV'), 20, 6, HDR + EM_PE, 'video/pista-2.mp4', 22, '3.5M', 60],
@@ -74,7 +72,7 @@ for (const [id, src, ini, dur, vf, out, crf, teto, g] of cortes) {
 
 // Quadros (capa de cada vídeo, antes de carregar): primeiro quadro de cada corte de 720 px.
 if (quer('quadros')) {
-  for (const c of cortes.filter((c) => c[0] === 'heroi' || c[0] === 'pista')) {
+  for (const c of cortes.filter((c) => c[0] === 'pista')) {
     if (c[5].endsWith('-m.mp4')) continue;
     const nome = path.basename(c[5], '.mp4');
     const o = path.join(A, 'img/quadros', nome + '.jpg');

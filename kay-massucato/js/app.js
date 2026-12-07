@@ -1,27 +1,30 @@
-// Kay Massucato · "nascida do caos"
-// A abertura é um campo de partículas soltas. Quem entra com som ouve o breakdown da faixa e, nas
-// 16 batidas até o drop, as partículas se juntam no desenho da fênix; no drop o logo acende e as
-// partículas viram brasas. Depois disso o grave da música (ou um pulso de 142,9 BPM, sem som) mexe
-// na página inteira pela variável --kick, e a Pista troca de vídeo a cada 8 batidas.
+// Kay Massucato
+// Entrada: segurar acorda a fênix. Enquanto a pessoa segura, toca a subida da faixa (as 8 batidas antes
+// do drop), as brasas correm para o desenho da fênix e ela esquenta do cinza ao rosa; soltar pausa e
+// esfria. No drop entra a abertura feita no Remotion (remotion/src/Abertura.jsx), presa ao relógio da
+// faixa, e ela pousa no primeiro corte do fundo, que roda atrás do site inteiro no mesmo andamento.
 
 const BPM = 142.9;
 const BAT = 60 / BPM;
-// No trecho kaybaile.m4a o drop está em 13,436 s (o trecho começa 32 batidas antes; ver midia.js).
-const DROP = 13.436;
-const ENTRADA = DROP - 16 * BAT; // a pessoa entra 16 batidas antes do drop
+const DROP = 13.436;              // drop dentro de assets/audio/kaybaile.m4a
+const ENTRADA = DROP - 8 * BAT;   // a subida que a pessoa segura
+const ABERTURA = 16 * BAT;        // duração da abertura (começa no drop)
+const LACO = 32 * BAT;            // o fundo: 32 batidas
+const FUNDO0 = DROP + ABERTURA;   // instante da faixa em que o fundo começa do zero
 
 const raiz = document.documentElement;
 const corpo = document.body;
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const celular = matchMedia('(max-width: 860px)').matches || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600);
+const emPe = () => innerHeight > innerWidth;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
-// ───────────── Som e pulso ─────────────
+// ───────────── Som ─────────────
 const som = $('#som');
-let ctx = null, analisador = null, dadosFreq = null;
-let somLigado = false;
-let kick = 0, mediaGrave = 0;
+let ctx = null, ganho = null, analisador = null, freq = null;
+let querSom = true;
 const t0 = performance.now();
 
 function prepararAudio() {
@@ -29,313 +32,364 @@ function prepararAudio() {
   try {
     ctx = new (window.AudioContext || window.webkitAudioContext)();
     const fonte = ctx.createMediaElementSource(som);
+    ganho = ctx.createGain();
     analisador = ctx.createAnalyser();
     analisador.fftSize = 1024;
     analisador.smoothingTimeConstant = 0.5;
-    fonte.connect(analisador);
-    analisador.connect(ctx.destination);
-    dadosFreq = new Uint8Array(analisador.frequencyBinCount);
+    fonte.connect(ganho); ganho.connect(analisador); analisador.connect(ctx.destination);
+    freq = new Uint8Array(analisador.frequencyBinCount);
   } catch (e) { ctx = null; }
 }
-
-async function ligarSom(desde) {
+function rampa(alvo, seg) {
+  if (!ganho) return;
+  const t = ctx.currentTime;
+  ganho.gain.cancelScheduledValues(t);
+  ganho.gain.setValueAtTime(ganho.gain.value, t);
+  ganho.gain.linearRampToValueAtTime(alvo, t + seg);
+}
+async function tocarSom(desde) {
   prepararAudio();
   if (ctx && ctx.state === 'suspended') await ctx.resume().catch(() => {});
-  if (som.preload !== 'auto') { som.preload = 'auto'; }
-  if (typeof desde === 'number') { try { som.currentTime = desde; } catch (e) { /* ainda sem metadados */ } }
-  try { await som.play(); somLigado = true; } catch (e) { somLigado = false; }
-  atualizarHud();
-  return somLigado;
+  if (typeof desde === 'number') { try { som.currentTime = desde; } catch (e) { /* sem metadados ainda */ } }
+  rampa(1, 0.08);
+  try { await som.play(); return true; } catch (e) { return false; }
 }
-function desligarSom() { som.pause(); somLigado = false; atualizarHud(); }
-
-// Batida atual (número com fração). Com som, vem do relógio da música; sem som, do relógio da página.
-function batida() {
-  if (somLigado && !som.paused) return som.currentTime / BAT;
-  return ((performance.now() - t0) / 1000) / BAT;
+function pausarSom(seg = 0.25) {
+  if (som.paused) return;
+  if (!ganho) { som.pause(); return; }
+  rampa(0, seg);
+  const t = som.currentTime;
+  setTimeout(() => { if (ganho.gain.value < 0.05 || som.currentTime > t) som.pause(); }, seg * 1000 + 30);
 }
+const tocando = () => !som.paused && !som.ended;
 
-// O trecho começa numa batida e o BPM é conhecido, então o pulso segue a grade da música; o grave
-// (analisador) só diz a força: no breakdown, sem bumbo, a página quase não pulsa.
-let tetoGrave = 0.6;
+// Batida atual (com fração): do relógio da faixa quando ela toca; senão do relógio da página.
+const batida = () => (tocando() ? som.currentTime / BAT : ((performance.now() - t0) / 1000) / BAT);
+
+// Pulso: a posição na grade diz onde está o bumbo; o grave diz a força (no breakdown quase não pulsa).
+let kick = 0, teto = 0.6, media = 0;
 function medirKick() {
-  if (somLigado && analisador && !som.paused) {
-    analisador.getByteFrequencyData(dadosFreq);
-    // bins de ~43 Hz: 1 a 3 cobrem 40–170 Hz, onde está o bumbo
-    const g = (dadosFreq[1] + dadosFreq[2] + dadosFreq[3]) / (3 * 255);
-    tetoGrave = Math.max(g, tetoGrave * 0.9995);
-    mediaGrave += (g - mediaGrave) * 0.08;
-    const forca = Math.max(0, Math.min(1, (mediaGrave / tetoGrave - 0.45) / 0.4));
-    kick = Math.exp(-(batida() % 1) * 6) * forca;
-  } else if (!reduz) {
-    const f = batida() % 1;
-    kick = Math.exp(-f * 7) * 0.55;
+  if (tocando() && analisador) {
+    analisador.getByteFrequencyData(freq);
+    const g = (freq[1] + freq[2] + freq[3]) / 765;
+    teto = Math.max(g, teto * 0.9995);
+    media += (g - media) * 0.08;
+    kick = Math.exp(-(batida() % 1) * 6) * lim((media / teto - 0.45) / 0.4);
+  } else if (!reduz && !corpo.classList.contains('na-entrada')) {
+    kick = Math.exp(-(batida() % 1) * 7) * 0.45;
   } else kick = 0;
   raiz.style.setProperty('--kick', kick.toFixed(3));
 }
 
-// ───────────── HUD ─────────────
-const hud = $('#hud');
-const hudRot = $('#hud-rot');
-function atualizarHud() {
-  hud.setAttribute('aria-pressed', String(somLigado));
-  hudRot.textContent = somLigado ? 'som ligado' : 'ligar o som';
-  hud.setAttribute('aria-label', somLigado ? 'Desligar o som' : 'Ligar o som');
+// ───────────── Vídeos ─────────────
+const escolher = (v) => {
+  if (emPe() && v.dataset.srcV) return v.dataset.srcV;
+  if (v.dataset.srcM && (celular || innerWidth * (devicePixelRatio || 1) < 1700)) return v.dataset.srcM;
+  return v.dataset.src;
+};
+function carregar(v) { if (!v.getAttribute('src')) { v.src = escolher(v); v.preload = 'auto'; } }
+function rodar(v) { carregar(v); const p = v.play(); if (p) p.catch(() => {}); }
+
+const fundo = $('#fundo');
+if (emPe() && fundo.dataset.posterV) fundo.poster = fundo.dataset.posterV;
+let fundoNoTempo = false; // depois da abertura, o fundo anda preso à faixa
+function acertarFundo() {
+  if (!fundoNoTempo || !tocando() || !fundo.duration) return;
+  const alvo = (((som.currentTime - FUNDO0) % LACO) + LACO) % LACO;
+  const dif = Math.abs(fundo.currentTime - alvo);
+  if (dif > 0.12 && dif < LACO - 0.12) fundo.currentTime = alvo;
 }
-hud.addEventListener('click', () => { somLigado ? desligarSom() : ligarSom(som.currentTime || 0); });
+setInterval(acertarFundo, 1000);
 
-// ───────────── Partículas ─────────────
-const tela = $('#fx');
+// Véu do fundo: cada seção diz o quanto o fundo escurece (data-veu)
+const veus = $$('[data-veu]');
+const visto = new Map();
+const veuObs = new IntersectionObserver((es) => {
+  es.forEach((e) => visto.set(e.target, e.intersectionRect.height));
+  const top = veus.reduce((a, el) => ((visto.get(el) || 0) > (visto.get(a) || 0) ? el : a), veus[0]);
+  raiz.style.setProperty('--veu', top.dataset.veu);
+}, { threshold: [0, 0.1, 0.25, 0.5, 0.75, 1] });
+veus.forEach((el) => veuObs.observe(el));
+
+// ───────────── Entrada: segurar ─────────────
+const entrada = $('#entrada');
+const alvo = $('#segurar');
+const pontos = $$('.entrada__batidas i');
+const dica = $('#dica');
+const botaoSom = $('#entrada-som');
+let segurando = false, concluido = false;
+let relogio = 0;           // segundos segurados (quando sem som)
+let ultimo = performance.now();
+let progresso = 0;
+
+function progressoAtual() {
+  if (querSom && tocando()) return lim((som.currentTime - ENTRADA) / (8 * BAT));
+  return lim(relogio / (8 * BAT));
+}
+
+async function apertar() {
+  if (concluido || segurando) return;
+  segurando = true;
+  entrada.classList.add('segurando');
+  dica.textContent = 'segure';
+  if (querSom) {
+    const desde = progresso > 0 ? ENTRADA + progresso * 8 * BAT : ENTRADA;
+    const ok = await tocarSom(desde);
+    if (!ok) querSom = false, atualizarBotaoSom();
+    if (!segurando) pausarSom(0.15); // soltou antes de o som começar
+  }
+}
+function soltar() {
+  if (!segurando || concluido) return;
+  segurando = false;
+  entrada.classList.remove('segurando', 'tremendo');
+  if (progresso > 0.02) dica.textContent = 'não solte';
+  if (querSom) pausarSom(0.3);
+}
+
+alvo.addEventListener('pointerdown', (e) => {
+  if (e.button > 0) return;
+  try { alvo.setPointerCapture(e.pointerId); } catch (err) { /* ponteiro sintético */ }
+  apertar();
+});
+alvo.addEventListener('pointerup', soltar);
+alvo.addEventListener('pointercancel', soltar);
+alvo.addEventListener('lostpointercapture', soltar);
+alvo.addEventListener('contextmenu', (e) => e.preventDefault());
+alvo.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); apertar(); } });
+alvo.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); soltar(); } });
+alvo.addEventListener('click', (e) => e.preventDefault());
+
+function atualizarBotaoSom() {
+  botaoSom.setAttribute('aria-pressed', String(querSom));
+  botaoSom.setAttribute('aria-label', querSom ? 'Som ligado. Tocar para desligar' : 'Som desligado. Tocar para ligar');
+}
+botaoSom.addEventListener('click', () => {
+  querSom = !querSom;
+  atualizarBotaoSom();
+  if (!querSom) { relogio = progresso * 8 * BAT; pausarSom(0.1); }
+});
+
+// Brasas da entrada: sobem devagar, chegam perto do dedo e, segurando, voam para o desenho da fênix.
+const tela = $('#brasas');
 const g2 = tela.getContext('2d');
-const heroi = $('#inicio');
-const logo = $('#logo img');
-let L = 0, A = 0, dpr = 1;
-let pts = [];          // partículas: x, y, vx, vy, tx, ty, ox, oy, vida, cor
-let alvos = [];        // pontos do desenho da fênix (0–1)
-let fase = 'caos';     // caos → formando → brasas
-let formIni = 0, formDur = 1;
-let heroiVisivel = true;
+const fenix = $('.entrada__fenix');
+let L = 0, A = 0, mapa = [], brasas = [], mx = -1e4, my = -1e4;
 const CORES = ['#f58ae6', '#f58ae6', '#e24bcb', '#ffffff', '#ffd4f6', '#7fe6ff'];
-
-function medirTela() {
-  const r = heroi.getBoundingClientRect();
-  dpr = Math.min(2, window.devicePixelRatio || 1);
-  L = r.width; A = r.height;
+function medir() {
+  const dpr = Math.min(2, devicePixelRatio || 1);
+  L = innerWidth; A = innerHeight;
   tela.width = Math.round(L * dpr); tela.height = Math.round(A * dpr);
   g2.setTransform(dpr, 0, 0, dpr, 0, 0);
+  posicionarAlvos();
 }
-
-function carregarMapa() {
-  return new Promise((ok) => {
-    const im = new Image();
-    im.onload = () => {
-      const c = document.createElement('canvas');
-      c.width = im.naturalWidth; c.height = im.naturalHeight;
-      const cx = c.getContext('2d');
-      cx.drawImage(im, 0, 0);
-      const d = cx.getImageData(0, 0, c.width, c.height).data;
-      const passo = celular ? 3 : 2;
-      const lista = [];
-      for (let y = 0; y < c.height; y += passo) for (let x = 0; x < c.width; x += passo) {
-        const i = (y * c.width + x) * 4;
-        // só o rosa (a sombra preta do logo fica de fora)
-        if (d[i + 3] > 140 && d[i] > 150) lista.push([x / c.width, y / c.height]);
-      }
-      ok(lista);
-    };
-    im.onerror = () => ok([]);
-    im.src = './assets/img/logo-mapa.png';
+function posicionarAlvos() {
+  if (!mapa.length) return;
+  const r = fenix.getBoundingClientRect();
+  brasas.forEach((p, i) => {
+    const a = mapa[i % mapa.length];
+    p.tx = r.left + a[0] * r.width; p.ty = r.top + a[1] * r.height;
   });
 }
-
-function criarParticulas(n) {
-  pts = [];
-  for (let i = 0; i < n; i++) {
-    pts.push({
-      x: Math.random() * L, y: Math.random() * A, vx: 0, vy: 0,
-      tx: 0, ty: 0, ox: 0, oy: 0, vida: 1, s: Math.random() * 1.4 + 0.6,
-      cor: CORES[(Math.random() * CORES.length) | 0], fase: Math.random() * 6.28,
-    });
-  }
+function criarBrasas(n) {
+  brasas = Array.from({ length: n }, () => ({
+    x: Math.random() * L, y: Math.random() * A, vx: 0, vy: -(0.15 + Math.random() * 0.5),
+    tx: 0, ty: 0, s: 0.7 + Math.random() * 1.6, cor: CORES[(Math.random() * CORES.length) | 0], f: Math.random() * 6.28,
+  }));
 }
-
-function posicionarAlvos() {
-  const hr = heroi.getBoundingClientRect();
-  const r = logo.getBoundingClientRect();
-  const x0 = r.left - hr.left, y0 = r.top - hr.top;
-  for (let i = 0; i < pts.length; i++) {
-    const a = alvos[i % alvos.length] || [0.5, 0.5];
-    pts[i].tx = x0 + a[0] * r.width + (Math.random() - 0.5) * 1.5;
-    pts[i].ty = y0 + a[1] * r.height + (Math.random() - 0.5) * 1.5;
-  }
+function carregarMapa() {
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(im, 0, 0);
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    const passo = celular ? 3 : 2;
+    for (let y = 0; y < c.height; y += passo) for (let xx = 0; xx < c.width; xx += passo) {
+      const i = (y * c.width + xx) * 4;
+      if (d[i + 3] > 140 && d[i] > 150) mapa.push([xx / c.width, y / c.height]);
+    }
+    mapa.sort(() => Math.random() - 0.5);
+    posicionarAlvos();
+  };
+  im.src = './assets/img/logo-mapa.png';
 }
+entrada.addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; });
+entrada.addEventListener('pointerleave', () => { mx = my = -1e4; });
 
-const suave = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
-function quadro(agora) {
-  medirKick();
-  if (heroiVisivel && !reduz) desenhar(agora / 1000);
-  requestAnimationFrame(quadro);
-}
-
-function desenhar(t) {
+function desenharBrasas(t) {
   g2.clearRect(0, 0, L, A);
   g2.globalCompositeOperation = 'lighter';
-
-  if (fase === 'caos') {
-    for (const p of pts) {
-      // campo de fluxo barato: senos que mudam devagar, mais um tremor
-      const ang = Math.sin(p.x * 0.004 + t * 0.6) * 2.2 + Math.cos(p.y * 0.005 - t * 0.4) * 2.2 + p.fase;
-      p.vx += Math.cos(ang) * 0.06 + (Math.random() - 0.5) * 0.25;
-      p.vy += Math.sin(ang) * 0.06 + (Math.random() - 0.5) * 0.25;
-      p.vx *= 0.94; p.vy *= 0.94;
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0) p.x += L; if (p.x > L) p.x -= L;
-      if (p.y < 0) p.y += A; if (p.y > A) p.y -= A;
-      g2.globalAlpha = 0.28 + Math.random() * 0.2;
-      g2.fillStyle = p.cor;
-      g2.fillRect(p.x, p.y, p.s, p.s);
-    }
-  } else if (fase === 'formando') {
-    const agoraS = somLigado && !som.paused ? som.currentTime : performance.now() / 1000;
-    let k = Math.max(0, Math.min(1, (agoraS - formIni) / formDur));
-    const e = suave(k);
-    for (const p of pts) {
-      const tremor = (1 - e) * (1 - e) * 22;
-      const x = p.ox + (p.tx - p.ox) * e + Math.sin(t * 9 + p.fase) * tremor;
-      const y = p.oy + (p.ty - p.oy) * e + Math.cos(t * 8 + p.fase) * tremor;
-      p.x = x; p.y = y;
-      g2.globalAlpha = 0.35 + e * 0.6;
-      g2.fillStyle = p.cor;
-      const s = p.s + e * 0.9;
-      g2.fillRect(x, y, s, s);
-    }
-    if (k >= 1) explodir();
-  } else {
-    // brasas: sobem, balançam e somem; o grave dá um empurrão
-    const empurrao = 1 + kick * 2.2;
-    for (const p of pts) {
-      if (p.vida <= 0) {
-        if (!p.renasce) continue;
-        p.x = Math.random() * L; p.y = A + 10; p.vx = (Math.random() - 0.5) * 0.3; p.vy = -(0.4 + Math.random() * 0.9);
-        p.vida = 1; p.dec = 0.002 + Math.random() * 0.004;
-      }
-      p.vx += Math.sin(t * 1.3 + p.fase) * 0.012;
-      p.vx *= 0.985; p.vy = p.vy * 0.985 - 0.012;
-      p.x += p.vx; p.y += p.vy * empurrao;
-      p.vida -= p.dec;
-      if (p.y < -10) p.vida = 0;
-      if (p.vida <= 0) continue;
-      g2.globalAlpha = Math.min(1, p.vida * 1.2) * (0.5 + kick * 0.5);
-      g2.fillStyle = p.cor;
-      g2.fillRect(p.x, p.y, p.s, p.s);
-    }
+  const forma = Math.pow(progresso, 1.6);   // quanto as brasas obedecem ao desenho
+  for (const p of brasas) {
+    // livre: sobe ondulando; perto do dedo, é puxada e gira em volta
+    p.vx += Math.sin(t * 0.0012 + p.f) * 0.01;
+    const dx = mx - p.x, dy = my - p.y, d2 = dx * dx + dy * dy;
+    if (d2 < 32000) { const k = (1 - d2 / 32000) * 0.12; p.vx += dx * k * 0.02 - dy * k * 0.03; p.vy += dy * k * 0.02 + dx * k * 0.03; }
+    p.vx *= 0.96; p.vy = p.vy * 0.96 - 0.012;
+    let x = p.x + p.vx, y = p.y + p.vy;
+    if (y < -10) { y = A + 10; x = Math.random() * L; }
+    if (x < -10) x = L + 10; if (x > L + 10) x = -10;
+    p.x = x; p.y = y;
+    // segurando: puxa para o desenho
+    const fx = x + (p.tx - x) * forma, fy = y + (p.ty - y) * forma;
+    if (forma > 0.001) { p.x += (p.tx - p.x) * forma * 0.06; p.y += (p.ty - p.y) * forma * 0.06; }
+    g2.globalAlpha = (0.25 + forma * 0.6) * (0.6 + Math.sin(t * 0.004 + p.f) * 0.4);
+    g2.fillStyle = p.cor;
+    const s = p.s + forma * 0.8;
+    g2.fillRect(fx, fy, s, s);
   }
   g2.globalAlpha = 1;
   g2.globalCompositeOperation = 'source-over';
 }
 
-function formar(duracao, inicio) {
-  posicionarAlvos();  for (const p of pts) { p.ox = p.x; p.oy = p.y; }
-  formIni = inicio; formDur = duracao;
-  fase = 'formando';
+function quadroEntrada(t) {
+  if (concluido) return;
+  const agora = performance.now();
+  const dt = Math.min(0.1, (agora - ultimo) / 1000); ultimo = agora; // aba em segundo plano não conta
+  if (segurando && !(querSom && tocando())) relogio += dt;
+  if (!segurando && !querSom) relogio = Math.max(0, relogio - dt * 0.6); // sem som, esfria ao soltar
+  progresso = progressoAtual();
+  raiz.style.setProperty('--calor', progresso.toFixed(3));
+  const aceso = segurando || progresso > 0 ? Math.floor(progresso * 8 + 0.0001) + (segurando ? 1 : 0) : 0;
+  pontos.forEach((p, i) => p.classList.toggle('aceso', i < aceso));
+  entrada.classList.toggle('tremendo', segurando && progresso > 0.75);
+  if (!reduz) desenharBrasas(t);
+  if (progresso >= 1) { concluir(); return; }
+  requestAnimationFrame(quadroEntrada);
 }
 
-function explodir() {
-  fase = 'brasas';
-  corpo.classList.remove('formando');
-  corpo.classList.add('pronto');
-  const r = logo.getBoundingClientRect(), hr = heroi.getBoundingClientRect();
-  const cx = r.left - hr.left + r.width / 2, cy = r.top - hr.top + r.height / 2;
-  const ficam = celular ? 160 : 320;
-  pts.forEach((p, i) => {
-    const dx = p.x - cx, dy = p.y - cy, d = Math.hypot(dx, dy) || 1;
-    const f = 2 + Math.random() * 6;
-    p.vx = (dx / d) * f; p.vy = (dy / d) * f - 2;
-    p.vida = 1; p.dec = 0.008 + Math.random() * 0.012;
-    p.renasce = i < ficam;
-  });
-  tocarHeroi();
-  setTimeout(() => { corpo.classList.remove('abrindo'); }, 400);
+// ───────────── Abertura e passagem ao site ─────────────
+const abertura = $('#abertura');
+const vAbertura = $('video', abertura);
+function prepararAbertura() {
+  if (vAbertura.getAttribute('src')) return;
+  vAbertura.src = abertura.getAttribute(emPe() ? 'data-src-v' : 'data-src');
+  vAbertura.preload = 'auto';
 }
 
-// ───────────── Entrada ─────────────
-let entrou = false;
-async function entrar(comSom) {
-  if (entrou) return; entrou = true;
+function concluir() {
+  if (concluido) return;
+  concluido = true;
+  segurando = false;
+  raiz.style.setProperty('--calor', '1');
+  if (reduz) { abrirSite(0); return; }
+  prepararAbertura();
+  abertura.hidden = false;
+  corpo.classList.add('entrando');
+  const comSom = querSom && tocando();
+  if (comSom) rampa(1, 0.05);
+  try { vAbertura.currentTime = comSom ? Math.max(0, som.currentTime - DROP) : 0; } catch (e) { /* ainda carregando */ }
+  const p = vAbertura.play();
+  if (p) p.catch(() => abrirSite(0));
+  entrada.classList.add('saiu');
+  // a abertura segue o relógio da faixa
+  const segue = setInterval(() => {
+    if (!comSom || !tocando()) return;
+    const alvoT = som.currentTime - DROP;
+    if (Math.abs(vAbertura.currentTime - alvoT) > 0.1) vAbertura.currentTime = alvoT;
+  }, 400);
+  const fim = () => { clearInterval(segue); abrirSite(0.7); };
+  vAbertura.addEventListener('ended', fim, { once: true });
+  vAbertura.addEventListener('error', fim, { once: true });
+  abertura.addEventListener('click', fim, { once: true });
+}
+
+let siteAberto = false;
+function abrirSite(fade) {
+  if (siteAberto) return;
+  siteAberto = true;
+  concluido = true;
+  entrada.classList.add('saiu');
+  corpo.classList.remove('na-entrada');
   hud.hidden = false;
-  corpo.classList.add('formando');
-  if (reduz) { fase = 'brasas'; explodirSemMovimento(); if (comSom) ligarSom(DROP); return; }
-  if (comSom) {
-    const ok = await ligarSom(ENTRADA);
-    if (ok) {
-      // a formação acompanha o relógio da música: termina exatamente no drop
-      formar(DROP - som.currentTime, som.currentTime);
-      return;
-    }
+  atualizarHud();
+  // o fundo começa do zero no fim da abertura (é o mesmo clipe e o mesmo recorte do último quadro dela)
+  fundoNoTempo = true;
+  try { fundo.currentTime = tocando() ? (((som.currentTime - FUNDO0) % LACO) + LACO) % LACO : 0; } catch (e) { /* */ }
+  rodar(fundo);
+  requestAnimationFrame(() => corpo.classList.remove('entrando'));
+  if (!abertura.hidden) {
+    abertura.classList.add('saindo');
+    setTimeout(() => { abertura.hidden = true; vAbertura.pause(); vAbertura.removeAttribute('src'); vAbertura.load(); }, fade * 1000 || 10);
   }
-  formar(2.6, performance.now() / 1000);
+  setTimeout(() => entrada.remove(), 800);
 }
-function explodirSemMovimento() {
-  corpo.classList.remove('formando', 'abrindo');
-  corpo.classList.add('pronto');
-  tocarHeroi();
+
+$('#entrada-pular').addEventListener('click', (e) => { e.preventDefault(); abrirSite(0); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !siteAberto) abrirSite(0); });
+
+// ───────────── HUD ─────────────
+const hud = $('#hud');
+function atualizarHud() {
+  const on = tocando();
+  hud.setAttribute('aria-pressed', String(on));
+  hud.setAttribute('aria-label', on ? 'Desligar o som' : 'Ligar o som');
+  $('#hud-rot').textContent = on ? 'som ligado' : 'ligar o som';
 }
-$$('[data-entrar]').forEach((b) => b.addEventListener('click', () => entrar(b.dataset.entrar === 'som')));
+hud.addEventListener('click', async () => {
+  if (tocando()) { pausarSom(0.2); setTimeout(atualizarHud, 260); return; }
+  // volta no tempo certo do fundo, para a música e a imagem continuarem juntas
+  const desde = fundoNoTempo && fundo.duration ? FUNDO0 + fundo.currentTime : DROP;
+  await tocarSom(desde);
+  atualizarHud();
+});
 
-// ───────────── Vídeos ─────────────
-const fonte = (v) => (celular && v.dataset.srcM) || v.dataset.src;
-function carregar(v) { if (!v.getAttribute('src')) { v.src = fonte(v); v.preload = 'auto'; } }
-function tocar(v) { carregar(v); const p = v.play(); if (p) p.catch(() => {}); }
-
-const vHeroi = $('#v-heroi');
-let heroiTocando = false;
-function tocarHeroi() { heroiTocando = true; if (heroiVisivel) tocar(vHeroi); }
-
-new IntersectionObserver(([e]) => {
-  heroiVisivel = e.isIntersecting;
-  if (!heroiTocando) return;
-  heroiVisivel ? tocar(vHeroi) : vHeroi.pause();
-}, { threshold: 0.05 }).observe(heroi);
-
-// Pista
+// ───────────── Pista ─────────────
 const vids = $$('#pista-tela video');
-const minis = $$('#pista-minis button');
+const barras = $$('#pista-barras button');
 const palavras = $$('.pista__palavra');
-const contador = $('#pista-cont');
 let atual = 0, pistaVisivel = false, ultimoBloco = -1, fixoAte = -1;
-
 function mostrar(i) {
   atual = (i + vids.length) % vids.length;
   vids.forEach((v, k) => {
-    const ativo = k === atual;
-    v.classList.toggle('ativo', ativo);
-    if (ativo && pistaVisivel) tocar(v); else if (!ativo) v.pause();
+    v.classList.toggle('ativo', k === atual);
+    if (k === atual && pistaVisivel) rodar(v); else if (k !== atual) v.pause();
   });
-  // deixa o próximo pronto, para a troca não piscar
   if (pistaVisivel) carregar(vids[(atual + 1) % vids.length]);
-  minis.forEach((m, k) => m.setAttribute('aria-current', String(k === atual)));
+  barras.forEach((b, k) => { b.setAttribute('aria-selected', String(k === atual)); $('i', b).style.setProperty('--prog', k < atual ? 1 : 0); });
   palavras.forEach((p, k) => p.classList.toggle('ativo', k === atual));
-  contador.textContent = `${String(atual + 1).padStart(2, '0')} / ${String(vids.length).padStart(2, '0')}`;
 }
-minis.forEach((m, k) => m.addEventListener('click', () => { mostrar(k); fixoAte = Math.floor(batida() / 8) + 2; }));
-
+barras.forEach((b, k) => b.addEventListener('click', () => { mostrar(k); fixoAte = Math.floor(batida() / 8) + 1; }));
 new IntersectionObserver(([e]) => {
   pistaVisivel = e.isIntersecting;
-  if (pistaVisivel) mostrar(atual); else vids.forEach((v) => v.pause());
-}, { rootMargin: '200px 0px' }).observe($('#pista-tela'));
+  if (pistaVisivel) { mostrar(atual); fundo.pause(); } else { vids.forEach((v) => v.pause()); if (siteAberto) rodar(fundo); }
+}, { threshold: 0.35 }).observe($('#pista'));
 
-// troca a cada 8 batidas (no tempo da música quando o som está ligado)
-setInterval(() => {
-  if (!pistaVisivel || reduz) return;
-  const bloco = Math.floor(batida() / 8);
-  if (bloco !== ultimoBloco) {
-    if (ultimoBloco !== -1 && bloco > fixoAte) mostrar(atual + 1);
-    ultimoBloco = bloco;
+// ───────────── Laço principal (pulso, pista) ─────────────
+function quadro() {
+  medirKick();
+  if (pistaVisivel && !reduz) {
+    const bt = batida();
+    const bloco = Math.floor(bt / 8);
+    if (bloco !== ultimoBloco) {
+      if (ultimoBloco !== -1 && bloco > fixoAte) mostrar(atual + 1);
+      ultimoBloco = bloco;
+    }
+    $('i', barras[atual]).style.setProperty('--prog', ((bt % 8) / 8).toFixed(3));
   }
-}, 30);
-mostrar(0);
+  requestAnimationFrame(quadro);
+}
 
-// ───────────── Frase que acende palavra por palavra ─────────────
+// ───────────── Frase palavra por palavra ─────────────
 $$('[data-palavras]').forEach((el) => {
-  const quebrar = (no) => {
-    [...no.childNodes].forEach((c) => {
-      if (c.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        c.textContent.split(/(\s+)/).forEach((w) => {
-          if (!w) return;
-          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
-          const s = document.createElement('span'); s.className = 'p'; s.textContent = w; frag.appendChild(s);
-        });
-        c.replaceWith(frag);
-      } else if (c.nodeType === 1) quebrar(c);
-    });
-  };
+  const quebrar = (no) => [...no.childNodes].forEach((c) => {
+    if (c.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        const s = document.createElement('span'); s.className = 'p'; s.textContent = w; frag.appendChild(s);
+      });
+      c.replaceWith(frag);
+    } else if (c.nodeType === 1) quebrar(c);
+  });
   quebrar(el);
   const ps = $$('.p', el);
   const rolar = () => {
     const r = el.getBoundingClientRect();
-    const k = Math.max(0, Math.min(1, (innerHeight * 0.88 - r.top) / (r.height + innerHeight * 0.35)));
+    const k = lim((innerHeight * 0.88 - r.top) / (r.height + innerHeight * 0.35));
     const n = Math.round(k * ps.length);
     ps.forEach((p, i) => p.classList.toggle('v', i < n));
   };
@@ -348,20 +402,17 @@ const telaAfter = $('#tela-after');
 const vAfter = $('video', telaAfter);
 let somAntes = false;
 $('#abrir-after').addEventListener('click', () => {
-  somAntes = somLigado;
-  if (somLigado) desligarSom();
+  somAntes = tocando();
+  if (somAntes) pausarSom(0.2);
   carregar(vAfter);
   telaAfter.showModal();
-  tocar(vAfter);
+  rodar(vAfter);
 });
-telaAfter.addEventListener('close', () => { vAfter.pause(); if (somAntes) ligarSom(); });
-
+telaAfter.addEventListener('close', () => { vAfter.pause(); if (somAntes) tocarSom(FUNDO0 + (fundo.currentTime || 0)).then(atualizarHud); });
 const telaFoto = $('#tela-foto');
 const fotoGrande = $('#foto-grande');
 $$('[data-ampliar]').forEach((b) => b.addEventListener('click', () => {
-  fotoGrande.src = b.dataset.ampliar;
-  fotoGrande.alt = $('img', b).alt;
-  telaFoto.showModal();
+  fotoGrande.src = b.dataset.ampliar; fotoGrande.alt = $('img', b).alt; telaFoto.showModal();
 }));
 $$('dialog').forEach((d) => {
   $('[data-fechar]', d).addEventListener('click', () => d.close());
@@ -376,20 +427,16 @@ function montarPedido() {
   const d = Object.fromEntries(new FormData(form));
   let ok = true;
   for (const nome of ['nome', 'evento']) {
-    const campo = form.elements[nome];
     const vazio = !String(d[nome] || '').trim();
-    campo.setAttribute('aria-invalid', String(vazio));
+    form.elements[nome].setAttribute('aria-invalid', String(vazio));
     if (vazio) ok = false;
   }
   if (!ok) { aviso.textContent = 'Preencha seu nome e o evento.'; return null; }
   const data = d.data ? new Date(d.data + 'T12:00').toLocaleDateString('pt-BR') : 'a combinar';
   const texto = [
-    'Olá, Kay! Quero convidar você para tocar.',
-    '',
-    `Nome: ${d.nome.trim()}`,
-    `Evento / produtora: ${d.evento.trim()}`,
-    `Cidade: ${(d.cidade || '').trim() || 'a combinar'}`,
-    `Data: ${data}`,
+    'Olá, Kay! Quero convidar você para tocar.', '',
+    `Nome: ${d.nome.trim()}`, `Evento / produtora: ${d.evento.trim()}`,
+    `Cidade: ${(d.cidade || '').trim() || 'a combinar'}`, `Data: ${data}`,
     d.msg && d.msg.trim() ? `\n${d.msg.trim()}` : '',
   ].join('\n').trim();
   return { texto, assunto: `Booking · ${d.evento.trim()}` };
@@ -400,25 +447,31 @@ form.addEventListener('submit', (e) => {
   location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(p.assunto)}&body=${encodeURIComponent(p.texto)}`;
   aviso.textContent = 'Abrindo seu e-mail com o pedido pronto.';
 });
-async function copiar(texto, msg, onde) {
-  try { await navigator.clipboard.writeText(texto); onde.textContent = msg; }
-  catch (e) { onde.textContent = 'Não deu para copiar aqui. Selecione e copie à mão.'; }
+async function copiar(texto, ok, falha) {
+  try { await navigator.clipboard.writeText(texto); ok(); } catch (e) { falha(); }
 }
-$('#copiar-pedido').addEventListener('click', () => { const p = montarPedido(); if (p) copiar(p.texto, 'Pedido copiado. Cole na DM ou no e-mail.', aviso); });
+$('#copiar-pedido').addEventListener('click', () => {
+  const p = montarPedido(); if (!p) return;
+  copiar(p.texto, () => { aviso.textContent = 'Pedido copiado. Cole na DM ou no e-mail.'; }, () => { aviso.textContent = 'Não deu para copiar aqui.'; });
+});
 $('#copiar-release').addEventListener('click', (e) => {
   const b = e.currentTarget;
-  copiar($('#release').content.textContent.trim(), 'Release copiado', { set textContent(v) { b.textContent = v; setTimeout(() => { b.textContent = 'Copiar o release'; }, 2200); } });
+  copiar($('#release').content.textContent.trim(), () => { b.textContent = 'Release copiado'; setTimeout(() => { b.textContent = 'Copiar o release'; }, 2200); }, () => {});
 });
 
 // ───────────── Início ─────────────
-medirTela();
-criarParticulas(celular ? 1100 : 2900);
-carregarMapa().then((l) => { alvos = l.sort(() => Math.random() - 0.5); });
-addEventListener('resize', () => {
-  const antes = L;
-  medirTela();
-  if (fase === 'formando') posicionarAlvos();
-  if (fase === 'caos' && antes) pts.forEach((p) => { p.x = (p.x / antes) * L; });
-});
+const direto = new URLSearchParams(location.search).has('semabertura') || (location.hash && location.hash.length > 1);
+if (direto) {
+  abrirSite(0);
+} else {
+  medir();
+  criarBrasas(celular ? 160 : 420);
+  carregarMapa();
+  addEventListener('resize', medir);
+  rodar(fundo); // a pista já corre atrás da entrada, quase no escuro
+  const depois = () => prepararAbertura();
+  if (window.requestIdleCallback) requestIdleCallback(depois, { timeout: 2500 }); else setTimeout(depois, 800);
+  requestAnimationFrame(quadroEntrada);
+  alvo.focus({ preventScroll: true });
+}
 requestAnimationFrame(quadro);
-if (reduz) { g2.clearRect(0, 0, L, A); }

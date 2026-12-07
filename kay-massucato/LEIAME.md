@@ -25,13 +25,42 @@ Press kit "KAY MASSUCATO - PRESSKIT" (ZIP de dez 2026, ~1 GB, fora do repositór
 "Track 2" (nome do arquivo; **título a confirmar com a Kay**). 142,9 BPM, primeiro drop em 66,083 s,
 segundo em 185,25 s. O trecho da página vai de 32 batidas antes do primeiro drop até a entrada do
 breakdown seguinte (480 batidas), então a repetição cai num breakdown. No trecho o drop fica em
-13,436 s; quem entra com som começa 16 batidas antes (6,718 s) e a fênix se forma no drop.
+13,436 s.
+
+## Como a página anda no tempo da faixa
+
+| Momento | Trecho da faixa | O que acontece |
+|---|---|---|
+| Entrada | 10,077 → 13,436 s (8 batidas) | **Segurar** toca a subida; as brasas viram a fênix, que esquenta do cinza ao rosa. Soltar pausa e esfria; segurar de novo continua de onde parou. As 8 brasas embaixo acendem uma por batida. |
+| Abertura | 13,436 → 20,153 s (16 batidas) | Vídeo do Remotion (`abertura.mp4`, `abertura-v.mp4` em pé), começa no drop e segue o relógio da faixa. |
+| Site | de 20,153 s em diante | O fundo (`fundo.mp4`, 32 batidas) começa no zero e fica preso à faixa: 480 batidas = 15 laços, então ele não sai do tempo nem quando a música repete. |
+
+O último quadro da abertura é o primeiro do fundo (mesmo clipe, mesmo recorte, a fênix no mesmo
+lugar do logo da primeira tela: centro, 46 % da altura, 40 % da largura; 84 % em pé).
+Sem som (ícone no canto da entrada), segurar anda pelo relógio da página e soltar esfria devagar.
+`?semabertura` ou um `#seção` no endereço pulam a entrada; `Esc` e "pular" também.
+
+## Remotion
+
+`remotion/` (Remotion 4.0.545): **Abertura** e **Fundo**, cada um em 1920 × 1080 e 1080 × 1920. O
+andamento fica em `remotion/src/ritmo.js`; os clipes de pista, em `remotion/src/Fundo.jsx` e
+`Abertura.jsx`. `public/` não vai para o repositório: `preparar.js` monta a pasta a partir do press
+kit (os vídeos HEVC viram cópias H.264, porque o Chrome do Remotion não lê HEVC).
+
+```bash
+cd kay-massucato/remotion
+npm install
+FFMPEG=$(pwd)/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe node preparar.js "<pasta KAY MASSUCATO - PRESSKIT>"
+REMOTION_CHROME=<chrome-headless-shell do Playwright> node render.mjs stills   # quadros em out/
+REMOTION_CHROME=<...> node render.mjs videos                                   # masters em out/
+node finalizar.js                                                              # leva para ../assets
+```
 
 ## Refazer a mídia
 
 ```bash
 # vídeos, quadros e áudio (ffmpeg do Remotion: tem libx264, libfdk_aac e zscale; não tem afade)
-FFMPEG=<...>/ffmpeg.exe node kay-massucato/midia.js "<pasta KAY MASSUCATO - PRESSKIT>" [--so=heroi,pista,pista-m,quadros,aftermovie,audio]
+FFMPEG=<...>/ffmpeg.exe node kay-massucato/midia.js "<pasta KAY MASSUCATO - PRESSKIT>" [--so=pista,pista-m,quadros,aftermovie,audio]
 # fotos, logos, ícone, imagem de compartilhamento e a pasta do press kit
 NODE_PATH=<pasta com sharp>/node_modules node kay-massucato/imagens.js "<pasta KAY MASSUCATO - PRESSKIT>"
 ```
