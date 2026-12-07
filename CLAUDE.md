@@ -242,7 +242,9 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     (4K). A faixa é **"Sayná"**, dela (143 BPM, primeiro drop em 43,709 s); o vídeo do Ted traz o mesmo
     master, então **o vídeo anda no mesmo segundo do som** (vídeo = faixa + 34,665 s, medido por
     correlação). **A abertura começa sozinha, já com a música**; se o navegador bloquear o som, ela segue
-    muda com "Toque para ligar o som" e o primeiro toque em qualquer lugar liga Sayná no ponto do vídeo.
+    muda com "Toque para ligar o som" (regra do navegador, não dá para tirar) e o primeiro toque em
+    qualquer lugar recomeça a abertura do zero junto com Sayná, para o logo se desenhar com som. O vídeo
+    da primeira tela tem 1min40 (até o segundo drop) para não repetir o mesmo trecho.
     Com a rolagem o triângulo abre até a pista tomar a tela. Depois vêm Quem é, "God is a
     Woman" (o remix dela, com o vídeo por dentro das letras gigantes), Faixas (Sayná inteira e prévias
     de 40 s das outras quatro), Pista (uma categoria só, ela na pista; sem "noite e dia"), Retratos,

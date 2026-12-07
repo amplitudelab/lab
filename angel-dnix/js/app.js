@@ -248,10 +248,13 @@
   // Segue o relógio da música sem pulos: diferença pequena se corrige mudando um pouco a velocidade
   // do vídeo; só diferença grande (ou a emenda do laço) vira busca.
   var ultimaBuscaH = 0;
+  // Depois de uma busca o vídeo precisa decodificar até o ponto: enquanto não estiver pronto
+  // (readyState < 3) ou faz menos de 1,5 s da última, não busca de novo, senão entra num ciclo de pulos.
   function acerta(video, alvo, ultima, limite) {
     var erro = video.currentTime - alvo, agora = performance.now();
+    if (video.readyState < 3 && agora - ultima < 4000) return ultima;
     if (Math.abs(erro) > limite) {
-      if (agora - ultima > 700 || Math.abs(erro) > 2) { video.playbackRate = 1; video.currentTime = alvo; return agora; }
+      if (agora - ultima > 1500 || (Math.abs(erro) > 2 && agora - ultima > 700)) { video.playbackRate = 1; video.currentTime = alvo; return agora; }
     } else if (Math.abs(erro) > 0.03) video.playbackRate = erro > 0 ? 0.93 : 1.07;
     else if (video.playbackRate !== 1) video.playbackRate = 1;
     return ultima;
@@ -267,7 +270,9 @@
   /* ================= Abertura: começa sozinha, já com a música ================= */
   // O site abre direto na abertura e tenta ligar Sayná 16 batidas antes do drop. Quase todo navegador
   // só deixa tocar som depois do primeiro toque: nesse caso a abertura segue muda, aparece "Toque para
-  // ligar o som", e o primeiro toque em qualquer lugar liga a música no ponto em que o vídeo está.
+  // ligar o som", e o primeiro toque em qualquer lugar recomeça a abertura do zero junto com a música,
+  // para o logo se desenhar com som e o clarão cair no drop. Se nem o vídeo mudo puder tocar sozinho
+  // (modo de economia do iPhone), a abertura espera o toque no primeiro quadro.
   var abertura = $('#abertura');
   var avisoSom = $('.abertura-som', abertura);
   var depoisDaAbertura = [];
@@ -292,26 +297,47 @@
     aberturaAtiva = true;
     var video = preparaAbertura();
     abertura.hidden = false;
-    var fechado = false, limite, espera, prende;
+    var fechado = false, limite, prende, y0 = null;
     function teclaFecha(e) { if (e.key === 'Escape' || e.key === 'ArrowDown' || e.key === 'PageDown') fechar(); }
+    // no celular só um deslize de verdade fecha: o tremor do dedo num toque não conta
+    function toqueIni(e) { y0 = e.touches && e.touches[0] ? e.touches[0].clientY : null; }
+    function toqueMove(e) { if (y0 !== null && e.touches && e.touches[0] && Math.abs(e.touches[0].clientY - y0) > 50) fechar(); }
+    function prazo(ms) { clearTimeout(limite); limite = setTimeout(fechar, ms); }
     function fechar() {
       if (fechado) return;
       fechado = true;
-      clearTimeout(limite); clearTimeout(espera); clearInterval(prende);
+      clearTimeout(limite); clearInterval(prende);
+      recomecaAbertura = null; iniciaAbertura = null;
       avisoSom.hidden = true;
       abertura.classList.add('saindo');
+      carregaHeroi();
       liberaSite();
       setTimeout(function () { abertura.hidden = true; abertura.classList.remove('saindo'); video.removeAttribute('src'); video.load(); }, 900);
-      ['wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, fechar); });
+      removeEventListener('wheel', fechar);
+      removeEventListener('touchstart', toqueIni);
+      removeEventListener('touchmove', toqueMove);
       removeEventListener('keydown', teclaFecha);
     }
+    // toque que ligou o som: a abertura volta ao começo e anda junto com a música
+    recomecaAbertura = function () {
+      if (fechado) return;
+      avisoSom.hidden = true;
+      if (video.readyState >= 1) video.currentTime = 0;
+      comecou = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(fechar);
+      prazo(13000);
+    };
     video.addEventListener('ended', fechar);
     video.addEventListener('error', fechar);
     $('.abertura-pular', abertura).addEventListener('click', function (e) { e.stopPropagation(); fechar(); });
-    ['wheel', 'touchmove'].forEach(function (t) { addEventListener(t, fechar, { passive: true }); });
+    addEventListener('wheel', fechar, { passive: true });
+    addEventListener('touchstart', toqueIni, { passive: true });
+    addEventListener('touchmove', toqueMove, { passive: true });
     addEventListener('keydown', teclaFecha);
-    espera = setTimeout(function () { if (video.paused) fechar(); }, 5000);
-    limite = setTimeout(fechar, 12000);
+    // o vídeo da primeira tela só começa a baixar quando a abertura já tem o bastante para ir até o fim
+    video.addEventListener('canplaythrough', carregaHeroi, { once: true });
+    prazo(14000);
     // O vídeo segue o relógio da faixa sempre que ela estiver tocando: o clarão cai junto com o drop.
     var ultimaBusca = 0;
     prende = setInterval(function () {
@@ -319,9 +345,23 @@
       var alvo = audio.currentTime - ENTRADA;
       if (alvo > 0 && alvo < video.duration - 0.3) ultimaBusca = acerta(video, alvo, ultimaBusca, 0.12);
     }, 150);
-    var p = video.play();
-    if (p && p.catch) p.catch(fechar);
+    // o prazo conta do vídeo andando de verdade: rede lenta não corta a abertura antes do drop
+    video.addEventListener('playing', function () {
+      if (video.duration) prazo((video.duration - video.currentTime) * 1000 + 4000);
+    });
+    // A abertura espera a música (até 2,5 s) para os dois saírem juntos; som bloqueado, ela anda muda.
+    var comecou = false;
+    iniciaAbertura = function () {
+      if (comecou || fechado) return;
+      comecou = true;
+      if (tocando() && audio.currentTime > ENTRADA) vaiPara(video, audio.currentTime - ENTRADA);
+      var p = video.play();
+      // vídeo mudo bloqueado: fica no primeiro quadro com o aviso, à espera do toque
+      if (p && p.catch) p.catch(function () { if (!fechado && !algumSom()) { avisoSom.hidden = false; prazo(20000); } });
+    };
+    setTimeout(function () { if (iniciaAbertura) iniciaAbertura(); }, 2500);
   }
+  var recomecaAbertura = null, iniciaAbertura = null;
   // Resultado de uma tentativa de ligar o som: some o aviso, ou ele aparece (abertura) / o botão chama (depois).
   var tentando = false;
   function tentaSom(desde) {
@@ -331,16 +371,20 @@
       tentando = false;
       avisoSom.hidden = true;
       botaoSom.classList.remove('som--chama');
+      if (iniciaAbertura) iniciaAbertura();
     }, function () {
       tentando = false;
       if (aberturaAtiva) avisoSom.hidden = false;
       else botaoSom.classList.add('som--chama');
+      if (iniciaAbertura) iniciaAbertura();
     });
   }
-  // Dentro da abertura, liga no segundo em que o vídeo está; depois, 8 batidas antes do drop.
+  // Dentro da abertura, recomeça a abertura com a música desde a entrada; depois, 8 batidas antes do drop.
   function ligaSomAgora() {
-    var v = videoAbertura;
-    tentaSom(aberturaAtiva && v && v.currentTime > 0 ? ENTRADA + v.currentTime + 0.05 : (audio.currentTime > 1 ? undefined : DROP - 8 * BATIDA));
+    if (aberturaAtiva && recomecaAbertura) {
+      recomecaAbertura();
+      tentaSom(ENTRADA);
+    } else tentaSom(audio.currentTime > 1 ? undefined : DROP - 8 * BATIDA);
   }
   // Primeiro toque (ou tecla) em qualquer lugar: liga a música, a não ser que a pessoa tenha desligado.
   function primeiroToque(e) {
@@ -356,9 +400,8 @@
   ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (t) { addEventListener(t, primeiroToque, true); });
   (function () {
     var pular = params.has('semabertura') || (location.hash && location.hash !== '#inicio');
-    carregaHeroi();
     if (!pular) { corpo.classList.add('preso'); rodaAbertura(); }
-    else liberaSite();
+    else { carregaHeroi(); liberaSite(); }
     // tenta já com som; se o navegador bloquear, fica o aviso
     if (!economia) tentaSom(pular ? DROP - 8 * BATIDA : ENTRADA);
   })();

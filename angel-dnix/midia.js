@@ -39,10 +39,11 @@ const ENTRADA = 43.709 - 16 * BAT;
 
 // [id, origem, início, duração, filtro de imagem, saída, crf, teto, gop]
 const cortes = [
-  // Primeira tela: buildup + 32 batidas do drop de Sayná, no mesmo segundo do som.
-  ['heroi', V('VÍDEOS TOCANDO /pista noite ted /12_sayna.mp4'), ENTRADA - SAYNA_DESLOC, 48 * BAT, 'scale=1920:1080:flags=lanczos', 'video/heroi.mp4', 22, '5M', 24],
+  // Primeira tela: da entrada do som (16 batidas antes do drop) até o segundo drop de Sayná (137,695 s),
+  // 240 batidas, 1min40, no mesmo segundo do som. Mais curto que isso o vídeo repetia o mesmo trecho.
+  ['heroi', V('VÍDEOS TOCANDO /pista noite ted /12_sayna.mp4'), ENTRADA - SAYNA_DESLOC, 240 * BAT, 'scale=1920:1080:flags=lanczos', 'video/heroi.mp4', 22, '4M', 24],
   // No celular a janela é um triângulo (quase quadrado): recorte 1:1 do centro.
-  ['heroi', V('VÍDEOS TOCANDO /pista noite ted /12_sayna.mp4'), ENTRADA - SAYNA_DESLOC, 48 * BAT, 'crop=2160:2160,scale=1080:1080:flags=lanczos', 'video/heroi-m.mp4', 22, '3.5M', 24],
+  ['heroi', V('VÍDEOS TOCANDO /pista noite ted /12_sayna.mp4'), ENTRADA - SAYNA_DESLOC, 240 * BAT, 'crop=2160:2160,scale=1080:1080:flags=lanczos', 'video/heroi-m.mp4', 22, '3M', 24],
   // God is a Woman: o vídeo que aparece por dentro das letras.
   ['god', V('VÍDEOS TOCANDO /pista noite ted /01_godisawoman_v2.mp4'), 66, 10, 'scale=1600:900:flags=lanczos', 'video/god.mp4', 23, '3.5M', 48],
   ['god', V('VÍDEOS TOCANDO /pista noite ted /01_godisawoman_v2.mp4'), 66, 10, 'crop=1215:2160:1312:0,scale=720:1280:flags=lanczos', 'video/god-m.mp4', 23, '2M', 48],

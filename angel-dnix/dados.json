@@ -48,9 +48,9 @@
       258.535
     ],
     "entrada": 36.996,
-    "_heroi": "O vídeo da primeira tela começa em 'entrada' da faixa: o segundo 0 do vídeo é o 36,996 da música. Depois de 'laco_ini' o vídeo repete as 32 batidas do drop (laco_dur).",
+    "_heroi": "O vídeo da primeira tela começa em 'entrada' da faixa: o segundo 0 do vídeo é o 36,996 da música. O vídeo vai até o segundo drop (137,695 s da faixa, 1min40); se a música passar disso, ele volta ao primeiro drop ('laco_ini') e repete as 224 batidas até o segundo (laco_dur).",
     "heroi_laco_ini": 6.713,
-    "heroi_laco_dur": 13.427
+    "heroi_laco_dur": 93.986
   },
   "faixas": [
     {

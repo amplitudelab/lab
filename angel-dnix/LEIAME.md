@@ -58,13 +58,19 @@ dono).
 ## Abertura com som
 
 A abertura roda sozinha ao chegar e tenta ligar Sayná no mesmo instante. Quase todo navegador só deixa
-tocar som depois do primeiro toque na página: nesse caso a abertura segue muda, aparece "Toque para
-ligar o som" no alto, e o primeiro toque (ou tecla) em qualquer lugar liga a música no segundo em que
-o vídeo está, então o clarão ainda cai no drop. Fechada a abertura sem som, o botão de som do topo
+tocar som depois do primeiro toque na página (é regra do navegador, o site não tem como passar por
+cima): nesse caso a abertura segue muda, aparece "Toque para ligar o som" no alto, e o primeiro toque
+(ou tecla) em qualquer lugar **recomeça a abertura do zero junto com a música**, para o logo se
+desenhar com som e o clarão cair no drop. Com o som liberado, a abertura espera a música (até 2,5 s)
+para os dois saírem juntos. Se nem o vídeo mudo puder tocar sozinho (modo de economia do iPhone), a
+abertura fica no primeiro quadro com o aviso até o toque. Fechada a abertura sem som, o botão de som do topo
 pulsa e o primeiro toque liga a faixa 8 batidas antes do drop. Quem desliga o som no botão não é
 religado por toque nenhum.
 
-A abertura fecha com rolagem, Esc, seta para baixo, "Pular", no fim do vídeo ou em 12 s. `?semabertura`
+A abertura fecha com rolagem do mouse, deslize de verdade no celular (mais de 50 px: o tremor do dedo
+num toque não fecha), Esc, seta para baixo, "Pular" ou no fim do vídeo. O prazo de segurança conta a
+partir do vídeo andando, então rede lenta não corta a abertura antes do drop. O vídeo da primeira tela
+só começa a baixar quando a abertura já tem o bastante para ir até o fim. `?semabertura`
 ou um `#seção` no endereço pulam a abertura. O `AudioContext` (que lê os graves) só nasce depois de um
 toque: criado antes, ele fica suspenso e emudece a música.
 
@@ -75,7 +81,7 @@ Pedido do dono: nada granulado nem com qualidade reduzida. Por isso:
 - Todos os cortes partem dos originais em 4K e são reduzidos com `lanczos`, em H.264 (`preset slow`,
   `tune film`, **crf 22**, teto de 5 Mb/s). Comparando quadro a quadro, crf 22 não se distingue do
   original na tela.
-- A primeira tela usa 1920×1080 no computador e um recorte quadrado de 1080×1080 no celular, sempre
+- A primeira tela (1min40) usa 1920×1080 com teto de 4 Mb/s (48 MB) no computador e um recorte quadrado de 1080×1080 no celular, sempre
   tirados do 4K (o celular não recebe uma versão "pior", recebe um enquadramento próprio).
 - Os aftermovies vão em 1080×1920, crf 23 com teto de 3,8 Mb/s e áudio AAC de 160 kb/s.
 - Os vídeos verticais da Pista são clipes de 6 s em 720×1280 a 30 quadros; Ted e Horus vão em 16:9.
@@ -99,12 +105,16 @@ O vídeo da pista do Ted (`12_sayna.mp4`) tem o master de Sayná no áudio, a 34
 (tempo do vídeo = tempo da faixa + 34,665 s, por correlação dos graves). O corte `heroi.mp4` começa
 16 batidas antes do drop, então:
 
-- antes de 20,14 s de corte: tempo do vídeo = tempo da faixa − 36,996 s;
-- depois: o vídeo repete as 32 batidas do drop (de 6,713 s a 20,140 s do corte), seguindo a faixa.
+- o corte vai de 36,996 s a 137,695 s da faixa (240 batidas, 1min40, até o segundo drop): tempo do
+  vídeo = tempo da faixa − 36,996 s;
+- se a música passar do segundo drop, o vídeo volta ao primeiro drop (6,713 s do corte) e repete as
+  224 batidas até o segundo. Antes, com um corte de 20 s, ele repetia o mesmo trecho de 13 s.
 
 O `app.js` confere a diferença a cada 200 ms. Diferença pequena (acima de 30 ms) se corrige
 acelerando ou freando o vídeo em 7%, sem pulo visível; só acima de 0,4 s (0,12 s na abertura, ou na
-emenda do laço) ele busca o ponto certo. Medido no teste: fica em torno de 20 ms. Sem som, o vídeo repete o laço do drop
+emenda do laço) ele busca o ponto certo, e nunca duas buscas em menos de 1,5 s nem antes de o vídeo
+estar pronto (busca em cima de busca vira um ciclo de pulos). Quadro-chave a cada 24 quadros (1 s)
+para a busca ser barata. Medido no teste: fica em torno de 20 ms. Sem som, o vídeo repete o laço do drop
 sozinho. A abertura segue o mesmo relógio: o clarão cai no drop.
 
 ## Pulso
