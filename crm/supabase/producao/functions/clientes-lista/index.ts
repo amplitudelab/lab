@@ -95,6 +95,15 @@ const SITES = [
     cor: "#ffd21a",
     fundo: "#2453b8",
   },
+  {
+    nome: "Angel D-Nix",
+    sobre: "DJ e produtora · Progressive Trance · dez 2026",
+    url: "../angel-dnix/",
+    endereco: "amplitudelab.github.io/lab/angel-dnix/",
+    inicial: "AD",
+    cor: "#8fdcff",
+    fundo: "#0b1220",
+  },
 ];
 
 const SLUG = "amplitudelab";

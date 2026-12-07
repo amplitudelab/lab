@@ -1,0 +1,3 @@
+# Site em endereço provisório: fora dos buscadores até ir para o domínio da artista.
+User-agent: *
+Disallow: /

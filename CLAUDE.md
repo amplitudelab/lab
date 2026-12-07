@@ -235,6 +235,20 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     capa viva) e Compartilhar; andamento em `remotion/src/ritmo.js`, que tem de bater com `faixa` em
     `dados.json`. O set do Hipnótica 2026 abre do YouTube sem cookies (`frame-src` liberado). O resto em
     `macedo/LEIAME.md` e `macedo/INVENTARIO.md`.
+  - `angel-dnix/`: site da DJ e produtora **Angel D-Nix** (Daniela Lima), Progressive Trance, agência
+    Snake. Mesmo esquema: `node angel-dnix/gerar.js` gera PT e EN a partir de `dados.json`, `onda.json`
+    e `locales/` (**não edite os `index.html` à mão**). Identidade "luz e pista": o site abre claro
+    (porcelana e o azul-gelo do logo) e o triângulo do símbolo é uma janela para a pista do Ted à noite
+    (4K). A faixa é **"Sayná"**, dela (143 BPM, primeiro drop em 43,709 s); o vídeo do Ted traz o mesmo
+    master, então **o vídeo anda no mesmo segundo do som** (vídeo = faixa + 34,665 s, medido por
+    correlação). Com a rolagem o triângulo abre até a pista tomar a tela. Depois vêm Quem é, "God is a
+    Woman" (o remix dela, com o vídeo por dentro das letras gigantes), Faixas (Sayná inteira e prévias
+    de 40 s das outras quatro), Na pista, Retratos, Booking e Press kit. **Qualidade de vídeo é pedido
+    do dono**: cortes em H.264 crf 22 a partir do 4K, aftermovies em 1080×1920 crf 23; nada de
+    granulado. Todos os cortes saem de `node angel-dnix/midia.js <pasta do press kit>`. Sem contato:
+    o booking só copia o pedido até chegar e-mail, WhatsApp ou Instagram. CSP `style-src 'self'`.
+    Remotion em `angel-dnix/remotion/`. Inventário em `angel-dnix/INVENTARIO.md`, o resto em
+    `angel-dnix/LEIAME.md`.
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
@@ -357,7 +371,7 @@ node previa/previa.js limpar                                     # apaga as venc
 - Links internos usam `index.html` explícito quando a página precisa abrir também do
   disco (pacote .zip).
 - Pacote para enviar: `git archive` do `main` sem `voxel-realms*`, sem `previa/` e sem
-  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/`, `moria-pisos/`, `macedo/` e os
+  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/`, `moria-pisos/`, `macedo/`, `angel-dnix/` e os
   próximos que entrarem na lista), mais uma página `COMECE-AQUI.html` na raiz, zipado como
   `amplitude-lab-completo.zip`.
 - Pull requests só quando pedido. O dono costuma pedir PR + merge no fim.

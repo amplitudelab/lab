@@ -1,0 +1,175 @@
+{
+  "lang": "en",
+  "caminho": "en/",
+  "og_locale": "en_US",
+  "meta": {
+    "titulo": "Angel D-Nix · Progressive Trance",
+    "descricao": "Angel D-Nix is the progressive trance project of Daniela Lima: joyful, explosive sets, psytrance and techno, a striking stage presence. Tracks, videos, portraits, booking and press kit.",
+    "og_alt": "Angel D-Nix: the ice-blue triangle symbol, the name and a portrait of Daniela Lima"
+  },
+  "ui": {
+    "pular_conteudo": "Skip to content",
+    "nav_aria": "Sections",
+    "menu": "Open the menu",
+    "fechar_menu": "Close the menu",
+    "som_ligar": "Sound on",
+    "som_desligar": "Sound off",
+    "idioma_aria": "Language",
+    "hud_aria": "Now playing",
+    "hud_pausar": "Stop the motion",
+    "hud_seguir": "Resume the motion",
+    "fechar": "Close",
+    "copiar": "Copy",
+    "copiado": "Copied",
+    "s": "s",
+    "min": "min",
+    "anterior": "Previous photo",
+    "proxima": "Next photo",
+    "ampliar": "View full size",
+    "topo": "back to the top",
+    "ouvir": "Play",
+    "pausar": "Pause"
+  },
+  "nav": {
+    "quem": "About",
+    "faixas": "Tracks",
+    "pista": "Live",
+    "retratos": "Portraits",
+    "press": "Press kit",
+    "booking": "Booking"
+  },
+  "entrada": {
+    "rotulo": "Angel D-Nix · Progressive Trance",
+    "titulo": "Tap the triangle",
+    "sub": "to play Sayná (Original Mix)",
+    "botao_aria": "Enter with sound: play Sayná",
+    "fone": "Best with headphones. The music starts 16 beats before the drop.",
+    "sem_som": "Enter without sound"
+  },
+  "inicio": {
+    "rotulo": "Progressive Trance · DJ and producer · Brazil",
+    "frase": "Joyful, explosive sets.",
+    "sub": "Driving rhythms, captivating melodies and surprising vocals, between psytrance and techno.",
+    "ouvir": "Hear the tracks",
+    "booking": "Booking",
+    "agora": "Now playing: Sayná, in sync with the video",
+    "agora_mudo": "Sayná, live at Ted",
+    "rolar": "Scroll onto the dance floor",
+    "legenda_local": "Ted, at night",
+    "legenda_faixa": "Sayná · Original Mix"
+  },
+  "quem": {
+    "rotulo": "01 · About",
+    "titulo_a": "Angel D-Nix is the progressive trance project of",
+    "titulo_b": "Daniela Lima.",
+    "paragrafos": [
+      "The Brazilian artist has been enchanting crowds at every show, creating unforgettable moments with her striking stage presence and her joyful, explosive sets.",
+      "As a DJ and producer, she has a way of getting the dance floor moving and showing the best of electronic music.",
+      "With driving rhythms, captivating melodies and surprising vocals, she blends psytrance and techno in a way that makes anyone want to follow her on the journey."
+    ],
+    "destaque": "A striking stage presence, joyful and explosive sets.",
+    "marcas": [
+      ["Style", "Progressive Trance"],
+      ["In the mix", "Psytrance and techno"],
+      ["In the booth and the studio", "DJ and producer"]
+    ]
+  },
+  "god": {
+    "rotulo": "02 · The remix",
+    "linha1": "God is",
+    "linha2": "a Woman",
+    "creditos": "Ariana Grande · God is a Woman (Angel D-Nix Remix)",
+    "texto": "Her remix at 143 BPM, with the Ted dance floor inside the letters.",
+    "tocar": "Hear 40 s of the remix"
+  },
+  "faixas": {
+    "rotulo": "03 · Tracks",
+    "titulo": "Five tracks from the press kit",
+    "texto": "Sayná is this page's music and plays in full. The others play for 40 seconds, starting 16 beats before the drop.",
+    "principal": "This page's music",
+    "inteira": "Full track",
+    "previa": "40 s preview",
+    "drop": "drop",
+    "tocando": "playing"
+  },
+  "pista": {
+    "rotulo": "04 · Live",
+    "titulo": "Night and day, facing the dance floor.",
+    "cinema": {
+      "ted": { "titulo": "Ted, at night", "sub": "Aria, shot in 4K" },
+      "horus": { "titulo": "Horus, by day", "sub": "Shot in 4K" }
+    },
+    "noites_titulo": "Nights",
+    "noites_dica": "Swipe sideways",
+    "assistir": "Watch the aftermovie",
+    "player_titulo": "Aftermovie",
+    "palcos_titulo": "Stages from the videos and photos",
+    "dia": "by day"
+  },
+  "retratos": {
+    "rotulo": "05 · Portraits",
+    "titulo": "Portraits",
+    "texto": "The 2026 shoot and event photos. Tap a photo to see it full size.",
+    "eventos": "At the events"
+  },
+  "fotos": {
+    "01": "Daniela Lima facing the camera, hand on her shoulder, sheer black top",
+    "01-largo": "Daniela Lima facing the camera, hand on her shoulder, sheer black top",
+    "02": "Seated, finger on her chin, looking up",
+    "03": "In a white sweatshirt with a blue butterfly, palm open to the camera, blue background",
+    "04": "In a black top embroidered with stars, arm crossed, looking aside",
+    "05": "Full length, in boots and black trousers",
+    "06": "Seated, hugging her knee, hand in her hair",
+    "07": "Hand in her hair, head tilted",
+    "08": "Seated on a wooden chair, legs crossed",
+    "09": "Hair covering half her face, hand on her chin",
+    "10": "In the star top, looking at the camera",
+    "11": "In a black leather jacket, grey background",
+    "e1": "A packed dance floor in front of the booth, stage art behind",
+    "e2": "In the booth, wearing headphones and sunglasses",
+    "e3": "In sunglasses and headphones, in front of a colourful panel",
+    "e4": "The decorated stage and the dance floor by day"
+  },
+  "booking": {
+    "rotulo": "06 · Booking",
+    "titulo": "Bring Angel D-Nix to your dance floor.",
+    "texto": "Tell us the date, the city and the event. The request comes out ready, with everything the production needs to know.",
+    "agencia": "Agency",
+    "press": "See the press kit",
+    "form_titulo": "Booking request",
+    "form_nota": "When you send it, the request text is copied so you can paste it into your message.",
+    "campo_nome": "Your name",
+    "campo_evento": "Event or party",
+    "campo_cidade": "City",
+    "campo_data": "Date",
+    "campo_msg": "Message",
+    "enviar": "Build the request",
+    "msg_ola": "Hi! Booking request for Angel D-Nix:",
+    "enviado": "Request copied. Just paste it into your message.",
+    "enviado_sem_copia": "The request is below: select it and copy."
+  },
+  "press": {
+    "rotulo": "07 · Press kit",
+    "titulo": "Press kit",
+    "zip": "Download the press kit",
+    "zip_inclui": "Logos, 6 high-resolution photos and the release in Portuguese and English",
+    "bio_curta": "Short bio",
+    "bio_completa": "Release",
+    "lingua_pt": "Português",
+    "lingua_en": "English",
+    "logos_titulo": "Logos",
+    "logos_nota": "PNG with a transparent background.",
+    "logo_nomes": {
+      "logo-preto": "Black logotype",
+      "logo-branco": "White logotype",
+      "logo-gelo": "Ice-blue logotype",
+      "simbolo-preto": "Black symbol",
+      "simbolo-branco": "White symbol",
+      "simbolo-3d": "3D symbol"
+    }
+  },
+  "rodape": {
+    "direitos": "© 2026 Angel D-Nix. All rights reserved.",
+    "feito": "Site by"
+  }
+}

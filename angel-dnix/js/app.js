@@ -1,0 +1,594 @@
+// Angel D-Nix · comportamento do site. Sem biblioteca, sem script inline (CSP script-src 'self').
+// O toque no triângulo liga "Sayná" 16 batidas antes do primeiro drop e a abertura explode junto com
+// ele. A primeira tela é o símbolo virando janela: dentro dele, o vídeo do Ted anda no mesmo segundo
+// da música, e a rolagem abre o triângulo até a pista tomar a tela inteira.
+(function () {
+  'use strict';
+
+  var raiz = document.documentElement;
+  var corpo = document.body;
+  var $ = function (s, el) { return (el || document).querySelector(s); };
+  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+  var mqReduz = matchMedia('(prefers-reduced-motion: reduce)');
+  var mqCelular = matchMedia('(max-width: 899px)');
+  var economia = !!(navigator.connection && navigator.connection.saveData);
+  var reduz = function () { return mqReduz.matches; };
+  var leve = function () { return mqCelular.matches; };
+  var params = new URLSearchParams(location.search);
+  var grava = function (k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) { /* sem armazenamento */ } };
+  var mmss = function (s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  var limita = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var css = function (el, k, v) { el.style.setProperty(k, v); };
+  var suave = function (x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+  /* ---------- Variáveis que vêm do HTML (a CSP não deixa style="" no HTML) ---------- */
+  $$('.god-letra').forEach(function (el, i) { css(el, '--i', String(i)); });
+  $$('.faixa-onda').forEach(function (el) { css(el, '--drop', el.getAttribute('data-drop') + '%'); });
+
+  /* ---------- Idioma: a escolha manual fica guardada ---------- */
+  $$('[data-idioma-para]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      grava('angel-dnix:idioma', a.getAttribute('data-idioma-para') === 'en' ? 'en' : 'pt');
+      if (location.hash) a.setAttribute('href', a.getAttribute('href').split('#')[0] + location.hash);
+    });
+  });
+
+  /* ================= Som ================= */
+  var audio = $('#audio');
+  var previa = $('#previa');
+  var BPM = parseFloat(audio.getAttribute('data-bpm')) || 143;
+  var BATIDA = 60 / BPM;
+  var FASE = parseFloat(audio.getAttribute('data-fase')) || 0;
+  var ENTRADA = parseFloat(audio.getAttribute('data-entrada')) || 0;
+  var DROP = parseFloat(audio.getAttribute('data-drop')) || 0;
+  var ctx = null, analisador = null, dadosFreq = null;
+  var botaoSom = $('.som');
+  var hud = $('.hud');
+  var hudFaixa = $('.hud-faixa'), hudTempo = $('.hud-tempo'), hudBpm = $('.hud-bpm b');
+  var NOME_PRINCIPAL = hudFaixa.textContent;
+  var movimentoParado = false;
+
+  function carregaFonte(tudo) {
+    if (!audio.getAttribute('src')) { audio.preload = tudo ? 'auto' : 'metadata'; audio.src = audio.getAttribute('data-src'); }
+    else if (tudo) audio.preload = 'auto';
+  }
+  function preparaAudio() {
+    if (ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      ctx = new AC();
+      analisador = ctx.createAnalyser();
+      analisador.fftSize = 1024;
+      analisador.smoothingTimeConstant = 0.35;
+      [audio, previa].forEach(function (el) { ctx.createMediaElementSource(el).connect(analisador); });
+      analisador.connect(ctx.destination);
+      dadosFreq = new Uint8Array(analisador.frequencyBinCount);
+    } catch (e) { ctx = null; analisador = null; }
+  }
+  function vaiPara(el, t) {
+    if (el.readyState >= 1) el.currentTime = t;
+    else el.addEventListener('loadedmetadata', function () { el.currentTime = t; }, { once: true });
+  }
+  function tocar(desde) {
+    paraPrevia();
+    carregaFonte(true);
+    preparaAudio();
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (typeof desde === 'number') vaiPara(audio, desde);
+    var p = audio.play();
+    return p && p.then ? p : Promise.resolve();
+  }
+  function tocando() { return !audio.paused && !audio.ended; }
+  function previaTocando() { return !previa.paused && !previa.ended && !!previa.getAttribute('src'); }
+  function algumSom() { return tocando() || previaTocando(); }
+  function estadoSom() {
+    var t = algumSom();
+    botaoSom.setAttribute('aria-pressed', String(t));
+    $('.som-texto', botaoSom).textContent = botaoSom.getAttribute(t ? 'data-desligar' : 'data-ligar');
+    botaoSom.setAttribute('aria-label', botaoSom.getAttribute(t ? 'data-desligar' : 'data-ligar'));
+    raiz.classList.toggle('com-som', t);
+    marcaFaixas();
+  }
+  botaoSom.addEventListener('click', function () {
+    if (algumSom()) { audio.pause(); paraPrevia(); }
+    else tocar(audio.currentTime > 1 ? undefined : DROP - 8 * BATIDA);
+  });
+  ['play', 'pause', 'ended'].forEach(function (ev) { audio.addEventListener(ev, estadoSom); previa.addEventListener(ev, estadoSom); });
+  // No fim, Sayná volta para o primeiro drop.
+  audio.addEventListener('ended', function () { tocar(DROP); });
+
+  /* ---------- Faixas: Sayná inteira e as prévias de 40 s ---------- */
+  var linhas = $$('.faixa');
+  var linhaPrevia = null;
+  function paraPrevia() {
+    if (!previa.getAttribute('src')) return;
+    previa.pause();
+    previa.removeAttribute('src'); previa.load();
+    linhaPrevia = null;
+    hudFaixa.textContent = NOME_PRINCIPAL;
+    hudBpm.textContent = BPM;
+    marcaFaixas();
+  }
+  function marcaFaixas() {
+    linhas.forEach(function (li) {
+      var principal = li.classList.contains('faixa--principal');
+      var ativa = principal ? tocando() : (li === linhaPrevia && previaTocando());
+      li.classList.toggle('tocando', ativa);
+      var b = $('.faixa-tocar', li);
+      b.setAttribute('aria-pressed', String(ativa));
+      b.setAttribute('aria-label', b.getAttribute(ativa ? 'data-pausar' : 'data-ouvir'));
+    });
+  }
+  function tocaLinha(li) {
+    if (li.classList.contains('faixa--principal')) {
+      if (tocando()) audio.pause(); else tocar(audio.currentTime > 1 ? undefined : DROP - 8 * BATIDA);
+      return;
+    }
+    if (li === linhaPrevia && previaTocando()) { previa.pause(); return; }
+    if (li === linhaPrevia && previa.getAttribute('src')) { previa.play(); return; }
+    audio.pause();
+    paraPrevia();
+    preparaAudio();
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    linhaPrevia = li;
+    previa.src = li.getAttribute('data-audio');
+    hudFaixa.textContent = $('.faixa-titulo', li).textContent;
+    hudBpm.textContent = li.getAttribute('data-bpm') || BPM;
+    var p = previa.play();
+    if (p && p.catch) p.catch(function () { /* fica parado */ });
+  }
+  linhas.forEach(function (li) { $('.faixa-tocar', li).addEventListener('click', function () { tocaLinha(li); }); });
+  previa.addEventListener('ended', function () { var li = linhaPrevia; paraPrevia(); if (li) { css(li, '--prog', '0%'); $('.faixa-tempo', li).textContent = '0:00'; } });
+  $$('[data-tocar-faixa]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var li = $('.faixa[data-faixa="' + b.getAttribute('data-tocar-faixa') + '"]');
+      if (li) tocaLinha(li);
+    });
+  });
+  var linhaPrincipal = $('.faixa--principal');
+  var ultProg = '';
+  function progressoFaixas() {
+    var li = previaTocando() ? linhaPrevia : linhaPrincipal;
+    var el = previaTocando() ? previa : audio;
+    if (!li) return;
+    var t = el.currentTime || 0, dur = parseFloat(li.getAttribute('data-dur')) || 1;
+    var chave = li.getAttribute('data-faixa') + Math.round(t * 10);
+    hudTempo.textContent = mmss(t);
+    if (chave === ultProg) return;
+    ultProg = chave;
+    css(li, '--prog', limita((t / dur) * 100, 0, 100).toFixed(2) + '%');
+    $('.faixa-tempo', li).textContent = mmss(t);
+  }
+
+  /* ---------- Pulso: --bumbo e --baixo, só nos blocos [data-pulso] que estão na tela ---------- */
+  var pulsantes = new Set();
+  if ('IntersectionObserver' in window) {
+    var ioPulso = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) pulsantes.add(e.target); else { pulsantes.delete(e.target); css(e.target, '--bumbo', '0'); } });
+    });
+    $$('[data-pulso]').forEach(function (el) { ioPulso.observe(el); });
+  }
+  var ultB = -1, suaveB = 0, t0 = performance.now(), ultimoSintetico = 0;
+  function escrevePulso(v) {
+    if (Math.abs(v - ultB) < 0.01) return;
+    ultB = v;
+    var s = v.toFixed(3);
+    pulsantes.forEach(function (el) { css(el, '--bumbo', s); });
+  }
+  function pulso(agora) {
+    requestAnimationFrame(pulso);
+    progressoFaixas();
+    if (movimentoParado || reduz() || (leve() && !algumSom())) { if (ultB !== 0) escrevePulso(0); return; }
+    var b = 0;
+    if (algumSom() && analisador) {
+      analisador.getByteFrequencyData(dadosFreq);
+      var s = 0;
+      for (var i = 1; i < 5; i++) s += dadosFreq[i];
+      var forca = limita((s / 4 - 130) / 110, 0, 1);
+      var el = previaTocando() ? previa : audio;
+      var bpm = previaTocando() && linhaPrevia ? (parseFloat(linhaPrevia.getAttribute('data-bpm')) || BPM) : BPM;
+      var fase = previaTocando() ? 0 : FASE;
+      var pos = (((el.currentTime - fase) / (60 / bpm)) % 1 + 1) % 1;
+      b = pos < 0.35 ? forca : forca * 0.25;
+    } else {
+      // sem som, 30 quadros por segundo bastam
+      if (agora - ultimoSintetico < 32) return;
+      ultimoSintetico = agora;
+      var f = (((agora - t0) / 1000) / BATIDA) % 1;
+      b = Math.exp(-f * 4.5) * 0.5;
+    }
+    suaveB += (b - suaveB) * (b > suaveB ? 0.7 : 0.18);
+    escrevePulso(suaveB);
+  }
+  requestAnimationFrame(pulso);
+
+  var botaoMov = $('.hud-movimento');
+  botaoMov.addEventListener('click', function () {
+    movimentoParado = !movimentoParado;
+    botaoMov.setAttribute('aria-pressed', String(movimentoParado));
+    $('.sr', botaoMov).textContent = botaoMov.getAttribute(movimentoParado ? 'data-seguir' : 'data-pausar');
+    raiz.classList.toggle('parado', movimentoParado);
+    if (movimentoParado) { fundos.forEach(desliga); desliga(videoHeroi); }
+    else { revisaFundos(); if (heroiVisivel) ligaHeroi(); }
+  });
+
+  /* ================= Vídeo da primeira tela, preso ao relógio de Sayná ================= */
+  var videoHeroi = $('.inicio-video');
+  var H_ENTRADA = parseFloat(videoHeroi.getAttribute('data-entrada')) || ENTRADA;
+  var H_LACO = parseFloat(videoHeroi.getAttribute('data-laco-ini')) || 0;
+  var H_DUR = parseFloat(videoHeroi.getAttribute('data-laco-dur')) || 10;
+  var heroiVisivel = true;
+  function tempoDoHeroi(t) {
+    var rel = t - H_ENTRADA;
+    if (rel < 0) return null;
+    if (rel < H_LACO + H_DUR) return rel;
+    return H_LACO + ((rel - H_LACO) % H_DUR);
+  }
+  function carregaHeroi() {
+    if (videoHeroi.getAttribute('src') || reduz() || economia) return;
+    videoHeroi.preload = 'auto';
+    videoHeroi.src = videoHeroi.getAttribute(leve() ? 'data-src-m' : 'data-src');
+    videoHeroi.addEventListener('playing', function () { videoHeroi.classList.add('tocando'); }, { once: true });
+  }
+  function ligaHeroi() {
+    if (reduz() || economia || movimentoParado || document.hidden) return;
+    carregaHeroi();
+    var alvo = tocando() ? tempoDoHeroi(audio.currentTime) : null;
+    if (alvo !== null) vaiPara(videoHeroi, alvo);
+    var p = videoHeroi.play();
+    if (p && p.catch) p.catch(function () { /* fica a capa */ });
+  }
+  // Sem som, o vídeo repete as 32 batidas do drop; com som, segue a faixa.
+  videoHeroi.addEventListener('timeupdate', function () {
+    if (!tocando() && videoHeroi.currentTime >= H_LACO + H_DUR - 0.12) videoHeroi.currentTime = H_LACO;
+  });
+  videoHeroi.addEventListener('ended', function () { videoHeroi.currentTime = H_LACO; ligaHeroi(); });
+  // Segue o relógio da música sem pulos: diferença pequena se corrige mudando um pouco a velocidade
+  // do vídeo; só diferença grande (ou a emenda do laço) vira busca.
+  var ultimaBuscaH = 0;
+  function acerta(video, alvo, ultima, limite) {
+    var erro = video.currentTime - alvo, agora = performance.now();
+    if (Math.abs(erro) > limite) {
+      if (agora - ultima > 700 || Math.abs(erro) > 2) { video.playbackRate = 1; video.currentTime = alvo; return agora; }
+    } else if (Math.abs(erro) > 0.03) video.playbackRate = erro > 0 ? 0.93 : 1.07;
+    else if (video.playbackRate !== 1) video.playbackRate = 1;
+    return ultima;
+  }
+  setInterval(function () {
+    if (!tocando() || videoHeroi.paused || videoHeroi.seeking || !videoHeroi.duration) { if (videoHeroi.playbackRate !== 1) videoHeroi.playbackRate = 1; return; }
+    var alvo = tempoDoHeroi(audio.currentTime);
+    if (alvo === null) return;
+    ultimaBuscaH = acerta(videoHeroi, alvo, ultimaBuscaH, 0.4);
+  }, 200);
+  audio.addEventListener('play', function () { if (heroiVisivel) ligaHeroi(); });
+
+  /* ================= Entrada (o triângulo) e abertura ================= */
+  var entrada = $('#entrada');
+  var abertura = $('#abertura');
+  var depoisDaAbertura = [];
+  var aberturaAtiva = false;
+  function liberaSite() {
+    corpo.classList.remove('preso');
+    hud.classList.add('visivel');
+    aberturaAtiva = false;
+    depoisDaAbertura.splice(0).forEach(function (f) { f(); });
+  }
+  var videoAbertura = null;
+  function preparaAbertura() {
+    if (videoAbertura) return videoAbertura;
+    videoAbertura = $('video', abertura);
+    videoAbertura.preload = 'auto';
+    videoAbertura.src = abertura.getAttribute(innerHeight > innerWidth ? 'data-src-v' : 'data-src');
+    return videoAbertura;
+  }
+  function rodaAbertura(comSom) {
+    if (reduz() || economia) { liberaSite(); return; }
+    aberturaAtiva = true;
+    var video = preparaAbertura();
+    abertura.hidden = false;
+    var fechado = false, limite, espera, prende;
+    function fechar() {
+      if (fechado) return;
+      fechado = true;
+      clearTimeout(limite); clearTimeout(espera); clearInterval(prende);
+      abertura.classList.add('saindo');
+      liberaSite();
+      setTimeout(function () { abertura.hidden = true; abertura.classList.remove('saindo'); video.removeAttribute('src'); video.load(); }, 900);
+      ['keydown', 'wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, fechar); });
+    }
+    video.addEventListener('ended', fechar);
+    video.addEventListener('error', fechar);
+    abertura.addEventListener('click', fechar);
+    ['keydown', 'wheel', 'touchmove'].forEach(function (t) { addEventListener(t, fechar, { passive: true }); });
+    espera = setTimeout(function () { if (video.paused) fechar(); }, 4000);
+    limite = setTimeout(fechar, 10000);
+    // Com som, o vídeo segue o relógio da faixa: o clarão cai junto com o drop.
+    var ultimaBusca = 0;
+    if (comSom) {
+      // começa já no ponto em que a música está
+      if (tocando() && audio.currentTime > ENTRADA) vaiPara(video, audio.currentTime - ENTRADA + 0.04);
+      prende = setInterval(function () {
+        if (video.paused || !tocando() || video.seeking || !video.duration) return;
+        var alvo = audio.currentTime - ENTRADA;
+        if (alvo > 0 && alvo < video.duration - 0.3) ultimaBusca = acerta(video, alvo, ultimaBusca, 0.4);
+      }, 150);
+    }
+    var p = video.play();
+    if (p && p.catch) p.catch(fechar);
+  }
+  function entrar(comSom) {
+    grava('angel-dnix:entrou', '1', true);
+    entrada.classList.add('tocou');
+    setTimeout(function () { entrada.classList.add('saindo'); }, 280);
+    setTimeout(function () { entrada.hidden = true; entrada.classList.remove('saindo', 'tocou'); }, 1000);
+    carregaHeroi();
+    if (comSom) tocar(ENTRADA).then(function () { rodaAbertura(true); }, function () { rodaAbertura(false); });
+    else rodaAbertura(false);
+  }
+  (function () {
+    var pular = params.has('semabertura') || (location.hash && location.hash !== '#inicio');
+    if (pular) { liberaSite(); return; }
+    entrada.hidden = false;
+    corpo.classList.add('preso');
+    var depoisDoLoad = function () {
+      carregaFonte();
+      if (!reduz() && !economia) { if (window.requestIdleCallback) requestIdleCallback(preparaAbertura, { timeout: 2000 }); else setTimeout(preparaAbertura, 300); }
+    };
+    if (document.readyState === 'complete') depoisDoLoad(); else addEventListener('load', depoisDoLoad, { once: true });
+    var bEntrar = $('[data-entrar="som"]', entrada);
+    setTimeout(function () { try { bEntrar.focus({ preventScroll: true }); } catch (e) { bEntrar.focus(); } }, 60);
+    bEntrar.addEventListener('click', function () { entrar(true); });
+    $('[data-entrar="mudo"]', entrada).addEventListener('click', function () { entrar(false); });
+  })();
+
+  /* ================= Topo, menu e seção atual ================= */
+  var topo = $('#topo');
+  var menuBotao = $('.menu-botao');
+  var menu = $('#menu');
+  function abreMenu(abrir) {
+    menuBotao.setAttribute('aria-expanded', String(abrir));
+    $('.sr', menuBotao).textContent = menuBotao.getAttribute(abrir ? 'data-fechar' : 'data-abrir');
+    corpo.classList.toggle('menu-aberto', abrir);
+    pede();
+    if (abrir) setTimeout(function () { var a = $('a', menu); if (a) a.focus(); }, 60);
+  }
+  menuBotao.addEventListener('click', function () { abreMenu(menuBotao.getAttribute('aria-expanded') !== 'true'); });
+  $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { if (corpo.classList.contains('menu-aberto')) abreMenu(false); }); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && corpo.classList.contains('menu-aberto')) { abreMenu(false); menuBotao.focus(); } });
+  mqCelular.addEventListener('change', function () { if (!mqCelular.matches) abreMenu(false); });
+  if ('IntersectionObserver' in window) {
+    var links = {};
+    $$('a', menu).forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var ioSecao = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var a = links[e.target.id];
+        if (!a || !e.isIntersecting) return;
+        Object.keys(links).forEach(function (k) { links[k].removeAttribute('aria-current'); });
+        a.setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) ioSecao.observe(s); });
+  }
+
+  /* ================= Vídeos das seções: carregam perto da tela, pausam fora ================= */
+  var fundos = $$('video[data-src]').filter(function (v) { return v !== videoHeroi; });
+  var visiveis = new Set();
+  function liga(v) {
+    if (reduz() || economia || movimentoParado) return;
+    if (!v.getAttribute('src')) v.setAttribute('src', leve() && v.getAttribute('data-src-m') ? v.getAttribute('data-src-m') : v.getAttribute('data-src'));
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { /* fica a capa */ });
+  }
+  function desliga(v) { if (v && !v.paused) v.pause(); }
+  function revisaFundos() { visiveis.forEach(function (v) { if (!document.hidden) liga(v); }); }
+  if ('IntersectionObserver' in window) {
+    var ioVideo = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { visiveis.add(e.target); if (!document.hidden) liga(e.target); }
+        else { visiveis.delete(e.target); desliga(e.target); }
+      });
+    }, { rootMargin: '15% 10% 15% 10%' });
+    var ioHeroi = new IntersectionObserver(function (es) {
+      heroiVisivel = es[0].isIntersecting;
+      if (heroiVisivel) ligaHeroi(); else desliga(videoHeroi);
+    });
+    var observa = function () {
+      if (aberturaAtiva || corpo.classList.contains('preso')) { depoisDaAbertura.push(observa); return; }
+      fundos.forEach(function (v) { ioVideo.observe(v); });
+      ioHeroi.observe($('.inicio'));
+    };
+    if (document.readyState === 'complete') setTimeout(observa, 150);
+    else addEventListener('load', function () { setTimeout(observa, 150); });
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { fundos.forEach(desliga); desliga(videoHeroi); }
+    else { revisaFundos(); if (heroiVisivel) ligaHeroi(); }
+  });
+
+  /* ================= O triângulo que vira janela ================= */
+  var inicio = $('.inicio'), palco = $('.inicio-palco'), janela = $('.inicio-janela');
+  var contorno = $('.inicio-contorno polygon');
+  var geo = null;
+  function medeTriangulo() {
+    var W = palco.clientWidth, H = palco.clientHeight, m = parseFloat(getComputedStyle(raiz).getPropertyValue('--margem')) || 40;
+    var cx, topoY, h;
+    if (leve()) {
+      // no celular o triângulo ocupa o espaço entre o topo e o texto
+      var corpoTopo = $('.inicio-corpo', palco).offsetTop, cimo = (topo.offsetHeight || 60) + 12;
+      var livre = Math.max(160, corpoTopo - 22 - cimo);
+      cx = W / 2;
+      h = Math.min((W * 0.9) / 1.155, livre * 0.94);
+      topoY = cimo + (livre - h) / 2;
+    } else {
+      cx = W * 0.69;
+      h = Math.min(H * 0.74, (2 * (W - cx - m)) / 1.155);
+      topoY = H * 0.53 - h * 0.55;
+    }
+    geo = { W: W, H: H, cx: cx, ty: topoY, by: topoY + h, mb: (h * 1.155) / 2 };
+    css(palco, '--lx', ((cx / W) * 100).toFixed(1) + '%');
+    css(palco, '--ly', (((topoY + h * 0.64) / H) * 100).toFixed(1) + '%');
+  }
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var ultimoP = -1;
+  function cenaInicio(prog) {
+    if (!geo) medeTriangulo();
+    var p = reduz() ? 0 : suave(limita(prog / 0.72, 0, 1));
+    if (Math.abs(p - ultimoP) < 0.0005 && ultimoP >= 0) return;
+    ultimoP = p;
+    var g = geo;
+    var pts = [
+      [lerp(g.cx, 0, p), lerp(g.ty, 0, p)],
+      [lerp(g.cx, g.W, p), lerp(g.ty, 0, p)],
+      [lerp(g.cx + g.mb, g.W, p), lerp(g.by, g.H, p)],
+      [lerp(g.cx - g.mb, 0, p), lerp(g.by, g.H, p)],
+    ];
+    janela.style.clipPath = 'polygon(' + pts.map(function (q) { return q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px'; }).join(',') + ')';
+    contorno.setAttribute('points', pts.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '));
+    css(palco, '--o', limita(1 - p * 2.6, 0, 1).toFixed(3));
+    css(palco, '--p2', p.toFixed(3));
+    css(palco, '--p3', limita((prog - 0.74) / 0.2, 0, 1).toFixed(3));
+    contorno.style.opacity = limita(1 - p * 1.6, 0, 1).toFixed(3);
+  }
+
+  /* ================= Cenas da rolagem ================= */
+  var destaque = $('.destaque'), palavras = $$('.destaque .palavra'), acesas = -1;
+  function cenaDestaque() {
+    if (!destaque) return;
+    var r = destaque.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    var p = limita((innerHeight * 0.88 - r.top) / (innerHeight * 0.6), 0, 1);
+    var n = reduz() ? palavras.length : Math.round(p * palavras.length);
+    if (n !== acesas) { palavras.forEach(function (w, i) { w.classList.toggle('acesa', i < n); }); acesas = n; }
+  }
+  var noiteIni = $('.faixas'), noiteFim = $('.pista');
+  var pedido = false;
+  function quadro() {
+    pedido = false;
+    topo.classList.toggle('topo--solido', scrollY > 40);
+    var hT = topo.offsetHeight, ini = noiteIni.getBoundingClientRect().top, fim = noiteFim.getBoundingClientRect().bottom;
+    topo.classList.toggle('topo--noite', ini < hT * 0.6 && fim > hT * 0.4 && !corpo.classList.contains('menu-aberto'));
+    var r = inicio.getBoundingClientRect();
+    if (r.bottom > 0) {
+      var total = r.height - innerHeight;
+      cenaInicio(total > 0 ? limita(-r.top / total, 0, 1) : 0);
+    }
+    cenaDestaque();
+  }
+  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
+  addEventListener('scroll', pede, { passive: true });
+  addEventListener('resize', function () { geo = null; ultimoP = -1; pede(); }, { passive: true });
+  mqReduz.addEventListener('change', function () { ultimoP = -1; pede(); });
+  pede();
+
+  // God is a Woman: as letras sobem quando a seção aparece.
+  var god = $('.god');
+  if (god) {
+    if (!('IntersectionObserver' in window) || reduz()) god.classList.add('vista');
+    else new IntersectionObserver(function (es, io) { if (es[0].isIntersecting) { god.classList.add('vista'); io.disconnect(); } }, { threshold: 0.25 }).observe(god);
+  }
+
+  /* ================= Aftermovies, com som ================= */
+  var player = $('#player'), palcoPlayer = $('.player-palco', player);
+  var voltarSom = false, origemFilme = null;
+  player.addEventListener('close', function () {
+    palcoPlayer.innerHTML = '';
+    if (voltarSom) tocar();
+    voltarSom = false;
+    if (origemFilme) origemFilme.focus();
+  });
+  $('.player-fechar', player).addEventListener('click', function () { player.close(); });
+  player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
+  $$('[data-filme]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      origemFilme = b;
+      voltarSom = tocando();
+      audio.pause(); paraPrevia();
+      $('#player-t').textContent = b.getAttribute('data-titulo');
+      var v = document.createElement('video');
+      v.controls = true; v.playsInline = true; v.preload = 'auto';
+      v.poster = b.getAttribute('data-capa');
+      v.src = b.getAttribute('data-filme');
+      v.setAttribute('aria-label', b.getAttribute('data-titulo'));
+      palcoPlayer.innerHTML = '';
+      palcoPlayer.appendChild(v);
+      player.showModal();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* a pessoa aperta o play */ });
+    });
+  });
+
+  /* ================= Retratos em tamanho grande ================= */
+  var lupa = $('#lupa'), lupaImg = $('.lupa-img', lupa), lupaLegenda = $('.lupa-legenda', lupa);
+  var botoesFoto = $$('.retrato-botao'), atual = 0, origemFoto = null;
+  function mostraFoto(i) {
+    atual = (i + botoesFoto.length) % botoesFoto.length;
+    var b = botoesFoto[atual];
+    lupaImg.src = b.getAttribute('data-grande');
+    lupaImg.alt = b.getAttribute('data-alt');
+    lupaLegenda.textContent = b.getAttribute('data-alt');
+    // já pede a próxima
+    var prox = new Image(); prox.src = botoesFoto[(atual + 1) % botoesFoto.length].getAttribute('data-grande');
+  }
+  botoesFoto.forEach(function (b, i) { b.addEventListener('click', function () { origemFoto = b; mostraFoto(i); lupa.showModal(); }); });
+  $('.lupa-fechar', lupa).addEventListener('click', function () { lupa.close(); });
+  $('.lupa-antes', lupa).addEventListener('click', function () { mostraFoto(atual - 1); });
+  $('.lupa-depois', lupa).addEventListener('click', function () { mostraFoto(atual + 1); });
+  lupa.addEventListener('close', function () { lupaImg.removeAttribute('src'); if (origemFoto) origemFoto.focus(); });
+  lupa.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') mostraFoto(atual - 1); else if (e.key === 'ArrowRight') mostraFoto(atual + 1); });
+  lupa.addEventListener('click', function (e) { if (e.target === lupa || e.target.classList.contains('lupa-quadro')) lupa.close(); });
+  var x0 = null;
+  lupa.addEventListener('pointerdown', function (e) { x0 = e.clientX; });
+  lupa.addEventListener('pointerup', function (e) { if (x0 === null) return; var d = e.clientX - x0; x0 = null; if (Math.abs(d) > 50) mostraFoto(atual + (d < 0 ? 1 : -1)); });
+
+  /* ================= Copiar bio ================= */
+  function copia(texto) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+    return new Promise(function (ok, falha) {
+      var t = document.createElement('textarea');
+      t.value = texto; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0';
+      corpo.appendChild(t); t.select();
+      try { if (document.execCommand('copy')) ok(); else falha(); } catch (e) { falha(e); }
+      t.remove();
+    });
+  }
+  $$('[data-copiar]').forEach(function (b) {
+    var original = b.textContent;
+    b.addEventListener('click', function () {
+      var alvo = $(b.getAttribute('data-copiar'));
+      copia($$('p', alvo).map(function (p) { return p.textContent; }).join('\n\n')).then(function () {
+        b.textContent = b.getAttribute('data-ok'); b.classList.add('ok');
+        setTimeout(function () { b.textContent = original; b.classList.remove('ok'); }, 2200);
+      }, function () {
+        var r = document.createRange(); r.selectNodeContents(alvo);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      });
+    });
+  });
+
+  /* ================= Pedido de booking ================= */
+  var form = $('.pedido');
+  if (form) {
+    var hoje = new Date(); hoje.setMinutes(hoje.getMinutes() - hoje.getTimezoneOffset());
+    var campoData = $('[name=data]', form); if (campoData) campoData.min = hoje.toISOString().slice(0, 10);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var linhasPedido = [form.getAttribute('data-ola')];
+      $$('.campo', form).forEach(function (c) {
+        var campo = $('input, textarea', c), v = campo.value.trim();
+        if (!v) return;
+        if (campo.type === 'date') { var d = new Date(v + 'T12:00:00'); if (!isNaN(d)) v = d.toLocaleDateString(raiz.lang, { day: '2-digit', month: 'long', year: 'numeric' }); }
+        linhasPedido.push($('span', c).textContent + ': ' + v);
+      });
+      var texto = linhasPedido.join('\n');
+      var canal = form.getAttribute('data-canal');
+      var status = $('.pedido-status', form), pre = $('.pedido-texto', form);
+      pre.textContent = texto; pre.hidden = false;
+      if (/^mailto:/.test(canal)) location.href = canal + '?subject=' + encodeURIComponent(form.getAttribute('data-assunto')) + '&body=' + encodeURIComponent(texto);
+      else if (/^https:\/\/wa\.me\//.test(canal)) window.open(canal + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+      else if (canal) window.open(canal, '_blank', 'noopener');
+      copia(texto).then(function () { status.textContent = form.getAttribute('data-ok'); }, function () { status.textContent = form.getAttribute('data-ok-sem-copia'); });
+    });
+  }
+})();
