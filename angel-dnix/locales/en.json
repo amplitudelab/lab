@@ -33,18 +33,14 @@
   "nav": {
     "quem": "About",
     "faixas": "Tracks",
-    "pista": "Live",
+    "pista": "Dance floor",
     "retratos": "Portraits",
     "press": "Press kit",
     "booking": "Booking"
   },
-  "entrada": {
-    "rotulo": "Angel D-Nix · Progressive Trance",
-    "titulo": "Tap the triangle",
-    "sub": "to play Sayná (Original Mix)",
-    "botao_aria": "Enter with sound: play Sayná",
-    "fone": "Best with headphones. The music starts 16 beats before the drop.",
-    "sem_som": "Enter without sound"
+  "abertura": {
+    "som": "Tap to turn the sound on",
+    "pular": "Skip"
   },
   "inicio": {
     "rotulo": "Progressive Trance · DJ and producer · Brazil",
@@ -55,7 +51,7 @@
     "agora": "Now playing: Sayná, in sync with the video",
     "agora_mudo": "Sayná, live at Ted",
     "rolar": "Scroll onto the dance floor",
-    "legenda_local": "Ted, at night",
+    "legenda_local": "Ted",
     "legenda_faixa": "Sayná · Original Mix"
   },
   "quem": {
@@ -69,9 +65,18 @@
     ],
     "destaque": "A striking stage presence, joyful and explosive sets.",
     "marcas": [
-      ["Style", "Progressive Trance"],
-      ["In the mix", "Psytrance and techno"],
-      ["In the booth and the studio", "DJ and producer"]
+      [
+        "Style",
+        "Progressive Trance"
+      ],
+      [
+        "In the mix",
+        "Psytrance and techno"
+      ],
+      [
+        "In the booth and the studio",
+        "DJ and producer"
+      ]
     ]
   },
   "god": {
@@ -84,7 +89,7 @@
   },
   "faixas": {
     "rotulo": "03 · Tracks",
-    "titulo": "Five tracks from the press kit",
+    "titulo": "Five of her tracks",
     "texto": "Sayná is this page's music and plays in full. The others play for 40 seconds, starting 16 beats before the drop.",
     "principal": "This page's music",
     "inteira": "Full track",
@@ -93,18 +98,11 @@
     "tocando": "playing"
   },
   "pista": {
-    "rotulo": "04 · Live",
-    "titulo": "Night and day, facing the dance floor.",
-    "cinema": {
-      "ted": { "titulo": "Ted, at night", "sub": "Aria, shot in 4K" },
-      "horus": { "titulo": "Horus, by day", "sub": "Shot in 4K" }
-    },
-    "noites_titulo": "Nights",
-    "noites_dica": "Swipe sideways",
+    "rotulo": "04 · Dance floor",
+    "titulo": "Dance floor",
+    "texto": "A way of getting the dance floor moving and showing the best of electronic music.",
     "assistir": "Watch the aftermovie",
-    "player_titulo": "Aftermovie",
-    "palcos_titulo": "Stages from the videos and photos",
-    "dia": "by day"
+    "player_titulo": "Aftermovie"
   },
   "retratos": {
     "rotulo": "05 · Portraits",
@@ -135,7 +133,7 @@
     "titulo": "Bring Angel D-Nix to your dance floor.",
     "texto": "Tell us the date, the city and the event. The request comes out ready, with everything the production needs to know.",
     "agencia": "Agency",
-    "press": "See the press kit",
+    "press": "Request the press kit",
     "form_titulo": "Booking request",
     "form_nota": "When you send it, the request text is copied so you can paste it into your message.",
     "campo_nome": "Your name",
@@ -151,22 +149,9 @@
   "press": {
     "rotulo": "07 · Press kit",
     "titulo": "Press kit",
-    "zip": "Download the press kit",
-    "zip_inclui": "Logos, 6 high-resolution photos and the release in Portuguese and English",
-    "bio_curta": "Short bio",
-    "bio_completa": "Release",
-    "lingua_pt": "Português",
-    "lingua_en": "English",
-    "logos_titulo": "Logos",
-    "logos_nota": "PNG with a transparent background.",
-    "logo_nomes": {
-      "logo-preto": "Black logotype",
-      "logo-branco": "White logotype",
-      "logo-gelo": "Ice-blue logotype",
-      "simbolo-preto": "Black symbol",
-      "simbolo-branco": "White symbol",
-      "simbolo-3d": "3D symbol"
-    }
+    "trancado": "The press kit is sent by Agência Snake",
+    "trancado_texto": "The release, high-resolution photos and logos are kept by the agency. Ask on Snake’s Instagram and the material comes straight to you.",
+    "pedir": "Ask Snake"
   },
   "rodape": {
     "direitos": "© 2026 Angel D-Nix. All rights reserved.",
