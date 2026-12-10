@@ -113,6 +113,15 @@ const SITES = [
     cor: "#f58ae6",
     fundo: "#0b0609",
   },
+  {
+    nome: "Letícia Galera",
+    sobre: "Massoterapia humanizada · Zona Leste · dez 2026",
+    url: "../leticia-galera/",
+    endereco: "amplitudelab.github.io/lab/leticia-galera/",
+    inicial: "LG",
+    cor: "#f5c98e",
+    fundo: "#140c0a",
+  },
 ];
 
 const SLUG = "amplitudelab";
