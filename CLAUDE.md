@@ -285,8 +285,9 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     via `NODE_PATH`). Duas fotos vieram com a marca "Dola AI" no canto: o script corta a faixa de baixo.
     CSP `script-src 'self'; style-src 'self'`. Inventário e pendências em `kay-massucato/LEIAME.md`.
   - **Clientes com repositório próprio** (fora daqui, mesmas regras do grupo): na lista `SITES` da
-    `clientes-lista` eles levam a `url` completa. Por enquanto: `amplitudelab/leticia-galera`
-    (massoterapeuta Letícia Galera, identidade "Sala Âmbar", `amplitudelab.github.io/leticia-galera/`).
+    `clientes-lista` eles levam a `url` completa. Por enquanto: `symbiozyy/leticiagalera`
+    (massoterapeuta Letícia Galera, identidade "Sala Âmbar", `symbiozyy.github.io/leticiagalera/`;
+    ficou na conta pessoal do dono, não na organização).
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
