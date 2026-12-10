@@ -23,10 +23,17 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     guia do CRM: `/crm/guia.html` · demos de clientes: `/demos/` · prévias temporárias e
     privadas: `/previa/<id>/#<chave>` (ver "Prévias temporárias" abaixo)
 - Endereço antigo do site, que não funciona mais: `symbiozyy.github.io/amplitude-lab`.
-- **Limite de 1 GB do GitHub Pages:** o site publicado deste repositório está em cerca de
-  1,035 GB (vídeos dos DJs). Em 10/12/2026 um acréscimo de 4 MB fez a publicação parar por tempo
-  esgotado duas vezes. Por isso **sites novos de clientes vão para `amplitudelab/lab1`**
-  (`amplitudelab.github.io/lab1/`). Antes de pôr mídia pesada aqui, recomprima ou leve para lá.
+- **Limite de 1 GB do GitHub Pages e a engrenagem nova (dez 2026):** o site publicado deste
+  repositório está em cerca de 1,03 GB (vídeos dos DJs). Em 10/12/2026 um acréscimo de 4 MB fez a
+  publicação parar por tempo esgotado duas vezes. Por isso **o `lab` ficou congelado**: os sites
+  de clientes que já estão aqui continuam aqui, mas **nada pesado novo entra**. Daqui para frente:
+  - **Demonstrações** (o link que vai para a pessoa se interessar pelo produto) ficam no
+    repositório **`amplitudelab/demos`** (`amplitudelab.github.io/demos/<id>/`), **uma semana no
+    ar**; depois são arquivadas localmente e saem do repositório. Regras no `CLAUDE.md` de lá.
+  - **Site finalizado** ganha **repositório próprio** com o nome do cliente, com o site na raiz:
+    `amplitudelab/<cliente>` → `amplitudelab.github.io/<cliente>/`. Cada um tem o seu 1 GB.
+  - Quem mexer em mídia daqui: só compressão **sem perda** (PNG com oxipng, por exemplo). A
+    qualidade dos vídeos e fotos é o que pesa para o DJ; não recomprima com perda.
 - Para o site ficar na raiz (`amplitudelab.github.io/`), o repositório teria que se chamar
   `amplitudelab.github.io`. Se isso mudar, troque `amplitudelab.github.io/lab/` em
   `index.html`, `modelos/index.html`, `crm/index.html`, `catalogo.html`,
@@ -277,11 +284,9 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     e passa por tonemap); fotos, logos, ícone e a pasta do ZIP saem de `kay-massucato/imagens.js` (sharp
     via `NODE_PATH`). Duas fotos vieram com a marca "Dola AI" no canto: o script corta a faixa de baixo.
     CSP `script-src 'self'; style-src 'self'`. Inventário e pendências em `kay-massucato/LEIAME.md`.
-  - **Clientes no `lab1`:** a partir de dez 2026, sites novos de clientes ficam no repositório
-    **`amplitudelab/lab1`** (`amplitudelab.github.io/lab1/<cliente>/`), com as mesmas regras. Lá
-    está `leticia-galera/` (massoterapeuta Letícia Galera, identidade "Sala Âmbar"). Na lista
-    `SITES` da `clientes-lista`, esses clientes levam a `url` completa. Detalhes no `CLAUDE.md` do
-    `lab1`.
+  - **Clientes com repositório próprio** (fora daqui, mesmas regras do grupo): na lista `SITES` da
+    `clientes-lista` eles levam a `url` completa. Por enquanto: `amplitudelab/leticia-galera`
+    (massoterapeuta Letícia Galera, identidade "Sala Âmbar", `amplitudelab.github.io/leticia-galera/`).
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
@@ -331,6 +336,9 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
 - Nunca coloque chaves secretas no repositório.
 
 ## Prévias temporárias (`previa/`)
+
+> **Desde dez 2026, demonstrações novas vão para `amplitudelab/demos`** (ver "Limite de 1 GB"
+> acima). Esta seção fica para as prévias que já estão aqui e para consulta.
 
 Para mostrar uma demo a um cliente durante uma semana sem divulgar: o cliente avalia e a
 equipe usa a semana para projetar a versão final. O link é entregue pelo chat.
