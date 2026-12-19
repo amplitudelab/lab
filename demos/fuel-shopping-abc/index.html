@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fuel Shopping ABC | Estilo carioca, atitude única</title>
+<meta name="claude:search" content="Site da Fuel Shopping ABC, loja de óculos de sol e de grau no Shopping ABC em Santo André com estilo carioca. Tem tipografia animada que reage ao mouse, lente que muda de cor, carrossel de novos modelos, simulador de lente com paisagem do Rio e vídeo de abertura. Visual preto e laranja, ousado, de streetwear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0a0a;--orange:#ff6a00;--bone:#f3efe8;--sun:#ffb347;--mute:#8e8a83;--h:"Anton","Archivo Narrow",Impact,sans-serif;--b:"Archivo","Helvetica Neue",Arial,sans-serif;--tint:rgba(255,200,40,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--b);background:var(--ink);color:var(--bone);line-height:1.55;overflow-x:hidden}
+img,svg,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--h);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);transition:background .3s}
+.nav.solid{background:rgba(10,10,10,.88);backdrop-filter:blur(10px)}
+.nav img{width:46px;height:46px;border-radius:50%}
+.nav ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.nav ul a{padding:6px 0;border-bottom:2px solid transparent;transition:border-color .25s,color .25s}
+.nav ul a:hover{border-color:var(--orange);color:var(--orange)}
+@media(max-width:720px){.nav ul li:not(:last-child){display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:grid;align-content:center;padding:120px 0 90px;overflow:hidden;isolation:isolate}
+.hero .wrap{position:relative;z-index:3}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:62vmax;height:62vmax;border-radius:50%;background:radial-gradient(circle,var(--orange) 0 38%,transparent 39%);opacity:.95;transform:translate3d(var(--px,0),var(--py,0),0);z-index:-2;transition:transform .2s}
+.shield{position:absolute;z-index:1;right:clamp(10px,9vw,140px);top:50%;width:min(28vw,320px);transform:translateY(-50%) rotate(var(--rot,0deg));filter:drop-shadow(0 30px 40px rgba(0,0,0,.45));pointer-events:none}
+.big{font-size:clamp(64px,13.4vw,210px);display:block}
+.big .l{display:inline-block;transform:translate3d(0,var(--y,0),0) scale(var(--s,1));transition:transform .18s ease-out;will-change:transform}
+.big .l.in{animation:drop .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{transform:translateY(-120%) rotate(-10deg);opacity:0}}
+.big.or{color:var(--orange);-webkit-text-stroke:0}
+.big.line{color:transparent;-webkit-text-stroke:2px var(--bone)}
+.sub{margin-top:26px;font-size:clamp(17px,1.8vw,22px);max-width:26em;font-weight:500}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 28px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:14px;background:var(--orange);color:var(--ink);transform:skewX(-8deg);transition:transform .25s,background .25s,color .25s}
+.btn span{display:block;transform:skewX(8deg)}
+.btn:hover{transform:skewX(-8deg) translateY(-3px);background:var(--bone)}
+.btn.ghost{background:none;color:var(--bone);box-shadow:inset 0 0 0 2px var(--bone)}
+.btn.ghost:hover{background:var(--bone);color:var(--ink)}
+.lensbtn{position:absolute;z-index:4;left:clamp(20px,4vw,44px);bottom:26px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.lensbtn i{width:34px;height:34px;border-radius:50%;background:var(--tint);box-shadow:0 0 0 2px var(--bone);transition:background .3s}
+.lens{position:fixed;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;z-index:50;opacity:0;transform:scale(.4);transition:opacity .25s,transform .25s,background .3s;background:var(--tint);backdrop-filter:contrast(1.15) saturate(1.3);box-shadow:inset 0 0 0 3px rgba(255,255,255,.85),inset 12px 12px 24px rgba(255,255,255,.35),0 12px 30px rgba(0,0,0,.4)}
+.lens.on{opacity:1;transform:scale(1)}
+.lens::after{content:"";position:absolute;left:18%;top:14%;width:30%;height:16%;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-35deg);filter:blur(2px)}
+@media(hover:none){.lens{display:none}}
+
+/* tape */
+.tapes{position:relative;height:210px;background:var(--ink);overflow:hidden}
+.tape{position:absolute;left:-5%;right:-5%;padding:14px 0;white-space:nowrap;font-family:var(--h);text-transform:uppercase;font-size:34px;letter-spacing:.06em}
+.tape div{display:inline-flex;gap:46px;padding-right:46px;animation:run 30s linear infinite}
+.tape.a{top:34px;background:var(--orange);color:var(--ink);transform:rotate(-2.2deg)}
+.tape.b{top:104px;background:var(--bone);color:var(--ink);transform:rotate(1.8deg)}
+.tape.b div{animation-direction:reverse;animation-duration:36s}
+.tape svg{width:26px;height:26px;align-self:center;flex:none}
+@keyframes run{to{transform:translateX(-50%)}}
+
+section{padding:clamp(70px,10vw,140px) 0}
+h2{font-size:clamp(44px,7.6vw,120px)}
+.lead{max-width:34em;color:#b9b4ab;font-size:18px;margin-top:18px}
+.head{display:flex;justify-content:space-between;gap:24px;align-items:end;flex-wrap:wrap;margin-bottom:40px}
+
+/* carousel */
+.car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--orange) #222}
+.car>*{flex:0 0 min(78vw,330px);scroll-snap-align:start;min-width:0}
+.pc{position:relative;aspect-ratio:330/415;overflow:hidden;background:#161616;transition:transform .4s}
+.pc img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.pc:hover img{transform:scale(1.06)}
+.pc:hover{transform:translateY(-6px) rotate(-.8deg)}
+.nv{display:flex;gap:10px}
+.nv button{width:56px;height:56px;border:2px solid var(--bone);font-size:24px;transition:background .2s,color .2s}
+.nv button:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+
+/* lens studio */
+.studio{background:var(--bone);color:var(--ink)}
+.studio .lead{color:#55514b}
+.stage{position:relative;background:#111;aspect-ratio:16/9;overflow:hidden;margin-top:36px}
+.stage svg{width:100%;height:100%}
+.opts{display:flex;flex-wrap:wrap;gap:28px 40px;margin-top:28px}
+.opts fieldset{border:0}
+.opts legend{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border:2px solid var(--ink);font-weight:700;font-size:14px;transition:all .2s}
+.seg button i{width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bone)}
+.seg button:hover{border-color:var(--orange)}
+.note{font-size:14px;color:#6c675f;margin-top:16px}
+.sun{animation:sunb 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sunb{50%{transform:translateY(-10px) scale(1.03)}}
+.wv{animation:wave 6s ease-in-out infinite alternate}
+.wv.b{animation-duration:8s;animation-delay:-3s}
+@keyframes wave{to{transform:translateX(-60px)}}
+.glint{animation:glint 4.5s ease-in-out infinite}
+@keyframes glint{0%,60%{transform:translateX(-300px)}100%{transform:translateX(900px)}}
+
+/* store */
+.store{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,70px);align-items:start}
+@media(max-width:860px){.store{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{position:relative;overflow:hidden;aspect-ratio:1;background:#161616}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.tile:hover img{transform:scale(1.08)}
+.tile button{position:absolute;inset:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.chip{padding:10px 20px;border:2px solid var(--bone);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;transition:all .2s}
+.chip:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.place{margin-top:26px;padding:22px 24px;border-left:6px solid var(--orange);background:#151515;font-size:18px}
+.place b{display:block;font-family:var(--h);font-size:30px;text-transform:uppercase;font-weight:400}
+
+/* film */
+.film{background:var(--orange);color:var(--ink)}
+.film .lead{color:#2b1400}
+.vid{position:relative;margin-top:36px;aspect-ratio:16/9;background:#000;box-shadow:14px 14px 0 var(--ink)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.pp{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.cta{text-align:left}
+.cta h2{max-width:10em}
+footer{padding:30px 0;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.93);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-height:86vh;max-width:90vw;transform:scale(.94);transition:transform .35s}
+.lb.open img{transform:none}
+.lb button{position:absolute;top:10px;right:10px;width:60px;height:60px;font-size:36px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6z" fill="currentColor"/></symbol></svg>
+<div class="lens" id="lens" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a href="#topo" aria-label="Fuel Shopping ABC"><img src="img/logo.jpg" alt="Fuel"></a>
+  <nav><ul>
+    <li><a href="#novos">Novos modelos</a></li>
+    <li><a href="#lente">Escolha a lente</a></li>
+    <li><a href="#loja">A loja</a></li>
+    <li><a href="#contato">Visite</a></li>
+  </ul></nav>
+</header>
+
+<main id="topo">
+<section class="hero" id="hero">
+  <img class="shield" id="shield" src="img/shield.png" alt="">
+  <div class="wrap">
+    <h1 aria-label="Estilo carioca, atitude única">
+      <span class="big" data-split>Estilo</span>
+      <span class="big or" data-split>carioca</span>
+      <span class="big line" data-split>atitude única</span>
+    </h1>
+    <p class="sub">Óculos para quem tem personalidade. Shopping ABC, Santo André.</p>
+    <div class="btns">
+      <a class="btn" href="#novos"><span>Ver novos modelos</span></a>
+      <a class="btn ghost" href="https://ig.me/m/fuelshoppingabc" target="_blank" rel="noopener"><span>Chamar no Instagram</span></a>
+    </div>
+  </div>
+  <button class="lensbtn" id="lensbtn" aria-label="Trocar a cor da lente do cursor"><i></i><span id="lensname">Lente amarela: toque para trocar</span></button>
+</section>
+
+<div class="tapes" aria-hidden="true">
+  <div class="tape a"><div id="ta"></div></div>
+  <div class="tape b"><div id="tb"></div></div>
+</div>
+
+<section id="novos">
+  <div class="wrap">
+    <div class="head rv">
+      <div><h2>Novos modelos</h2><p class="lead">Os lançamentos que a Fuel mostrou no Instagram. Arraste para o lado.</p></div>
+      <div class="nv"><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Próximo">›</button></div>
+    </div>
+    <div class="car" id="car" tabindex="0" aria-label="Carrossel de novos modelos">
+      <div class="pc"><img src="img/f03.jpg" alt="Mulher com óculos de lentes amarelas. 9 solares que acabaram de chegar" loading="lazy"></div>
+      <div class="pc"><img src="img/f05.jpg" alt="Homem com óculos de sol preto. 8 solares que acabaram de chegar" loading="lazy"></div>
+      <div class="pc"><img src="img/f07.jpg" alt="Homem com óculos de sol na orla do Rio. 5 solares que acabaram de chegar" loading="lazy"></div>
+      <div class="pc"><img src="img/f09.jpg" alt="Mulher com óculos de sol dourado. 8 solares que acabaram de chegar" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="studio" id="lente">
+  <div class="wrap">
+    <div class="rv">
+      <h2>Veja o Rio pela lente</h2>
+      <p class="lead" style="color:#55514b">Escolha a cor da lente e o formato do óculos. A prévia é ilustrativa.</p>
+    </div>
+    <div class="stage rv" id="stage">
+      <svg viewBox="0 0 800 450" role="img" aria-label="Paisagem do Rio vista através de um óculos de sol">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6fd8"/><stop offset=".45" stop-color="#f4a0b9"/><stop offset=".75" stop-color="#ffb347"/></linearGradient>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c8fb8"/><stop offset="1" stop-color="#0a4a6c"/></linearGradient>
+          <radialGradient id="sunG"><stop offset="0" stop-color="#fff6d0"/><stop offset=".6" stop-color="#ffd25c"/><stop offset="1" stop-color="#ff8a1c"/></radialGradient>
+          <filter id="t-amarela"><feColorMatrix type="matrix" values="1 0 0 0 .04  0 .92 0 0 .02  0 0 .35 0 0  0 0 0 1 0"/></filter>
+          <filter id="t-marrom"><feColorMatrix type="matrix" values=".78 .1 0 0 0  .05 .55 0 0 0  0 0 .3 0 0  0 0 0 1 0"/></filter>
+          <filter id="t-azul"><feColorMatrix type="matrix" values=".3 0 .05 0 0  0 .55 .1 0 .03  .1 .2 1 0 .1  0 0 0 1 0"/></filter>
+          <filter id="t-preta"><feColorMatrix type="matrix" values=".42 .12 .05 0 0  .1 .42 .05 0 0  .05 .1 .4 0 0  0 0 0 1 0"/></filter>
+          <clipPath id="lc"></clipPath>
+          <g id="scene">
+            <rect width="800" height="450" fill="url(#sky)"/>
+            <circle class="sun" cx="560" cy="205" r="62" fill="url(#sunG)"/>
+            <path d="M0 290 L70 215 L112 250 L160 168 L205 262 L260 290Z" fill="#1d2a3a"/>
+            <path d="M430 290 L520 236 L600 270 L690 214 L800 276 L800 300 L430 300Z" fill="#26364a"/>
+            <rect y="285" width="800" height="170" fill="url(#sea)"/>
+            <g opacity=".5" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round">
+              <path class="wv" d="M40 325 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>
+              <path class="wv b" d="M-20 365 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/>
+              <path class="wv" d="M100 405 q50 -14 100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0 t100 0"/>
+            </g>
+            <ellipse cx="560" cy="360" rx="70" ry="80" fill="#ffd25c" opacity=".22"/>
+          </g>
+        </defs>
+        <use href="#scene" opacity=".55"/>
+        <rect width="800" height="450" fill="#000" opacity=".28"/>
+        <g clip-path="url(#lc)"><g id="tintG" filter="url(#t-amarela)"><use href="#scene"/></g>
+          <g class="glint"><rect x="-120" y="-40" width="60" height="560" fill="#fff" opacity=".28" transform="skewX(-18)"/></g>
+        </g>
+        <g id="frame" fill="none" stroke="#0a0a0a" stroke-width="14" stroke-linejoin="round"></g>
+      </svg>
+    </div>
+    <div class="opts rv">
+      <fieldset><legend>Lente</legend>
+        <div class="seg" id="segLens">
+          <button data-v="amarela" aria-pressed="true" style="--c:#ffd02e"><i></i>Amarela</button>
+          <button data-v="marrom" aria-pressed="false" style="--c:#a2561e"><i></i>Marrom</button>
+          <button data-v="azul" aria-pressed="false" style="--c:#3b82f6"><i></i>Azul espelhada</button>
+          <button data-v="preta" aria-pressed="false" style="--c:#222"><i></i>Fumê</button>
+        </div>
+      </fieldset>
+      <fieldset><legend>Formato</legend>
+        <div class="seg" id="segShape">
+          <button data-v="esportivo" aria-pressed="true">Esportivo</button>
+          <button data-v="redondo" aria-pressed="false">Redondo</button>
+          <button data-v="gatinho" aria-pressed="false">Gatinho</button>
+        </div>
+      </fieldset>
+    </div>
+    <p class="note rv">Para ver os modelos reais, chame a loja ou visite o Shopping ABC.</p>
+  </div>
+</section>
+
+<section id="loja">
+  <div class="wrap store">
+    <div class="rv">
+      <h2>A loja</h2>
+      <p class="lead">Estilo carioca em Santo André. Venha conhecer nossa loja.</p>
+      <div class="place"><b>Shopping ABC</b>Santo André, SP</div>
+      <div class="chips">
+        <a class="chip" href="https://www.instagram.com/stories/highlights/17861169102610193/" target="_blank" rel="noopener">Ju Cáceres</a>
+        <a class="chip" href="https://www.instagram.com/stories/highlights/17912153205211219/" target="_blank" rel="noopener">Born in Rio</a>
+        <a class="chip" href="https://www.instagram.com/stories/highlights/18081806215768184/" target="_blank" rel="noopener">Cuidados</a>
+      </div>
+      <div class="btns">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Fuel+Shopping+ABC+Santo+Andr%C3%A9" target="_blank" rel="noopener"><span>Ver no mapa</span></a>
+      </div>
+    </div>
+    <div class="grid rv" id="grid">
+      <div class="tile"><img src="img/f04.jpg" alt="Três óculos de sol sobre a bancada de madeira" loading="lazy"><button aria-label="Ampliar foto"></button></div>
+      <div class="tile"><img src="img/f02.jpg" alt="Estojo rosa e óculos de lentes coloridas" loading="lazy"><button aria-label="Ampliar foto"></button></div>
+      <div class="tile"><img src="img/f06.jpg" alt="Arte de Halloween da Fuel com óculos em exposição" loading="lazy"><button aria-label="Ampliar foto"></button></div>
+      <div class="tile"><img src="img/f08.jpg" alt="Prancha de surfe vermelha e branca" loading="lazy"><button aria-label="Ampliar foto"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="film" id="filme">
+  <div class="wrap">
+    <div class="rv"><h2>Fuel em movimento</h2><p class="lead">Abertura animada da marca.</p></div>
+    <div class="vid rv">
+      <video id="vid" src="intro.mp4" poster="poster.jpg" muted loop playsinline preload="metadata"></video>
+      <button class="pp" id="pp" aria-label="Pausar vídeo"><svg width="18" height="18" viewBox="0 0 18 18" id="ppi"><rect x="3" y="2" width="4" height="14" fill="#fff"/><rect x="11" y="2" width="4" height="14" fill="#fff"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="wrap">
+    <h2 class="rv">Venha conhecer nossa loja</h2>
+    <div class="btns rv">
+      <a class="btn" href="https://ig.me/m/fuelshoppingabc" target="_blank" rel="noopener"><span>Mensagem no Instagram</span></a>
+      <a class="btn ghost" href="https://www.instagram.com/fuelshoppingabc/" target="_blank" rel="noopener"><span>@fuelshoppingabc</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Fuel Shopping ABC. The Eyewear Company.</span><span>Shopping ABC, Santo André</span></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada"><button aria-label="Fechar">×</button><img id="lbi" alt=""></div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>30),{passive:true});
+
+/* split headline */
+const letters=[];
+$$('[data-split]').forEach((el,k)=>{
+  const t=el.textContent;el.textContent='';el.setAttribute('aria-hidden','true');
+  [...t].forEach((c,i)=>{const s=document.createElement('span');s.className='l';s.textContent=c===' '?'\u00a0':c;
+    if(!reduce){s.style.animationDelay=(k*.18+i*.035)+'s';s.classList.add('in')}
+    el.appendChild(s);letters.push(s)});
+});
+const hero=$('#hero');let mx=-999,my=-999,rect=null,cache=[];
+function measure(){cache=letters.map(l=>{const r=l.getBoundingClientRect();return {l,x:r.left+r.width/2+scrollX,y:r.top+r.height/2+scrollY}})}
+setTimeout(measure,1500);addEventListener('resize',measure);document.fonts&&document.fonts.ready.then(()=>setTimeout(measure,200));
+function wiggle(){
+  for(const c of cache){const dx=mx-(c.x-scrollX),dy=my-(c.y-scrollY),d=Math.hypot(dx,dy),k=Math.max(0,1-d/220);
+    c.l.style.setProperty('--y',(-k*26)+'px');c.l.style.setProperty('--s',(1+k*.18).toFixed(3))}
+}
+hero.addEventListener('pointermove',e=>{
+  mx=e.clientX;my=e.clientY;
+  if(!reduce)wiggle();
+  const w=hero.clientWidth,h=hero.clientHeight;
+  hero.style.setProperty('--px',((e.clientX/w-.5)*-40)+'px');hero.style.setProperty('--py',((e.clientY/h-.5)*-30)+'px');
+});
+hero.addEventListener('pointerleave',()=>{mx=my=-999;if(!reduce)wiggle()});
+addEventListener('scroll',()=>{$('#shield').style.setProperty('--rot',(scrollY*.12)+'deg')},{passive:true});
+
+/* cursor lens */
+const lens=$('#lens'),tints={amarela:['rgba(255,200,40,.38)','Lente amarela'],marrom:['rgba(150,80,20,.45)','Lente marrom'],azul:['rgba(60,130,255,.38)','Lente azul espelhada'],preta:['rgba(10,10,10,.55)','Lente fumê']};
+const order=Object.keys(tints);let ti=0;
+function setTint(){const [c,n]=tints[order[ti]];document.documentElement.style.setProperty('--tint',c);$('#lensname').textContent=n+': toque para trocar'}
+$('#lensbtn').onclick=()=>{ti=(ti+1)%order.length;setTint()};
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;lens.style.transform=`translate(${e.clientX}px,${e.clientY}px) scale(1)`;lens.classList.add('on')});
+hero.addEventListener('pointerleave',()=>lens.classList.remove('on'));
+hero.addEventListener('click',e=>{if(e.target.closest('a,button'))return;ti=(ti+1)%order.length;setTint()});
+
+/* tapes */
+const words=['Estilo carioca','Atitude única','Óculos para quem tem personalidade','Shopping ABC','Santo André'];
+const mk=ws=>ws.map(w=>`<span>${w}</span><svg><use href="#bolt"/></svg>`).join('');
+$('#ta').innerHTML=mk(words)+mk(words);$('#tb').innerHTML=mk(words.slice().reverse())+mk(words.slice().reverse());
+
+/* carousel */
+const car=$('#car'),step=()=>car.querySelector('.pc').offsetWidth+16;
+$('#prev').onclick=()=>car.scrollBy({left:-step(),behavior:reduce?'auto':'smooth'});
+$('#next').onclick=()=>car.scrollBy({left:step(),behavior:reduce?'auto':'smooth'});
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#next').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#prev').click()}});
+
+/* lens studio */
+const shapes={
+  esportivo:{l:'M120 170 H340 Q372 170 366 214 Q358 270 318 280 H150 Q112 272 108 214 Q106 172 120 170Z',r:'M460 170 H680 Q694 172 692 214 Q688 272 650 280 H482 Q442 270 434 214 Q428 170 460 170Z',bridge:'M366 196 Q400 176 434 196'},
+  redondo:{l:'M232 160 a92 92 0 1 0 .01 0Z',r:'M568 160 a92 92 0 1 0 .01 0Z',bridge:'M322 232 Q400 196 478 232'},
+  gatinho:{l:'M100 170 Q250 140 360 190 Q374 262 320 282 Q220 300 140 262 Q100 230 100 170Z',r:'M700 170 Q550 140 440 190 Q426 262 480 282 Q580 300 660 262 Q700 230 700 170Z',bridge:'M360 200 Q400 184 440 200'}
+};
+const st={lens:'amarela',shape:'esportivo'};
+function drawGlasses(){
+  const s=shapes[st.shape];
+  $('#lc').innerHTML=`<path d="${s.l}"/><path d="${s.r}"/>`;
+  $('#frame').innerHTML=`<path d="${s.l}"/><path d="${s.r}"/><path d="${s.bridge}" stroke-width="12"/><path d="M${st.shape==='redondo'?140:100} 205 L20 190 M${st.shape==='redondo'?660:700} 205 L780 190" stroke-width="10" stroke-linecap="round"/>`;
+  $('#tintG').setAttribute('filter',`url(#t-${st.lens})`);
+}
+[['#segLens','lens'],['#segShape','shape']].forEach(([sel,k])=>$$(sel+' button').forEach(b=>b.onclick=()=>{st[k]=b.dataset.v;$$(sel+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawGlasses()}));
+drawGlasses();
+
+/* lightbox */
+const lb=$('#lb'),lbi=$('#lbi');
+$('#grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const im=t.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('open');lb.querySelector('button').focus()});
+const closeLb=()=>lb.classList.remove('open');lb.addEventListener('click',closeLb);addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* video */
+const vid=$('#vid'),pp=$('#pp');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!reduce)vid.play().catch(()=>{});else vid.pause()}),{threshold:.4}).observe(vid);
+vid.addEventListener('play',()=>{$('#ppi').innerHTML='<rect x="3" y="2" width="4" height="14" fill="#fff"/><rect x="11" y="2" width="4" height="14" fill="#fff"/>';pp.setAttribute('aria-label','Pausar vídeo')});
+vid.addEventListener('pause',()=>{$('#ppi').innerHTML='<path d="M4 2 L15 9 L4 16Z" fill="#fff"/>';pp.setAttribute('aria-label','Reproduzir vídeo')});
+pp.onclick=()=>vid.paused?vid.play():vid.pause();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
