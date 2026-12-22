@@ -17,14 +17,17 @@ if (!PK || !fs.existsSync(PK)) { console.error('Informe a pasta do press kit.');
 const so = ((process.argv.find((a) => a.startsWith('--so=')) || '').slice(5)).split(',').filter(Boolean);
 const FF = path.join(__dirname, 'remotion/node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');
 const A = path.join(__dirname, 'assets');
+// Vídeos e áudios vão para o repositório de mídias, clonado ao lado do lab; as capas ficam aqui.
+const MID = path.join(__dirname, '../../media-angel-dnix');
+if (!fs.existsSync(MID)) { console.error('Clone amplitudelab/media-angel-dnix ao lado do lab.'); process.exit(1); }
 const V = (r) => path.join(PK, 'Vídeos', r);
 const M = (r) => path.join(PK, 'Músicas Angel D-Nix ', r);
 const ff = (args) => execFileSync(FF, ['-v', 'error', '-y', ...args], { stdio: 'inherit' });
 const mb = (f) => (fs.statSync(f).size / 1048576).toFixed(1) + ' MB';
 const quer = (id) => !so.length || so.includes(id);
-fs.mkdirSync(path.join(A, 'video/noites'), { recursive: true });
-fs.mkdirSync(path.join(A, 'video/filmes'), { recursive: true });
-fs.mkdirSync(path.join(A, 'audio'), { recursive: true });
+fs.mkdirSync(path.join(MID, 'video/noites'), { recursive: true });
+fs.mkdirSync(path.join(MID, 'video/filmes'), { recursive: true });
+fs.mkdirSync(path.join(MID, 'audio'), { recursive: true });
 fs.mkdirSync(path.join(A, 'img/quadros'), { recursive: true });
 
 const X264 = (crf, teto, g) => ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'film', '-crf', String(crf), '-maxrate', teto,
@@ -62,7 +65,7 @@ const cortes = [
 ];
 for (const [id, ent, ini, dur, vf, sai, crf, teto, g] of cortes) {
   if (!quer(id)) continue;
-  const s = path.join(A, sai);
+  const s = path.join(MID, sai);
   // 60 fps de celular viram 30: metade do peso e o mesmo movimento na tela.
   const r = /noites|horus/.test(sai) ? ['-r', '30'] : [];
   ff(['-ss', ini.toFixed(3), '-i', ent, '-t', dur.toFixed(3), '-an', '-vf', vf + ',format=yuv420p', ...r, ...X264(crf, teto, g), s]);
@@ -79,7 +82,7 @@ const filmes = [
   ['clubin', 'AFTERMOVIE /ANGEL_CLUBIN 2.mp4', 12],
 ];
 if (quer('filmes')) for (const [id, rel, capaEm] of filmes) {
-  const s = path.join(A, 'video/filmes', id + '.mp4');
+  const s = path.join(MID, 'video/filmes', id + '.mp4');
   ff(['-i', V(rel), '-vf', 'scale=1080:1920:flags=lanczos,format=yuv420p', '-r', '30', ...X264(23, '3.8M', 60), '-c:a', 'libfdk_aac', '-b:a', '160k', s]);
   ff(['-ss', String(capaEm), '-i', s, '-frames:v', '1', '-vf', 'scale=720:1280:flags=lanczos', '-q:v', '3', '-update', '1', path.join(A, 'img/quadros', 'filme-' + id + '.jpg')]);
   console.log('filme', id, mb(s));
@@ -88,8 +91,8 @@ if (quer('filmes')) for (const [id, rel, capaEm] of filmes) {
 // Áudio: Sayná inteira (a música da página) e 40 s de cada faixa, a partir de 16 batidas antes do drop.
 const aac = (ent, ini, dur, sai, fade) => {
   const vol = fade ? ['-af', `volume='if(lt(t,0.04),t/0.04,if(gt(t,${dur - 3}),max(0,(${dur}-t)/3),1))':eval=frame`] : [];
-  ff([...(ini ? ['-ss', String(ini)] : []), '-i', ent, ...(dur ? ['-t', String(dur)] : []), ...vol, '-c:a', 'libfdk_aac', '-b:a', '192k', '-f', 'mp4', path.join(A, 'audio', sai)]);
-  console.log('audio', sai, mb(path.join(A, 'audio', sai)));
+  ff([...(ini ? ['-ss', String(ini)] : []), '-i', ent, ...(dur ? ['-t', String(dur)] : []), ...vol, '-c:a', 'libfdk_aac', '-b:a', '192k', '-f', 'mp4', path.join(MID, 'audio', sai)]);
+  console.log('audio', sai, mb(path.join(MID, 'audio', sai)));
 };
 if (quer('audio')) {
   aac(M('Angel D-Nix - Sayná (Original Mix).wav'), 0, 0, 'sayna.m4a', false);

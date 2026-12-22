@@ -2,8 +2,10 @@
 
 Site da DJ e produtora **Angel D-Nix** (Daniela Lima), Progressive Trance, no grupo "Sites de
 clientes" da Amplitude Lab: `amplitudelab.github.io/lab/angel-dnix/` (português) e
-`.../angel-dnix/en/` (inglês). Tudo fica nesta pasta (fontes, fotos, vídeos e áudio), sem CDN, sem
-biblioteca e sem nada de fora.
+`.../angel-dnix/en/` (inglês). Fontes e fotos ficam nesta pasta; **vídeos e áudios ficam no
+repositório `amplitudelab/media-angel-dnix`** (mesmo domínio, endereço em `site.midia` de `dados.json`).
+Sem CDN e sem biblioteca. Para gerar mídia ou ver o site no computador, clone os dois repositórios lado a
+lado e sirva a pasta que contém ambos.
 
 **A ideia: luz e pista.** O site abre claro, em porcelana e no azul-gelo do logo (o mesmo branco do
 ensaio de estúdio), e o triângulo do símbolo vira uma janela para a pista do Ted à noite, filmada em
@@ -138,7 +140,7 @@ cd angel-dnix/remotion
 npm install
 node render.mjs stills      # quadros de conferência em out/
 node render.mjs             # renderiza tudo em out/
-node finalizar.js           # codifica para assets/video e copia a imagem para assets/img
+node finalizar.js           # codifica para media-angel-dnix/video e copia a imagem para assets/img
 ```
 
 Se o Chrome do Remotion não abrir, aponte `REMOTION_CHROME` para um Chrome headless (por exemplo o

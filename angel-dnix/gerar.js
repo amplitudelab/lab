@@ -15,6 +15,8 @@ const IDIOMA_JS = fs.readFileSync(path.join(RAIZ, 'js/idioma.js'), 'utf8').trim(
 const IDIOMA_HASH = crypto.createHash('sha256').update(IDIOMA_JS, 'utf8').digest('base64');
 const IDIOMAS = ['pt-BR', 'en'].map((l) => JSON.parse(fs.readFileSync(path.join(RAIZ, 'locales', l + '.json'), 'utf8')));
 const PT = IDIOMAS[0];
+// Vídeos e áudios moram em outro repositório (amplitudelab/media-angel-dnix), no mesmo domínio.
+const MIDIA = D.site.midia;
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const existe = (rel) => fs.existsSync(path.join(RAIZ, rel));
@@ -114,7 +116,7 @@ function pagina(L) {
     const dur = principal ? fx.duracao : D.previa.duracao;
     const dropPct = principal ? (fx.drops[0] / fx.duracao) * 100 : (D.previa.drop / D.previa.duracao) * 100;
     return `
-        <li class="faixa${principal ? ' faixa--principal' : ''}" data-faixa="${esc(f.id)}"${principal ? '' : ` data-audio="${R}${esc(f.audio)}"`} data-dur="${dur}" data-bpm="${f.bpm}" data-pulso>
+        <li class="faixa${principal ? ' faixa--principal' : ''}" data-faixa="${esc(f.id)}"${principal ? '' : ` data-audio="${MIDIA}${esc(f.audio)}"`} data-dur="${dur}" data-bpm="${f.bpm}" data-pulso>
           <button class="faixa-tocar" type="button" aria-pressed="false" data-ouvir="${esc(L.ui.ouvir)} · ${esc(nomeFaixa(f))}" data-pausar="${esc(L.ui.pausar)} · ${esc(nomeFaixa(f))}" aria-label="${esc(L.ui.ouvir)} · ${esc(nomeFaixa(f))}">${ICONE.play}${ICONE.pausa}</button>
           <span class="faixa-n" aria-hidden="true">${dois(i + 1)}</span>
           <span class="faixa-info">
@@ -127,16 +129,16 @@ function pagina(L) {
   }).join('');
 
   // Pista: os vídeos dela tocando, lado a lado. Os largos em cima; os verticais embaixo, alguns com aftermovie.
-  const pista = D.pista.filter((v) => existe(v.video)).map((v) => {
+  const pista = D.pista.filter((v) => v.video).map((v) => {
     const dur = v.duracao ? (v.duracao < 60 ? v.duracao + ' ' + L.ui.s : mmss(v.duracao)) : '';
     return `
         <li class="cena cena--${v.formato}" data-k="${esc(v.id)}">
           <div class="cena-janela">
-            <video class="cena-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="${R}${v.capa}" data-src="${R}${v.video}"${v.video_m ? ` data-src-m="${R}${v.video_m}"` : ''}></video>
+            <video class="cena-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="${R}${v.capa}" data-src="${MIDIA}${v.video}"${v.video_m ? ` data-src-m="${MIDIA}${v.video_m}"` : ''}></video>
           </div>
           <div class="cena-rodape">
             <h3 class="cena-titulo notranslate" translate="no">${esc(v.evento)}</h3>
-            ${v.filme && existe(v.filme) ? `<button class="cena-filme" type="button" data-filme="${R}${v.filme}" data-capa="${R}${v.filme_capa}" data-titulo="${esc(L.pista.player_titulo)} · ${esc(v.evento)}">${ICONE.play}<span>${esc(L.pista.assistir)} · ${esc(dur)}</span></button>` : ''}
+            ${v.filme ? `<button class="cena-filme" type="button" data-filme="${MIDIA}${v.filme}" data-capa="${R}${v.filme_capa}" data-titulo="${esc(L.pista.player_titulo)} · ${esc(v.evento)}">${ICONE.play}<span>${esc(L.pista.assistir)} · ${esc(dur)}</span></button>` : ''}
           </div>
         </li>`;
   }).join('');
@@ -220,7 +222,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 <a class="pular sr-foco" href="#conteudo">${esc(L.ui.pular_conteudo)}</a>
 
 
-<div class="abertura" id="abertura" hidden data-src="${R}${D.midia.abertura}" data-src-v="${R}${D.midia.abertura_v}">
+<div class="abertura" id="abertura" hidden data-src="${MIDIA}${D.midia.abertura}" data-src-v="${MIDIA}${D.midia.abertura_v}">
   <video class="abertura-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <button class="abertura-som" type="button" hidden>${ICONE.som}<span>${esc(L.abertura.som)}</span></button>
   <button class="abertura-pular" type="button">${esc(L.abertura.pular)}</button>
@@ -262,7 +264,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
       <div class="inicio-luz" aria-hidden="true"><div class="inicio-raios"></div></div>
       <div class="inicio-janela" aria-hidden="true">
         <picture><source media="(max-width: 899px)" srcset="${R}${D.midia.heroi_capa_m}" width="1080" height="1080"><img class="inicio-capa" src="${R}${D.midia.heroi_capa}" width="1920" height="1080" alt="" fetchpriority="high" decoding="async"></picture>
-        <video class="inicio-video" muted playsinline preload="none" tabindex="-1" data-src="${R}${D.midia.heroi}" data-src-m="${R}${D.midia.heroi_m}" data-entrada="${fx.entrada}" data-laco-ini="${fx.heroi_laco_ini}" data-laco-dur="${fx.heroi_laco_dur}"></video>
+        <video class="inicio-video" muted playsinline preload="none" tabindex="-1" data-src="${MIDIA}${D.midia.heroi}" data-src-m="${MIDIA}${D.midia.heroi_m}" data-entrada="${fx.entrada}" data-laco-ini="${fx.heroi_laco_ini}" data-laco-dur="${fx.heroi_laco_dur}"></video>
         <div class="inicio-veu"></div>
       </div>
       <svg class="inicio-contorno" aria-hidden="true" data-pulso><polygon points="0,0 0,0 0,0"/></svg>
@@ -305,7 +307,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   <section class="god" id="god" aria-labelledby="god-t">
     <p class="rotulo god-rotulo">${esc(L.god.rotulo)}</p>
     <div class="god-palco">
-      <video class="god-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="${R}${D.midia.god_capa}" data-src="${R}${D.midia.god}" data-src-m="${R}${D.midia.god_m}"></video>
+      <video class="god-video" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" poster="${R}${D.midia.god_capa}" data-src="${MIDIA}${D.midia.god}" data-src-m="${MIDIA}${D.midia.god_m}"></video>
       <div class="god-mascara">
         <h2 class="god-titulo notranslate" id="god-t" translate="no" lang="en"><span class="god-linha">${letras(L.god.linha1)}</span><span class="god-linha">${letras(L.god.linha2)}</span></h2>
       </div>
@@ -424,7 +426,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   <button class="lupa-depois" type="button" aria-label="${esc(L.ui.proxima)}">${ICONE.depois}</button>
 </dialog>
 
-<audio id="audio" preload="none" data-src="${R}${fx.audio}" data-entrada="${fx.entrada}" data-drop="${fx.drops[0]}" data-drops="${fx.drops.join(',')}" data-bpm="${fx.bpm}" data-fase="${fx.fase}"></audio>
+<audio id="audio" preload="none" data-src="${MIDIA}${fx.audio}" data-entrada="${fx.entrada}" data-drop="${fx.drops[0]}" data-drops="${fx.drops.join(',')}" data-bpm="${fx.bpm}" data-fase="${fx.fase}"></audio>
 <audio id="previa" preload="none"></audio>
 <script src="${R}js/app.js" defer></script>
 </body>

@@ -34,6 +34,8 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     `amplitudelab/<cliente>` → `amplitudelab.github.io/<cliente>/`. Cada um tem o seu 1 GB.
   - Quem mexer em mídia daqui: só compressão **sem perda** (PNG com oxipng, por exemplo). A
     qualidade dos vídeos e fotos é o que pesa para o DJ; não recomprima com perda.
+  - **Mídias fora do `lab`:** vídeos e áudios da `angel-dnix` ficam em `amplitudelab/media-angel-dnix`
+    (`/media-angel-dnix/`, mesmo domínio). O link do site não muda. É o modelo para aliviar os outros DJs.
 - Para o site ficar na raiz (`amplitudelab.github.io/`), o repositório teria que se chamar
   `amplitudelab.github.io`. Se isso mudar, troque `amplitudelab.github.io/lab/` em
   `index.html`, `modelos/index.html`, `crm/index.html`, `catalogo.html`,

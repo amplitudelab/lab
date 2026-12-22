@@ -2,6 +2,7 @@
   "_leia": "Dados do site da Angel D-Nix. Campo vazio não aparece na página. Depois de mudar, rode: node angel-dnix/gerar.js",
   "site": {
     "base": "https://amplitudelab.github.io/lab/angel-dnix/",
+    "midia": "/media-angel-dnix/",
     "indexar": false
   },
   "artista": {
@@ -36,7 +37,7 @@
     "id": "sayna",
     "titulo": "Sayná",
     "versao": "Original Mix",
-    "audio": "assets/audio/sayna.m4a",
+    "audio": "audio/sayna.m4a",
     "duracao": 317.2,
     "bpm": 143,
     "fase": 0.073,
@@ -67,7 +68,7 @@
       "versao": "",
       "artistas": "Angel D-Nix",
       "bpm": 143,
-      "audio": "assets/audio/previa-aria.m4a"
+      "audio": "audio/previa-aria.m4a"
     },
     {
       "id": "samaya",
@@ -75,7 +76,7 @@
       "versao": "",
       "artistas": "Angel D-Nix & Drop",
       "bpm": 143,
-      "audio": "assets/audio/previa-samaya.m4a"
+      "audio": "audio/previa-samaya.m4a"
     },
     {
       "id": "god",
@@ -83,7 +84,7 @@
       "versao": "Angel D-Nix Remix",
       "artistas": "Ariana Grande",
       "bpm": 143,
-      "audio": "assets/audio/previa-god.m4a"
+      "audio": "audio/previa-god.m4a"
     },
     {
       "id": "drogas",
@@ -91,7 +92,7 @@
       "versao": "Arcanne & Angel D-Nix Remix",
       "artistas": "",
       "bpm": 140,
-      "audio": "assets/audio/previa-drogas.m4a"
+      "audio": "audio/previa-drogas.m4a"
     }
   ],
   "previa": {
@@ -99,14 +100,14 @@
     "drop": 6.713
   },
   "midia": {
-    "abertura": "assets/video/abertura.mp4",
-    "abertura_v": "assets/video/abertura-v.mp4",
-    "heroi": "assets/video/heroi.mp4",
-    "heroi_m": "assets/video/heroi-m.mp4",
+    "abertura": "video/abertura.mp4",
+    "abertura_v": "video/abertura-v.mp4",
+    "heroi": "video/heroi.mp4",
+    "heroi_m": "video/heroi-m.mp4",
     "heroi_capa": "assets/img/quadros/heroi.jpg",
     "heroi_capa_m": "assets/img/quadros/heroi-m.jpg",
-    "god": "assets/video/god.mp4",
-    "god_m": "assets/video/god-m.mp4",
+    "god": "video/god.mp4",
+    "god_m": "video/god-m.mp4",
     "god_capa": "assets/img/quadros/god.jpg"
   },
   "pista": [
@@ -114,25 +115,25 @@
       "id": "ted",
       "evento": "Ted",
       "formato": "largo",
-      "video": "assets/video/ted.mp4",
-      "video_m": "assets/video/ted-m.mp4",
+      "video": "video/ted.mp4",
+      "video_m": "video/ted-m.mp4",
       "capa": "assets/img/quadros/ted.jpg"
     },
     {
       "id": "horus",
       "evento": "Horus",
       "formato": "largo",
-      "video": "assets/video/horus.mp4",
-      "video_m": "assets/video/horus-m.mp4",
+      "video": "video/horus.mp4",
+      "video_m": "video/horus-m.mp4",
       "capa": "assets/img/quadros/horus.jpg"
     },
     {
       "id": "anaya",
       "evento": "Anaya",
       "formato": "vertical",
-      "video": "assets/video/noites/anaya.mp4",
+      "video": "video/noites/anaya.mp4",
       "capa": "assets/img/quadros/anaya.jpg",
-      "filme": "assets/video/filmes/anaya.mp4",
+      "filme": "video/filmes/anaya.mp4",
       "filme_capa": "assets/img/quadros/filme-anaya.jpg",
       "duracao": 64
     },
@@ -140,9 +141,9 @@
       "id": "arcadia",
       "evento": "Arcadia",
       "formato": "vertical",
-      "video": "assets/video/noites/arcadia.mp4",
+      "video": "video/noites/arcadia.mp4",
       "capa": "assets/img/quadros/arcadia.jpg",
-      "filme": "assets/video/filmes/arcadia.mp4",
+      "filme": "video/filmes/arcadia.mp4",
       "filme_capa": "assets/img/quadros/filme-arcadia.jpg",
       "duracao": 61
     },
@@ -150,9 +151,9 @@
       "id": "clubin",
       "evento": "Clubin",
       "formato": "vertical",
-      "video": "assets/video/noites/clubin.mp4",
+      "video": "video/noites/clubin.mp4",
       "capa": "assets/img/quadros/clubin.jpg",
-      "filme": "assets/video/filmes/clubin.mp4",
+      "filme": "video/filmes/clubin.mp4",
       "filme_capa": "assets/img/quadros/filme-clubin.jpg",
       "duracao": 56
     },
@@ -160,21 +161,21 @@
       "id": "arena",
       "evento": "Arena Épico",
       "formato": "vertical",
-      "video": "assets/video/noites/arena.mp4",
+      "video": "video/noites/arena.mp4",
       "capa": "assets/img/quadros/arena.jpg"
     },
     {
       "id": "holli",
       "evento": "Holli",
       "formato": "vertical",
-      "video": "assets/video/noites/holli.mp4",
+      "video": "video/noites/holli.mp4",
       "capa": "assets/img/quadros/holli.jpg"
     },
     {
       "id": "ted-dia",
       "evento": "Ted",
       "formato": "vertical",
-      "video": "assets/video/noites/ted-dia.mp4",
+      "video": "video/noites/ted-dia.mp4",
       "capa": "assets/img/quadros/ted-dia.jpg"
     }
   ],

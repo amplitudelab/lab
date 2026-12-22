@@ -8,7 +8,7 @@ const path = require('path');
 
 const FF = path.join(__dirname, 'node_modules/@remotion/compositor-win32-x64-msvc/ffmpeg.exe');
 const OUT = path.join(__dirname, 'out');
-const V = path.join(__dirname, '../assets/video');
+const V = path.join(__dirname, '../../../media-angel-dnix/video');
 const IMG = path.join(__dirname, '../assets/img');
 const ff = (a) => execFileSync(FF, ['-v', 'error', '-y', ...a], { stdio: 'inherit' });
 const kb = (f) => Math.round(fs.statSync(f).size / 1024) + ' KB';
