@@ -145,7 +145,6 @@
     el.textContent = ''; el.appendChild(leitor); el.appendChild(visual);
   }
   $$('[data-linhas]').forEach(function (el) { parte(el, function (t) { return t.split(' '); }, 'li', ' '); });
-  $$('[data-letras]').forEach(function (el) { parte(el, function (t) { return Array.from(t); }, 'le', ''); });
   $$('.lg').forEach(function (el, i) { css(el, '--i', String(i)); });
   $$('.nomes li').forEach(function (el, i) { css(el, '--i', String(i)); });
   var surge = $$('[data-linhas],[data-surge],.nomes,.retrato');
@@ -198,8 +197,8 @@
   if (!flor) raiz.classList.add('sem-flor');
   function capa(src) { var i = new Image(); i.src = src; return i; }
   var fonteFestival = { video: festival, capa: capa(festival.getAttribute('data-capa')), corte: [0, 0.3] };
-  var etapas = $$('.etapa');
-  var fontes = etapas.map(function (e) {
+  var petalas = $$('.petala'), etapas = $$('.etapa');
+  var fontes = petalas.map(function (e) {
     var v = $('video', e);
     return { video: v, capa: null, corte: e.getAttribute('data-corte').split(',').map(Number) };
   });
@@ -224,17 +223,42 @@
 
   /* ---------- Rolagem: medidas primeiro, escritas depois ---------- */
   var topo = $('#topo');
-  var jornada = $('.jornada'), nos = $$('.no'), linha = $('.linha');
+  var jornada = $('.jornada');
   var claros = $$('[data-claro]');
   var paralaxe = $$('.retrato').map(function (e) { return { el: e, alvo: $('img', e) }; }).concat([{ el: $('.sobre-foto'), alvo: $('.sobre-img') }]);
-  var HZ = etapas.map(function (e) { return parseFloat(e.getAttribute('data-hz')) || 20000; });
+  var HZ = petalas.map(function (e) { return parseFloat(e.getAttribute('data-hz')) || 20000; });
   var etapaAtual = null, coberta = false, pedido = false, naJornada = false;
+  // O leque: giro é a etapa da frente (0 a 4, com fração no meio do giro). As pétalas dão a volta por
+  // trás, então o lótus fica sempre simétrico; leque é o ângulo entre elas, de botão a flor aberta.
+  var girando = 0, giroAlvo = 0, abertura = 0, aberturaAlvo = 0, giroFeito = '';
+  function giraLotus(dt) {
+    var vai = dt >= 1 ? 1 : 1 - Math.exp(-dt * 9);
+    girando += (giroAlvo - girando) * vai;
+    abertura += (aberturaAlvo - abertura) * vai;
+    var chave = girando.toFixed(3) + '/' + abertura.toFixed(3);
+    if (chave === giroFeito) return;
+    giroFeito = chave;
+    var N = petalas.length, leque = 11 + abertura * (leve() ? 17 : 19);
+    petalas.forEach(function (el, i) {
+      var d = ((i - girando + N / 2) % N + N) % N - N / 2, longe = Math.abs(d);
+      css(el, '--r', (d * leque).toFixed(2));
+      css(el, '--s', (1 - longe * 0.075).toFixed(3));
+      css(el, '--z', String(10 - Math.round(longe * 2)));
+      css(el, '--o', limita((N / 2 - longe) * 5, 0, 1).toFixed(2));
+      css(el, '--sombra', limita(longe * 0.34, 0, 0.72).toFixed(2));
+    });
+  }
+  function vaiParaEtapa(i) {
+    var r = jornada.getBoundingClientRect();
+    scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * (i / (petalas.length - 1) * 0.92 + 0.04), behavior: reduz() ? 'auto' : 'smooth' });
+  }
+  $$('[data-ir]').forEach(function (b) { b.addEventListener('click', function () { vaiParaEtapa(parseInt(b.getAttribute('data-ir'), 10)); }); });
+  petalas.forEach(function (el, i) { el.addEventListener('click', function () { vaiParaEtapa(i); }); });
   function mostraEtapa(k, viva) {
     var chave = viva ? k : -1 - k;
     if (chave === etapaAtual) return;
     etapaAtual = chave;
-    etapas.forEach(function (e, i) { e.classList.toggle('ativa', i === k); e.classList.toggle('passada', i < k); });
-    nos.forEach(function (n, i) { n.classList.toggle('ativo', i === k); });
+    etapas.forEach(function (e, i) { e.classList.toggle('ativa', i === k); });
     fontes.forEach(function (f, i) {
       if (viva && i === k) liga(f.video);
       else { desliga(f.video); if (viva && i === k + 1 && podeVideo()) { poeFonte(f.video); f.video.preload = 'auto'; } }
@@ -257,16 +281,18 @@
     });
 
     // A jornada: cinco noites. A flor e o filtro abrem com a rolagem.
-    var N = etapas.length, p = limita(-rj.top / (rj.height - vh), 0, 1);
-    var pos = limita(p * N, 0, N - 0.001), k = Math.floor(pos);
+    // cada noite descansa um pouco de frente e depois gira para a próxima
+    var N = petalas.length, p = limita(-rj.top / (rj.height - vh), 0, 1);
+    var bruto = limita((p - 0.04) / 0.92, 0, 1) * (N - 1), inteiro = Math.min(N - 2, Math.floor(bruto));
+    var pos = inteiro + suave(limita((bruto - inteiro - 0.28) / 0.44, 0, 1)), k = Math.round(pos);
+    giroAlvo = pos; aberturaAlvo = p;
     var viva = rj.top < vh && rj.bottom > 0;
     naJornada = rj.top < meio && rj.bottom > meio;
-    if (viva) css(linha, '--p', p.toFixed(4));
+    if (viva && reduz()) giraLotus(1);
     mostraEtapa(k, viva);
     if (naJornada) {
-      var f = pos - k, m = f < 0.7 ? 0 : (f - 0.7) / 0.3;
-      hzJornada = Math.exp(Math.log(HZ[k]) + (Math.log(HZ[Math.min(N - 1, k + 1)]) - Math.log(HZ[k])) * m);
-      alvoFlor = { x: 0, y: leve() ? 0 : -0.04, escala: 0.8 + p * (leve() ? 0.75 : 0.5), abre: 0.42 + p * 0.58, cor: 0.12 + p * 0.95, luz: 0.5 + p * 0.28 };
+      hzJornada = Math.exp(Math.log(HZ[inteiro]) + (Math.log(HZ[inteiro + 1]) - Math.log(HZ[inteiro])) * (pos - inteiro));
+      alvoFlor = { x: leve() ? 0 : 0.16 * innerWidth / Math.min(innerWidth, vh), y: leve() ? 0.1 : -0.02, escala: 0.85 + p * 0.55, abre: 0.4 + p * 0.6, cor: 0.1 + p * 0.9, luz: 0.3 + p * 0.22 };
       usa(fontes[k]);
     } else {
       hzJornada = 0;
@@ -329,6 +355,7 @@
     mede((agora - antes) / 1000);
     antes = agora; relogio += dt;
     pulso(dt);
+    if (etapaAtual !== null && etapaAtual >= 0) giraLotus(dt);
     if (!flor || coberta) return;
     acumulado += dt;
     if (++conta % pula) return;
@@ -411,6 +438,7 @@
     var adianta = function () { carregaFonte(); if (!reduz() && !economia) { poeFonte(festival); festival.preload = 'auto'; } };
     if (document.readyState === 'complete') adianta(); else addEventListener('load', adianta, { once: true });
   }
+  giraLotus(1);
   comeca();
   pede();
 

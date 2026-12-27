@@ -209,7 +209,8 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     que o dono mandou (145 BPM, drop em 47,448 s). A entrada liga o som 16 batidas antes do drop,
     o logotipo se preenche e, no drop, a flor abre. **Reforma de dez 2026:** a página toda tem uma flor em
     WebGL (`js/flor.js`) cujas pétalas são os vídeos dele espelhados, no mesmo segundo do som; na
-    jornada a rolagem passa por cinco noites e abre a flor e o filtro passa-baixa juntos. Verde quase
+    jornada cada uma das cinco noites é uma pétala de um lótus que gira e abre com a rolagem, junto com o
+    filtro passa-baixa (texto ao lado, nunca sobre o vídeo: a versão em "slides" foi recusada). Verde quase
     preto, osso e seções claras; Piazzolla e Familjen Grotesk. **O logotipo só aparece inteiro** (pedido
     do dono: a versão cortada, com o lótus solto, não se usa em lugar nenhum); ele é vetor em
     `assets/logo.json` e `assets/press/*.svg`. A pasta `remotion/` é da versão antiga e não alimenta mais

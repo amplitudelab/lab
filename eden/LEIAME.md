@@ -92,6 +92,14 @@ redirecionamento (para testes).
 A pasta `remotion/` é da versão anterior (abertura e jardim com o lótus solto) e **não alimenta mais o
 site**.
 
+## A jornada
+
+Cinco noites em um lótus (`.lotus`, uma `.petala` por item de `jornada` em `dados.json`). A rolagem gira
+as pétalas em torno da base (`giraLotus`, em `js/app.js`), a da frente é a etapa atual e o leque vai de
+botão a flor aberta. Os nomes ao lado são botões que levam à etapa. **O texto nunca fica por cima do
+vídeo**: a versão anterior, com o vídeo em retângulo e a palavra na frente, foi recusada pelo dono
+("aba de slides").
+
 ## Peso por aparelho
 
 - A flor começa em até 1,5x (1,25x no celular) e baixa a resolução sozinha se os quadros atrasarem. Sem
