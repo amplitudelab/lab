@@ -1,7 +1,8 @@
 // Éden · comportamento do site. Sem biblioteca, sem script inline (CSP script-src 'self').
-// A música da página é o próprio Éden ao vivo: o vídeo do festival que abre o site. O toque da
-// entrada liga o som 16 batidas antes do drop, a abertura floresce até ele e, daí em diante, tudo
-// respira no bumbo e no baixo. Na jornada, a rolagem abre o filtro: da introspecção ao ápice.
+// A música da página é o próprio Éden ao vivo. A primeira tela começa com o contorno do logotipo no
+// escuro; o toque liga a gravação 16 batidas antes do drop, o logotipo se preenche inteiro e, no
+// drop, a flor (js/flor.js, feita com o vídeo do mesmo instante) abre. Na jornada, a rolagem abre a
+// flor e o filtro do som ao mesmo tempo.
 (function () {
   'use strict';
 
@@ -21,12 +22,8 @@
     grava: function (k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) { /* sem armazenamento */ } },
   };
   var limita = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var suave = function (v) { return v * v * (3 - 2 * v); };
   var css = function (el, k, v) { el.style.setProperty(k, v); };
-
-  /* ---------- Variáveis que vêm do HTML (a CSP não deixa style="" no HTML) ---------- */
-  $$('.retrato').forEach(function (el) { css(el, '--luz', el.getAttribute('data-luz')); });
-  $$('.peca').forEach(function (el, i) { css(el, '--d', (Math.min(i, 30) * 0.035).toFixed(3) + 's'); });
-  $$('.nome').forEach(function (el, i) { css(el, '--k', String(i)); });
 
   /* ---------- Idioma: a escolha manual fica guardada ---------- */
   $$('[data-idioma-para]').forEach(function (a) {
@@ -48,7 +45,6 @@
   var LOOP_FIM = parseFloat(audio.getAttribute('data-loop-fim')) || 0;
   var ctx = null, analisador = null, filtro = null, dadosFreq = null;
   var botaoSom = $('.som');
-  var hud = $('.hud');
   var movimentoParado = false;
 
   // Na entrada só os metadados; o resto carrega quando a pessoa toca.
@@ -115,7 +111,6 @@
   /* ---------- Filtro: as partes calmas abafam o som; a jornada abre aos poucos ---------- */
   var hzAtual = 20000, hzJornada = 0;
   var hzSecoes = $$('[data-filtro]');
-  var barraFiltro = $('.hud-filtro');
   function hzDasSecoes() {
     var meio = innerHeight / 2, hz = 20000;
     hzSecoes.forEach(function (s) {
@@ -135,18 +130,169 @@
     try { filtro.frequency.setTargetAtTime(hz, ctx.currentTime, 0.25); } catch (e) { filtro.frequency.value = hz; }
   }
 
-  /* ---------- Pulso: --bumbo e --baixo ---------- */
-  // No progressive o bumbo cai na cabeça da batida e o baixo entre elas. Com som, a força vem
-  // dos graves medidos agora; a posição na grade da gravação diz se é bumbo ou baixo.
-  // Sem som, um pulso sintético a 145 BPM faz o mesmo, mais suave.
-  var ultB = -1, ultX = -1, suaveB = 0, suaveX = 0;
-  var t0 = performance.now();
-  function pulso(agora) {
-    requestAnimationFrame(pulso);
-    if (movimentoParado || reduz()) {
-      if (ultB !== 0) { css(raiz, '--bumbo', '0'); css(raiz, '--baixo', '0'); ultB = ultX = 0; }
-      return;
+  /* ---------- Letras e palavras que sobem (o texto inteiro fica para o leitor de tela) ---------- */
+  function parte(el, pedacos, classe, junta) {
+    var texto = el.textContent, visual = document.createElement('span'), leitor = document.createElement('span');
+    leitor.className = 'sr'; leitor.textContent = texto;
+    visual.setAttribute('aria-hidden', 'true');
+    pedacos(texto).forEach(function (p, i) {
+      var fora = document.createElement('span'), dentro = document.createElement('span');
+      fora.className = classe; dentro.textContent = p; css(dentro, '--i', String(i));
+      fora.appendChild(dentro);
+      if (i && junta) visual.appendChild(document.createTextNode(junta));
+      visual.appendChild(fora);
+    });
+    el.textContent = ''; el.appendChild(leitor); el.appendChild(visual);
+  }
+  $$('[data-linhas]').forEach(function (el) { parte(el, function (t) { return t.split(' '); }, 'li', ' '); });
+  $$('[data-letras]').forEach(function (el) { parte(el, function (t) { return Array.from(t); }, 'le', ''); });
+  $$('.lg').forEach(function (el, i) { css(el, '--i', String(i)); });
+  $$('.nomes li').forEach(function (el, i) { css(el, '--i', String(i)); });
+  var surge = $$('[data-linhas],[data-surge],.nomes,.retrato');
+  if ('IntersectionObserver' in window) {
+    var ioSurge = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); ioSurge.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    surge.forEach(function (el) { ioSurge.observe(el); });
+  } else surge.forEach(function (el) { el.classList.add('visto'); });
+
+  /* ================= Vídeos ================= */
+  // Só endereço do próprio site entra no vídeo.
+  function poeEndereco(v, endereco) {
+    var u = new URL(endereco, location.href);
+    if (u.origin === location.origin) v.setAttribute('src', u.pathname);
+  }
+  function poeFonte(v) {
+    if (v.getAttribute('src')) return;
+    poeEndereco(v, v.getAttribute(leve() && v.hasAttribute('data-src-m') ? 'data-src-m' : 'data-src'));
+  }
+  function podeVideo() { return !(reduz() || economia || movimentoParado || document.hidden); }
+  function liga(v) {
+    if (!podeVideo()) return;
+    poeFonte(v);
+    if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () { /* fica a capa */ }); }
+  }
+  function desliga(v) { if (!v.paused) v.pause(); }
+
+  // O vídeo do festival alimenta a flor. Com som, ele segue o relógio da gravação (começa no
+  // segundo 40 dela); sem som, repete sozinho o trecho do drop.
+  var festival = $('#fonte');
+  var J_INI = parseFloat(festival.getAttribute('data-inicio')) || 0;
+  var J_A = parseFloat(festival.getAttribute('data-loop-ini')) - J_INI;
+  var J_B = parseFloat(festival.getAttribute('data-loop-fim')) - J_INI;
+  function sincroniza() {
+    if (festival.paused) return;
+    if (tocando()) {
+      var alvo = audio.currentTime - J_INI;
+      if (alvo < 0) alvo = J_A;
+      if (Math.abs(festival.currentTime - alvo) > 0.25) festival.currentTime = alvo;
+    } else if (festival.currentTime >= J_B) festival.currentTime = J_A;
+  }
+  festival.addEventListener('loadedmetadata', function () { if (!tocando()) festival.currentTime = J_A; });
+  festival.addEventListener('ended', function () { festival.currentTime = J_A; liga(festival); });
+  setInterval(sincroniza, 500);
+
+  /* ================= A flor ================= */
+  var flor = null;
+  if (!params.has('semflor')) try { flor = window.EdenFlor && window.EdenFlor($('#flor')); } catch (e) { flor = null; }
+  if (!flor) raiz.classList.add('sem-flor');
+  function capa(src) { var i = new Image(); i.src = src; return i; }
+  var fonteFestival = { video: festival, capa: capa(festival.getAttribute('data-capa')), corte: [0, 0.3] };
+  var etapas = $$('.etapa');
+  var fontes = etapas.map(function (e) {
+    var v = $('video', e);
+    return { video: v, capa: null, corte: e.getAttribute('data-corte').split(',').map(Number) };
+  });
+  // Onde a flor fica em cada parte: x, y, tamanho, abertura, cor, luz (em frações do menor lado da tela).
+  var CHAVES = ['x', 'y', 'escala', 'abre', 'cor', 'luz'];
+  var cenas = $$('[data-flor]').map(function (el) {
+    var le = function (a) { var o = {}; el.getAttribute(a).split(',').forEach(function (v, i) { o[CHAVES[i]] = parseFloat(v); }); return o; };
+    return { el: el, d: le('data-flor'), m: le('data-flor-m') };
+  });
+  var estado = { x: 0, y: 0.04, escala: 1, abre: raiz.classList.contains('fechado') ? 0 : 1, cor: 1, luz: 0.62, bumbo: 0, clarao: 0 };
+  var alvoFlor = cenas[0].d, fonteAtual = null;
+  // fase: 'fechado' (esperando o toque), 'abrindo' (até o drop), 'aberto'
+  var fase = raiz.classList.contains('fechado') ? 'fechado' : 'aberto';
+  var tAbertura = 0, durAbertura = 6.6;
+  function usa(f) {
+    if (f === fonteAtual) return;
+    fonteAtual = f;
+    if (f.video !== festival && !f.capa) f.capa = capa(f.video.getAttribute('poster'));
+    if (flor) flor.fonte(f);
+  }
+  usa(fonteFestival);
+
+  /* ---------- Rolagem: medidas primeiro, escritas depois ---------- */
+  var topo = $('#topo');
+  var jornada = $('.jornada'), nos = $$('.no'), linha = $('.linha');
+  var claros = $$('[data-claro]');
+  var paralaxe = $$('.retrato').map(function (e) { return { el: e, alvo: $('img', e) }; }).concat([{ el: $('.sobre-foto'), alvo: $('.sobre-img') }]);
+  var HZ = etapas.map(function (e) { return parseFloat(e.getAttribute('data-hz')) || 20000; });
+  var etapaAtual = null, coberta = false, pedido = false, naJornada = false;
+  function mostraEtapa(k, viva) {
+    var chave = viva ? k : -1 - k;
+    if (chave === etapaAtual) return;
+    etapaAtual = chave;
+    etapas.forEach(function (e, i) { e.classList.toggle('ativa', i === k); e.classList.toggle('passada', i < k); });
+    nos.forEach(function (n, i) { n.classList.toggle('ativo', i === k); });
+    fontes.forEach(function (f, i) {
+      if (viva && i === k) liga(f.video);
+      else { desliga(f.video); if (viva && i === k + 1 && podeVideo()) { poeFonte(f.video); f.video.preload = 'auto'; } }
+    });
+  }
+  function rola() {
+    pedido = false;
+    var vh = innerHeight, meio = vh / 2, y = scrollY;
+    var rj = jornada.getBoundingClientRect();
+    var rc = cenas.map(function (c) { return c.el.getBoundingClientRect(); });
+    var rcl = claros.map(function (c) { return c.getBoundingClientRect(); });
+    var rp = paralaxe.map(function (p) { return p.el.getBoundingClientRect(); });
+    var hz = hzDasSecoes();
+
+    topo.classList.toggle('topo--solido', y > vh * 0.3);
+    coberta = rcl.some(function (r) { return r.top <= 0 && r.bottom >= vh; });
+    if (!reduz()) paralaxe.forEach(function (p, i) {
+      if (rp[i].bottom < -200 || rp[i].top > vh + 200) return;
+      css(p.alvo, '--e', limita((vh - rp[i].top) / (vh + rp[i].height), 0, 1).toFixed(3));
+    });
+
+    // A jornada: cinco noites. A flor e o filtro abrem com a rolagem.
+    var N = etapas.length, p = limita(-rj.top / (rj.height - vh), 0, 1);
+    var pos = limita(p * N, 0, N - 0.001), k = Math.floor(pos);
+    var viva = rj.top < vh && rj.bottom > 0;
+    naJornada = rj.top < meio && rj.bottom > meio;
+    if (viva) css(linha, '--p', p.toFixed(4));
+    mostraEtapa(k, viva);
+    if (naJornada) {
+      var f = pos - k, m = f < 0.7 ? 0 : (f - 0.7) / 0.3;
+      hzJornada = Math.exp(Math.log(HZ[k]) + (Math.log(HZ[Math.min(N - 1, k + 1)]) - Math.log(HZ[k])) * m);
+      alvoFlor = { x: 0, y: leve() ? 0 : -0.04, escala: 0.8 + p * (leve() ? 0.75 : 0.5), abre: 0.42 + p * 0.58, cor: 0.12 + p * 0.95, luz: 0.5 + p * 0.28 };
+      usa(fontes[k]);
+    } else {
+      hzJornada = 0;
+      var melhor = 0, dist = Infinity;
+      rc.forEach(function (r, i) {
+        var d = r.top <= meio && r.bottom >= meio ? 0 : Math.min(Math.abs(r.top - meio), Math.abs(r.bottom - meio));
+        if (d < dist) { dist = d; melhor = i; }
+      });
+      alvoFlor = leve() ? cenas[melhor].m : cenas[melhor].d;
+      usa(fonteFestival);
     }
+    // o vídeo da flor só anda quando ela aparece
+    if (fase === 'fechado' || coberta || naJornada) desliga(festival); else liga(festival);
+    ajustaFiltro(hz);
+  }
+  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(rola); } }
+  addEventListener('scroll', pede, { passive: true });
+  addEventListener('resize', pede, { passive: true });
+  addEventListener('load', pede);
+  audio.addEventListener('play', function () { sincroniza(); });
+
+  /* ---------- Quadro a quadro: pulso e flor ---------- */
+  // O bumbo cai na cabeça da batida e o baixo entre elas. Com som, a força vem dos graves medidos
+  // agora; sem som, um pulso sintético a 145 BPM faz o mesmo, mais suave.
+  var ultB = -1, ultX = -1, suaveB = 0, suaveX = 0, antes = performance.now(), relogio = 0;
+  function pulso(dt) {
     var b = 0, x = 0;
     if (tocando() && analisador) {
       analisador.getByteFrequencyData(dadosFreq);
@@ -155,106 +301,132 @@
       var forca = limita((s / 4 - 110) / 130, 0, 1);
       var pos = (((audio.currentTime - FASE) / BATIDA) % 1 + 1) % 1;
       if (pos < 0.24) b = forca; else x = forca * 0.8;
-    } else {
-      var fase = (((agora - t0) / 1000) / BATIDA) % 1;
-      b = Math.exp(-fase * 5) * 0.5;
-      x = fase > 0.4 ? Math.exp(-((fase - 0.5) * 2 % 1) * 4) * 0.25 : 0;
+    } else if (fase === 'aberto') {
+      var f = (relogio / BATIDA) % 1;
+      b = Math.exp(-f * 5) * 0.4;
     }
-    suaveB += (b - suaveB) * (b > suaveB ? 0.6 : 0.14);
-    suaveX += (x - suaveX) * (x > suaveX ? 0.5 : 0.18);
-    if (Math.abs(suaveB - ultB) > 0.01) { ultB = suaveB; css(raiz, '--bumbo', suaveB.toFixed(3)); }
-    if (Math.abs(suaveX - ultX) > 0.01) { ultX = suaveX; css(raiz, '--baixo', suaveX.toFixed(3)); }
+    var passo = Math.min(3, dt * 60);
+    suaveB += (b - suaveB) * Math.min(1, (b > suaveB ? 0.6 : 0.14) * passo);
+    suaveX += (x - suaveX) * Math.min(1, (x > suaveX ? 0.5 : 0.18) * passo);
+    if (Math.abs(suaveB - ultB) > 0.01) { ultB = suaveB; css(botaoSom, '--bumbo', suaveB.toFixed(2)); }
+    if (Math.abs(suaveX - ultX) > 0.01) { ultX = suaveX; css(botaoSom, '--baixo', suaveX.toFixed(2)); }
   }
-  requestAnimationFrame(pulso);
+  // Resolução: começa no que o aparelho costuma aguentar e desce se os quadros atrasarem.
+  var escala = Math.min(devicePixelRatio || 1, leve() ? 1.25 : 1.5), somaDt = 0, nDt = 0, pula = 1, conta = 0;
+  if (flor) flor.escala(escala);
+  function mede(dt) {
+    if (!flor || dt > 0.25) return;
+    somaDt += dt; nDt++;
+    if (nDt < 45) return;
+    var media = somaDt / nDt; somaDt = nDt = 0;
+    if (media > 0.024) { if (escala > 0.45) { escala = Math.max(0.45, escala * 0.75); flor.escala(escala); } else pula = Math.min(4, pula + 1); }
+  }
+  var acumulado = 0;
+  function quadro(agora) {
+    requestAnimationFrame(quadro);
+    var dt = limita((agora - antes) / 1000, 0, 0.1); // o 1º quadro pode vir com hora anterior à do script
+    if (document.hidden || movimentoParado) { antes = agora; return; }
+    mede((agora - antes) / 1000);
+    antes = agora; relogio += dt;
+    pulso(dt);
+    if (!flor || coberta) return;
+    acumulado += dt;
+    if (++conta % pula) return;
+    dt = acumulado; acumulado = 0;
+    var vai = 1 - Math.exp(-dt * (fase === 'aberto' ? 3.2 : 5));
+    var a = alvoFlor.abre;
+    if (fase === 'fechado') a = 0.07 + Math.sin(relogio * 0.9) * 0.012;
+    else if (fase === 'abrindo') a = 0.07 + 0.3 * suave(limita((relogio - tAbertura) / durAbertura, 0, 1));
+    CHAVES.forEach(function (c) { estado[c] += ((c === 'abre' ? a : alvoFlor[c]) - estado[c]) * vai; });
+    estado.bumbo = limita(suaveB, 0, 1);
+    estado.clarao *= Math.exp(-dt * 2.6);
+    flor.desenha(estado, relogio, dt);
+  }
+  // Com menos movimento pedido: um quadro parado por cena, sem laço.
+  function quadroParado() {
+    if (!flor) return;
+    CHAVES.forEach(function (c) { estado[c] = alvoFlor[c]; });
+    estado.bumbo = estado.clarao = 0;
+    flor.desenha(estado, 8, 2);
+  }
+  var lacoLigado = false;
+  function comeca() {
+    if (reduz()) { fonteFestival.capa.addEventListener('load', quadroParado); addEventListener('scroll', function () { requestAnimationFrame(quadroParado); }, { passive: true }); setTimeout(quadroParado, 400); return; }
+    if (!lacoLigado) { lacoLigado = true; requestAnimationFrame(quadro); }
+  }
 
-  // Parar o movimento (HUD): congela o pulso, as animações e os vídeos de fundo.
-  var botaoMov = $('.hud-movimento');
+  /* ================= Entrada ================= */
+  var entrada = $('#entrada'), pular = $('.pular-abertura');
+  var depoisDaPrimeira = $$('main > *:not(.inicio), .rodape, #topo');
+  var relDrop = 0;
+  function abre(comClarao) {
+    if (fase === 'aberto') return;
+    fase = 'aberto';
+    clearInterval(relDrop);
+    if (comClarao) estado.clarao = 0.9;
+    raiz.classList.remove('fechado', 'abrindo');
+    corpo.classList.remove('preso');
+    pular.hidden = true;
+    setTimeout(function () { entrada.hidden = true; }, 500);
+    depoisDaPrimeira.forEach(function (e) { e.inert = false; });
+    ['keydown', 'wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, pulaAbertura); });
+    pede();
+  }
+  // Pular corta também a gravação para o drop: a flor e o som continuam no mesmo instante.
+  function pulaAbertura(e) {
+    if (e && e.type === 'keydown' && /^(Tab|Shift|Control|Alt|Meta)$/.test(e.key)) return;
+    if (tocando() && audio.currentTime < DROP) audio.currentTime = DROP;
+    abre(true);
+  }
+  function entrar(comSom) {
+    if (fase !== 'fechado') return;
+    entrada.classList.add('saindo');
+    if (reduz()) { if (comSom) tocar(DROP).catch(function () { /* sem som */ }); abre(false); return; }
+    fase = 'abrindo'; tAbertura = relogio;
+    var corre = function (dur, comAudio) {
+      durAbertura = dur; tAbertura = relogio;
+      css(raiz, '--dur', (dur - 0.05).toFixed(2) + 's');
+      raiz.classList.add('abrindo');
+      pular.hidden = false; pular.focus({ preventScroll: true });
+      liga(festival);
+      var ini = performance.now();
+      relDrop = setInterval(function () {
+        // com som, quem manda é o relógio da gravação; se ela travar, abre assim mesmo
+        if (comAudio ? audio.currentTime >= DROP - 0.03 : performance.now() - ini >= dur * 1000) abre(true);
+        else if (performance.now() - ini > dur * 1000 + 4000) abre(true);
+      }, 30);
+      setTimeout(function () { if (fase === 'abrindo') ['keydown', 'wheel', 'touchmove'].forEach(function (t) { addEventListener(t, pulaAbertura, { passive: true }); }); }, 400);
+    };
+    if (comSom) tocar(ENTRADA).then(function () { corre(DROP - ENTRADA, true); }, function () { corre(2.8, false); });
+    else corre(2.8, false);
+  }
+  pular.addEventListener('click', function () { pulaAbertura(); });
+  if (fase === 'fechado') {
+    corpo.classList.add('preso');
+    entrada.hidden = false;
+    scrollTo(0, 0);
+    depoisDaPrimeira.forEach(function (e) { e.inert = true; });
+    $('[data-entrar="som"]', entrada).addEventListener('click', function () { entrar(true); });
+    $('[data-entrar="mudo"]', entrada).addEventListener('click', function () { entrar(false); });
+    var adianta = function () { carregaFonte(); if (!reduz() && !economia) { poeFonte(festival); festival.preload = 'auto'; } };
+    if (document.readyState === 'complete') adianta(); else addEventListener('load', adianta, { once: true });
+  }
+  comeca();
+  pede();
+
+  /* ---------- Parar o movimento: congela a flor e os vídeos ---------- */
+  var botaoMov = $('.mov');
+  function tudoPara() { desliga(festival); fontes.forEach(function (f) { desliga(f.video); }); $$('.filme-previa').forEach(desliga); }
   botaoMov.addEventListener('click', function () {
     movimentoParado = !movimentoParado;
     botaoMov.setAttribute('aria-pressed', String(movimentoParado));
     $('.sr', botaoMov).textContent = botaoMov.getAttribute(movimentoParado ? 'data-seguir' : 'data-pausar');
     raiz.classList.toggle('parado', movimentoParado);
-    if (movimentoParado) { fundos.forEach(desliga); etapaVideos.forEach(desliga); desliga(janela); }
-    else { revisaFundos(); etapaAtual = null; pede(); revisaJanela(); }
+    if (movimentoParado) tudoPara(); else { etapaAtual = null; pede(); }
   });
-
-  /* ================= Entrada e abertura ================= */
-  var entrada = $('#entrada');
-  var abertura = $('#abertura');
-  var aberturaAtiva = false;
-  var depoisDaAbertura = [];
-  function liberaSite() {
-    corpo.classList.remove('preso');
-    hud.classList.add('visivel');
-    aberturaAtiva = false;
-    depoisDaAbertura.splice(0).forEach(function (f) { f(); });
-  }
-  // A abertura começa a carregar enquanto a pessoa lê a entrada, para tocar no instante do toque.
-  var videoAbertura = null;
-  function preparaAbertura() {
-    if (videoAbertura) return videoAbertura;
-    videoAbertura = $('video', abertura);
-    videoAbertura.preload = 'auto';
-    videoAbertura.src = abertura.getAttribute(innerHeight > innerWidth ? 'data-src-v' : 'data-src');
-    return videoAbertura;
-  }
-  function rodaAbertura(comSom) {
-    if (reduz() || economia) { liberaSite(); return; }
-    aberturaAtiva = true;
-    var video = preparaAbertura();
-    abertura.hidden = false;
-    var fechado = false, limite, espera, prende;
-    function fechar() {
-      if (fechado) return;
-      fechado = true;
-      clearTimeout(limite); clearTimeout(espera); clearInterval(prende);
-      abertura.classList.add('saindo');
-      liberaSite();
-      setTimeout(function () { abertura.hidden = true; abertura.classList.remove('saindo'); video.removeAttribute('src'); video.load(); }, 700);
-      ['keydown', 'wheel', 'touchmove'].forEach(function (t) { removeEventListener(t, fechar); });
-    }
-    video.addEventListener('ended', fechar);
-    video.addEventListener('error', fechar);
-    abertura.addEventListener('click', fechar);
-    ['keydown', 'wheel', 'touchmove'].forEach(function (t) { addEventListener(t, fechar, { passive: true }); });
-    // Se não começar em 4 s, entra no site; nunca passa de 11 s.
-    espera = setTimeout(function () { if (video.paused) fechar(); }, 4000);
-    limite = setTimeout(fechar, 11000);
-    // Com som, o vídeo segue o relógio da gravação: a flor abre junto com o drop.
-    if (comSom) prende = setInterval(function () {
-      if (video.paused || !tocando()) return;
-      var alvo = audio.currentTime - ENTRADA;
-      if (alvo > 0 && alvo < video.duration - 0.2 && Math.abs(video.currentTime - alvo) > 0.12) video.currentTime = alvo;
-    }, 200);
-    var p = video.play();
-    if (p && p.catch) p.catch(fechar);
-  }
-  function entrar(comSom) {
-    guarda.grava('eden:entrou', '1', true);
-    entrada.classList.add('saindo');
-    setTimeout(function () { entrada.hidden = true; entrada.classList.remove('saindo'); }, 500);
-    if (comSom) {
-      tocar(ENTRADA).then(function () { rodaAbertura(true); }, function () { rodaAbertura(false); });
-    } else {
-      rodaAbertura(false);
-    }
-  }
-  (function () {
-    var pular = params.has('semabertura') || (location.hash && location.hash !== '#inicio');
-    if (pular) { liberaSite(); return; }
-    entrada.hidden = false;
-    corpo.classList.add('preso');
-    // A gravação e a abertura carregam depois da página: não disputam banda com a primeira tela.
-    var depoisDoLoad = function () { carregaFonte(); if (!reduz() && !economia) if (window.requestIdleCallback) requestIdleCallback(preparaAbertura, { timeout: 2000 }); else setTimeout(preparaAbertura, 300); };
-    if (document.readyState === 'complete') depoisDoLoad(); else addEventListener('load', depoisDoLoad, { once: true });
-    var bEntrar = $('[data-entrar="som"]', entrada);
-    setTimeout(function () { try { bEntrar.focus({ preventScroll: true }); } catch (e) { bEntrar.focus(); } }, 60);
-    bEntrar.addEventListener('click', function () { entrar(true); });
-    $('[data-entrar="mudo"]', entrada).addEventListener('click', function () { entrar(false); });
-  })();
+  document.addEventListener('visibilitychange', function () { if (document.hidden) tudoPara(); else { etapaAtual = null; pede(); } });
 
   /* ================= Topo, menu e seção atual ================= */
-  var topo = $('#topo');
   var menuBotao = $('.menu-botao');
   var menu = $('#menu');
   function abreMenu(abrir) {
@@ -281,219 +453,51 @@
     Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) ioSecao.observe(s); });
   }
 
-  /* ================= Vídeos de fundo: carregam perto da tela, pausam fora ================= */
-  var fundos = $$('video[data-src]').filter(function (v) { return !v.classList.contains('etapa-video') && !v.classList.contains('janela-video'); });
-  var visiveis = new Set();
-  function poeFonte(v) {
-    if (v.getAttribute('src')) return;
-    var src = leve() && v.getAttribute('data-src-m') ? v.getAttribute('data-src-m') : v.getAttribute('data-src');
-    v.setAttribute('src', src);
-    v.addEventListener('playing', function () { v.classList.add('tocando'); }, { once: true });
+  /* ================= Retratos em tela cheia ================= */
+  var lente = $('#lente'), lenteImg = $('.lente-img', lente), legenda = $('.lente-legenda', lente);
+  var pecas = $$('.peca-botao'), atualPeca = 0, origemLente = null;
+  function mostra(i) {
+    atualPeca = (i + pecas.length) % pecas.length;
+    var b = pecas[atualPeca];
+    lenteImg.src = b.getAttribute('data-cheia');
+    lenteImg.alt = b.getAttribute('aria-label');
+    lenteImg.width = parseInt(b.getAttribute('data-w'), 10);
+    lenteImg.height = parseInt(b.getAttribute('data-h'), 10);
+    legenda.textContent = b.getAttribute('aria-label');
   }
-  function liga(v) {
-    if (reduz() || economia || movimentoParado) return;
-    poeFonte(v);
-    var p = v.play();
-    if (p && p.catch) p.catch(function () { /* fica a capa */ });
+  pecas.forEach(function (b, i) { b.addEventListener('click', function () { origemLente = b; mostra(i); lente.showModal(); }); });
+  $('.lente-fechar', lente).addEventListener('click', function () { lente.close(); });
+  $('.lente-ir--ant', lente).addEventListener('click', function () { mostra(atualPeca - 1); });
+  $('.lente-ir--prox', lente).addEventListener('click', function () { mostra(atualPeca + 1); });
+  lente.addEventListener('click', function (e) { if (e.target === lente) lente.close(); });
+  lente.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') mostra(atualPeca - 1); if (e.key === 'ArrowRight') mostra(atualPeca + 1); });
+  lente.addEventListener('close', function () { if (origemLente) origemLente.focus(); });
+
+  /* ================= Ao vivo: a noite apontada se abre e começa a passar ================= */
+  var listaFilmes = $$('.filme');
+  function abreFilme(li) {
+    listaFilmes.forEach(function (o) {
+      var v = $('.filme-previa', o), eu = o === li;
+      o.classList.toggle('aberto', eu);
+      if (!eu) { desliga(v); return; }
+      if (!podeVideo()) return;
+      if (!v.getAttribute('src')) { poeEndereco(v, v.getAttribute('data-previa')); v.addEventListener('playing', function () { v.classList.add('tocando'); }, { once: true }); }
+      var p = v.play(); if (p && p.catch) p.catch(function () { /* fica a capa */ });
+    });
   }
-  function desliga(v) { if (v && !v.paused) v.pause(); }
-  function revisaFundos() { visiveis.forEach(function (v) { if (!document.hidden) liga(v); }); }
+  listaFilmes.forEach(function (li) {
+    li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') abreFilme(li); });
+    $('button', li).addEventListener('focus', function () { abreFilme(li); });
+  });
+  // No celular a lista desliza: passa a prévia da que está no centro.
   if ('IntersectionObserver' in window) {
-    var ioVideo = new IntersectionObserver(function (es) {
+    var ioFilme = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
-        if (e.isIntersecting) { visiveis.add(e.target); if (!document.hidden) liga(e.target); }
-        else { visiveis.delete(e.target); desliga(e.target); }
+        if (e.isIntersecting) { if (leve() || e.target.classList.contains('aberto')) abreFilme(e.target); }
+        else desliga($('.filme-previa', e.target));
       });
-    }, { rootMargin: '25% 0px 25% 0px' });
-    var observa = function () {
-      if (aberturaAtiva) { depoisDaAbertura.push(observa); return; }
-      fundos.forEach(function (v) { ioVideo.observe(v); });
-    };
-    if (document.readyState === 'complete') setTimeout(observa, 200);
-    else addEventListener('load', function () { setTimeout(observa, 200); });
-  }
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { fundos.forEach(desliga); etapaVideos.forEach(desliga); desliga(janela); }
-    else { revisaFundos(); etapaAtual = null; pede(); revisaJanela(); }
-  });
-
-  /* ---------- A janela da primeira tela: o vídeo que é o som da página ---------- */
-  // Com som, o vídeo segue o relógio da gravação (ele começa no segundo 40 dela). Sem som, ele
-  // repete sozinho o trecho do drop.
-  var janela = $('.janela-video');
-  var J_INI = parseFloat(janela.getAttribute('data-inicio')) || 0;
-  var J_LOOP_A = (parseFloat(janela.getAttribute('data-loop-ini')) || J_INI) - J_INI;
-  var J_LOOP_B = (parseFloat(janela.getAttribute('data-loop-fim')) || 0) - J_INI;
-  var janelaVisivel = true;
-  function revisaJanela() {
-    if (reduz() || economia || movimentoParado || document.hidden || aberturaAtiva || corpo.classList.contains('preso') || !janelaVisivel) { desliga(janela); return; }
-    poeFonte(janela);
-    if (janela.paused) { var p = janela.play(); if (p && p.catch) p.catch(function () { /* fica a capa */ }); }
-  }
-  function sincronizaJanela() {
-    if (janela.paused) return;
-    if (tocando()) {
-      var alvo = audio.currentTime - J_INI;
-      if (alvo < 0) alvo = J_LOOP_A;
-      if (Math.abs(janela.currentTime - alvo) > 0.15) janela.currentTime = alvo;
-    } else if (J_LOOP_B && janela.currentTime >= J_LOOP_B) janela.currentTime = J_LOOP_A;
-  }
-  janela.addEventListener('loadedmetadata', function () { if (!tocando()) janela.currentTime = J_LOOP_A; });
-  janela.addEventListener('timeupdate', sincronizaJanela);
-  janela.addEventListener('ended', function () { janela.currentTime = J_LOOP_A; revisaJanela(); });
-  setInterval(sincronizaJanela, 1000);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { janelaVisivel = es[0].isIntersecting; revisaJanela(); }, { rootMargin: '10% 0px' }).observe($('.inicio'));
-  }
-  // Só começa depois da entrada: não disputa banda com a gravação e a abertura.
-  var depoisJanela = function () { if (aberturaAtiva || corpo.classList.contains('preso')) { depoisDaAbertura.push(depoisJanela); return; } revisaJanela(); };
-  if (document.readyState === 'complete') setTimeout(depoisJanela, 150); else addEventListener('load', function () { setTimeout(depoisJanela, 150); });
-
-  /* ================= Cenas presas: a rolagem vira tempo ================= */
-  var cenas = $$('[data-cena]').map(function (el) { return { el: el, tipo: el.getAttribute('data-cena'), p: -1 }; });
-  function progresso(el) {
-    var r = el.getBoundingClientRect();
-    var total = r.height - innerHeight;
-    if (total <= 0) return { p: r.top < 0 ? 1 : 0, viva: r.bottom > 0 && r.top < innerHeight };
-    return { p: limita(-r.top / total, 0, 1), viva: r.bottom > 0 && r.top < innerHeight };
-  }
-
-  // Quem é: a foto sobe do fundo e as palavras acendem uma a uma.
-  var sobre = $('.sobre');
-  var palavras = $$('.sobre .palavra');
-  var acesas = -1;
-  function cenaSobre(p) {
-    css(sobre, '--p', p.toFixed(4));
-    var n = Math.floor(limita((p - 0.06) / 0.78, 0, 1) * palavras.length);
-    if (n !== acesas) {
-      palavras.forEach(function (w, i) { w.classList.toggle('acesa', i < n); });
-      acesas = n;
-    }
-    sobre.classList.toggle('fim', p > 0.86);
-  }
-
-  // A jornada: cinco noites, da introspecção ao ápice. Cada uma abre mais o filtro.
-  var jornada = $('.jornada');
-  var etapas = $$('.etapa');
-  var etapaVideos = etapas.map(function (e) { return $('video', e); });
-  var nos = $$('.no');
-  var etapaAtual = null;
-  var HZ = etapas.map(function (e) { return parseFloat(e.getAttribute('data-hz')) || 20000; });
-  function cenaJornada(p, viva) {
-    css(jornada, '--p', p.toFixed(4));
-    var N = etapas.length;
-    var pos = limita(p * N, 0, N - 0.001);
-    var k = Math.floor(pos);
-    // filtro: desliza entre a etapa atual e a próxima (em oitavas), só enquanto a cena está na tela
-    if (viva) {
-      var f = pos - k, a = HZ[k], b = HZ[Math.min(N - 1, k + 1)];
-      var m = f < 0.7 ? 0 : (f - 0.7) / 0.3;
-      hzJornada = Math.exp(Math.log(a) + (Math.log(b) - Math.log(a)) * m);
-    } else hzJornada = 0;
-    // fora da tela a cena só guarda a etapa; vídeo nenhum carrega
-    var chave = viva ? k : -1 - k;
-    if (chave !== etapaAtual) {
-      etapaAtual = chave;
-      jornada.setAttribute('data-etapa', String(k));
-      etapas.forEach(function (e, i) { e.classList.toggle('ativa', i === k); e.classList.toggle('passada', i < k); });
-      nos.forEach(function (n, i) { n.classList.toggle('ativo', i === k); n.classList.toggle('passado', i < k); });
-      etapaVideos.forEach(function (v, i) {
-        if (i === k && viva) liga(v);
-        else if (i === k + 1 && viva) { if (!v.getAttribute('src') && !reduz() && !economia) { poeFonte(v); v.preload = 'auto'; } desliga(v); }
-        else desliga(v);
-      });
-    }
-    if (!viva) etapaVideos.forEach(desliga);
-    else if (etapaVideos[k] && etapaVideos[k].paused) liga(etapaVideos[k]);
-  }
-
-  // Retratos: cada um abre no anterior por uma pétala que cresce.
-  var retratos = $$('.retrato');
-  function cenaRetratos(p) {
-    var n = retratos.length;
-    var pos = p * (n - 1) * 1.1;
-    retratos.forEach(function (r, k) {
-      if (k === 0) return;
-      var v = limita(pos - (k - 1), 0, 1);
-      v = v * v * (3 - 2 * v);
-      css(r, '--r', v.toFixed(3));
-      r.classList.toggle('cheio', v >= 0.999);
-      r.style.visibility = v <= 0.001 ? 'hidden' : '';
-    });
-  }
-
-  var pedido = false;
-  var jornadaViva = false;
-  function quadro() {
-    pedido = false;
-    // primeiro todas as leituras de layout, depois as escritas (sem reflow forçado)
-    var medidas = cenas.map(function (c) { return progresso(c.el); });
-    var hzLido = hzDasSecoes();
-    topo.classList.toggle('topo--solido', scrollY > 40);
-    jornadaViva = false;
-    cenas.forEach(function (c, i) {
-      var g = medidas[i];
-      if (c.tipo === 'jornada') {
-        jornadaViva = g.viva;
-        if (g.viva || c.p !== -2) { cenaJornada(reduz() ? limita(g.p, 0, 1) : g.p, g.viva); c.p = g.viva ? g.p : -2; }
-        return;
-      }
-      if (reduz() || !g.viva) return;
-      if (Math.abs(g.p - c.p) < 0.0005) return;
-      c.p = g.p;
-      if (c.tipo === 'sobre') cenaSobre(g.p);
-      else if (c.tipo === 'retratos') cenaRetratos(g.p);
-    });
-    ajustaFiltro(hzLido);
-  }
-  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
-  addEventListener('scroll', pede, { passive: true });
-  addEventListener('resize', function () { cenas.forEach(function (c) { c.p = -1; }); etapaAtual = null; pede(); }, { passive: true });
-  addEventListener('load', pede);
-  pede();
-  mqReduz.addEventListener('change', function () { etapaAtual = null; pede(); });
-
-  // Ponteiro: luz e paralaxe (só mouse).
-  var pedidoMouse = false, mx = 0, my = 0;
-  addEventListener('pointermove', function (e) {
-    if (!mqFino.matches || reduz()) return;
-    mx = (e.clientX / innerWidth) * 2 - 1;
-    my = (e.clientY / innerHeight) * 2 - 1;
-    if (!pedidoMouse) {
-      pedidoMouse = true;
-      requestAnimationFrame(function () { pedidoMouse = false; css(raiz, '--mx', mx.toFixed(3)); css(raiz, '--my', my.toFixed(3)); });
-    }
-  }, { passive: true });
-
-  /* ================= Galeria: as peças florescem ao entrar na tela ================= */
-  var grade = $('.galeria-grade');
-  var nomes = $('.nomes');
-  [grade, nomes].forEach(function (el) {
-    if (!el) return;
-    if (!('IntersectionObserver' in window) || reduz()) { el.classList.add('aberta'); return; }
-    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { el.classList.add('aberta'); io.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' });
-    io.observe(el);
-  });
-  if (grade) {
-    var lente = $('#lente'), lenteImg = $('.lente-img', lente), legenda = $('.lente-legenda', lente);
-    var pecas = $$('.peca-botao'), atualPeca = 0, origemLente = null;
-    var mostra = function (i) {
-      atualPeca = (i + pecas.length) % pecas.length;
-      var b = pecas[atualPeca];
-      lenteImg.src = b.getAttribute('data-cheia');
-      lenteImg.alt = b.getAttribute('aria-label');
-      lenteImg.width = parseInt(b.getAttribute('data-w'), 10);
-      lenteImg.height = parseInt(b.getAttribute('data-h'), 10);
-      css(lenteImg, '--w', b.getAttribute('data-w') + 'px');
-      legenda.textContent = b.getAttribute('aria-label');
-    };
-    pecas.forEach(function (b, i) { b.addEventListener('click', function () { origemLente = b; mostra(i); lente.showModal(); }); });
-    $('.lente-fechar', lente).addEventListener('click', function () { lente.close(); });
-    $('.lente-ir--ant', lente).addEventListener('click', function () { mostra(atualPeca - 1); });
-    $('.lente-ir--prox', lente).addEventListener('click', function () { mostra(atualPeca + 1); });
-    lente.addEventListener('click', function (e) { if (e.target === lente) lente.close(); });
-    lente.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') mostra(atualPeca - 1); if (e.key === 'ArrowRight') mostra(atualPeca + 1); });
-    lente.addEventListener('close', function () { if (origemLente) origemLente.focus(); });
+    }, { threshold: 0.6 });
+    listaFilmes.forEach(function (li) { ioFilme.observe(li); });
   }
 
   /* ================= Filmes inteiros, com som ================= */

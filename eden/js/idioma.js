@@ -9,8 +9,9 @@
   'use strict';
   var CHAVE = 'eden:idioma';
   var raiz = document.documentElement;
-  // Chegou com #seção: layout completo desde o começo (ver content-visibility no CSS).
-  if (location.hash.length > 1) raiz.classList.add('tudo-visivel');
+  // Com script: a primeira tela começa fechada, à espera do toque (ver a entrada no CSS).
+  raiz.classList.add('js');
+  if (location.hash.length < 2 && !/[?&]semabertura/.test(location.search)) raiz.classList.add('fechado');
   var atual = raiz.getAttribute('data-idioma') === 'en' ? 'en' : 'pt';
   var params = new URLSearchParams(location.search);
   if (params.get('idioma') === 'fixo') return;
