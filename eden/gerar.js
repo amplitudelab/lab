@@ -95,20 +95,17 @@ function pagina(L) {
   };
   if (D.redes.length) ld.sameAs = D.redes.map((r) => r.url);
 
-  const etapas = D.jornada.map((j, i) => {
-    const e = L.jornada.etapas[i];
-    return `
-        <article class="etapa" data-e="${i}" data-hz="${j.hz}" data-corte="${j.corte.join(',')}" aria-labelledby="etapa-t-${i}">
-          <div class="etapa-midia" aria-hidden="true">
-            <video class="etapa-video" muted loop playsinline preload="none" tabindex="-1" poster="${R}${j.capa}" data-src="${R}${j.loop}" data-src-m="${R}${j.loop_m}"></video>
-          </div>
-          <div class="etapa-texto">
-            <h3 class="etapa-nome" id="etapa-t-${i}" data-letras>${esc(e.nome)}</h3>
-            <p class="etapa-frase">${esc(e.texto)}</p>
-          </div>
-        </article>`;
-  }).join('');
-  const linha = D.jornada.map((j, i) => `<li class="no">${esc(L.jornada.etapas[i].nome)}</li>`).join('');
+  // A jornada: um lótus de cinco pétalas (uma por noite) e, ao lado, os nomes das etapas.
+  const petalas = D.jornada.map((j, i) => `
+        <div class="petala" data-e="${i}" data-hz="${j.hz}" data-corte="${j.corte.join(',')}">
+          <div class="petala-dentro"><img src="${R}${j.capa}" width="${dimensoes(j.capa)[0]}" height="${dimensoes(j.capa)[1]}" alt="" loading="lazy" decoding="async"><video class="petala-video" muted loop playsinline preload="none" tabindex="-1" poster="${R}${j.capa}" data-src="${R}${j.loop}" data-src-m="${R}${j.loop_m}"></video></div>
+          <svg class="petala-fio" viewBox="0 0 1 1" preserveAspectRatio="none" focusable="false"><path d="M.5 0C.6 .1 .97 .26 .985 .54C.995 .76 .76 .92 .5 1C.24 .92 .005 .76 .015 .54C.03 .26 .4 .1 .5 0Z"/></svg>
+        </div>`).join('');
+  const etapas = L.jornada.etapas.map((e, i) => `
+          <li class="etapa${i ? '' : ' ativa'}">
+            <h3 class="etapa-nome"><button type="button" class="etapa-botao" data-ir="${i}">${esc(e.nome)}</button></h3>
+            <div class="etapa-frase"><p>${esc(e.texto)}</p></div>
+          </li>`).join('');
 
   const retratos = D.fotos.retratos.map((id, i) => `
       <li class="retrato" data-r="${i}"><button type="button" class="peca-botao" data-cheia="${R}${foto(id)}" data-w="${dimensoes(foto(id))[0]}" data-h="${dimensoes(foto(id))[1]}" aria-label="${esc(L.fotos[id])}">${img(R, foto(id), '', 'retrato-img', '(min-width: 900px) 46vw, 90vw')}</button></li>`).join('');
@@ -255,14 +252,16 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   </section>
 
   <section class="jornada" id="jornada" aria-labelledby="jornada-t">
+    <svg class="sr" aria-hidden="true" focusable="false"><clipPath id="recorte-petala" clipPathUnits="objectBoundingBox"><path d="M.5 0C.6 .1 .97 .26 .985 .54C.995 .76 .76 .92 .5 1C.24 .92 .005 .76 .015 .54C.03 .26 .4 .1 .5 0Z"/></clipPath><linearGradient id="fio" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe2b8"/><stop offset=".55" stop-color="#ff7a4f"/><stop offset="1" stop-color="#7d2a1c"/></linearGradient></svg>
     <div class="palco">
-      <header class="jornada-cab">
-        <h2 class="jornada-titulo" id="jornada-t">${esc(L.jornada.titulo)}</h2>
-        <p class="nota"><span class="so-com-som">${esc(L.jornada.dica)}</span><span class="so-sem-som">${esc(L.jornada.dica_mudo)}</span></p>
-      </header>
-      <div class="etapas">${etapas}
+      <div class="lotus" aria-hidden="true">${petalas}
       </div>
-      <ol class="linha" aria-hidden="true">${linha}</ol>
+      <div class="jornada-texto">
+        <h2 class="jornada-titulo" id="jornada-t">${esc(L.jornada.titulo)}</h2>
+        <ol class="etapas">${etapas}
+        </ol>
+        <p class="nota jornada-dica"><span class="so-com-som">${esc(L.jornada.dica)}</span><span class="so-sem-som">${esc(L.jornada.dica_mudo)}</span></p>
+      </div>
     </div>
   </section>
 
