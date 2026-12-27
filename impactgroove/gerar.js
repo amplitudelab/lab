@@ -96,12 +96,12 @@ function pagina(L) {
     track: { '@type': 'MusicRecording', name: lanc.titulo, datePublished: lanc.data, url: lanc.soundcloud },
   };
 
-  // Onda da faixa: um traço por batida, alturas medidas no áudio.
+  // Onda da faixa: 180 fatias iguais, alturas medidas no áudio.
   const ondaW = ONDA.length * 6;
   const barras = ONDA.map((v, i) => { const h = Math.max(4, Math.round(v * 92)); return `<rect x="${i * 6}" y="${(100 - h) / 2}" width="4" height="${h}" rx="1"/>`; }).join('');
   const marcas = lanc.drops.map((t, i) => {
     const x = ((t / lanc.duracao) * 100).toFixed(2);
-    return `<button class="onda-drop" type="button" data-ir="${t}" data-x="${x}" aria-label="${esc(L.lancamento.drop)} ${i + 1} · ${mmss(t)}"><span>${esc(L.lancamento.drop)} ${i + 1}</span></button>`;
+    return `<button class="onda-drop" type="button" data-ir="${t}" data-x="${x}" aria-label="${esc(L.lancamento.drop)} ${i + 1} · ${mmss(t)}"><span><i>${esc(L.lancamento.drop)} </i>${i + 1}</span></button>`;
   }).join('');
   let letraN = 0;
   const titulo = lanc.titulo.toUpperCase().split(' ').map((p) => `<span class="lanc-palavra">${p.split('').map((c) => `<span class="letra" data-i="${letraN++}">${esc(c)}</span>`).join('')}</span>`).join(' ');

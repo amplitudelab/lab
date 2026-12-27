@@ -624,6 +624,8 @@ dialog::backdrop { background: rgba(10, 10, 11, .92); backdrop-filter: blur(6px)
   .lanc-titulo { font-size: 15vw; }
   .orbita-foto { width: 34vw; top: 24%; }
   .lanc-painel { padding: 16px; }
+  .onda-drop i { display: none; } /* só o número: dois drops ficam perto */
+  .onda-tempo { margin-top: 24px; }
 
   .numeros-lista { grid-template-columns: 1fr; }
 
