@@ -31,6 +31,10 @@ Depois de mudar `dados.json`, `locales/`, `onda.json` ou `gerar.js`, rode:
 node impactgroove/gerar.js
 ```
 
+Rode também **depois de mudar `css/site.css` ou `js/app.js`**: o gerador põe no endereço deles uma
+versão tirada do conteúdo (`?v=`). Sem isso, quem já visitou o site junta a página nova com o CSS
+velho do cache e vê tudo cortado (aconteceu em 27/12/2026).
+
 Ele reescreve `index.html`, `en/index.html`, `sitemap.xml` e `robots.txt`. **Não edite os
 `index.html` à mão**: a próxima geração apaga. O único script inline é o `js/idioma.js`, que o
 gerador embute no `<head>` e cujo hash ele mesmo calcula para a CSP. A CSP é `style-src 'self'`,

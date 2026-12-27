@@ -18,6 +18,8 @@ const IDIOMAS = ['pt-BR', 'en'].map((l) => JSON.parse(fs.readFileSync(path.join(
 const PT = IDIOMAS[0];
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Versão pelo conteúdo do arquivo: página nova nunca se junta com CSS ou JS velho do cache.
+const versao = (rel) => `${rel}?v=${crypto.createHash('sha256').update(fs.readFileSync(path.join(RAIZ, rel))).digest('hex').slice(0, 8)}`;
 const existe = (rel) => fs.existsSync(path.join(RAIZ, rel));
 const tamanho = (rel) => {
   if (!existe(rel)) return '';
@@ -228,7 +230,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 <link rel="apple-touch-icon" href="${R}assets/img/icone-180.png">
 <link rel="preload" href="${R}fonts/Archivo-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="${R}assets/img/logo.webp" imagesrcset="${R}assets/img/logo-m.webp 640w, ${R}assets/img/logo.webp 1052w" imagesizes="(max-width: 899px) 86vw, 47vw" fetchpriority="high">
-<link rel="stylesheet" href="${R}css/site.css">
+<link rel="stylesheet" href="${R}${versao('css/site.css')}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body data-cor="tinta">
@@ -542,7 +544,7 @@ ${noites}
 </dialog>
 
 <audio id="audio" preload="none" data-src="${R}${lanc.audio}" data-entrada="${lanc.entrada}" data-drop="${lanc.drops[0]}" data-volta="${lanc.volta}" data-bpm="${lanc.bpm}" data-fase="${lanc.fase}"></audio>
-<script src="${R}js/app.js" defer></script>
+<script src="${R}${versao('js/app.js')}" defer></script>
 </body>
 </html>
 `;
