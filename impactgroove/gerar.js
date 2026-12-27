@@ -20,6 +20,9 @@ const PT = IDIOMAS[0];
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Versão pelo conteúdo do arquivo: página nova nunca se junta com CSS ou JS velho do cache.
 const versao = (rel) => `${rel}?v=${crypto.createHash('sha256').update(fs.readFileSync(path.join(RAIZ, rel))).digest('hex').slice(0, 8)}`;
+// Vídeos com "midia:" moram em outro repositório (amplitudelab/media-impactgroove): o lab não recebe mais nada pesado.
+const deFora = (rel) => rel.startsWith('midia:');
+const ende = (R, rel) => (deFora(rel) ? D.site.midia + rel.slice(6) : R + rel);
 const existe = (rel) => fs.existsSync(path.join(RAIZ, rel));
 const tamanho = (rel) => {
   if (!existe(rel)) return '';
@@ -121,10 +124,10 @@ function pagina(L) {
     const sub = n.subtitulo_id ? L.live[n.subtitulo_id] : '';
     const meta = [n.lugar, n.ano, sub, n.duracao ? (n.duracao < 60 ? n.duracao + ' ' + L.live.s : Math.round(n.duracao / 60) + ' ' + L.live.min) : '', n.credito ? `${L.live.filmado_por} ${n.credito}` : ''].filter(Boolean).join(' · ');
     const nome = n.titulo;
-    const video = `<video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${R}${n.capa}" data-src="${R}${n.loop}" data-src-m="${R}${n.loop_m}"></video>`;
+    const video = `<video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${R}${n.capa}" data-src="${ende(R, n.loop)}" data-src-m="${ende(R, n.loop_m)}"></video>`;
     return `
         <article class="noite" id="noite-${n.id}" aria-labelledby="noite-t-${n.id}">
-          ${n.filme && existe(n.filme) ? `<button class="noite-midia noite-abrir" type="button" aria-label="${esc(L.live.assistir)} · ${esc(nome)}" data-filme="${R}${n.filme}" data-capa="${R}${n.capa}" data-formato="${n.formato}" data-titulo="${esc(nome)}">${video}<span class="noite-play">${ICONE.play}</span></button>` : `<div class="noite-midia">${video}</div>`}
+          ${n.filme && (deFora(n.filme) || existe(n.filme)) ? `<button class="noite-midia noite-abrir" type="button" aria-label="${esc(L.live.assistir)} · ${esc(nome)}" data-filme="${ende(R, n.filme)}" data-capa="${R}${n.capa}" data-formato="${n.formato}" data-titulo="${esc(nome)}">${video}<span class="noite-play">${ICONE.play}</span></button>` : `<div class="noite-midia">${video}</div>`}
           <h3 class="noite-titulo" id="noite-t-${n.id}">${esc(nome)}</h3>
           <p class="noite-meta">${esc(meta)}</p>
         </article>`;
@@ -203,7 +206,7 @@ function pagina(L) {
     `script-src 'self' 'sha256-${IDIOMA_HASH}'`,
     "style-src 'self'",
     "img-src 'self' data:",
-    "media-src 'self'",
+    `media-src 'self' ${new URL(D.site.midia).origin}`,
     "font-src 'self'",
     "connect-src 'self'",
     'frame-src https://w.soundcloud.com',

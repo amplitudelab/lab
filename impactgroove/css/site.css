@@ -588,6 +588,7 @@ dialog::backdrop { background: rgba(10, 10, 11, .92); backdrop-filter: blur(6px)
 .player-fechar, .lente-fechar { width: 44px; height: 44px; border: 0; background: var(--fita); color: var(--tinta); cursor: pointer; display: grid; place-items: center; }
 .player-fechar .i, .lente-fechar .i { fill: none; stroke: currentColor; }
 .player-palco video { width: 100%; max-height: calc(96svh - 64px); background: #000; }
+.player-palco--h video { aspect-ratio: 16 / 9; }
 .player-palco--v video { aspect-ratio: 9 / 16; width: auto; margin: 0 auto; max-width: 100%; }
 .lente { background: transparent; width: 100vw; height: 100svh; max-width: none; max-height: none; display: none; place-items: center; }
 .lente[open] { display: grid; }

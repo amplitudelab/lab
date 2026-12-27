@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rqXAxRYFzrMSToK0KP7Qw50ptgBdyEwLltyvqL05zBc='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rqXAxRYFzrMSToK0KP7Qw50ptgBdyEwLltyvqL05zBc='; style-src 'self'; img-src 'self' data:; media-src 'self' https://amplitudelab.github.io; font-src 'self'; connect-src 'self'; frame-src https://w.soundcloud.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <script>// Escolhe a versão do site antes de desenhar a página.
 // 1. Escolha manual guardada (botão PT/EN) vale sempre.
 // 2. Sem escolha, só a raiz em português redireciona: lê os idiomas preferidos do navegador
@@ -71,7 +71,7 @@
 <link rel="apple-touch-icon" href="assets/img/icone-180.png">
 <link rel="preload" href="fonts/Archivo-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/logo.webp" imagesrcset="assets/img/logo-m.webp 640w, assets/img/logo.webp 1052w" imagesizes="(max-width: 899px) 86vw, 47vw" fetchpriority="high">
-<link rel="stylesheet" href="css/site.css?v=faed5bf7">
+<link rel="stylesheet" href="css/site.css?v=2a99bff6">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Impact Groove","url":"https://amplitudelab.github.io/lab/impactgroove/","image":"https://amplitudelab.github.io/lab/impactgroove/assets/img/compartilhar.jpg","logo":"https://amplitudelab.github.io/lab/impactgroove/assets/img/icone-512.png","description":"Impact Groove é o projeto de Marcello Souza: vencedor do remix contest do Infected Mushroom, mais de 15 milhões de streams e o sucesso \"Ciranda pra Janaina\". Live, aftermovies, press kit e booking.","member":{"@type":"Person","name":"Marcello Souza"},"sameAs":["https://www.instagram.com/impactgroove/","https://soundcloud.com/impactgroove","https://www.youtube.com/channel/UCLD_WJcjPBr8q7QE-AckxLA","https://www.facebook.com/impactgroove.br","https://www.threads.com/@impactgroove"],"track":{"@type":"MusicRecording","name":"Ciranda pra Janaina","datePublished":"2025-03-27","url":"https://soundcloud.com/impactgroove/janaina"}}</script>
 </head>
 <body data-cor="tinta">
@@ -269,6 +269,51 @@
           <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · All Trip" data-filme="assets/video/after/principal.mp4" data-capa="assets/img/quadros/capa-principal.jpg" data-formato="v" data-titulo="All Trip"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-principal.jpg" data-src="assets/video/noites/principal.mp4" data-src-m="assets/video/noites/principal-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
           <h3 class="noite-titulo" id="noite-t-principal">All Trip</h3>
           <p class="noite-meta">Francisco Beltrão/PR · Novo aftermovie · 2 min</p>
+        </article>
+        <article class="noite" id="noite-psy-festival" aria-labelledby="noite-t-psy-festival">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Psy Festival" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/psy-festival.mp4" data-capa="assets/img/quadros/capa-psy-festival.jpg" data-formato="v" data-titulo="Psy Festival"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-psy-festival.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/psy-festival.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/psy-festival-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-psy-festival">Psy Festival</h3>
+          <p class="noite-meta">Monte Mor/SP · 1 min</p>
+        </article>
+        <article class="noite" id="noite-equinox" aria-labelledby="noite-t-equinox">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Equinox" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/equinox.mp4" data-capa="assets/img/quadros/capa-equinox.jpg" data-formato="v" data-titulo="Equinox"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-equinox.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/equinox.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/equinox-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-equinox">Equinox</h3>
+          <p class="noite-meta">Mairiporã/SP · 31 s</p>
+        </article>
+        <article class="noite" id="noite-full-trance" aria-labelledby="noite-t-full-trance">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Full Trance" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/full-trance.mp4" data-capa="assets/img/quadros/capa-full-trance.jpg" data-formato="v" data-titulo="Full Trance"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-full-trance.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/full-trance.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/full-trance-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-full-trance">Full Trance</h3>
+          <p class="noite-meta">Gravataí/RS · 59 s</p>
+        </article>
+        <article class="noite" id="noite-alissera" aria-labelledby="noite-t-alissera">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Baile do Alissera" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/alissera.mp4" data-capa="assets/img/quadros/capa-alissera.jpg" data-formato="v" data-titulo="Baile do Alissera"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-alissera.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/alissera.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/alissera-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-alissera">Baile do Alissera</h3>
+          <p class="noite-meta">São José dos Campos/SP · 2 min</p>
+        </article>
+        <article class="noite" id="noite-psylove" aria-labelledby="noite-t-psylove">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Psylove" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/psylove.mp4" data-capa="assets/img/quadros/capa-psylove.jpg" data-formato="v" data-titulo="Psylove"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-psylove.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/psylove.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/psylove-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-psylove">Psylove</h3>
+          <p class="noite-meta">Medianeira/PR · 1 min</p>
+        </article>
+        <article class="noite" id="noite-ted-1" aria-labelledby="noite-t-ted-1">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Ted Trance" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/ted-1.mp4" data-capa="assets/img/quadros/capa-ted-1.jpg" data-formato="h" data-titulo="Ted Trance"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-ted-1.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/ted-1.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/ted-1-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-ted-1">Ted Trance</h3>
+          <p class="noite-meta">Mairiporã/SP · 53 s</p>
+        </article>
+        <article class="noite" id="noite-ted-2" aria-labelledby="noite-t-ted-2">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Ted Trance" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/ted-2.mp4" data-capa="assets/img/quadros/capa-ted-2.jpg" data-formato="h" data-titulo="Ted Trance"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-ted-2.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/ted-2.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/ted-2-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-ted-2">Ted Trance</h3>
+          <p class="noite-meta">Mairiporã/SP · 59 s</p>
+        </article>
+        <article class="noite" id="noite-missao-marte" aria-labelledby="noite-t-missao-marte">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Missão Marte" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/missao-marte.mp4" data-capa="assets/img/quadros/capa-missao-marte.jpg" data-formato="v" data-titulo="Missão Marte"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-missao-marte.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/missao-marte.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/missao-marte-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-missao-marte">Missão Marte</h3>
+          <p class="noite-meta">Porto Velho/RO · 54 s</p>
+        </article>
+        <article class="noite" id="noite-soft-trance" aria-labelledby="noite-t-soft-trance">
+          <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Soft Trance on the Sea" data-filme="https://amplitudelab.github.io/media-impactgroove/video/filmes/soft-trance.mp4" data-capa="assets/img/quadros/capa-soft-trance.jpg" data-formato="v" data-titulo="Soft Trance on the Sea"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-soft-trance.jpg" data-src="https://amplitudelab.github.io/media-impactgroove/video/noites/soft-trance.mp4" data-src-m="https://amplitudelab.github.io/media-impactgroove/video/noites/soft-trance-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+          <h3 class="noite-titulo" id="noite-t-soft-trance">Soft Trance on the Sea</h3>
+          <p class="noite-meta">Ubatuba/SP · 22 s</p>
         </article>
         <article class="noite" id="noite-lotus" aria-labelledby="noite-t-lotus">
           <button class="noite-midia noite-abrir" type="button" aria-label="Assistir com som · Lótus Open Air" data-filme="assets/video/after/lotus.mp4" data-capa="assets/img/quadros/capa-lotus.jpg" data-formato="h" data-titulo="Lótus Open Air"><video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="assets/img/quadros/capa-lotus.jpg" data-src="assets/video/noites/lotus.mp4" data-src-m="assets/video/noites/lotus-m.mp4"></video><span class="noite-play"><svg class="i i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
@@ -680,6 +725,6 @@
 </dialog>
 
 <audio id="audio" preload="none" data-src="assets/audio/ciranda-pra-janaina-inteira.m4a" data-entrada="36.147" data-drop="39.457" data-volta="26.306" data-bpm="146" data-fase="0.005"></audio>
-<script src="js/app.js?v=dbacb273" defer></script>
+<script src="js/app.js?v=d25aa9ac" defer></script>
 </body>
 </html>

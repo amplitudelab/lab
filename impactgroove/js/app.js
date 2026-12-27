@@ -340,8 +340,9 @@
   /* ================= Vídeos de fundo: carregam perto da tela, pausam fora ================= */
   var fundos = $$('video[data-src]');
   var visiveis = new Set();
+  var filmeAberto = false; // com um filme aberto, os fundos param: a conexão fica toda para ele
   function liga(v) {
-    if (reduz() || economia || movimentoParado) return;
+    if (reduz() || economia || movimentoParado || filmeAberto) return;
     if (!v.getAttribute('src')) {
       var src = leve() && v.getAttribute('data-src-m') ? v.getAttribute('data-src-m') : v.getAttribute('data-src');
       v.setAttribute('src', src);
@@ -663,14 +664,20 @@
   /* ================= Filmes inteiros, com som ================= */
   var player = $('#player'), palco = $('.player-palco', player);
   var voltarSom = false, origemFilme = null;
-  player.addEventListener('close', function () {
+  // Limpa na hora do fechamento: o evento 'close' pode atrasar e apagaria um filme aberto logo em seguida.
+  function limpaFilme() {
+    if (!filmeAberto || player.open) return;
     palco.innerHTML = '';
+    filmeAberto = false;
+    revisaFundos();
     if (voltarSom) tocar();
     voltarSom = false;
     if (origemFilme) origemFilme.focus();
-  });
-  $('.player-fechar', player).addEventListener('click', function () { player.close(); });
-  player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
+  }
+  function fechaFilme() { player.close(); limpaFilme(); }
+  player.addEventListener('close', limpaFilme);
+  $('.player-fechar', player).addEventListener('click', fechaFilme);
+  player.addEventListener('click', function (e) { if (e.target === player) fechaFilme(); });
   $$('[data-filme]').forEach(function (b) {
     b.addEventListener('click', function () {
       origemFilme = b;
@@ -686,6 +693,8 @@
       palco.innerHTML = '';
       palco.appendChild(v);
       player.showModal();
+      filmeAberto = true;
+      fundos.forEach(desliga);
       var p = v.play();
       if (p && p.catch) p.catch(function () { /* a pessoa aperta o play */ });
     });

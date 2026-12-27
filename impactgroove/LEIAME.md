@@ -116,7 +116,7 @@ Não volte com isso.
 | Ciranda pra Janaina | Fundo da viagem (vídeo no tempo da faixa), letras vindo do fundo, três figurinhas em órbita, painel com a onda da faixa inteira (marcas em três drops: 39,457 · 65,758 · 210,416 s), SoundCloud e download grátis oficial |
 | Números (campo amarelo) | 10 mi, +15 mi, 2014, +10 anos, contando e explodindo |
 | História | "3, 2, 1" (uma batida por número) e o Marcello explode. A cada foto a cor dela (`fotos.historia` em `dados.json`) invade a seção em forma de estrela e a frase da vez acende. Troca sozinha a cada 3,3 s; com som, a cada 8 batidas; no toque também. Só roda com a seção na tela e não depende da rolagem. As fotos nascem do chão da seção, para a borda reta dos recortes não aparecer |
-| Live | Vídeos lado a lado (cinco no desktop, dois por linha no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`) |
+| Live | 14 vídeos lado a lado (cinco por linha no desktop, dois no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`); os vídeos vão para o repositório de mídia, não para cá |
 | Retratos | Sete retratos que trocam sozinhos enquanto a seção está na tela; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
 | Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
 | Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
@@ -161,6 +161,7 @@ Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm so
 | `assets/video/groove.mp4` | Fundo da seção Música (Remotion, entra com `mix-blend-mode: screen`) |
 | `assets/video/noites/<id>.mp4`, `-m.mp4` | Cortes de 6 s das noites (sem som) |
 | `assets/video/after/<id>.mp4` | Filmes inteiros com som (principal, lotus, psymind, psyclub) |
+| `midia:video/filmes/<id>.mp4`, `midia:video/noites/<id>.mp4` | Os 9 vídeos de 27/12/2026, no repositório **`amplitudelab/media-impactgroove`** (`site.midia` em `dados.json`; a CSP libera o endereço). Saem de `node impactgroove/midia.js`: 1080p, H.264 crf 22, som original, HDR convertido e metadados removidos |
 | `assets/audio/ciranda-pra-janaina-inteira.m4a` | A faixa da página, inteira (4:56) |
 | `assets/img/fotos/NN.webp`, `-m.webp` | As 15 fotos (recortes com alfa) |
 | `assets/img/quadros/<id>.webp`, `-m.webp` | 34 quadros tirados dos vídeos; `capa-<id>.jpg` são as capas dos cortes |
@@ -222,7 +223,6 @@ precisa de licença paga (remotion.pro).
 ## O que falta do artista
 
 - **E-mail de booking** e o contato da M4 Bookings.
-- **Mais vídeos** para a seção Live, com o nome de cada festa (ele disse que manda).
 - Link do Spotify e das outras plataformas da bio.
 - Local do Psyclub Festival e datas do Psymind (o site mostra só o que está nos nomes dos arquivos).
 - Gênero musical como ele se apresenta (o site não diz um gênero porque o material não diz).

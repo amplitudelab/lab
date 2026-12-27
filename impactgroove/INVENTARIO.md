@@ -67,6 +67,21 @@ Quatro fotos (1500×2000) mandadas pelo dono: regata preta e off-white, frente e
 quadro 36 da visão 360° da loja oficial (phenyxco.com.br). Preços conferidos na loja em 27/12/2026:
 regata R$ 119,90, oversized R$ 139,90.
 
+## Vídeos de 27/12/2026 (do WhatsApp do Marcello, com festa e cidade)
+
+Os originais ficam com o dono, no computador dele. As versões para web estão em `amplitudelab/media-impactgroove`.
+
+| Arquivo | Festa | Cidade | Duração | Original |
+|---|---|---|---|---|
+| `IMG_6575.MP4` | Psy Festival | Monte Mor/SP | 1:07 | 1080×1920, H.264, 30 fps |
+| `IMG_6192.MOV` | Equinox | Mairiporã/SP | 0:31 | 2160×3840, HEVC HDR, 30 fps |
+| `IMG_4444.MOV` | Full Trance | Gravataí/RS | 0:59 | 1440×2560, HEVC HDR, 60 fps |
+| `IMG_2063.MOV` | Baile do Alissera | São José dos Campos/SP | 1:41 | 2160×3840, HEVC, 60 fps |
+| `IMG_2042.MP4` | Psylove | Medianeira/PR | 1:00 | 2160×3840, H.264, 30 fps |
+| `IMG_4082.MOV`, `IMG_4083.MOV` | Ted Trance | Mairiporã/SP | 0:53, 0:59 | 2560×1440, HEVC HDR, 50 fps |
+| `IMG_0911.MOV` | Missão Marte | Porto Velho/RO | 0:54 | 2160×3840, HEVC HDR, 60 fps |
+| `0167735C-….MOV` | Soft Trance on the Sea | Ubatuba/SP | 0:22 | 1080×1920, H.264, 60 fps |
+
 ## Áudio
 
 **Hoje a página toca "Ciranda pra Janaina" inteira**, do WAV mandado pelo Marcello em 27/12/2026 (4:56,28,
