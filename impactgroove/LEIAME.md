@@ -118,7 +118,7 @@ Não volte com isso.
 | História | "3, 2, 1" (uma batida por número) e o Marcello explode. A cada foto a cor dela (`fotos.historia` em `dados.json`) invade a seção em forma de estrela e a frase da vez acende. Troca sozinha a cada 3,3 s; com som, a cada 8 batidas; no toque também. Só roda com a seção na tela e não depende da rolagem. As fotos nascem do chão da seção, para a borda reta dos recortes não aparecer |
 | Live | 14 vídeos lado a lado (cinco por linha no desktop, dois no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`); os vídeos vão para o repositório de mídia, não para cá |
 | Retratos | Sete retratos que trocam sozinhos enquanto a seção está na tela; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
-| Parede de impacto | As 15 fotos e 30 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
+| Parede de impacto | As 15 fotos e 18 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
 | Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
 | Collab (campo azul) | Parceria com a Phenyx & Co. (pedido do dono, 27/12/2026): quatro fotos dele com a regata e as duas peças com preço, regata R$ 119,90 e oversized R$ 139,90. A miniatura abre a loja oficial. Preços e links em `collab` (`dados.json`): se a loja mudar o preço, mude aqui |
 | Selos (campo amarelo) | Psyfeature, Monkey Melodic Records, M4 Bookings |
@@ -164,16 +164,16 @@ Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm so
 | `midia:video/filmes/<id>.mp4`, `midia:video/noites/<id>.mp4` | Os 9 vídeos de 27/12/2026, no repositório **`amplitudelab/media-impactgroove`** (`site.midia` em `dados.json`; a CSP libera o endereço). Saem de `node impactgroove/midia.js`: 1080p, H.264 crf 22, som original, HDR convertido e metadados removidos |
 | `assets/audio/ciranda-pra-janaina-inteira.m4a` | A faixa da página, inteira (4:56) |
 | `assets/img/fotos/NN.webp`, `-m.webp` | As 15 fotos (recortes com alfa) |
-| `assets/img/quadros/<id>.webp`, `-m.webp` | 30 quadros tirados dos vídeos; `capa-<id>.jpg` são as capas dos cortes |
+| `assets/img/quadros/<id>.webp`, `-m.webp` | 18 quadros tirados dos vídeos; `capa-<id>.jpg` são as capas dos cortes |
 | `assets/img/` | Logo, estrela (e máscara), selos, M4B, ícones, `compartilhar.jpg`, capas dos vídeos do Remotion |
 | `assets/img/collab/` | Collab com a Phenyx & Co.: quatro fotos (e as `-m`) e a miniatura da oversized |
 | `assets/press/` | `impactgroove-presskit.zip` (15 fotos PNG, logos do Impact Groove e dos selos, release PT/EN) e os logos em PNG |
 
-Quadros da parede (id · vídeo · segundo): after-13/21/33/41/49/57/77/85/97 (novo aftermovie,
-13,2 · 21,5 · 33,2 · 41,5 · 49,4 · 57,2 · 77,3 · 85,2 · 97,4 s); lotus-06/16/46/66/76/111
-(6,5 · 16,2 · 46,3 · 66,2 · 76,2 · 111,3 s); psyclub-04/28/34; psymind-17/33/53 (vídeo
+Quadros da parede (id · vídeo · segundo): after-49/97 (novo aftermovie,
+49,4 · 97,4 s); lotus-16/46/66/76/111
+(16,2 · 46,3 · 66,2 · 76,2 · 111,3 s); psyclub-04/28; psymind-33/53 (vídeo
 "JANAINA"); palco-09/29/53 (vídeo "ANISHA PSYMIND"); festival-09/29 (vídeo de 18/03/2024);
-cabine-01/17/41 (vídeo de 24/04/2024); cogumelos-09 (IMG_2316). O número do id é o segundo
+cabine-01 (vídeo de 24/04/2024); cogumelos-09 (IMG_2316). O número do id é o segundo
 (arredondado para baixo).
 
 As imagens saíram com o `sharp`; os vídeos com o ffmpeg que vem no Remotion

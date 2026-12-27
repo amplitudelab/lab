@@ -57,7 +57,7 @@ site como figurinhas sobre os campos de cor da identidade.
 "Janaina" e "Anisha" nos nomes dos arquivos parecem ser faixas (no SoundCloud dele há "Ciranda pra
 Janaina"), não lugares nem pessoas. O som do vídeo "JANAINA" é um trecho dela, usado na página até chegar o WAV.
 
-Os quadros da parede (30) estão listados em `dados.json` (`quadros`); o segundo de cada um está
+Os quadros da parede (18) estão listados em `dados.json` (`quadros`); o segundo de cada um está
 em `LEIAME.md`.
 
 ## Collab com a Phenyx & Co. (27/12/2026)
