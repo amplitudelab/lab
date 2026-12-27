@@ -94,12 +94,12 @@
   },
   "quadros": [
     ["lotus-46", "lotus"], 
-    ["festival-09", "festival"], ["after-57", "after"], ["lotus-06", "lotus"], ["cabine-17", "cabine"], ["palco-29", "palco"],
-    ["after-21", "after"], ["psymind-33", "psymind"], ["lotus-66", "lotus"], ["after-85", "after"], ["psyclub-04", "psyclub"],
-    ["cogumelos-09", "cogumelos"], ["after-33", "after"], ["lotus-16", "lotus"], ["palco-09", "palco"], ["after-97", "after"],
-    ["cabine-41", "cabine"], ["psymind-17", "psymind"], ["after-13", "after"], ["lotus-76", "lotus"], ["psyclub-28", "psyclub"],
-    ["after-41", "after"], ["festival-29", "festival"], ["psymind-53", "psymind"], ["after-49", "after"], ["lotus-111", "lotus"],
-    ["cabine-01", "cabine"], ["psyclub-34", "psyclub"], ["palco-53", "palco"], ["after-77", "after"]
+    ["festival-09", "festival"], ["palco-29", "palco"],
+    ["psymind-33", "psymind"], ["lotus-66", "lotus"], ["psyclub-04", "psyclub"],
+    ["cogumelos-09", "cogumelos"], ["lotus-16", "lotus"], ["palco-09", "palco"], ["after-97", "after"],
+    ["lotus-76", "lotus"], ["psyclub-28", "psyclub"],
+    ["festival-29", "festival"], ["psymind-53", "psymind"], ["after-49", "after"], ["lotus-111", "lotus"],
+    ["cabine-01", "cabine"], ["palco-53", "palco"]
   ],
   "collab": {
     "marca": "Phenyx & Co.",
