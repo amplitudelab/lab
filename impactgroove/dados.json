@@ -18,7 +18,7 @@
   ],
   "contato": {
     "email": "",
-    "whatsapp": "",
+    "whatsapp": "5582998174761",
     "instagram_dm": "https://ig.me/m/impactgroove",
     "agencia": "M4 Bookings"
   },
@@ -41,7 +41,7 @@
     "onda": "onda.json"
   },
   "demons": {
-    "soundcloud": "https://soundcloud.com/impactgroove/demons-of-pain-kova-impact-groove-remix-preview"
+    "soundcloud": "https://soundcloud.com/oficialkova/demons-of-pain-kova-impact-groove-remix1s-infected-mushroom-contest-by-polyverse-music"
   },
   "faixas": [
     { "titulo": "My LSD Song", "creditos": "BLiSS · Impact Groove remix", "nota_id": "free", "url": "https://soundcloud.com/impactgroove/mylsdsongrmx" },
@@ -56,7 +56,7 @@
     { "titulo": "Psymind, São Paulo 2025", "creditos": "Impact Groove · set gravado ao vivo", "nota_id": "set", "url": "https://soundcloud.com/impactgroove/impact-groove-set-psymind" }
   ],
   "noites": [
-    { "id": "principal", "titulo": "Aftermovie", "ano": "", "lugar": "", "formato": "v", "loop": "assets/video/noites/principal.mp4", "loop_m": "assets/video/noites/principal-m.mp4", "capa": "assets/img/quadros/capa-principal.jpg", "filme": "assets/video/after/principal.mp4", "duracao": 121 },
+    { "id": "principal", "titulo": "All Trip", "ano": "", "lugar": "Francisco Beltrão/PR", "subtitulo_id": "novo", "formato": "v", "loop": "assets/video/noites/principal.mp4", "loop_m": "assets/video/noites/principal-m.mp4", "capa": "assets/img/quadros/capa-principal.jpg", "filme": "assets/video/after/principal.mp4", "duracao": 121 },
     { "id": "lotus", "titulo": "Lótus Open Air", "ano": "2022", "lugar": "", "formato": "h", "loop": "assets/video/noites/lotus.mp4", "loop_m": "assets/video/noites/lotus-m.mp4", "capa": "assets/img/quadros/capa-lotus.jpg", "filme": "assets/video/after/lotus.mp4", "duracao": 120, "credito": "2FU" },
     { "id": "psymind", "titulo": "Psymind", "ano": "", "lugar": "", "formato": "v", "loop": "assets/video/noites/psymind.mp4", "loop_m": "assets/video/noites/psymind-m.mp4", "capa": "assets/img/quadros/capa-psymind.jpg", "filme": "assets/video/after/psymind.mp4", "duracao": 88 },
     { "id": "palco", "titulo": "Psymind", "ano": "", "lugar": "", "formato": "h", "subtitulo_id": "vista_cabine", "loop": "assets/video/noites/palco.mp4", "loop_m": "assets/video/noites/palco-m.mp4", "capa": "assets/img/quadros/capa-palco.jpg", "filme": "", "duracao": 0 },
@@ -109,7 +109,7 @@
     "groove": "assets/video/groove.mp4"
   },
   "press": {
-    "link": "",
+    "link": "https://www.dropbox.com/scl/fo/6kv6u989uivp6mdd0snxl/h?rlkey=b7ou68wtbpytgulr1hj6aje47&st=b0f1riaw&dl=0",
     "zip": "assets/press/impactgroove-presskit.zip",
     "logos": [
       { "id": "logo-branco", "arquivo": "assets/press/impact-groove-logo-branco.png", "fundo": "escuro" },

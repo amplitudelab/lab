@@ -119,8 +119,8 @@ function pagina(L) {
 
   const noites = D.noites.map((n) => {
     const sub = n.subtitulo_id ? L.live[n.subtitulo_id] : '';
-    const meta = [n.ano, sub, n.duracao ? (n.duracao < 60 ? n.duracao + ' ' + L.live.s : Math.round(n.duracao / 60) + ' ' + L.live.min) : '', n.credito ? `${L.live.filmado_por} ${n.credito}` : ''].filter(Boolean).join(' · ');
-    const nome = n.id === 'principal' ? L.live.novo : n.titulo;
+    const meta = [n.lugar, n.ano, sub, n.duracao ? (n.duracao < 60 ? n.duracao + ' ' + L.live.s : Math.round(n.duracao / 60) + ' ' + L.live.min) : '', n.credito ? `${L.live.filmado_por} ${n.credito}` : ''].filter(Boolean).join(' · ');
+    const nome = n.titulo;
     const video = `<video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${R}${n.capa}" data-src="${R}${n.loop}" data-src-m="${R}${n.loop_m}"></video>`;
     return `
         <article class="noite" id="noite-${n.id}" aria-labelledby="noite-t-${n.id}">
@@ -467,7 +467,7 @@ ${noites}
         <p class="booking-agencia"><span>${esc(L.booking.agencia)}</span><img src="${R}assets/img/m4b-branco.webp" width="${dimensoes('assets/img/m4b-branco.webp')[0]}" height="${dimensoes('assets/img/m4b-branco.webp')[1]}" alt="M4 Bookings" loading="lazy" decoding="async"></p>
         <div class="acoes">
           ${contatos}
-          <a class="botao botao--linha" ${pressAttr}>${esc(L.booking.press)}</a>
+          <a class="botao botao--linha" ${pressAttr}>${esc(D.press.link ? L.press.abrir : L.booking.press)}</a>
         </div>
       </div>
       <form class="pedido" data-canal="${esc(canalPrincipal)}" data-ola="${esc(L.booking.msg_ola)}" data-ok="${esc(L.booking.enviado)}" data-ok-sem-copia="${esc(L.booking.enviado_sem_copia)}" novalidate>
@@ -493,7 +493,7 @@ ${noites}
       <h2 class="secao-titulo" id="press-t">${esc(L.press.titulo)}</h2>
     </header>
     ${D.press.link || existe(D.press.zip) ? `<a class="press-zip" ${pressAttr}>
-      <span class="press-zip-texto"><span class="press-zip-titulo">${esc(L.press.zip)}</span><span class="press-zip-inclui">${esc(L.press.zip_inclui)}</span></span>
+      <span class="press-zip-texto"><span class="press-zip-titulo">${esc(L.press.zip)}</span><span class="press-zip-inclui">${esc(D.press.link ? L.press.link_inclui : L.press.zip_inclui)}</span></span>
       <span class="press-dados">${D.press.link ? ICONE.fora + esc(L.press.abrir) : `${ICONE.baixar}ZIP · ${tamanho(D.press.zip)}`}</span>
     </a>` : ''}
     <div class="press-bios">

@@ -60,12 +60,12 @@ pessoas não se traduzem.
   "JANAINA PSYMIND" do press kit), copiado sem recodificar, até 76 s. É um **trecho editado**, com
   gritos da pista na pausa. Quando chegar o master, troque o áudio e refaça os tempos em `destaque`
   (`dados.json`) e `onda.json` (um valor por batida).
-- **Demons of Pain**: o player abre a faixa do perfil dele (prévia de 3min17). A versão inteira está
-  no perfil do Kova, parceiro no remix:
-  `soundcloud.com/oficialkova/demons-of-pain-kova-impact-groove-remix1s-infected-mushroom-contest-by-polyverse-music`.
-  Para trocar: `demons.soundcloud` em `dados.json`.
-- **Telefone na bio do SoundCloud** (lido em 27/12/2026): "For Bookings: (82) 9 9817-4761". Não está
-  no site; confirmar com o artista antes de pôr em `contato.whatsapp`.
+- **Demons of Pain**: desde 27/12/2026 o player abre a versão inteira (7:46), do perfil do Kova,
+  parceiro no remix (pedido do artista). Para trocar: `demons.soundcloud` em `dados.json`.
+- **WhatsApp de booking**: (82) 9 9817-4761, confirmado pelo artista em 27/12/2026
+  (`contato.whatsapp`). O formulário abre o WhatsApp com o pedido escrito.
+- **Press kit**: link do Dropbox mandado pelo artista em 27/12/2026 (`press.link`).
+- **Novo aftermovie**: All Trip, Francisco Beltrão/PR (nome dado pelo artista em 27/12/2026).
 - **Spotify**: a busca pede login, então o site não tem link do Spotify. Falta o link do artista.
 - **Agência**: a pasta "logos agencia m4bookings (OBRIGATÓRIO)" do press kit. Não há contato da
   agência no material.
@@ -121,7 +121,7 @@ Não volte com isso.
 | Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
 | Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
 | Selos (campo amarelo) | Psyfeature, Monkey Melodic Records, M4 Bookings |
-| Booking (campo de fogo) | Formulário que copia o pedido e abre a DM do Instagram |
+| Booking (campo de fogo) | Formulário que copia o pedido e abre o WhatsApp com ele escrito |
 | Press kit (campo de estúdio) | ZIP (ou o link do artista, se `press.link` em `dados.json` estiver preenchido), bios PT/EN para copiar, logos |
 
 Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm sozinhas.
@@ -219,14 +219,11 @@ precisa de licença paga (remotion.pro).
 
 ## O que falta do artista
 
-- **Contato de booking**: e-mail e/ou WhatsApp confirmados, e o contato da M4 Bookings. Hoje o
-  canal é a DM do Instagram (`contato` em `dados.json`).
+- **E-mail de booking** e o contato da M4 Bookings.
 - **Master de "Ciranda pra Janaina"** (WAV ou MP3 320), para tocar a faixa inteira.
 - **Mais vídeos** para a seção Live, com o nome de cada festa (ele disse que manda).
-- **Link do press kit dele**, para `press.link`. Sem ele, os botões baixam o ZIP do site.
 - Link do Spotify e das outras plataformas da bio.
-- Nome e local do evento do novo aftermovie e do Psyclub Festival, e datas do Psymind (o site
-  mostra só o que está nos nomes dos arquivos).
+- Local do Psyclub Festival e datas do Psymind (o site mostra só o que está nos nomes dos arquivos).
 - Gênero musical como ele se apresenta (o site não diz um gênero porque o material não diz).
 - Release em inglês revisado por ele (o do site foi escrito a partir do português).
 - Domínio próprio, para tirar o `noindex` (`site.indexar` e `site.base` em `dados.json`).
