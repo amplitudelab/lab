@@ -157,9 +157,14 @@
   } else surge.forEach(function (el) { el.classList.add('visto'); });
 
   /* ================= Vídeos ================= */
+  // Só endereço do próprio site entra no vídeo.
+  function poeEndereco(v, endereco) {
+    var u = new URL(endereco, location.href);
+    if (u.origin === location.origin) v.setAttribute('src', u.pathname);
+  }
   function poeFonte(v) {
     if (v.getAttribute('src')) return;
-    v.src = v.getAttribute(leve() && v.hasAttribute('data-src-m') ? 'data-src-m' : 'data-src');
+    poeEndereco(v, v.getAttribute(leve() && v.hasAttribute('data-src-m') ? 'data-src-m' : 'data-src'));
   }
   function podeVideo() { return !(reduz() || economia || movimentoParado || document.hidden); }
   function liga(v) {
@@ -476,7 +481,7 @@
       o.classList.toggle('aberto', eu);
       if (!eu) { desliga(v); return; }
       if (!podeVideo()) return;
-      if (!v.getAttribute('src')) { v.src = v.getAttribute('data-previa'); v.addEventListener('playing', function () { v.classList.add('tocando'); }, { once: true }); }
+      if (!v.getAttribute('src')) { poeEndereco(v, v.getAttribute('data-previa')); v.addEventListener('playing', function () { v.classList.add('tocando'); }, { once: true }); }
       var p = v.play(); if (p && p.catch) p.catch(function () { /* fica a capa */ });
     });
   }
