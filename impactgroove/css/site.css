@@ -486,6 +486,30 @@ main { overflow-x: clip; }
 .faixa-sc .i-fora { grid-area: ic; width: 16px; height: 16px; fill: none; stroke: currentColor; opacity: .6; }
 .i-fora { fill: none !important; }
 
+/* ---------- Collab com a Phenyx & Co.: a água azul da estampa ---------- */
+.collab { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, var(--noite), #123f9c 55%, var(--noite)); padding: clamp(80px, 12vh, 140px) 0; }
+.collab::before { content: ''; position: absolute; z-index: -1; right: -14%; top: -8%; width: 80vmin; aspect-ratio: 1; background: rgba(120, 190, 255, .13); -webkit-mask: var(--mascara) center / contain no-repeat; mask: var(--mascara) center / contain no-repeat; rotate: -10deg; scale: calc(1 + var(--bumbo) * .05); }
+.collab-marcas { margin: 18px 0 0; font-weight: 800; font-stretch: 85%; font-size: clamp(20px, 2.4vw, 32px); line-height: 1.15; color: var(--fita); }
+.collab .secao-intro { opacity: 1; }
+.collab-fotos, .collab-pecas { list-style: none; margin: 40px auto 0; padding: 0 var(--margem); max-width: var(--largura); display: grid; gap: 22px; }
+.collab-fotos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.collab-foto { aspect-ratio: 3 / 4; overflow: hidden; box-shadow: 7px 7px 0 var(--tinta); }
+.collab-foto:nth-child(even) { translate: 0 22px; }
+.collab-img { width: 100%; height: 100%; object-fit: cover; scale: calc(1 + var(--bumbo) * .015); }
+.collab-dica { max-width: var(--largura); margin: 62px auto 0; padding: 0 var(--margem); opacity: 1; }
+.collab-pecas { margin-top: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.collab-peca { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); height: 100%; background: var(--papel); color: var(--tinta); text-decoration: none; box-shadow: 9px 9px 0 var(--fita); transition: translate .18s, box-shadow .18s; }
+.collab-peca:hover { translate: -3px -3px; box-shadow: 12px 12px 0 var(--fogo); }
+.collab-mini { aspect-ratio: 3 / 4; overflow: hidden; background: var(--azul); }
+.collab-mini--recorte { background: radial-gradient(circle at 50% 40%, #8cc4ff, var(--azul) 75%); }
+.collab-mini img { width: 100%; height: 100%; object-fit: cover; transition: scale .4s; }
+.collab-peca:hover .collab-mini img, .collab-peca:focus-visible .collab-mini img { scale: 1.06; }
+.collab-dados { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; padding: 20px 24px; }
+.collab-nome { font-weight: 800; font-stretch: 85%; text-transform: uppercase; font-size: clamp(18px, 2vw, 26px); line-height: 1.05; }
+.collab-preco { font-weight: 900; font-stretch: 100%; font-size: clamp(28px, 3.4vw, 46px); line-height: 1; letter-spacing: -.02em; white-space: nowrap; }
+.collab-ver { display: inline-flex; align-items: center; gap: .5em; font-weight: 700; font-size: 15px; line-height: 1.2; text-decoration: underline; text-underline-offset: 4px; }
+.collab-fim { max-width: var(--largura); margin: 40px auto 0; padding: 0 var(--margem); }
+
 /* ---------- Selos (campo amarelo) ---------- */
 .selos { background: var(--fita); color: var(--tinta); padding: clamp(70px, 10vh, 120px) 0; }
 .selos-lista { list-style: none; margin: 40px auto 0; padding: 0 var(--margem); max-width: var(--largura); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -625,6 +649,12 @@ dialog::backdrop { background: rgba(10, 10, 11, .92); backdrop-filter: blur(6px)
 
   .musica-grade, .booking-grade, .press-bios { grid-template-columns: 1fr; }
   .selos-lista, .press-logos { grid-template-columns: 1fr; }
+  .collab-fotos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .collab-foto:nth-child(even) { translate: none; }
+  .collab-dica { margin-top: 36px; }
+  .collab-pecas { grid-template-columns: 1fr; }
+  .collab-peca { grid-template-columns: 38vw minmax(0, 1fr); }
+  .collab-dados { padding: 14px 16px; }
   .campos { grid-template-columns: 1fr; }
   .press-zip { flex-direction: column; align-items: flex-start; }
   .faixa-sc a { grid-template-columns: 3ch minmax(0, 1fr) 18px; grid-template-areas: 'n nome ic' 'n cred ic' 'n nota ic'; }

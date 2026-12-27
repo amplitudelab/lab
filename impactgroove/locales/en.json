@@ -44,6 +44,7 @@
     "live": "Live",
     "retratos": "Portraits",
     "musica": "Music",
+    "collab": "Collab",
     "booking": "Booking",
     "press": "Press kit"
   },
@@ -178,6 +179,25 @@
     "player": "Open the SoundCloud player",
     "player_aviso": "The player only loads when you ask for it.",
     "plataformas": "Where to listen and follow"
+  },
+  "collab": {
+    "rotulo": "Collab · psychedelic streetwear",
+    "titulo": "Wear the impact",
+    "texto": "Phenyx & Co. made an Impact Groove piece: the \"Exclusive Collab Edition\", with the blue artwork on the back and the brand's phoenix on the chest.",
+    "dica": "Tap a piece to see it at the official store",
+    "ver": "See it at the official store",
+    "loja": "Go to the Phenyx & Co. store",
+    "nota": "Sales, sizes and shipping are handled by Phenyx & Co. Prices in Brazilian reais.",
+    "pecas": {
+      "regata": "Sleeveless tee",
+      "oversized": "Oversized T-shirt"
+    },
+    "fotos": {
+      "regata-preta-costas": "Marcello from behind in the black sleeveless collab tee: the Impact Groove name in an arch and the blue figure rising from the water",
+      "regata-off-frente": "Marcello smiling in the off-white sleeveless collab tee, with the blue Phenyx & Co. phoenix on the chest",
+      "regata-off-costas": "Marcello from behind, pointing at the artwork on the off-white sleeveless tee",
+      "regata-preta-frente": "Marcello facing forward in the black sleeveless tee, with the blue Phenyx & Co. phoenix on the chest"
+    }
   },
   "selos": {
     "rotulo": "Labels",

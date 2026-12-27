@@ -60,6 +60,13 @@ Janaina"), não lugares nem pessoas. O som do vídeo "JANAINA" é a música da p
 Os quadros da parede (34) estão listados em `dados.json` (`quadros`); o segundo de cada um está
 em `LEIAME.md`.
 
+## Collab com a Phenyx & Co. (27/12/2026)
+
+Quatro fotos (1500×2000) mandadas pelo dono: regata preta e off-white, frente e costas
+(`assets/img/collab/regata-*.webp`). A miniatura da oversized (`oversized-costas.webp`) é um recorte do
+quadro 36 da visão 360° da loja oficial (phenyxco.com.br). Preços conferidos na loja em 27/12/2026:
+regata R$ 119,90, oversized R$ 139,90.
+
 ## Áudio
 
 **Hoje a página toca "Ciranda pra Janaina"** (som do vídeo "JANAINA PSYMIND"): 146 BPM, bumbo em

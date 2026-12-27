@@ -168,6 +168,19 @@ function pagina(L) {
   const redes = D.redes.map((r) => `<li><a href="${esc(r.url)}" ${fora()}><span class="rede-nome">${esc(r.nome)}</span><span class="rede-rotulo">${esc(r.rotulo)}</span>${ICONE.fora}<span class="sr">(${esc(L.ui.abrir_nova)})</span></a></li>`).join('\n          ');
   const selos = D.selos.map((s) => `<li class="selo"><img src="${R}${s.img}" width="${dimensoes(s.img)[0]}" height="${dimensoes(s.img)[1]}" alt="${esc(s.nome)}" loading="lazy" decoding="async"><span class="selo-nome notranslate" translate="no">${esc(s.nome)}</span><span class="selo-papel">${esc(L.selos[s.papel_id])}</span></li>`).join('\n        ');
 
+  // Collab de roupa: fotos dele com a peça e, embaixo, as peças com preço. A miniatura leva à loja oficial.
+  const C = D.collab;
+  const preco = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+  const collabFotos = C.fotos.map((id) => `<li class="collab-foto">${img(R, `assets/img/collab/${id}.webp`, L.collab.fotos[id], 'collab-img', '(min-width: 900px) 23vw, 46vw')}</li>`).join('\n        ');
+  const collabPecas = C.pecas.map((p) => `<li><a class="collab-peca" href="${esc(p.url)}" ${fora()}>
+          <span class="collab-mini${p.recorte ? ' collab-mini--recorte' : ''}">${img(R, p.img, '', '', '(min-width: 900px) 200px, 38vw')}</span>
+          <span class="collab-dados">
+            <span class="collab-nome">${esc(L.collab.pecas[p.id])}</span>
+            <span class="collab-preco">${preco(p.preco)}</span>
+            <span class="collab-ver">${esc(L.collab.ver)}${ICONE.fora}<span class="sr">(${esc(L.ui.abrir_nova)})</span></span>
+          </span>
+        </a></li>`).join('\n        ');
+
   const contatos = [
     contato.email && `<a class="botao botao--tinta" href="mailto:${esc(contato.email)}">${esc(contato.email)}${ICONE.seta}</a>`,
     contato.whatsapp && `<a class="botao botao--tinta" href="https://wa.me/${esc(contato.whatsapp.replace(/\D/g, ''))}" ${fora()}>WhatsApp${ICONE.seta}</a>`,
@@ -261,6 +274,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
       <li><a href="#live">${esc(L.nav.live)}</a></li>
       <li><a href="#retratos">${esc(L.nav.retratos)}</a></li>
       <li><a href="#musica">${esc(L.nav.musica)}</a></li>
+      <li><a href="#collab">${esc(L.nav.collab)}</a></li>
       <li><a href="#press">${esc(L.nav.press)}</a></li>
       <li><a class="topo-booking" href="#booking">${esc(L.nav.booking)}</a></li>
     </ul>
@@ -444,6 +458,26 @@ ${noites}
         <ol class="faixas-lista">${faixas}
         </ol>
       </div>
+    </div>
+  </section>
+
+  <section class="collab" id="collab" data-cor="tinta" aria-labelledby="collab-t">
+    <header class="secao-cab">
+      <p class="rotulo">${esc(L.collab.rotulo)}</p>
+      <h2 class="secao-titulo" id="collab-t">${esc(L.collab.titulo)}</h2>
+      <p class="collab-marcas notranslate" translate="no">Impact Groove <span aria-hidden="true">×</span> ${esc(C.marca)}</p>
+      <p class="secao-intro">${esc(L.collab.texto)}</p>
+    </header>
+    <ul class="collab-fotos">
+        ${collabFotos}
+    </ul>
+    <p class="nota collab-dica">${esc(L.collab.dica)}</p>
+    <ul class="collab-pecas">
+        ${collabPecas}
+    </ul>
+    <div class="collab-fim">
+      <a class="botao botao--fita" href="${esc(C.loja)}" ${fora()}>${esc(L.collab.loja)}${ICONE.fora}<span class="sr">(${esc(L.ui.abrir_nova)})</span></a>
+      <p class="nota">${esc(L.collab.nota)}</p>
     </div>
   </section>
 

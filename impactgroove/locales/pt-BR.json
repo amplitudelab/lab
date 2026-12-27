@@ -44,6 +44,7 @@
     "live": "Live",
     "retratos": "Retratos",
     "musica": "Música",
+    "collab": "Collab",
     "booking": "Booking",
     "press": "Press kit"
   },
@@ -178,6 +179,25 @@
     "player": "Abrir o player do SoundCloud",
     "player_aviso": "O player só carrega quando você pede.",
     "plataformas": "Onde ouvir e seguir"
+  },
+  "collab": {
+    "rotulo": "Collab · streetwear psicodélico",
+    "titulo": "Vista o impacto",
+    "texto": "A Phenyx & Co. fez uma peça do Impact Groove: \"Exclusive Collab Edition\", com a arte azul nas costas e a fênix da marca no peito.",
+    "dica": "Toque na peça para ver na loja oficial",
+    "ver": "Ver na loja oficial",
+    "loja": "Ir para a loja da Phenyx & Co.",
+    "nota": "Venda, tamanhos e entrega são com a Phenyx & Co.",
+    "pecas": {
+      "regata": "Regata",
+      "oversized": "Camiseta oversized"
+    },
+    "fotos": {
+      "regata-preta-costas": "Marcello de costas com a regata preta da collab: o nome Impact Groove em arco e a figura azul saindo da água",
+      "regata-off-frente": "Marcello sorrindo com a regata off-white da collab, a fênix azul da Phenyx & Co. no peito",
+      "regata-off-costas": "Marcello de costas, apontando para a arte da regata off-white",
+      "regata-preta-frente": "Marcello de frente com a regata preta, a fênix azul da Phenyx & Co. no peito"
+    }
   },
   "selos": {
     "rotulo": "Selos",

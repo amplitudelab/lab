@@ -120,6 +120,7 @@ Não volte com isso.
 | Retratos | Sete retratos que trocam sozinhos enquanto a seção está na tela; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
 | Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
 | Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
+| Collab (campo azul) | Parceria com a Phenyx & Co. (pedido do dono, 27/12/2026): quatro fotos dele com a regata e as duas peças com preço, regata R$ 119,90 e oversized R$ 139,90. A miniatura abre a loja oficial. Preços e links em `collab` (`dados.json`): se a loja mudar o preço, mude aqui |
 | Selos (campo amarelo) | Psyfeature, Monkey Melodic Records, M4 Bookings |
 | Booking (campo de fogo) | Formulário que copia o pedido e abre o WhatsApp com ele escrito |
 | Press kit (campo de estúdio) | ZIP (ou o link do artista, se `press.link` em `dados.json` estiver preenchido), bios PT/EN para copiar, logos |
@@ -164,6 +165,7 @@ Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm so
 | `assets/img/fotos/NN.webp`, `-m.webp` | As 15 fotos (recortes com alfa) |
 | `assets/img/quadros/<id>.webp`, `-m.webp` | 34 quadros tirados dos vídeos; `capa-<id>.jpg` são as capas dos cortes |
 | `assets/img/` | Logo, estrela (e máscara), selos, M4B, ícones, `compartilhar.jpg`, capas dos vídeos do Remotion |
+| `assets/img/collab/` | Collab com a Phenyx & Co.: quatro fotos (e as `-m`) e a miniatura da oversized |
 | `assets/press/` | `impactgroove-presskit.zip` (15 fotos PNG, logos do Impact Groove e dos selos, release PT/EN) e os logos em PNG |
 
 Quadros da parede (id · vídeo · segundo): after-09/13/21/33/41/45/49/57/77/85/97 (novo aftermovie,

@@ -91,6 +91,15 @@
     ["after-41", "after"], ["festival-29", "festival"], ["psymind-53", "psymind"], ["after-49", "after"], ["lotus-111", "lotus"],
     ["cabine-01", "cabine"], ["psyclub-34", "psyclub"], ["palco-53", "palco"], ["after-77", "after"]
   ],
+  "collab": {
+    "marca": "Phenyx & Co.",
+    "loja": "https://www.phenyxco.com.br/",
+    "fotos": ["regata-preta-costas", "regata-off-frente", "regata-off-costas", "regata-preta-frente"],
+    "pecas": [
+      { "id": "regata", "preco": 119.9, "img": "assets/img/collab/regata-preta-costas.webp", "url": "https://www.phenyxco.com.br/#cat-cavada" },
+      { "id": "oversized", "preco": 139.9, "img": "assets/img/collab/oversized-costas.webp", "recorte": true, "url": "https://www.phenyxco.com.br/#cat-oversized" }
+    ]
+  },
   "selos": [
     { "id": "psyfeature", "nome": "Psyfeature", "img": "assets/img/selo-psyfeature.webp", "papel_id": "selo" },
     { "id": "monkey-melodic", "nome": "Monkey Melodic Records", "img": "assets/img/selo-monkey-melodic.webp", "papel_id": "selo_mx" }
