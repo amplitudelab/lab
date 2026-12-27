@@ -5,7 +5,7 @@
   "meta": {
     "titulo": "Éden · DJ · Progressive and Melodic",
     "descricao": "Éden is the project of DJ Nathan Santos: deep atmospheres, immersive beats and melodies that stir emotion, from melodic to progressive.",
-    "og_alt": "Éden logo, with the lotus flower, on a dark background"
+    "og_alt": "The full Éden logo over the flower made from the festival video"
   },
   "ui": {
     "pular_conteudo": "Skip to content",
@@ -27,13 +27,13 @@
     "proxima": "Next",
     "assistir": "Watch with sound",
     "s": "s",
-    "min": "min"
+    "min": "min",
+    "pular": "Skip intro"
   },
   "nav": {
     "jornada": "Journey",
     "retratos": "Portraits",
     "ao_vivo": "Live",
-    "galeria": "Gallery",
     "press": "Press kit",
     "booking": "Booking"
   },
@@ -52,8 +52,8 @@
     "linha2": "Immersive beats. Melodies that stir emotion.",
     "jornada": "Start the journey",
     "booking": "Booking",
-    "agora": "You are hearing this very moment: Éden live, recorded on the dance floor.",
-    "agora_mudo": "Turn the sound on: the music of this page is this video, Éden live.",
+    "agora": "The sound and the flower are Éden live, recorded on the dance floor.",
+    "agora_mudo": "The flower is made from the video of Éden live. Turn the sound on to hear it.",
     "rolar": "Scroll"
   },
   "sobre": {
@@ -70,8 +70,8 @@
   "jornada": {
     "rotulo": "The journey",
     "titulo": "From melodic introspection to the peak of progressive",
-    "dica": "Scroll slowly: the sound opens up with the night.",
-    "dica_mudo": "Scroll slowly. With the sound on, it opens up with the night.",
+    "dica": "The flower and the sound open together as you scroll.",
+    "dica_mudo": "The flower opens as you scroll. Turn the sound on and it opens too.",
     "som": "Sound",
     "etapas": [
       {
@@ -100,7 +100,7 @@
   "retratos": {
     "rotulo": "Portraits",
     "titulo": "A sensory experience",
-    "dica": "Scroll to open each petal."
+    "nota": "Tap a photo to enlarge."
   },
   "influencias": {
     "rotulo": "Influences",
@@ -120,13 +120,6 @@
       "pista": "In the middle of the floor",
       "barco": "On the boat"
     }
-  },
-  "galeria": {
-    "rotulo": "Gallery",
-    "titulo": "The garden",
-    "nota": "Press kit photos and stills from the nights. Tap to enlarge.",
-    "foto": "Press kit photo",
-    "quadro": "Video still"
   },
   "fotos": {
     "01": "Éden in a denim jacket and glasses, looking to the side",
@@ -163,7 +156,7 @@
     "lingua_pt": "Portuguese",
     "lingua_en": "English",
     "logos_titulo": "Logos",
-    "logos_nota": "PNG with a transparent background.",
+    "logos_nota": "The full logo, as PNG with a transparent background and as SVG.",
     "logo_nomes": {
       "branco": "Éden white, for dark backgrounds",
       "preto": "Éden black, for light backgrounds",

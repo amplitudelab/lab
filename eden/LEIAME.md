@@ -4,13 +4,15 @@ Site do DJ **Éden** (Nathan Santos, Progressive e Melódico), no grupo "Sites d
 Amplitude Lab: `amplitudelab.github.io/lab/eden/` (português) e `.../eden/en/` (inglês). Tudo fica
 nesta pasta (fontes, fotos, vídeos, áudio), sem CDN, sem biblioteca e sem nada de fora.
 
-**A ideia:** o release resume o Éden numa frase, "da introspecção melódica ao ápice dançante do
-progressive". O site é essa jornada. A música da página é o próprio Éden ao vivo (o vídeo do
-festival): o toque da entrada liga a gravação no breakdown, 16 batidas antes do drop, e a abertura
-feita no Remotion desenha o lótus do logo no silêncio e abre a janela para o festival no drop. Na
-primeira tela, o vídeo que se vê é o som que se ouve, no mesmo segundo. Na seção "A jornada", a
-rolagem passa por cinco noites e **abre o filtro do som**: começa abafado (introspecção) e chega
-inteiro no ápice.
+**A ideia (reforma de 27/12/2026):** o teto do festival em que ele tocou já é uma flor. O site faz
+uma flor viva com os vídeos dele: cada pétala é a gravação espelhada, desenhada em WebGL, e ela
+acompanha a página inteira. A primeira tela começa com o contorno do logotipo no escuro; o toque liga
+a gravação 16 batidas antes do drop, o logotipo se preenche e, no drop, a flor abre. Na jornada, a
+rolagem abre a flor e o filtro do som juntos. Retratos e press kit são claros (o amanhecer).
+
+**Logotipo: só inteiro.** Pedido do dono: a versão cortada (o lótus solto, ou as letras sem ele) não se
+usa em lugar nenhum. O logo completo foi vetorizado a partir do JPG: `assets/logo.json` (peças, para a
+animação) e `assets/press/eden-logo-*.svg`. A largura dele é limitada pela tela, com folga dos lados.
 
 ## Como mexer
 
@@ -21,7 +23,8 @@ inteiro no ápice.
 | Textos em inglês | `locales/en.json` |
 | Estrutura da página (HTML) | `gerar.js` |
 | Visual | `css/site.css` |
-| Comportamento (entrada, som, filtro, cenas, galeria, player, booking) | `js/app.js` |
+| Comportamento (entrada, som, filtro, jornada, retratos, player, booking) | `js/app.js` |
+| A flor (shader) | `js/flor.js`; posição, tamanho, abertura, cor e luz por seção em `data-flor` / `data-flor-m`, no `gerar.js` |
 | Escolha de idioma na chegada | `js/idioma.js` |
 
 Depois de mudar `dados.json`, `locales/` ou `gerar.js`, rode:
@@ -43,9 +46,7 @@ agências não se traduzem.
 - **Release, fotos, logos antigos, logo da Poiesis e 5 vídeos**: pasta "PRESSKIT - ÉDEN" no Google
   Drive (baixada em 29/11/2026). **Logo novo e vídeo do festival**: mandados pelo dono no chat.
   Inventário completo em `INVENTARIO.md`.
-- **Logo novo**: veio em JPG com o xadrez de "transparente" desenhado. A tinta preta virou canal
-  alfa (limiar entre cinza 28 e 172). Versões branca e preta, o lótus sozinho (`lotus.webp`, do
-  x 1138 em diante) e as letras sozinhas (`letras.webp`, só para o Remotion).
+- **Logo novo**: veio em JPG com o xadrez de "transparente" desenhado; virou transparência e depois vetor.
 - **Música da página**: o som do vídeo do festival (ver "Som").
 - **Perfis públicos**: procurei SoundCloud e Instagram do Éden e da Poiesis Bookings e não achei
   nada que desse para confirmar. Por isso o site não tem redes nem contato direto.
@@ -71,55 +72,34 @@ redirecionamento (para testes).
 
 - **A gravação**: `assets/audio/eden-ao-vivo.m4a`, o som do vídeo do festival (87 s). 145 BPM,
   bumbo em 0,276 s, drop em 47,448 s. Valores em `dados.json` (`som`).
-- **A entrada**: o navegador não deixa som começar sem um toque. A página abre em "Toda jornada
-  começa no silêncio." com o botão "Entrar no Éden". O toque liga a gravação em 40,827 s (16
-  batidas antes do drop) e dispara a abertura, que segue o relógio da gravação. "Entrar sem som"
-  também existe.
-- Se a abertura não começar em 4 s, a página abre; nunca passa de 11 s. Clique, tecla ou rolagem
-  pulam a abertura. `?semabertura` tira a entrada e a abertura, e quem chega por um link com
-  `#seção` entra direto.
+- **A entrada**: o navegador não deixa som começar sem um toque. O toque liga a gravação em 40,827 s
+  (16 batidas antes do drop) e a flor abre quando o relógio dela chega ao drop. "Entrar sem som" abre
+  em 2,8 s. "Pular a abertura", tecla ou rolagem levam direto ao drop. `?semabertura` tira a entrada,
+  `?semflor` testa a página sem WebGL, e quem chega por um link com `#seção` entra direto.
 - **Laço**: depois do drop, a gravação repete de 47,448 a 85,517 s (23 compassos inteiros).
-- **Primeira tela**: `ao-vivo.mp4` é o mesmo vídeo, do segundo 40 em diante, sem som. Com o som
-  ligado, ele segue o relógio da gravação; sem som, repete sozinho o trecho do drop.
-- **Pulso**: um `AnalyserNode` lê os graves antes do filtro. A posição na grade (145 BPM) diz se é
-  bumbo ou baixo: `--bumbo` e `--baixo` no `<html>`. Sem som, um pulso sintético mais suave.
+- **Vídeo da flor**: `ao-vivo.mp4` (`-m` no celular) é o mesmo vídeo, do segundo 40 em diante. Com o som
+  ligado ele segue o relógio da gravação; sem som, repete o trecho do drop.
+- **Pulso**: um `AnalyserNode` lê os graves antes do filtro e a flor respira no bumbo. Sem som, um pulso
+  sintético mais suave.
 - **Filtro**: um passa-baixa (`BiquadFilter`). Em "Quem é" fica em 2,6 kHz, no booking em 5 kHz e
   no press kit em 3,2 kHz (`data-filtro`). Na jornada, cada noite tem o seu (`hz` em
   `dados.json`: 650 Hz, 1,3 kHz, 2,8 kHz, 6,5 kHz e aberto) e o som desliza de uma para a outra
-  no fim de cada trecho. O HUD e a barrinha "Som" da jornada mostram quanto está aberto
-  (`--filtro`).
-- **Parar o movimento** (botão do HUD) congela pulso, animações e vídeos.
+  no fim de cada trecho.
+- **Parar o movimento** (botão de pausa no topo) congela pulso, animações e vídeos.
 
 ## Remotion
 
-Duas peças em `remotion/` (o mesmo esquema do Impact Groove):
-
-| Composição | Tamanho | O que é | No site |
-|---|---|---|---|
-| `Abertura` / `AberturaVertical` | 1920×1080 / 1080×1920, 24 batidas (9,9 s) | Caule de luz, lótus desenhado de baixo para cima, letras saindo da névoa, flash no drop e a janela em arco abrindo para o festival (no mesmo segundo da gravação) | `abertura.mp4`, `abertura-v.mp4` |
-| `Jardim` / `JardimVertical` | 1920×1080 / 720×1280, 32 batidas (13,2 s) | Aurora, pólen e uma mandala de oito lótus, em laço sem emenda | Fundo da primeira tela (`jardim.mp4`, `jardim-m.mp4`) |
-
-Para renderizar: `remotion/public/` precisa de `festival.mp4` (cópia H.264 30 fps do vídeo do
-festival), `lotus.webp`, `letras.webp` e `logo.webp` (copie de `assets/img/`). A pasta
-`node_modules` é a mesma dos outros projetos Remotion (junção). Depois:
-
-```bash
-cd eden/remotion
-node render.mjs stills      # quadros de conferência em out/
-node render.mjs videos      # masters em out/
-node finalizar.js           # leva para ../assets/video e tira as capas do jardim
-```
-
-As capas do jardim saem em JPG; converta para `assets/img/jardim.webp` e `jardim-m.webp` com o
-sharp (qualidade 70).
+A pasta `remotion/` é da versão anterior (abertura e jardim com o lótus solto) e **não alimenta mais o
+site**.
 
 ## Peso por aparelho
 
-- Celular: vídeos `-m` na jornada e no jardim, fotos sem a versão grande (`srcset`), abertura
-  vertical. A primeira tela no celular é o próprio vídeo do festival em tela cheia.
-- Os vídeos de fundo só carregam perto da tela e pausam fora dela; os da jornada carregam um de
-  cada vez (o atual e o próximo).
-- Os filmes com som (`assets/video/filmes/`) só carregam quando a pessoa toca em "Assistir".
+- A flor começa em até 1,5x (1,25x no celular) e baixa a resolução sozinha se os quadros atrasarem. Sem
+  WebGL, fica a imagem `assets/img/flor.webp`. Com movimento reduzido, um quadro parado por seção.
+- Ela não é desenhada atrás das seções claras, e o vídeo dela pausa.
+- Os vídeos da jornada carregam um de cada vez (o atual e o próximo); as prévias de "Ao vivo", só quando
+  a noite se abre; os filmes com som, só no toque.
+- `.claro` não leva `position`: com ela o Chromium deixa de desenhar a flor logo acima do bloco.
 
 ## Testes
 
@@ -128,14 +108,6 @@ medições em "Medições" abaixo.
 
 ## Medições
 
-Rodada de 29/11/2026, servidor local, Playwright e Lighthouse (Chromium do Playwright):
-
-- 1440 px e 390 px: sem rolagem lateral (`scrollWidth - innerWidth = 0`) e sem erro de script,
-  com e sem a entrada.
-- Lighthouse celular: desempenho 82, acessibilidade 100, boas práticas 100, SEO 66 (o `noindex`
-  é de propósito). LCP 3,4 s, CLS 0.
-- Lighthouse desktop: 97 / 100 / 100 / 66. LCP 0,8 s, CLS 0,003.
-- Peso no repositório: cerca de 74 MB, quase tudo vídeo (filmes com som 54 MB, só carregam no
-  "Assistir"). Fica de fora: `remotion/public/` (cópias de trabalho) e `remotion/out/` (masters).
-- Uma lição desta rodada: filtro CSS (`filter`) numa camada animada da entrada derrubava o
-  desempenho no celular de 82 para 45. Não ponha `filter` em camada com `animation`.
+Rodada de 27/12/2026, Playwright (Chromium, GPU por software): 1440, 1024, 390 e 360 px sem rolagem
+lateral e sem erro de script; vídeo e som com 0,03 a 0,04 s de diferença depois do drop. Desempenho em
+aparelho real e Lighthouse ainda não foram medidos nesta versão.

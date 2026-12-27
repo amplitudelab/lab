@@ -204,13 +204,14 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     partir de `dados.json` e `locales/` (**não edite os `index.html` à mão**). Não há faixa
     lançada nem perfil público confirmado: **o som da página é a gravação do vídeo do festival**
     que o dono mandou (145 BPM, drop em 47,448 s). A entrada liga o som 16 batidas antes do drop,
-    a abertura do Remotion desenha o lótus do logo e abre a janela para o festival no drop, e a
-    primeira tela mostra o mesmo vídeo no mesmo segundo do som. Na seção "A jornada" a rolagem
-    passa por cinco noites e abre o filtro passa-baixa (de 650 Hz ao som inteiro): da
-    introspecção ao ápice. O logo novo veio em JPG com xadrez desenhado; o xadrez virou
-    transparência (logo antigo do hexágono e a "Foto Apresentação" ficaram de fora). Sem contato:
-    o booking só copia o pedido até chegar e-mail, WhatsApp ou Instagram (`contato` em
-    `dados.json`). CSP `style-src 'self'`. Inventário em `eden/INVENTARIO.md`, o resto em
+    o logotipo se preenche e, no drop, a flor abre. **Reforma de dez 2026:** a página toda tem uma flor em
+    WebGL (`js/flor.js`) cujas pétalas são os vídeos dele espelhados, no mesmo segundo do som; na
+    jornada a rolagem passa por cinco noites e abre a flor e o filtro passa-baixa juntos. Verde quase
+    preto, osso e seções claras; Piazzolla e Familjen Grotesk. **O logotipo só aparece inteiro** (pedido
+    do dono: a versão cortada, com o lótus solto, não se usa em lugar nenhum); ele é vetor em
+    `assets/logo.json` e `assets/press/*.svg`. A pasta `remotion/` é da versão antiga e não alimenta mais
+    o site. Sem contato: o booking só copia o pedido até chegar e-mail, WhatsApp ou Instagram (`contato`
+    em `dados.json`). CSP `style-src 'self'`. Inventário em `eden/INVENTARIO.md`, o resto em
     `eden/LEIAME.md`.
   - `catzz/`: site do DJ **Catzz** (Gabriel Catão), Hard Dance e Hard Bounce. Mesmo esquema
     dos outros: `node catzz/gerar.js` gera PT e EN a partir de `dados.json`, `onda.json` e

@@ -5,7 +5,7 @@
   "meta": {
     "titulo": "Éden · DJ · Progressive e Melódico",
     "descricao": "Éden é o projeto do DJ Nathan Santos: atmosferas profundas, batidas envolventes e melodias que despertam emoção, do melódico ao progressive.",
-    "og_alt": "Logo do Éden, com a flor de lótus, sobre o fundo escuro"
+    "og_alt": "Logotipo completo do Éden sobre a flor feita com o vídeo do festival"
   },
   "ui": {
     "pular_conteudo": "Pular para o conteúdo",
@@ -27,13 +27,13 @@
     "proxima": "Próxima",
     "assistir": "Assistir com som",
     "s": "s",
-    "min": "min"
+    "min": "min",
+    "pular": "Pular a abertura"
   },
   "nav": {
     "jornada": "Jornada",
     "retratos": "Retratos",
     "ao_vivo": "Ao vivo",
-    "galeria": "Galeria",
     "press": "Press kit",
     "booking": "Booking"
   },
@@ -52,8 +52,8 @@
     "linha2": "Batidas envolventes. Melodias que despertam emoção.",
     "jornada": "Começar a jornada",
     "booking": "Booking",
-    "agora": "Você está ouvindo este momento: o Éden ao vivo, gravado na pista.",
-    "agora_mudo": "Ligue o som: a música da página é este vídeo, o Éden ao vivo.",
+    "agora": "O som e a flor são o Éden ao vivo, gravado na pista.",
+    "agora_mudo": "A flor é feita com o vídeo do Éden ao vivo. Ligue o som para ouvir.",
     "rolar": "Role"
   },
   "sobre": {
@@ -70,8 +70,8 @@
   "jornada": {
     "rotulo": "A jornada",
     "titulo": "Da introspecção melódica ao ápice do progressive",
-    "dica": "Role devagar: o som abre junto com a noite.",
-    "dica_mudo": "Role devagar. Com o som ligado, ele abre junto com a noite.",
+    "dica": "A flor e o som abrem juntos enquanto você rola.",
+    "dica_mudo": "A flor abre enquanto você rola. Ligue o som para ele abrir junto.",
     "som": "Som",
     "etapas": [
       {
@@ -100,7 +100,7 @@
   "retratos": {
     "rotulo": "Retratos",
     "titulo": "Uma experiência sensorial",
-    "dica": "Role para abrir cada pétala."
+    "nota": "Toque numa foto para ampliar."
   },
   "influencias": {
     "rotulo": "Influências",
@@ -120,13 +120,6 @@
       "pista": "No meio da pista",
       "barco": "No barco"
     }
-  },
-  "galeria": {
-    "rotulo": "Galeria",
-    "titulo": "O jardim",
-    "nota": "Fotos do press kit e quadros das noites. Toque para ampliar.",
-    "foto": "Foto do press kit",
-    "quadro": "Quadro do vídeo"
   },
   "fotos": {
     "01": "Éden de jaqueta jeans e óculos, olhando para o lado",
@@ -175,7 +168,7 @@
       "Ideal for events that value musical quality and a sophisticated vibe, Éden is the right DJ to take your dance floor to another level."
     ],
     "logos_titulo": "Logos",
-    "logos_nota": "PNG com fundo transparente.",
+    "logos_nota": "O logotipo completo, em PNG com fundo transparente e em SVG.",
     "logo_nomes": {
       "branco": "Éden branco, para fundo escuro",
       "preto": "Éden preto, para fundo claro",
