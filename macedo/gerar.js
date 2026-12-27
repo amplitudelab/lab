@@ -515,7 +515,7 @@ ${outros.map((x) => `<meta property="og:locale:alternate" content="${x.og_locale
   <ul class="rodape-redes">${redes}</ul>
   <div class="rodape-fim">
     <p>${esc(L.rodape.direitos)}</p>
-    <p class="rodape-ass">${esc(L.rodape.feito)} Amplitude Lab</p>
+    <p class="rodape-ass">${esc(L.rodape.feito)} <a class="link-amplitude" href="https://amplitudelab.github.io/lab/" target="_blank" rel="noopener">Amplitude Lab</a></p>
   </div>
 </footer>
 

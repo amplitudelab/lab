@@ -304,7 +304,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 
   ${FITAS(lanc.titulo)}
 
-  <section class="lancamento" id="lancamento" data-cor="acido" data-cena="lancamento" aria-labelledby="lanc-t">
+  <section class="lancamento" id="lancamento" data-cor="acido" aria-labelledby="lanc-t">
     <div class="palco">
       <div class="lanc-fundo" aria-hidden="true">
         <picture><source media="(max-width: 899px)" srcset="${R}${D.midia.viagem_capa_m}" width="720" height="1280"><img class="cena-capa" src="${R}${D.midia.viagem_capa}" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
@@ -355,7 +355,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
     </ul>
   </section>
 
-  <section class="historia" id="historia" data-cor="papel" data-cena="historia" data-filtro="2400" aria-labelledby="historia-t">
+  <section class="historia" id="historia" data-cor="papel" data-filtro="2400" aria-labelledby="historia-t">
     <div class="palco">
       <div class="corredor" aria-hidden="false">${corredor}
       </div>
@@ -522,7 +522,7 @@ ${noites}
   <div class="rodape-fim">
     <p>${esc(L.rodape.direitos)}</p>
     <button class="movimento" type="button" aria-pressed="false" data-pausar="${esc(L.ui.hud_pausar)}" data-seguir="${esc(L.ui.hud_seguir)}">${esc(L.ui.hud_pausar)}</button>
-    <p class="rodape-ass">${esc(L.rodape.feito)} Amplitude Lab</p>
+    <p class="rodape-ass">${esc(L.rodape.feito)} <a class="link-amplitude" href="https://amplitudelab.github.io/lab/" target="_blank" rel="noopener">Amplitude Lab</a></p>
   </div>
 </footer>
 

@@ -434,7 +434,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   <p class="rodape-agencia"><span>${esc(L.rodape.agencia)}</span><img src="${R}assets/img/poiesis.webp" alt="Poiesis Bookings" loading="lazy" decoding="async" width="${dimensoes('assets/img/poiesis.webp')[0]}" height="${dimensoes('assets/img/poiesis.webp')[1]}"></p>
   <div class="rodape-fim">
     <p>${esc(L.rodape.direitos)}</p>
-    <p class="rodape-ass">${esc(L.rodape.feito)} Amplitude Lab</p>
+    <p class="rodape-ass">${esc(L.rodape.feito)} <a class="link-amplitude" href="https://amplitudelab.github.io/lab/" target="_blank" rel="noopener">Amplitude Lab</a></p>
   </div>
 </footer>
 

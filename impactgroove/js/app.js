@@ -382,46 +382,62 @@
   }
   if (viagem) { viagem.addEventListener('playing', sincroniza); setInterval(sincroniza, 2000); }
 
-  /* ================= Cenas: acompanham a rolagem, sem nunca prender a página ================= */
-  var cenas = $$('[data-cena]').map(function (el) { return { el: el, tipo: el.getAttribute('data-cena'), p: -1 }; });
-  // 0 quando o topo da seção aponta embaixo na tela; 1 quando ela termina de sair por cima.
-  function progresso(el) {
-    var r = el.getBoundingClientRect();
-    return { p: limita((innerHeight - r.top) / (r.height + innerHeight), 0, 1), entrou: limita((innerHeight - r.top) / innerHeight, 0, 1), viva: r.bottom > -100 && r.top < innerHeight + 100 };
+  /* ================= Cenas: tocam sozinhas quando aparecem, no próprio tempo ================= */
+  // Nenhuma animação depende da posição da rolagem: a página rola livre e a cena segue tocando.
+  function aoAparecer(el, parte, f) {
+    if (!el) return;
+    if (reduz() || !('IntersectionObserver' in window)) { f(true); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); f(false); }
+    }, { rootMargin: '0px 0px -' + parte + '% 0px' });
+    io.observe(el);
+  }
+  function anima(ms, passo) {
+    var ini = performance.now();
+    (function q(t) { var k = limita((t - ini) / ms, 0, 1); passo(k); if (k < 1) requestAnimationFrame(q); })(ini);
   }
 
-  // Faixa em destaque: as letras do título vêm do fundo e as figurinhas orbitam o painel.
+  // Faixa em destaque: as letras do título vêm do fundo e as figurinhas orbitam o painel sem parar.
   var lanc = $('.lancamento');
   var orbita = $$('.orbita-foto');
-  function cenaLancamento(p, entrou) {
-    css(lanc, '--p', (entrou * 0.45).toFixed(4));
+  if (!reduz()) css(lanc, '--p', '0');
+  aoAparecer($('.lanc-titulo'), 12, function (ja) {
+    if (ja) css(lanc, '--p', '1');
+    else anima(1300, function (k) { css(lanc, '--p', (k * 0.45).toFixed(4)); });
+  });
+  var orbitaViva = false, orbitaGiro = 0, orbitaAntes = 0;
+  function giraOrbita(t) {
+    if (!orbitaViva || reduz()) { orbitaViva = false; orbitaAntes = 0; return; }
+    if (orbitaAntes && !movimentoParado) orbitaGiro += Math.min(t - orbitaAntes, 60) * 0.024;
+    orbitaAntes = t;
     var R = Math.min(innerWidth, 1500) * (leve() ? 0.42 : 0.4);
     orbita.forEach(function (f, i) {
-      var ang = (p * 420 + i * 120) * Math.PI / 180;
+      var ang = (orbitaGiro + i * 120) * Math.PI / 180;
       var x = Math.sin(ang) * R, z = Math.cos(ang) * R * 0.9 - R * 0.4, y = Math.sin(ang * 2 + i) * innerHeight * 0.06;
       f.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotate(' + (Math.sin(ang) * 12).toFixed(1) + 'deg)';
     });
+    requestAnimationFrame(giraOrbita);
   }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    var v = es[es.length - 1].isIntersecting;
+    if (v && !orbitaViva) { orbitaViva = true; requestAnimationFrame(giraOrbita); } else if (!v) orbitaViva = false;
+  }).observe(lanc);
 
-  // História: as palavras acendem enquanto a seção entra na tela; as figurinhas flutuam de leve.
+  // História: as palavras acendem em sequência assim que o texto aparece.
   var historia = $('.historia');
   var palavras = $$('.historia .palavra');
   $$('.historia .frase[data-f="4"] .palavra').forEach(function (w) { w.setAttribute('data-quente', ''); });
-  var frases = $('.frases');
-  var acesas = -1;
-  function cenaHistoria(p) {
-    css(historia, '--h', (p - 0.5).toFixed(3));
-    var r = frases.getBoundingClientRect();
-    var n = Math.ceil(limita((innerHeight * 0.92 - r.top) / (r.height + innerHeight * 0.15), 0, 1) * palavras.length);
-    if (n !== acesas) {
+  aoAparecer($('.frases'), 15, function (ja) {
+    var acende = function (k) {
+      var n = Math.ceil(k * palavras.length);
       palavras.forEach(function (w, i) {
         w.classList.toggle('acesa', i < n);
         w.classList.toggle('quente', i < n && w.hasAttribute('data-quente'));
       });
-      acesas = n;
-    }
-    historia.classList.toggle('fim', n >= palavras.length);
-  }
+      if (k >= 1) historia.classList.add('fim');
+    };
+    if (ja) acende(1); else anima(2200, acende);
+  });
 
   // Retratos: clique, setas ou deslize para o lado trocam a foto; cada uma abre na anterior
   // pela janela em forma de explosão. A rolagem da página nunca fica presa aqui.
@@ -452,56 +468,47 @@
   }
   if (retratos.length) {
     vaiRetrato(0);
+    // Com a seção na tela as fotos trocam sozinhas; se a pessoa mexer, a troca espera 8 s.
+    var retVisivel = false, retEspera = 0;
+    var mexeu = function () { retEspera = performance.now() + 8000; };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var v = es[es.length - 1].isIntersecting;
+        if (v && !retVisivel) retEspera = Math.max(retEspera, performance.now() + 2200);
+        retVisivel = v;
+      }, { rootMargin: '-35% 0px -35% 0px' }).observe($('.retratos'));
+      setInterval(function () {
+        if (!retVisivel || document.hidden || movimentoParado || reduz() || performance.now() < retEspera) return;
+        retEspera = performance.now() + 2900;
+        vaiRetrato(alvoRet + 1);
+      }, 200);
+    }
     // As sete fotos carregam quando a seção se aproxima, para a troca nunca mostrar um campo vazio.
-    var carregaRet = function () { retratos.forEach(function (r) { $('img', r).loading = 'eager'; }); };
+    var carregaRet = function () { retratos.forEach(function (r) { var g = $('img', r); g.decoding = 'sync'; g.loading = 'eager'; if (g.decode) g.decode().catch(function () { /* carrega depois */ }); }); };
     if ('IntersectionObserver' in window) {
       var ioRet = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { carregaRet(); ioRet.disconnect(); } }, { rootMargin: '150% 0px' });
       ioRet.observe($('.retratos'));
     } else carregaRet();
     var pilha = $('.retratos-pilha'), toque = null, deslizou = false;
-    $('.retratos-ir--ant').addEventListener('click', function () { vaiRetrato(alvoRet - 1); });
-    $('.retratos-ir--prox').addEventListener('click', function () { vaiRetrato(alvoRet + 1); });
+    $('.retratos-ir--ant').addEventListener('click', function () { mexeu(); vaiRetrato(alvoRet - 1); });
+    $('.retratos-ir--prox').addEventListener('click', function () { mexeu(); vaiRetrato(alvoRet + 1); });
     pilha.addEventListener('pointerdown', function (e) { toque = { x: e.clientX, y: e.clientY }; deslizou = false; });
     pilha.addEventListener('pointerup', function (e) {
       if (!toque) return;
       var dx = e.clientX - toque.x, dy = e.clientY - toque.y;
       toque = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { deslizou = true; vaiRetrato(alvoRet + (dx < 0 ? 1 : -1)); }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { deslizou = true; mexeu(); vaiRetrato(alvoRet + (dx < 0 ? 1 : -1)); }
     });
     pilha.addEventListener('pointercancel', function () { toque = null; });
     pilha.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    pilha.addEventListener('click', function () { if (!deslizou) vaiRetrato(alvoRet + 1); deslizou = false; });
+    pilha.addEventListener('click', function () { if (!deslizou) { mexeu(); vaiRetrato(alvoRet + 1); } deslizou = false; });
   }
 
-  // Fitas: cada uma corre conforme passa pela tela.
-  var fitas = $$('.fitas, .rodape-fita');
-  var figurinha = $('.inicio-figurinha');
-  var pedido = false;
-  function quadro() {
-    pedido = false;
-    topo.classList.toggle('topo--solido', scrollY > 40);
-    css(raiz, '--rola', Math.min(scrollY, 2400).toFixed(0));
-    fitas.forEach(function (f) {
-      var r = f.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > innerHeight + 50) return;
-      css(f, '--rola', r.top.toFixed(0));
-    });
-    if (reduz()) return;
-    cenas.forEach(function (c) {
-      var g = progresso(c.el);
-      if (!g.viva) return;
-      if (Math.abs(g.p - c.p) < 0.0005) return;
-      c.p = g.p;
-      if (c.tipo === 'lancamento') cenaLancamento(g.p, g.entrou);
-      else if (c.tipo === 'historia') cenaHistoria(g.p);
-    });
-  }
-  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
-  addEventListener('scroll', pede, { passive: true });
-  addEventListener('resize', function () { cenas.forEach(function (c) { c.p = -1; }); pede(); }, { passive: true });
-  addEventListener('load', pede);
-  pede();
-  mqReduz.addEventListener('change', pede);
+  // A rolagem só muda o fundo do topo; mais nada na página depende dela.
+  var topoSolido = null;
+  function pintaTopo() { var v = scrollY > 40; if (v !== topoSolido) { topoSolido = v; topo.classList.toggle('topo--solido', v); } }
+  addEventListener('scroll', pintaTopo, { passive: true });
+  pintaTopo();
 
   // Ponteiro: luz e paralaxe (só mouse).
   var pedidoMouse = false, mx = 0, my = 0;

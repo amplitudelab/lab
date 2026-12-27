@@ -100,7 +100,9 @@ a raiz em português redireciona conforme o idioma do navegador, com o fuso só 
 ## Trechos da página
 
 **Nada prende a rolagem** (pedido do artista, 27/12/2026): sem `position: sticky`, sem cena presa e
-sem caixa com rolagem própria. Não volte com isso.
+sem caixa com rolagem própria. As animações
+começam quando a seção aparece e tocam no próprio tempo; nenhuma é movida pela posição da rolagem.
+Não volte com isso.
 
 | Trecho | O que acontece |
 |---|---|
@@ -111,14 +113,14 @@ sem caixa com rolagem própria. Não volte com isso.
 | Números (campo amarelo) | 10 mi, +15 mi, 2014, +10 anos, contando e explodindo |
 | História | Texto do release acendendo ao entrar na tela, cinco figurinhas ao lado (embaixo no celular) |
 | Live | Vídeos lado a lado (cinco no desktop, dois por linha no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`) |
-| Retratos | Sete retratos; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
+| Retratos | Sete retratos que trocam sozinhos enquanto a seção está na tela; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
 | Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
 | Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
 | Selos (campo amarelo) | Psyfeature, Monkey Melodic Records, M4 Bookings |
 | Booking (campo de fogo) | Formulário que copia o pedido e abre a DM do Instagram |
 | Press kit (campo de estúdio) | ZIP (ou o link do artista, se `press.link` em `dados.json` estiver preenchido), bios PT/EN para copiar, logos |
 
-Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm com a rolagem.
+Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm sozinhas.
 
 ## Peso por aparelho e movimento reduzido
 
