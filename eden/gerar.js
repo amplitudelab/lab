@@ -23,6 +23,8 @@ const tamanho = (rel) => {
   return b > 1048576 ? (b / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.round(b / 1024) + ' KB';
 };
 const fora = () => 'target="_blank" rel="noopener"';
+// Versão no endereço de CSS e JS: página nova nunca usa visual velho do cache.
+const versao = (rel) => `${rel}?v=${crypto.createHash('sha256').update(fs.readFileSync(path.join(RAIZ, rel))).digest('hex').slice(0, 8)}`;
 const dois = (n) => String(n).padStart(2, '0');
 
 // Dimensões das imagens (lidas do cabeçalho WebP/PNG/JPG) para o width/height evitarem CLS.
@@ -191,7 +193,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 <link rel="apple-touch-icon" href="${R}assets/img/icone-180.png">
 <link rel="preload" href="${R}fonts/FamiljenGrotesk-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${R}fonts/Piazzolla-VF.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${R}css/site.css">
+<link rel="stylesheet" href="${R}${versao('css/site.css')}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body>
@@ -353,7 +355,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   <div class="rodape-fim">
     <p>${esc(L.rodape.direitos)}</p>
     <p>${esc(L.rodape.agencia)}: Poiesis Bookings</p>
-    <p>${esc(L.rodape.feito)} Amplitude Lab</p>
+    <p>${esc(L.rodape.feito)} <a class="link-amplitude" href="https://amplitudelab.github.io/lab/" target="_blank" rel="noopener">Amplitude Lab</a></p>
   </div>
 </footer>
 
@@ -373,8 +375,8 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 </dialog>
 
 <audio id="audio" preload="none" data-src="${R}${som.audio}" data-entrada="${som.entrada}" data-drop="${som.drop}" data-bpm="${som.bpm}" data-fase="${som.fase}" data-loop-ini="${som.loop_ini}" data-loop-fim="${som.loop_fim}"></audio>
-<script src="${R}js/flor.js" defer></script>
-<script src="${R}js/app.js" defer></script>
+<script src="${R}${versao('js/flor.js')}" defer></script>
+<script src="${R}${versao('js/app.js')}" defer></script>
 </body>
 </html>
 `;

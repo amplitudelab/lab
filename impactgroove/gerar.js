@@ -18,6 +18,8 @@ const IDIOMAS = ['pt-BR', 'en'].map((l) => JSON.parse(fs.readFileSync(path.join(
 const PT = IDIOMAS[0];
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// Versão pelo conteúdo do arquivo: página nova nunca se junta com CSS ou JS velho do cache.
+const versao = (rel) => `${rel}?v=${crypto.createHash('sha256').update(fs.readFileSync(path.join(RAIZ, rel))).digest('hex').slice(0, 8)}`;
 const existe = (rel) => fs.existsSync(path.join(RAIZ, rel));
 const tamanho = (rel) => {
   if (!existe(rel)) return '';
@@ -111,8 +113,8 @@ function pagina(L) {
         <p class="numero-texto">${esc(n.texto)}</p>
       </li>`).join('');
 
-  const corredor = D.fotos.historia.map((id, i) => `
-        <figure class="corredor-foto" data-k="${i}">${img(R, foto(id), L.fotos[id], 'corredor-img', '(min-width: 900px) 30vw, 60vw')}</figure>`).join('');
+  const herois = D.fotos.historia.map((f, i) => `
+          <figure class="heroi" data-k="${i}" data-fundo="${f.fundo}" data-estrela="${f.estrela}">${img(R, foto(f.id), L.fotos[f.id], 'heroi-img', '(min-width: 900px) 46vw, 92vw')}</figure>`).join('');
   const frases = L.historia.frases.map((f, i) => `<p class="frase" data-f="${i}">${f.split(' ').map((w) => `<span class="palavra">${esc(w)}</span>`).join(' ')}</p>`).join('\n          ');
 
   const noites = D.noites.map((n) => {
@@ -228,7 +230,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 <link rel="apple-touch-icon" href="${R}assets/img/icone-180.png">
 <link rel="preload" href="${R}fonts/Archivo-VF.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="${R}assets/img/logo.webp" imagesrcset="${R}assets/img/logo-m.webp 640w, ${R}assets/img/logo.webp 1052w" imagesizes="(max-width: 899px) 86vw, 47vw" fetchpriority="high">
-<link rel="stylesheet" href="${R}css/site.css">
+<link rel="stylesheet" href="${R}${versao('css/site.css')}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
 <body data-cor="tinta">
@@ -304,7 +306,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 
   ${FITAS(lanc.titulo)}
 
-  <section class="lancamento" id="lancamento" data-cor="acido" data-cena="lancamento" aria-labelledby="lanc-t">
+  <section class="lancamento" id="lancamento" data-cor="acido" aria-labelledby="lanc-t">
     <div class="palco">
       <div class="lanc-fundo" aria-hidden="true">
         <picture><source media="(max-width: 899px)" srcset="${R}${D.midia.viagem_capa_m}" width="720" height="1280"><img class="cena-capa" src="${R}${D.midia.viagem_capa}" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
@@ -355,9 +357,16 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
     </ul>
   </section>
 
-  <section class="historia" id="historia" data-cor="papel" data-cena="historia" data-filtro="2400" aria-labelledby="historia-t">
+  <section class="historia" id="historia" data-cor="papel" data-filtro="2400" aria-labelledby="historia-t">
+    <span class="historia-onda" aria-hidden="true"></span>
+    <span class="historia-raios" aria-hidden="true"></span>
     <div class="palco">
-      <div class="corredor" aria-hidden="false">${corredor}
+      <div class="palco3">
+        <span class="palco3-estrela" aria-hidden="true"></span>
+        <div class="palco3-fotos">${herois}
+        </div>
+        <span class="palco3-conta" aria-hidden="true"></span>
+        <button class="palco3-troca" type="button" aria-label="${esc(L.historia.trocar)}"></button>
       </div>
       <div class="historia-corpo">
         <header class="secao-cab">
@@ -522,7 +531,7 @@ ${noites}
   <div class="rodape-fim">
     <p>${esc(L.rodape.direitos)}</p>
     <button class="movimento" type="button" aria-pressed="false" data-pausar="${esc(L.ui.hud_pausar)}" data-seguir="${esc(L.ui.hud_seguir)}">${esc(L.ui.hud_pausar)}</button>
-    <p class="rodape-ass">${esc(L.rodape.feito)} Amplitude Lab</p>
+    <p class="rodape-ass">${esc(L.rodape.feito)} <a class="link-amplitude" href="https://amplitudelab.github.io/lab/" target="_blank" rel="noopener">Amplitude Lab</a></p>
   </div>
 </footer>
 
@@ -542,7 +551,7 @@ ${noites}
 </dialog>
 
 <audio id="audio" preload="none" data-src="${R}${lanc.audio}" data-entrada="${lanc.entrada}" data-drop="${lanc.drops[0]}" data-volta="${lanc.volta}" data-bpm="${lanc.bpm}" data-fase="${lanc.fase}"></audio>
-<script src="${R}js/app.js" defer></script>
+<script src="${R}${versao('js/app.js')}" defer></script>
 </body>
 </html>
 `;

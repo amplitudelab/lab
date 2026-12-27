@@ -320,3 +320,7 @@ dialog[open]{animation:abre .5s var(--sai)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .sobre-img,.retrato-img{transform:none}
 }
+
+/* Assinatura no rodapé: o nome da Amplitude Lab é um link azul para o site dela. */
+a.link-amplitude{display:inline-block;padding:6px 2px;color:#8fb4ff;text-decoration:underline;text-underline-offset:3px}
+a.link-amplitude:hover{color:#c3d6ff}

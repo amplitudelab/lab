@@ -231,7 +231,7 @@ html.com-abertura { overflow: hidden; }
 .redes a:hover, .topo-volta:hover { color: var(--latao-claro); }
 .assinatura { text-align: center; padding: 18px var(--lado) calc(18px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--linha); background: #070605; }
 .assinatura a { font: 400 .75rem/1 var(--f-mono); letter-spacing: .08em; color: var(--fumaca-3); text-decoration: none; }
-.assinatura a b { font-weight: 400; color: var(--fumaca-2); }
+.assinatura a b { font-weight: 400; color:#8fb4ff;text-decoration:underline;text-underline-offset:3px; }
 .assinatura a:hover { color: var(--fumaca); }
 
 /* ---------- entradas ---------- */
