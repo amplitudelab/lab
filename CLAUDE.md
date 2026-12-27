@@ -187,14 +187,15 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     esquema do ARCANNE: `node impactgroove/gerar.js` gera PT e EN a partir de `dados.json`,
     `onda.json` e `locales/` (**não edite os `index.html` à mão**). O site é um live do começo ao
     fim: a entrada "3, 2, 1... preparar para o impacto" pede um toque (sem toque o navegador não
-    deixa tocar), e o toque liga o lançamento **"My LSD Song (Impact Groove remix)"** 8 batidas antes
-    do primeiro drop; a abertura do Remotion explode junto com ele. A faixa veio do link oficial de
-    download grátis do SoundCloud dele (o WAV não vai para o repositório): **145 BPM**, drops em
-    79,374 · 158,823 · 211,788 · 291,237 s. O pulso separa bumbo e baixo pela posição na grade da
+    deixa tocar), e a abertura do Remotion explode junto com o drop. A faixa é **"Ciranda pra
+    Janaina"** (pedido dele, dez 2026), por enquanto um **trecho de 76 s tirado do aftermovie do
+    Psymind**: 146 BPM, drops em 37,534 · 50,685 · 63,836 s; falta o master. **Nada prende a rolagem**
+    (pedido dele): sem cena presa nem `position: sticky`; retratos trocam no toque. O botão do HUD para
+    a música. O pulso separa bumbo e baixo pela posição na grade da
     faixa (`--bumbo`, `--baixo`). As 15 fotos do press kit são recortes com fundo transparente e
     todas aparecem fora do press kit; a "parede de impacto" junta as 15 e 34 quadros dos vídeos.
-    Peças do Remotion em `impactgroove/remotion/` (abertura, fundo da primeira tela, viagem do
-    lançamento sincronizada com a faixa, fundo da música e um teaser vertical que não vai para o
+    Peças do Remotion em `impactgroove/remotion/` (abertura, fundo da primeira tela, viagem
+    sincronizada com a faixa, fundo da música e um teaser vertical que não vai para o
     site). CSP `style-src 'self'`: nada de `style=""` no HTML, valores vão em `data-*`. Booking pela
     DM do Instagram até o artista confirmar e-mail ou WhatsApp. Inventário em
     `impactgroove/INVENTARIO.md`, o resto em `impactgroove/LEIAME.md`.

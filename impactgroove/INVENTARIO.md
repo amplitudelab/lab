@@ -55,14 +55,17 @@ site como figurinhas sobre os campos de cor da identidade.
 | `IMG_2316.MOV` | 1:03 | 1920×1080 girado, H.264 | sim | Palco com cogumelos de videogame (celular) | Um quadro da parede |
 
 "Janaina" e "Anisha" nos nomes dos arquivos parecem ser faixas (no SoundCloud dele há "Ciranda pra
-Janaina"), não lugares nem pessoas. O site não usa esses nomes.
+Janaina"), não lugares nem pessoas. O som do vídeo "JANAINA" é a música da página desde 27/12/2026.
 
 Os quadros da parede (34) estão listados em `dados.json` (`quadros`); o segundo de cada um está
 em `LEIAME.md`.
 
 ## Áudio
 
-O ZIP não traz música. A faixa da página veio do link oficial de download grátis do lançamento
+**Hoje a página toca "Ciranda pra Janaina"** (som do vídeo "JANAINA PSYMIND"): 146 BPM, bumbo em
+0,137 s + n × 0,41096 s, drops em 37,534 · 50,685 · 63,836 s. O resto desta seção é da faixa anterior.
+
+O ZIP não traz música. A faixa anterior veio do link oficial de download grátis do lançamento
 (SoundCloud → Google Drive do artista): `BliSS! - My LSD Song (Impact Groove remix) [MASTER
 COBLAN] 16bit.wav` (5:51, 48 kHz). Medições:
 
