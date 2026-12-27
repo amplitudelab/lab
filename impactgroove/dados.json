@@ -22,24 +22,29 @@
     "instagram_dm": "https://ig.me/m/impactgroove",
     "agencia": "M4 Bookings"
   },
-  "lancamento": {
-    "titulo": "My LSD Song",
-    "original": "BLiSS",
-    "versao": "Impact Groove remix",
-    "data": "2026-09-30",
-    "soundcloud": "https://soundcloud.com/impactgroove/mylsdsongrmx",
-    "download": "https://drive.google.com/drive/folders/1E941uZK65ckjXnUDk5vUJJVqwmXZOsHV",
-    "audio": "assets/audio/my-lsd-song.m4a",
-    "duracao": 350.9,
-    "bpm": 145,
-    "fase": 1.581,
-    "drops": [79.374, 158.823, 211.788, 291.237],
-    "entrada": 76.064,
-    "viagem": 81.029,
+  "destaque": {
+    "titulo": "Ciranda pra Janaina",
+    "creditos": "Impact Groove, Phantom, Freakaholics ft Ana Cacimba",
+    "data": "2025-03-27",
+    "soundcloud": "https://soundcloud.com/impactgroove/janaina",
+    "download": "https://pumpyoursound.com/fanlink/detail/6534-ciranda-pra-janaina",
+    "audio": "assets/audio/ciranda-pra-janaina.m4a",
+    "duracao": 76.02,
+    "bpm": 146,
+    "fase": 0.137,
+    "drops": [37.534, 50.685, 63.836],
+    "entrada": 34.224,
+    "volta": 24.383,
+    "viagem": 37.534,
     "loop_viagem": 13.241,
+    "bpm_viagem": 145,
     "onda": "onda.json"
   },
+  "demons": {
+    "soundcloud": "https://soundcloud.com/impactgroove/demons-of-pain-kova-impact-groove-remix-preview"
+  },
   "faixas": [
+    { "titulo": "My LSD Song", "creditos": "BLiSS · Impact Groove remix", "nota_id": "free", "url": "https://soundcloud.com/impactgroove/mylsdsongrmx" },
     { "titulo": "Learning To Live", "creditos": "Paranormal Attack · Impact Groove, Catrinck & Forcebeat remix", "nota_id": "beatport", "url": "https://soundcloud.com/impactgroove/learningtolivermx" },
     { "titulo": "Let Me Think About It", "creditos": "Impact Groove & Lipe Du", "nota_id": "free", "url": "https://soundcloud.com/impactgroove/letmethinkaboutitrmx" },
     { "titulo": "Fvck Genres", "creditos": "Impact Groove, Coblan, Diazzi", "nota_id": "", "url": "https://soundcloud.com/impactgroove/fvck-genres" },
@@ -98,6 +103,7 @@
     "groove": "assets/video/groove.mp4"
   },
   "press": {
+    "link": "",
     "zip": "assets/press/impactgroove-presskit.zip",
     "logos": [
       { "id": "logo-branco", "arquivo": "assets/press/impact-groove-logo-branco.png", "fundo": "escuro" },

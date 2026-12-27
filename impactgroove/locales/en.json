@@ -4,7 +4,7 @@
   "caminho": "en/",
   "meta": {
     "titulo": "Impact Groove · DJ and producer",
-    "descricao": "Impact Groove is Marcello Souza's project: winner of the Infected Mushroom remix contest, over 15 million streams and the new remix \"My LSD Song\". Live, aftermovies, press kit and booking.",
+    "descricao": "Impact Groove is Marcello Souza's project: winner of the Infected Mushroom remix contest, over 15 million streams and the hit \"Ciranda pra Janaina\". Live, aftermovies, press kit and booking.",
     "og_alt": "Impact Groove logo with the orange explosion, on black"
   },
   "ui": {
@@ -13,8 +13,8 @@
     "nav_aria": "Sections",
     "menu": "Open menu",
     "fechar_menu": "Close menu",
-    "som_ligar": "Sound on",
-    "som_desligar": "Sound off",
+    "som_ligar": "Play music",
+    "som_desligar": "Stop music",
     "idioma_aria": "Language",
     "abrir_nova": "opens in a new tab",
     "fechar": "Close",
@@ -37,10 +37,10 @@
     "botao_sub": "with sound",
     "fone": "Best with headphones",
     "sem_som": "Enter without sound",
-    "faixa": "Playing: My LSD Song (Impact Groove remix)"
+    "faixa": "Playing: Ciranda pra Janaina"
   },
   "nav": {
-    "lancamento": "New release",
+    "lancamento": "Janaina",
     "live": "Live",
     "retratos": "Portraits",
     "musica": "Music",
@@ -51,30 +51,23 @@
     "rotulo": "DJ / Producer · Live",
     "linha1": "Infected Mushroom remix contest winner",
     "linha2": "15M+ plays",
-    "lancamento": "Hear the new release",
+    "lancamento": "Play Ciranda pra Janaina",
     "booking": "Booking",
     "rolar": "Scroll to get into the party",
     "fita": "3, 2, 1... get ready for the impact"
   },
   "lancamento": {
-    "rotulo": "New release · 30.09.2026",
-    "novo": "New remix",
-    "de": "remix of",
+    "rotulo": "The biggest hit",
     "chamada": "You're already listening. This is the track that's been playing since you came in.",
-    "texto": "Impact Groove's remix of \"My LSD Song\" by BLiSS. Out on his SoundCloud on 30 September 2026, as a free download.",
-    "onda_titulo": "The whole track, bar by bar",
-    "onda_nota": "Tap the wave to jump anywhere. The marks are the four drops.",
+    "texto": "Today it is Impact Groove's biggest hit and the one people talk about the most. Made with Phantom and Freakaholics, featuring Ana Cacimba.",
+    "onda_titulo": "The cut from the Psymind aftermovie",
+    "onda_nota": "Tap the wave to jump anywhere. The marks are the three drops. The full track is on SoundCloud.",
     "drop": "Drop",
     "ouvir": "Listen on SoundCloud",
     "baixar": "Free download",
-    "baixar_nota": "The artist's official link, the same as on SoundCloud",
     "player": "Open the SoundCloud player",
     "player_aviso": "The SoundCloud player only loads when you ask for it.",
     "bpm": "BPM",
-    "passo1": "One track",
-    "passo2": "one trip",
-    "passo3": "and a drop",
-    "passo4": "on every bar that counts",
     "chamada_mudo": "Hit play: this is the track of the party."
   },
   "numeros": {
@@ -84,8 +77,8 @@
       {
         "valor": 10,
         "sufixo": "M",
-        "prefixo": "",
-        "texto": "plays of \"Demons of Pain\", the track that won the Infected Mushroom remix contest"
+        "prefixo": "+",
+        "texto": "plays on the track \"Demons of Pain\""
       },
       {
         "valor": 15,
@@ -123,20 +116,19 @@
   "live": {
     "rotulo": "Live",
     "titulo": "On the floor",
-    "intro": "Cuts from the nights, as they come in the press kit. Tap to watch the whole film, with sound.",
+    "intro": "Every impact, a new story.",
     "assistir": "Watch with sound",
     "novo": "New aftermovie",
     "vista_cabine": "view from the booth",
     "filmado_por": "filmed by",
     "min": "min",
     "s": "s",
-    "dica": "Scroll to walk through the nights",
     "player_titulo": "Aftermovie"
   },
   "retratos": {
     "rotulo": "Portraits",
     "titulo": "Up close",
-    "dica": "Scroll: each portrait explodes into the next"
+    "dica": "Tap the photo or swipe sideways"
   },
   "parede": {
     "rotulo": "Impact wall",
@@ -174,9 +166,9 @@
     "rotulo": "Music · SoundCloud",
     "titulo": "Discography",
     "destaque_titulo": "Demons of Pain",
-    "destaque_texto": "The winning track of the Infected Mushroom remix contest. Around 10 million plays across platforms.",
+    "destaque_texto": "A track that changed the history of the Impact Groove project, taking first place in the world in the remix contest held by the world-renowned Infected Mushroom.",
     "lista_titulo": "Tracks and remixes",
-    "lista_nota": "In the order of his most played on SoundCloud (read on 28/11/2026). Each one opens on SoundCloud.",
+    "lista_nota": "The newest remix first; the others in the order of his most played on SoundCloud (read on 28/11/2026). Each one opens on SoundCloud.",
     "notas": {
       "beatport": "Beatport Top #58",
       "free": "free download",
@@ -227,7 +219,8 @@
       "logo-branco": "White and fire, for dark backgrounds",
       "logo-cor-preto": "Black and fire, for light backgrounds",
       "logo-preto": "Black, one color"
-    }
+    },
+    "abrir": "Open the press kit"
   },
   "rodape": {
     "direitos": "Impact Groove · Marcello Souza",

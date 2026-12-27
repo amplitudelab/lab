@@ -10,7 +10,7 @@ const crypto = require('crypto');
 
 const RAIZ = __dirname;
 const D = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados.json'), 'utf8'));
-const ONDA = JSON.parse(fs.readFileSync(path.join(RAIZ, D.lancamento.onda), 'utf8'));
+const ONDA = JSON.parse(fs.readFileSync(path.join(RAIZ, D.destaque.onda), 'utf8'));
 // O script de idioma roda antes de tudo: vai embutido no <head> e a CSP libera só o hash dele.
 const IDIOMA_JS = fs.readFileSync(path.join(RAIZ, 'js/idioma.js'), 'utf8').trim();
 const IDIOMA_HASH = crypto.createHash('sha256').update(IDIOMA_JS, 'utf8').digest('base64');
@@ -78,7 +78,7 @@ function pagina(L) {
   const R = L.caminho ? '../' : '';
   const url = D.site.base + L.caminho;
   const outro = IDIOMAS.find((x) => x !== L);
-  const lanc = D.lancamento;
+  const lanc = D.destaque;
   const contato = D.contato;
 
   const ld = {
@@ -91,17 +91,18 @@ function pagina(L) {
     description: L.meta.descricao,
     member: { '@type': 'Person', name: D.artista.pessoa },
     sameAs: D.redes.map((r) => r.url),
-    track: { '@type': 'MusicRecording', name: `${lanc.titulo} (${lanc.versao})`, datePublished: lanc.data, url: lanc.soundcloud },
+    track: { '@type': 'MusicRecording', name: lanc.titulo, datePublished: lanc.data, url: lanc.soundcloud },
   };
 
-  // Onda do lançamento: um traço por compasso, alturas medidas no master.
+  // Onda da faixa: um traço por batida, alturas medidas no áudio.
   const ondaW = ONDA.length * 6;
   const barras = ONDA.map((v, i) => { const h = Math.max(4, Math.round(v * 92)); return `<rect x="${i * 6}" y="${(100 - h) / 2}" width="4" height="${h}" rx="1"/>`; }).join('');
   const marcas = lanc.drops.map((t, i) => {
     const x = ((t / lanc.duracao) * 100).toFixed(2);
     return `<button class="onda-drop" type="button" data-ir="${t}" data-x="${x}" aria-label="${esc(L.lancamento.drop)} ${i + 1} · ${mmss(t)}"><span>${esc(L.lancamento.drop)} ${i + 1}</span></button>`;
   }).join('');
-  const titulo = lanc.titulo.toUpperCase().split('').map((c, i) => c === ' ' ? ' ' : `<span class="letra" data-i="${i}">${esc(c)}</span>`).join('');
+  let letraN = 0;
+  const titulo = lanc.titulo.toUpperCase().split(' ').map((p) => `<span class="lanc-palavra">${p.split('').map((c) => `<span class="letra" data-i="${letraN++}">${esc(c)}</span>`).join('')}</span>`).join(' ');
 
   const numeros = L.numeros.itens.map((n, i) => `
       <li class="numero" data-n="${i}">
@@ -114,20 +115,16 @@ function pagina(L) {
         <figure class="corredor-foto" data-k="${i}">${img(R, foto(id), L.fotos[id], 'corredor-img', '(min-width: 900px) 30vw, 60vw')}</figure>`).join('');
   const frases = L.historia.frases.map((f, i) => `<p class="frase" data-f="${i}">${f.split(' ').map((w) => `<span class="palavra">${esc(w)}</span>`).join(' ')}</p>`).join('\n          ');
 
-  const noites = D.noites.map((n, i) => {
+  const noites = D.noites.map((n) => {
     const sub = n.subtitulo_id ? L.live[n.subtitulo_id] : '';
     const meta = [n.ano, sub, n.duracao ? (n.duracao < 60 ? n.duracao + ' ' + L.live.s : Math.round(n.duracao / 60) + ' ' + L.live.min) : '', n.credito ? `${L.live.filmado_por} ${n.credito}` : ''].filter(Boolean).join(' · ');
+    const nome = n.id === 'principal' ? L.live.novo : n.titulo;
+    const video = `<video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${R}${n.capa}" data-src="${R}${n.loop}" data-src-m="${R}${n.loop_m}"></video>`;
     return `
-        <article class="noite noite--${n.formato}" id="noite-${n.id}" aria-labelledby="noite-t-${n.id}">
-          <div class="noite-midia">
-            <video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${R}${n.capa}" data-src="${R}${n.loop}" data-src-m="${R}${n.loop_m}"></video>
-          </div>
-          <div class="noite-texto">
-            <p class="noite-n">${String(i + 1).padStart(2, '0')} / ${String(D.noites.length).padStart(2, '0')}</p>
-            <h3 class="noite-titulo" id="noite-t-${n.id}">${esc(n.id === 'principal' ? L.live.novo : n.titulo)}</h3>
-            <p class="noite-meta">${esc(meta)}</p>
-            ${n.filme && existe(n.filme) ? `<button class="botao botao--fita" type="button" data-filme="${R}${n.filme}" data-capa="${R}${n.capa}" data-formato="${n.formato}" data-titulo="${esc(n.id === 'principal' ? L.live.novo : n.titulo)}">${ICONE.play}<span>${esc(L.live.assistir)}</span></button>` : ''}
-          </div>
+        <article class="noite" id="noite-${n.id}" aria-labelledby="noite-t-${n.id}">
+          ${n.filme && existe(n.filme) ? `<button class="noite-midia noite-abrir" type="button" aria-label="${esc(L.live.assistir)} · ${esc(nome)}" data-filme="${R}${n.filme}" data-capa="${R}${n.capa}" data-formato="${n.formato}" data-titulo="${esc(nome)}">${video}<span class="noite-play">${ICONE.play}</span></button>` : `<div class="noite-midia">${video}</div>`}
+          <h3 class="noite-titulo" id="noite-t-${n.id}">${esc(nome)}</h3>
+          <p class="noite-meta">${esc(meta)}</p>
         </article>`;
   }).join('');
 
@@ -176,6 +173,8 @@ function pagina(L) {
   ].filter(Boolean).join('\n          ');
   const canalPrincipal = contato.email ? `mailto:${contato.email}` : contato.whatsapp ? `https://wa.me/${contato.whatsapp.replace(/\D/g, '')}` : contato.instagram_dm;
 
+  // Press kit: o link do artista (press.link) vence; sem ele, baixa o ZIP do site.
+  const pressAttr = D.press.link ? `href="${esc(D.press.link)}" ${fora()}` : `href="${R}${D.press.zip}" download`;
   const logosPress = D.press.logos.filter((l) => existe(l.arquivo)).map((l) => `<li class="press-logo press-logo--${l.fundo}">
             <a href="${R}${l.arquivo}" download>
               <img src="${R}${l.arquivo}" alt="" loading="lazy" decoding="async" width="${dimensoes(l.arquivo)[0]}" height="${dimensoes(l.arquivo)[1]}">
@@ -278,7 +277,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   <span class="hud-faixa notranslate" translate="no">${esc(lanc.titulo)}</span>
   <span class="hud-tempo" aria-hidden="true">0:00</span>
   <span class="hud-barra" aria-hidden="true"><i></i></span>
-  <button class="hud-movimento" type="button" aria-pressed="false" data-pausar="${esc(L.ui.hud_pausar)}" data-seguir="${esc(L.ui.hud_seguir)}"><span class="sr">${esc(L.ui.hud_pausar)}</span>${ICONE.pausa}${ICONE.play}</button>
+  <button class="hud-som" type="button" data-tocar="${esc(L.ui.som_ligar)}" data-pausar="${esc(L.ui.som_desligar)}"><span class="sr">${esc(L.ui.som_ligar)}</span>${ICONE.pausa}${ICONE.play}</button>
 </div>
 
 <main id="conteudo">
@@ -303,13 +302,13 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
     <p class="inicio-rolar" aria-hidden="true">${esc(L.inicio.rolar)}</p>
   </section>
 
-  ${FITAS(L.lancamento.novo + ' · ' + lanc.titulo)}
+  ${FITAS(lanc.titulo)}
 
   <section class="lancamento" id="lancamento" data-cor="acido" data-cena="lancamento" aria-labelledby="lanc-t">
     <div class="palco">
       <div class="lanc-fundo" aria-hidden="true">
         <picture><source media="(max-width: 899px)" srcset="${R}${D.midia.viagem_capa_m}" width="720" height="1280"><img class="cena-capa" src="${R}${D.midia.viagem_capa}" width="1600" height="900" alt="" loading="lazy" decoding="async"></picture>
-        <video class="cena-video lanc-video" muted loop playsinline preload="none" tabindex="-1" data-src="${R}${D.midia.viagem}" data-src-m="${R}${D.midia.viagem_m}" data-sinc="${lanc.viagem}" data-loop="${lanc.loop_viagem}"></video>
+        <video class="cena-video lanc-video" muted loop playsinline preload="none" tabindex="-1" data-src="${R}${D.midia.viagem}" data-src-m="${R}${D.midia.viagem_m}" data-sinc="${lanc.viagem}" data-loop="${lanc.loop_viagem}" data-ritmo="${(lanc.bpm / lanc.bpm_viagem).toFixed(5)}"></video>
       </div>
       <div class="lanc-orbita" aria-hidden="true">
         ${D.fotos.lancamento.map((id, i) => `<figure class="orbita-foto" data-o="${i}">${img(R, foto(id), '', 'figurinha', '(min-width: 900px) 22vw, 40vw')}</figure>`).join('\n        ')}
@@ -317,8 +316,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
       <div class="lanc-corpo">
         <p class="rotulo lanc-rotulo">${esc(L.lancamento.rotulo)}</p>
         <h2 class="lanc-titulo notranslate" id="lanc-t" translate="no" aria-label="${esc(lanc.titulo)}"><span aria-hidden="true">${titulo}</span></h2>
-        <p class="lanc-versao notranslate" translate="no"><span>${esc(lanc.original)}</span> · ${esc(lanc.versao)}</p>
-        <div class="lanc-passos" aria-hidden="true"><span>${esc(L.lancamento.passo1)}</span><span>${esc(L.lancamento.passo2)}</span><span>${esc(L.lancamento.passo3)}</span><span>${esc(L.lancamento.passo4)}</span></div>
+        <p class="lanc-versao notranslate" translate="no">${esc(lanc.creditos)}</p>
         <div class="lanc-painel">
           <p class="lanc-chamada"><span class="so-com-som">${esc(L.lancamento.chamada)}</span><span class="so-sem-som">${esc(L.lancamento.chamada_mudo)}</span></p>
           <p class="lanc-texto">${esc(L.lancamento.texto)}</p>
@@ -338,10 +336,10 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
           </div>
           <div class="acoes">
             <a class="botao botao--fogo" href="${esc(lanc.soundcloud)}" ${fora()}>${esc(L.lancamento.ouvir)}${ICONE.fora}<span class="sr">(${esc(L.ui.abrir_nova)})</span></a>
-            <a class="botao botao--linha" href="${esc(lanc.download)}" ${fora()}>${ICONE.baixar}${esc(L.lancamento.baixar)}<span class="sr">(${esc(L.ui.abrir_nova)})</span></a>
+            ${lanc.download ? `<a class="botao botao--linha" href="${esc(lanc.download)}" ${fora()}>${ICONE.baixar}${esc(L.lancamento.baixar)}<span class="sr">(${esc(L.ui.abrir_nova)})</span></a>` : ''}
             <button class="botao botao--linha" type="button" data-soundcloud="${esc(lanc.soundcloud)}" data-titulo="${esc(lanc.titulo)}">${ICONE.play}<span>${esc(L.lancamento.player)}</span></button>
           </div>
-          <p class="nota">${esc(L.lancamento.baixar_nota)} · ${esc(L.lancamento.player_aviso)}</p>
+          <p class="nota">${esc(L.lancamento.player_aviso)}</p>
           <div class="sc-caixa" hidden></div>
         </div>
       </div>
@@ -382,16 +380,12 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
       <h2 class="secao-titulo" id="live-t">${esc(L.live.titulo)}</h2>
       <p class="secao-intro">${esc(L.live.intro)}</p>
     </header>
-    <div class="noites" data-cena="noites">
-      <div class="noites-palco">
-        <p class="noites-dica" aria-hidden="true">${esc(L.live.dica)}</p>
-        <div class="noites-trilho">${noites}
-        </div>
-      </div>
+    <div class="noites">
+${noites}
     </div>
   </section>
 
-  <section class="retratos" id="retratos" data-cor="retrato" data-cena="retratos" aria-labelledby="retratos-t">
+  <section class="retratos" id="retratos" data-cor="retrato" aria-labelledby="retratos-t">
     <div class="palco">
       <header class="retratos-cab">
         <p class="rotulo">${esc(L.retratos.rotulo)}</p>
@@ -399,6 +393,10 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
         <p class="nota retratos-dica">${esc(L.retratos.dica)}</p>
       </header>
       <div class="retratos-pilha">${retratos}
+      </div>
+      <div class="retratos-setas">
+        <button class="retratos-ir retratos-ir--ant" type="button" aria-label="${esc(L.ui.anterior)}">${ICONE.seta}</button>
+        <button class="retratos-ir retratos-ir--prox" type="button" aria-label="${esc(L.ui.proxima)}">${ICONE.seta}</button>
       </div>
     </div>
   </section>
@@ -427,9 +425,9 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
         <p class="rotulo">Infected Mushroom · remix contest</p>
         <h3 class="demons-titulo notranslate" translate="no">${esc(L.musica.destaque_titulo)}</h3>
         <p>${esc(L.musica.destaque_texto)}</p>
-        <button class="botao botao--linha" type="button" data-soundcloud="https://soundcloud.com/impactgroove" data-titulo="Impact Groove">${ICONE.play}<span>${esc(L.musica.player)}</span></button>
+        ${D.demons.soundcloud ? `<button class="botao botao--linha" type="button" data-soundcloud="${esc(D.demons.soundcloud)}" data-titulo="${esc(L.musica.destaque_titulo)}">${ICONE.play}<span>${esc(L.musica.player)}</span></button>
         <p class="nota">${esc(L.musica.player_aviso)}</p>
-        <div class="sc-caixa" hidden></div>
+        <div class="sc-caixa" hidden></div>` : ''}
       </div>
       <div class="faixas">
         <h3 class="sub-titulo">${esc(L.musica.lista_titulo)}</h3>
@@ -460,7 +458,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
         <p class="booking-agencia"><span>${esc(L.booking.agencia)}</span><img src="${R}assets/img/m4b-branco.webp" width="${dimensoes('assets/img/m4b-branco.webp')[0]}" height="${dimensoes('assets/img/m4b-branco.webp')[1]}" alt="M4 Bookings" loading="lazy" decoding="async"></p>
         <div class="acoes">
           ${contatos}
-          <a class="botao botao--linha" href="#press">${esc(L.booking.press)}</a>
+          <a class="botao botao--linha" ${pressAttr}>${esc(L.booking.press)}</a>
         </div>
       </div>
       <form class="pedido" data-canal="${esc(canalPrincipal)}" data-ola="${esc(L.booking.msg_ola)}" data-ok="${esc(L.booking.enviado)}" data-ok-sem-copia="${esc(L.booking.enviado_sem_copia)}" novalidate>
@@ -485,9 +483,9 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
       <p class="rotulo">${esc(L.press.rotulo)}</p>
       <h2 class="secao-titulo" id="press-t">${esc(L.press.titulo)}</h2>
     </header>
-    ${existe(D.press.zip) ? `<a class="press-zip" href="${R}${D.press.zip}" download>
+    ${D.press.link || existe(D.press.zip) ? `<a class="press-zip" ${pressAttr}>
       <span class="press-zip-texto"><span class="press-zip-titulo">${esc(L.press.zip)}</span><span class="press-zip-inclui">${esc(L.press.zip_inclui)}</span></span>
-      <span class="press-dados">${ICONE.baixar}ZIP · ${tamanho(D.press.zip)}</span>
+      <span class="press-dados">${D.press.link ? ICONE.fora + esc(L.press.abrir) : `${ICONE.baixar}ZIP · ${tamanho(D.press.zip)}`}</span>
     </a>` : ''}
     <div class="press-bios">
       ${[['curta', L.press.bio_curta], ['completa', L.press.bio_completa]].map(([tipo, tit]) => `<div class="press-bio press-bio--${tipo}">
@@ -523,6 +521,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   </div>
   <div class="rodape-fim">
     <p>${esc(L.rodape.direitos)}</p>
+    <button class="movimento" type="button" aria-pressed="false" data-pausar="${esc(L.ui.hud_pausar)}" data-seguir="${esc(L.ui.hud_seguir)}">${esc(L.ui.hud_pausar)}</button>
     <p class="rodape-ass">${esc(L.rodape.feito)} Amplitude Lab</p>
   </div>
 </footer>
@@ -542,7 +541,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   <button class="lente-ir lente-ir--prox" type="button" aria-label="${esc(L.ui.proxima)}">${ICONE.seta}</button>
 </dialog>
 
-<audio id="audio" preload="none" data-src="${R}${lanc.audio}" data-entrada="${lanc.entrada}" data-bpm="${lanc.bpm}" data-fase="${lanc.fase}"></audio>
+<audio id="audio" preload="none" data-src="${R}${lanc.audio}" data-entrada="${lanc.entrada}" data-drop="${lanc.drops[0]}" data-volta="${lanc.volta}" data-bpm="${lanc.bpm}" data-fase="${lanc.fase}"></audio>
 <script src="${R}js/app.js" defer></script>
 </body>
 </html>

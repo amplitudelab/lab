@@ -6,8 +6,8 @@ Amplitude Lab: `amplitudelab.github.io/lab/impactgroove/` (português) e `.../im
 coisa de fora é o player do SoundCloud, que só carrega quando a pessoa pede.
 
 **A ideia:** o site é um live do Impact Groove do começo ao fim. A entrada é o bordão dele
-("3, 2, 1... preparar para o impacto!"); o toque para entrar liga a música, que é o lançamento
-"My LSD Song (Impact Groove remix)"; a abertura explode junto com o primeiro drop; e, a partir daí,
+("3, 2, 1... preparar para o impacto!"); o toque para entrar liga a música, que é o maior
+sucesso dele, "Ciranda pra Janaina"; a abertura explode junto com o primeiro drop; e, a partir daí,
 a rolagem é o tempo do set: o groove (história e números), o pico (live e retratos), a pista de
 dentro (parede de fotos e música) e o fim da noite (booking e press kit). Tudo pulsa no bumbo e no
 baixo da faixa.
@@ -23,7 +23,7 @@ baixo da faixa.
 | Visual | `css/site.css` |
 | Comportamento (entrada, som, cenas, parede, player, booking) | `js/app.js` |
 | Escolha de idioma na chegada | `js/idioma.js` |
-| Forma da onda do lançamento (um valor por compasso) | `onda.json` |
+| Forma da onda do lançamento (um valor por batida) | `onda.json` |
 
 Depois de mudar `dados.json`, `locales/`, `onda.json` ou `gerar.js`, rode:
 
@@ -51,9 +51,17 @@ pessoas não se traduzem.
 - **SoundCloud** `soundcloud.com/impactgroove` (lido em 28/11/2026): lista de faixas mais tocadas,
   data do lançamento (30/09/2026), links do Facebook, Instagram e YouTube, e o link de download
   grátis do lançamento (pasta do Google Drive do artista).
-- **Música da página**: `BliSS! - My LSD Song (Impact Groove remix) [MASTER COBLAN] 16bit.wav`,
-  baixado desse link oficial de download grátis. No site vai `assets/audio/my-lsd-song.m4a`
-  (AAC 160 kbps); o WAV não vai para o repositório.
+- **Música da página** (desde 27/12/2026, pedido do artista): "Ciranda pra Janaina". O áudio
+  `assets/audio/ciranda-pra-janaina.m4a` é o som do filme `after/psymind.mp4` (o arquivo
+  "JANAINA PSYMIND" do press kit), copiado sem recodificar, até 76 s. É um **trecho editado**, com
+  gritos da pista na pausa. Quando chegar o master, troque o áudio e refaça os tempos em `destaque`
+  (`dados.json`) e `onda.json` (um valor por batida).
+- **Demons of Pain**: o player abre a faixa do perfil dele (prévia de 3min17). A versão inteira está
+  no perfil do Kova, parceiro no remix:
+  `soundcloud.com/oficialkova/demons-of-pain-kova-impact-groove-remix1s-infected-mushroom-contest-by-polyverse-music`.
+  Para trocar: `demons.soundcloud` em `dados.json`.
+- **Telefone na bio do SoundCloud** (lido em 27/12/2026): "For Bookings: (82) 9 9817-4761". Não está
+  no site; confirmar com o artista antes de pôr em `contato.whatsapp`.
 - **Spotify**: a busca pede login, então o site não tem link do Spotify. Falta o link do artista.
 - **Agência**: a pasta "logos agencia m4bookings (OBRIGATÓRIO)" do press kit. Não há contato da
   agência no material.
@@ -69,40 +77,46 @@ a raiz em português redireciona conforme o idioma do navegador, com o fuso só 
 
 - **A entrada**: o navegador não deixa música começar sem um toque da pessoa. Por isso a página
   abre na tela "3, 2, 1... preparar para o impacto" com um botão em forma da explosão do logo.
-  O toque liga a faixa em 76,064 s (8 batidas antes do primeiro drop) e dispara a abertura, que
+  O toque liga a faixa em 34,224 s (a abertura estoura no drop, em 37,534 s) e dispara a abertura, que
   segue o relógio da faixa: a explosão cai junto com o drop. "Entrar sem som" também existe.
+- A entrada não prende a rolagem: quem rola já cai no site, sem som.
 - Se a abertura não começar em 4 s, a página abre; nunca passa de 10 s. Clique, tecla ou rolagem
   pulam a abertura. `?semabertura` tira a entrada e a abertura (para testes), e quem chega por um
   link com `#seção` também entra direto.
 - **Pulso**: um `AnalyserNode` lê os graves. Como no psytrance o bumbo cai na cabeça da batida e o
-  baixo nas três semicolcheias seguintes, a posição na grade da faixa (145 BPM, bumbo em 0,340 s)
+  baixo nas três semicolcheias seguintes, a posição na grade da faixa (146 BPM, bumbo em 0,137 s)
   diz se o grave daquele instante é bumbo ou baixo. Isso vira `--bumbo` e `--baixo` (0 a 1) no
   `<html>`: logo, estrelas, fotos, barras do som e HUD respiram juntos. Sem som, um pulso sintético
-  a 145 BPM faz o mesmo.
+  a 146 BPM faz o mesmo.
 - **Filtro por trecho**: um `BiquadFilterNode` passa-baixa abafa um pouco a faixa nas partes
   calmas (`data-filtro` na seção: história 2400 Hz, press kit 3200 Hz) e abre de novo no resto.
-- **HUD** (embaixo à esquerda): BPM, faixa, tempo e um botão que para o movimento (pulso,
-  animações e vídeos de fundo).
-- No fim da faixa, ela volta para o primeiro drop.
+- **HUD** (embaixo à esquerda): BPM, faixa, tempo e um botão que **toca e para a música**, igual ao
+  do topo. O botão que para o movimento fica no rodapé (antes ele ficava no HUD com o ícone de
+  pausa, e o artista tentou parar a música por ali sem conseguir).
+- No fim do trecho, a faixa volta para a subida do primeiro drop (24,383 s).
+- Tocar a música da página fecha o player do SoundCloud aberto: nunca tocam dois sons juntos.
 - Filmes com som e o player do SoundCloud pausam a música da página; ao fechar o filme, ela volta.
 
 ## Trechos da página
+
+**Nada prende a rolagem** (pedido do artista, 27/12/2026): sem `position: sticky`, sem cena presa e
+sem caixa com rolagem própria. Não volte com isso.
 
 | Trecho | O que acontece |
 |---|---|
 | Entrada | Contagem, botão-explosão, aviso de fone |
 | Abertura (vídeo) | 3 · 2 · 1 · pavio · BOOM no drop · logo montado à força |
 | Primeira tela | Janela em forma de explosão aberta para os aftermovies (vídeo em loop), logo HTML pulsando, figurinha pendurada, fita de isolamento correndo, luz que segue o mouse |
-| Lançamento (preso, 460 vh) | Fundo da viagem (vídeo sincronizado com a faixa), letras de "MY LSD SONG" vindo do fundo, três figurinhas em órbita, frases de quadrinho, e o painel com a onda da faixa inteira (toque para ir a qualquer ponto; marcas nos quatro drops), SoundCloud, download grátis |
+| Ciranda pra Janaina | Fundo da viagem (vídeo no tempo da faixa), letras vindo do fundo, três figurinhas em órbita, painel com a onda do trecho (marcas nos três drops), SoundCloud e download grátis oficial |
 | Números (campo amarelo) | 10 mi, +15 mi, 2014, +10 anos, contando e explodindo |
-| História (preso, 520 vh, campo de estúdio) | Cinco figurinhas vêm do fundo em profundidade enquanto as palavras do release acendem |
-| Live (preso no desktop) | A rolagem vertical anda pelas noites na horizontal; o toque abre o filme inteiro com som. No celular vira lista |
-| Retratos (preso, 820 vh) | Sete retratos em tela cheia, cada um com seu campo de cor e onomatopeia; o próximo abre pela janela em forma de explosão |
+| História | Texto do release acendendo ao entrar na tela, cinco figurinhas ao lado (embaixo no celular) |
+| Live | Vídeos lado a lado (cinco no desktop, dois por linha no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`) |
+| Retratos | Sete retratos; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
 | Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
 | Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
 | Selos (campo amarelo) | Psyfeature, Monkey Melodic Records, M4 Bookings |
 | Booking (campo de fogo) | Formulário que copia o pedido e abre a DM do Instagram |
-| Press kit (campo de estúdio) | ZIP, bios PT/EN para copiar, logos |
+| Press kit (campo de estúdio) | ZIP (ou o link do artista, se `press.link` em `dados.json` estiver preenchido), bios PT/EN para copiar, logos |
 
 Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm com a rolagem.
 
@@ -112,8 +126,8 @@ Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm co
   versões `-m` (verticais e mais leves) e as imagens `-m`.
 - Abertura: vídeo horizontal no desktop, vertical (`abertura-v.mp4`) em tela em pé.
 - Com economia de dados: sem vídeos de fundo e sem abertura (ficam as capas).
-- Com `prefers-reduced-motion`: sem abertura, sem pulso, sem vídeo tocando sozinho; as cenas
-  presas viram página comum, com todas as fotos e todo o texto. A entrada continua (é o botão do
+- Com `prefers-reduced-motion`: sem abertura, sem pulso, sem vídeo tocando sozinho; o texto
+  já aparece inteiro e os retratos trocam sem animação. A entrada continua (é o botão do
   som), sem animação.
 - Sem WebGL: as camadas em profundidade são CSS 3D.
 
@@ -140,7 +154,7 @@ Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm co
 | `assets/video/groove.mp4` | Fundo da seção Música (Remotion, entra com `mix-blend-mode: screen`) |
 | `assets/video/noites/<id>.mp4`, `-m.mp4` | Cortes de 6 s das noites (sem som) |
 | `assets/video/after/<id>.mp4` | Filmes inteiros com som (principal, lotus, psymind, psyclub) |
-| `assets/audio/my-lsd-song.m4a` | A faixa da página |
+| `assets/audio/ciranda-pra-janaina.m4a` | A faixa da página (trecho) |
 | `assets/img/fotos/NN.webp`, `-m.webp` | As 15 fotos (recortes com alfa) |
 | `assets/img/quadros/<id>.webp`, `-m.webp` | 34 quadros tirados dos vídeos; `capa-<id>.jpg` são as capas dos cortes |
 | `assets/img/` | Logo, estrela (e máscara), selos, M4B, ícones, `compartilhar.jpg`, capas dos vídeos do Remotion |
@@ -168,6 +182,7 @@ Só o código vai para o repositório (`node_modules/`, `public/` e `out/` estã
   `clip-path`, medidas no alfa do PNG.
 - `src/comum.jsx`: janela em forma da estrela (máscara), retícula, ondas de choque, raios,
   estilhaços, fita de isolamento, tremor de câmera.
+- Estes vídeos foram feitos com "My LSD Song", a 145 BPM; o site acelera a viagem para 146 BPM.
 - `src/Abertura.jsx`: 3 · 2 · 1 · pavio · estouro. O último quadro é o primeiro da primeira tela.
 - `src/Impacto.jsx`: fundo da primeira tela.
 - `src/Viagem.jsx`: caleidoscópio de 8 gomos das festas com a cor girando, túnel de estrelas
@@ -200,9 +215,9 @@ precisa de licença paga (remotion.pro).
 
 - **Contato de booking**: e-mail e/ou WhatsApp confirmados, e o contato da M4 Bookings. Hoje o
   canal é a DM do Instagram (`contato` em `dados.json`).
-- **Confirmar a faixa da página**: "My LSD Song" foi escolhida por ser o lançamento da bio; se ele
-  preferir outra (ou outro trecho de entrada), basta trocar o áudio e os tempos em `dados.json` e
-  `remotion/src/ritmo.js` e renderizar de novo.
+- **Master de "Ciranda pra Janaina"** (WAV ou MP3 320), para tocar a faixa inteira.
+- **Mais vídeos** para a seção Live, com o nome de cada festa (ele disse que manda).
+- **Link do press kit dele**, para `press.link`. Sem ele, os botões baixam o ZIP do site.
 - Link do Spotify e das outras plataformas da bio.
 - Nome e local do evento do novo aftermovie e do Psyclub Festival, e datas do Psymind (o site
   mostra só o que está nos nomes dos arquivos).

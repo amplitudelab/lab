@@ -1,5 +1,5 @@
 // Impact Groove · comportamento do site. Sem biblioteca, sem script inline (CSP script-src 'self').
-// O site é um live do começo ao fim: a música (o lançamento "My LSD Song") entra no toque da
+// O site é um live do começo ao fim: a música ("Ciranda pra Janaina") entra no toque da
 // entrada, a abertura explode no primeiro drop e, daí em diante, tudo pulsa no bumbo e no baixo.
 (function () {
   'use strict';
@@ -48,15 +48,17 @@
 
   /* ================= Som ================= */
   var audio = $('#audio');
-  var BPM = parseFloat(audio.getAttribute('data-bpm')) || 145;
+  var BPM = parseFloat(audio.getAttribute('data-bpm')) || 146;
   var BATIDA = 60 / BPM;
   var FASE = parseFloat(audio.getAttribute('data-fase')) || 0;
   var ENTRADA = parseFloat(audio.getAttribute('data-entrada')) || 0;
   var onda = $('.onda');
-  var DROP1 = ENTRADA + 8 * BATIDA;
+  var DROP1 = parseFloat(audio.getAttribute('data-drop')) || 0;
+  var VOLTA = parseFloat(audio.getAttribute('data-volta')) || DROP1;
   var ctx = null, analisador = null, filtro = null, dadosFreq = null;
   var botaoSom = $('.som');
   var hud = $('.hud');
+  var hudSom = $('.hud-som');
   var movimentoParado = false;
 
   // Na entrada só os metadados; o resto da faixa carrega quando a pessoa toca.
@@ -106,16 +108,29 @@
       bp.classList.toggle('tocando', t);
       bp.setAttribute('aria-label', bp.getAttribute(t ? 'data-pausar' : 'data-tocar'));
     }
+    hudSom.classList.toggle('tocando', t);
+    $('.sr', hudSom).textContent = hudSom.getAttribute(t ? 'data-pausar' : 'data-tocar');
     raiz.classList.toggle('com-som', t);
   }
-  botaoSom.addEventListener('click', function () {
+  // O botão do topo e o do canto (HUD) fazem a mesma coisa: tocam e param a música.
+  function alternaSom() {
     if (tocando()) { audio.pause(); guarda.grava('impactgroove:mudo', '1'); }
     else { tocar(audio.currentTime > 1 ? undefined : DROP1 - 4 * BATIDA); guarda.grava('impactgroove:mudo', ''); }
+  }
+  botaoSom.addEventListener('click', alternaSom);
+  hudSom.addEventListener('click', alternaSom);
+  // A música da página nunca toca junto com um player do SoundCloud aberto: ele fecha.
+  audio.addEventListener('play', function () {
+    estadoSom();
+    $$('.sc-caixa').forEach(function (c) {
+      if (c.hidden) return;
+      c.innerHTML = ''; c.hidden = true;
+      var b = $('[data-soundcloud]', c.parentNode); if (b) b.hidden = false;
+    });
   });
-  audio.addEventListener('play', estadoSom);
   audio.addEventListener('pause', estadoSom);
-  // No fim da faixa, volta para o primeiro drop: a festa não para.
-  audio.addEventListener('ended', function () { tocar(DROP1); });
+  // No fim do trecho, volta para a subida do primeiro drop: a festa não para.
+  audio.addEventListener('ended', function () { tocar(VOLTA); });
 
   // Filtro por trecho: as partes calmas (história, press kit) abafam um pouco a faixa.
   function ajustaFiltro(hz) {
@@ -137,7 +152,7 @@
   /* ---------- Pulso: --bumbo e --baixo ---------- */
   // No psytrance o bumbo cai na cabeça da batida e o baixo nas três semicolcheias seguintes.
   // Com som, a força vem dos graves medidos agora; a posição na batida (pela grade da faixa)
-  // diz se é bumbo ou baixo. Sem som, um pulso sintético a 145 BPM faz o mesmo.
+  // diz se é bumbo ou baixo. Sem som, um pulso sintético a 146 BPM faz o mesmo.
   var ultB = -1, ultX = -1, suaveB = 0, suaveX = 0;
   var t0 = performance.now();
   function pulso(agora) {
@@ -195,12 +210,12 @@
     $$('.onda-drop', onda).forEach(function (b) { b.addEventListener('click', function () { tocar(parseFloat(b.getAttribute('data-ir')) - 2 * BATIDA); }); });
   }
 
-  // Parar o movimento (HUD): congela o pulso, as animações e os vídeos de fundo.
-  var botaoMov = $('.hud-movimento');
+  // Parar o movimento (rodapé): congela o pulso, as animações e os vídeos de fundo.
+  var botaoMov = $('.movimento');
   botaoMov.addEventListener('click', function () {
     movimentoParado = !movimentoParado;
     botaoMov.setAttribute('aria-pressed', String(movimentoParado));
-    $('.sr', botaoMov).textContent = botaoMov.getAttribute(movimentoParado ? 'data-seguir' : 'data-pausar');
+    botaoMov.textContent = botaoMov.getAttribute(movimentoParado ? 'data-seguir' : 'data-pausar');
     raiz.classList.toggle('parado', movimentoParado);
     if (movimentoParado) fundos.forEach(desliga); else revisaFundos();
   });
@@ -211,7 +226,6 @@
   var aberturaAtiva = false;
   var depoisDaAbertura = [];
   function liberaSite() {
-    corpo.classList.remove('preso');
     hud.classList.add('visivel');
     aberturaAtiva = false;
     depoisDaAbertura.splice(0).forEach(function (f) { f(); });
@@ -256,11 +270,16 @@
     var p = video.play();
     if (p && p.catch) p.catch(fechar);
   }
-  function entrar(comSom) {
+  var entrou = false;
+  function entrar(comSom, semAbertura) {
+    if (entrou) return;
+    entrou = true;
     guarda.grava('impactgroove:entrou', '1', true);
     entrada.classList.add('saindo');
     setTimeout(function () { entrada.hidden = true; entrada.classList.remove('saindo'); }, 360);
-    if (comSom) {
+    if (semAbertura) {
+      liberaSite();
+    } else if (comSom) {
       tocar(ENTRADA).then(function () { rodaAbertura(true); }, function () { rodaAbertura(false); });
     } else {
       rodaAbertura(false);
@@ -270,7 +289,16 @@
     var pular = params.has('semabertura') || (location.hash && location.hash !== '#inicio');
     if (pular) { liberaSite(); return; }
     entrada.hidden = false;
-    corpo.classList.add('preso');
+    // A entrada não prende a rolagem: quem rolar já cai no site, sem som.
+    addEventListener('load', function () {
+      setTimeout(function () {
+        var de = scrollY;
+        addEventListener('scroll', function rolou() {
+          if (entrada.hidden || entrou) { removeEventListener('scroll', rolou); return; }
+          if (Math.abs(scrollY - de) > 40) { removeEventListener('scroll', rolou); entrar(false, true); }
+        }, { passive: true });
+      }, 100);
+    });
     // Pré-carrega a faixa e a abertura enquanto a pessoa lê a entrada.
     // A abertura só começa a carregar depois da página: não disputa banda com a primeira imagem.
     var depoisDoLoad = function () { carregaFonte(); if (!reduz() && !economia) if (window.requestIdleCallback) requestIdleCallback(preparaAbertura, { timeout: 2000 }); else setTimeout(preparaAbertura, 300); };
@@ -345,56 +373,46 @@
   function sincroniza() {
     if (!viagem || viagem.paused || !tocando()) return;
     var ini = parseFloat(viagem.getAttribute('data-sinc')), L = parseFloat(viagem.getAttribute('data-loop'));
-    var alvo = (((audio.currentTime - ini) % L) + L) % L;
+    // O vídeo foi feito em 145 BPM; anda um pouco mais rápido para casar com a faixa.
+    var ritmo = parseFloat(viagem.getAttribute('data-ritmo')) || 1;
+    viagem.playbackRate = ritmo;
+    var alvo = ((((audio.currentTime - ini) * ritmo) % L) + L) % L;
     var dif = Math.abs(viagem.currentTime - alvo);
     if (dif > 0.12 && dif < L - 0.12) viagem.currentTime = alvo;
   }
   if (viagem) { viagem.addEventListener('playing', sincroniza); setInterval(sincroniza, 2000); }
 
-  /* ================= Cenas presas: a rolagem vira tempo ================= */
+  /* ================= Cenas: acompanham a rolagem, sem nunca prender a página ================= */
   var cenas = $$('[data-cena]').map(function (el) { return { el: el, tipo: el.getAttribute('data-cena'), p: -1 }; });
+  // 0 quando o topo da seção aponta embaixo na tela; 1 quando ela termina de sair por cima.
   function progresso(el) {
     var r = el.getBoundingClientRect();
-    var total = r.height - innerHeight;
-    if (total <= 0) return { p: r.top < 0 ? 1 : 0, viva: r.bottom > 0 && r.top < innerHeight };
-    return { p: limita(-r.top / total, 0, 1), viva: r.bottom > -100 && r.top < innerHeight + 100 };
+    return { p: limita((innerHeight - r.top) / (r.height + innerHeight), 0, 1), entrou: limita((innerHeight - r.top) / innerHeight, 0, 1), viva: r.bottom > -100 && r.top < innerHeight + 100 };
   }
 
-  // Lançamento: título vindo do fundo, frases de quadrinho e o painel com a onda.
+  // Faixa em destaque: as letras do título vêm do fundo e as figurinhas orbitam o painel.
   var lanc = $('.lancamento');
   var orbita = $$('.orbita-foto');
-  function cenaLancamento(p) {
-    css(lanc, '--p', p.toFixed(4));
-    var etapa = p < 0.16 ? 0 : p < 0.25 ? 1 : p < 0.34 ? 2 : p < 0.43 ? 3 : p < 0.52 ? 4 : 5;
-    if (lanc.getAttribute('data-etapa') !== String(etapa)) lanc.setAttribute('data-etapa', String(etapa));
-    var R = Math.min(innerWidth, 1400) * (leve() ? 0.42 : 0.36);
+  function cenaLancamento(p, entrou) {
+    css(lanc, '--p', (entrou * 0.45).toFixed(4));
+    var R = Math.min(innerWidth, 1500) * (leve() ? 0.42 : 0.4);
     orbita.forEach(function (f, i) {
-      var ang = (p * 540 + i * 120) * Math.PI / 180;
+      var ang = (p * 420 + i * 120) * Math.PI / 180;
       var x = Math.sin(ang) * R, z = Math.cos(ang) * R * 0.9 - R * 0.4, y = Math.sin(ang * 2 + i) * innerHeight * 0.06;
-      var op = limita((p - 0.06) * 8, 0, 1) * (etapa === 5 ? 0.35 : 1);
       f.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotate(' + (Math.sin(ang) * 12).toFixed(1) + 'deg)';
-      f.style.opacity = op.toFixed(2);
     });
   }
 
-  // História: as figurinhas vêm do fundo do estúdio e as palavras acendem.
+  // História: as palavras acendem enquanto a seção entra na tela; as figurinhas flutuam de leve.
   var historia = $('.historia');
-  var fotosHist = $$('.corredor-foto');
   var palavras = $$('.historia .palavra');
   $$('.historia .frase[data-f="4"] .palavra').forEach(function (w) { w.setAttribute('data-quente', ''); });
+  var frases = $('.frases');
   var acesas = -1;
   function cenaHistoria(p) {
-    var N = fotosHist.length;
-    fotosHist.forEach(function (f, k) {
-      var local = p * (N + 0.4) - k * 0.92;
-      var z = -2400 + local * 2600;
-      var op = local < 0 ? 0 : local < 0.18 ? local / 0.18 : local > 1.05 ? Math.max(0, 1 - (local - 1.05) * 6) : 1;
-      var lado = k % 2 ? 1 : -1;
-      var x = lado * (leve() ? 8 : 10) * (1 - local) + lado * 2;
-      f.style.transform = 'translate3d(' + x.toFixed(2) + 'vw,' + ((k % 3) - 1) * 4 + 'vh,' + z.toFixed(0) + 'px) rotate(' + (lado * (6 - local * 4)).toFixed(1) + 'deg)';
-      f.style.opacity = op.toFixed(2);
-    });
-    var n = Math.floor(limita((p - 0.04) / 0.8, 0, 1) * palavras.length);
+    css(historia, '--h', (p - 0.5).toFixed(3));
+    var r = frases.getBoundingClientRect();
+    var n = Math.ceil(limita((innerHeight * 0.92 - r.top) / (r.height + innerHeight * 0.15), 0, 1) * palavras.length);
     if (n !== acesas) {
       palavras.forEach(function (w, i) {
         w.classList.toggle('acesa', i < n);
@@ -402,36 +420,57 @@
       });
       acesas = n;
     }
-    historia.classList.toggle('fim', p > 0.86);
+    historia.classList.toggle('fim', n >= palavras.length);
   }
 
-  // Live: a rolagem vertical anda pelas noites na horizontal (só no desktop).
-  var noites = $('.noites'), trilho = $('.noites-trilho');
-  function medeNoites() {
-    if (!noites) return;
-    if (leve() || reduz()) { noites.style.height = ''; trilho.style.transform = ''; return; }
-    var extra = trilho.scrollWidth - innerWidth;
-    noites.style.height = (Math.max(0, extra) + innerHeight * 1.2).toFixed(0) + 'px';
-  }
-  function cenaNoites(p) {
-    if (leve() || reduz()) return;
-    var extra = Math.max(0, trilho.scrollWidth - innerWidth);
-    trilho.style.transform = 'translate3d(' + (-p * extra).toFixed(1) + 'px,0,0)';
-  }
-
-  // Retratos: cada um abre no anterior pela janela em forma de explosão.
+  // Retratos: clique, setas ou deslize para o lado trocam a foto; cada uma abre na anterior
+  // pela janela em forma de explosão. A rolagem da página nunca fica presa aqui.
   var retratos = $$('.retrato');
-  function cenaRetratos(p) {
-    var n = retratos.length;
-    var pos = p * (n - 1) * 1.08;
+  var posRet = 0, alvoRet = 0, quadroRet = 0;
+  function pintaRetratos() {
     retratos.forEach(function (r, k) {
       if (k === 0) return;
-      var v = limita(pos - (k - 1), 0, 1);
-      v = v * v * (3 - 2 * v);
+      var v = limita(posRet - (k - 1), 0, 1);
       css(r, '--r', v.toFixed(3));
       r.classList.toggle('cheio', v >= 0.999);
       r.style.visibility = v <= 0.001 ? 'hidden' : '';
     });
+  }
+  function vaiRetrato(i) {
+    var n = retratos.length;
+    alvoRet = (i + n) % n;
+    cancelAnimationFrame(quadroRet);
+    css($('.retratos-cab'), '--tinta-r', retratos[alvoRet].getAttribute('data-tinta'));
+    var de = posRet, ini = performance.now(), dur = reduz() ? 0 : 550;
+    retratos.forEach(function (r, k) { r.setAttribute('aria-hidden', String(k !== alvoRet)); });
+    (function passo(t) {
+      var k = dur ? limita((t - ini) / dur, 0, 1) : 1;
+      posRet = de + (alvoRet - de) * (k * k * (3 - 2 * k));
+      pintaRetratos();
+      if (k < 1) quadroRet = requestAnimationFrame(passo);
+    })(ini);
+  }
+  if (retratos.length) {
+    vaiRetrato(0);
+    // As sete fotos carregam quando a seção se aproxima, para a troca nunca mostrar um campo vazio.
+    var carregaRet = function () { retratos.forEach(function (r) { $('img', r).loading = 'eager'; }); };
+    if ('IntersectionObserver' in window) {
+      var ioRet = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { carregaRet(); ioRet.disconnect(); } }, { rootMargin: '150% 0px' });
+      ioRet.observe($('.retratos'));
+    } else carregaRet();
+    var pilha = $('.retratos-pilha'), toque = null, deslizou = false;
+    $('.retratos-ir--ant').addEventListener('click', function () { vaiRetrato(alvoRet - 1); });
+    $('.retratos-ir--prox').addEventListener('click', function () { vaiRetrato(alvoRet + 1); });
+    pilha.addEventListener('pointerdown', function (e) { toque = { x: e.clientX, y: e.clientY }; deslizou = false; });
+    pilha.addEventListener('pointerup', function (e) {
+      if (!toque) return;
+      var dx = e.clientX - toque.x, dy = e.clientY - toque.y;
+      toque = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { deslizou = true; vaiRetrato(alvoRet + (dx < 0 ? 1 : -1)); }
+    });
+    pilha.addEventListener('pointercancel', function () { toque = null; });
+    pilha.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    pilha.addEventListener('click', function () { if (!deslizou) vaiRetrato(alvoRet + 1); deslizou = false; });
   }
 
   // Fitas: cada uma corre conforme passa pela tela.
@@ -453,19 +492,16 @@
       if (!g.viva) return;
       if (Math.abs(g.p - c.p) < 0.0005) return;
       c.p = g.p;
-      if (c.tipo === 'lancamento') cenaLancamento(g.p);
+      if (c.tipo === 'lancamento') cenaLancamento(g.p, g.entrou);
       else if (c.tipo === 'historia') cenaHistoria(g.p);
-      else if (c.tipo === 'noites') cenaNoites(g.p);
-      else if (c.tipo === 'retratos') cenaRetratos(g.p);
     });
   }
   function pede() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
   addEventListener('scroll', pede, { passive: true });
-  addEventListener('resize', function () { medeNoites(); cenas.forEach(function (c) { c.p = -1; }); pede(); }, { passive: true });
-  addEventListener('load', function () { medeNoites(); pede(); });
-  medeNoites();
+  addEventListener('resize', function () { cenas.forEach(function (c) { c.p = -1; }); pede(); }, { passive: true });
+  addEventListener('load', pede);
   pede();
-  mqReduz.addEventListener('change', function () { medeNoites(); pede(); });
+  mqReduz.addEventListener('change', pede);
 
   // Ponteiro: luz e paralaxe (só mouse).
   var pedidoMouse = false, mx = 0, my = 0;
