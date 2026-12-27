@@ -115,7 +115,7 @@ Não volte com isso.
 | Primeira tela | Janela em forma de explosão aberta para os aftermovies (vídeo em loop), logo HTML pulsando, figurinha pendurada, fita de isolamento correndo, luz que segue o mouse |
 | Ciranda pra Janaina | Fundo da viagem (vídeo no tempo da faixa), letras vindo do fundo, três figurinhas em órbita, painel com a onda do trecho (marcas nos três drops), SoundCloud e download grátis oficial |
 | Números (campo amarelo) | 10 mi, +15 mi, 2014, +10 anos, contando e explodindo |
-| História | Texto do release acendendo ao entrar na tela, cinco figurinhas ao lado (embaixo no celular) |
+| História | "3, 2, 1" (uma batida por número) e o Marcello explode. A cada foto a cor dela (`fotos.historia` em `dados.json`) invade a seção em forma de estrela e a frase da vez acende. Troca sozinha a cada 3,3 s; com som, a cada 8 batidas; no toque também. Só roda com a seção na tela e não depende da rolagem. As fotos nascem do chão da seção, para a borda reta dos recortes não aparecer |
 | Live | Vídeos lado a lado (cinco no desktop, dois por linha no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`) |
 | Retratos | Sete retratos que trocam sozinhos enquanto a seção está na tela; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
 | Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |

@@ -113,8 +113,8 @@ function pagina(L) {
         <p class="numero-texto">${esc(n.texto)}</p>
       </li>`).join('');
 
-  const corredor = D.fotos.historia.map((id, i) => `
-        <figure class="corredor-foto" data-k="${i}">${img(R, foto(id), L.fotos[id], 'corredor-img', '(min-width: 900px) 30vw, 60vw')}</figure>`).join('');
+  const herois = D.fotos.historia.map((f, i) => `
+          <figure class="heroi" data-k="${i}" data-fundo="${f.fundo}" data-estrela="${f.estrela}">${img(R, foto(f.id), L.fotos[f.id], 'heroi-img', '(min-width: 900px) 46vw, 92vw')}</figure>`).join('');
   const frases = L.historia.frases.map((f, i) => `<p class="frase" data-f="${i}">${f.split(' ').map((w) => `<span class="palavra">${esc(w)}</span>`).join(' ')}</p>`).join('\n          ');
 
   const noites = D.noites.map((n) => {
@@ -358,8 +358,15 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
   </section>
 
   <section class="historia" id="historia" data-cor="papel" data-filtro="2400" aria-labelledby="historia-t">
+    <span class="historia-onda" aria-hidden="true"></span>
+    <span class="historia-raios" aria-hidden="true"></span>
     <div class="palco">
-      <div class="corredor" aria-hidden="false">${corredor}
+      <div class="palco3">
+        <span class="palco3-estrela" aria-hidden="true"></span>
+        <div class="palco3-fotos">${herois}
+        </div>
+        <span class="palco3-conta" aria-hidden="true"></span>
+        <button class="palco3-troca" type="button" aria-label="${esc(L.historia.trocar)}"></button>
       </div>
       <div class="historia-corpo">
         <header class="secao-cab">

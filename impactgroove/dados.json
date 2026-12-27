@@ -64,7 +64,13 @@
   ],
   "fotos": {
     "inicio": "06",
-    "historia": ["02", "12", "11", "01", "10"],
+    "historia": [
+      { "id": "10", "fundo": "#6fb1ff", "estrela": "#ffd60a" },
+      { "id": "12", "fundo": "#ffd60a", "estrela": "#ff5a0a" },
+      { "id": "11", "fundo": "#ff8a2a", "estrela": "#ffd60a" },
+      { "id": "02", "fundo": "#f1efe9", "estrela": "#ff5a0a" },
+      { "id": "01", "fundo": "#ffb400", "estrela": "#1f6fe0" }
+    ],
     "lancamento": ["04", "15", "14"],
     "retratos": [
       { "id": "07", "fundo": "#1f6fe0", "tinta": "#0a0a0b", "som": "POW!" },

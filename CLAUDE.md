@@ -192,7 +192,8 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     Janaina"** (pedido dele, dez 2026), por enquanto um **trecho de 76 s tirado do aftermovie do
     Psymind**: 146 BPM, drops em 37,534 · 50,685 · 63,836 s; falta o master. **Nada prende a rolagem**
     (pedido dele): sem cena presa nem `position: sticky`, e as
-    animações tocam no próprio tempo ao aparecer, nunca movidas pela rolagem; retratos trocam no toque. O botão do HUD para
+    animações tocam no próprio tempo ao aparecer, nunca movidas pela rolagem; retratos trocam no toque. "Quem é" conta "3, 2, 1" e o Marcello explode: a cada foto a cor invade a
+    seção em forma de estrela e a frase da vez acende (com som, a cada 8 batidas). O botão do HUD para
     a música. O pulso separa bumbo e baixo pela posição na grade da
     faixa (`--bumbo`, `--baixo`). As 15 fotos do press kit são recortes com fundo transparente e
     todas aparecem fora do press kit; a "parede de impacto" junta as 15 e 34 quadros dos vídeos.
