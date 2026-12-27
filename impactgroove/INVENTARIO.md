@@ -55,15 +55,39 @@ site como figurinhas sobre os campos de cor da identidade.
 | `IMG_2316.MOV` | 1:03 | 1920×1080 girado, H.264 | sim | Palco com cogumelos de videogame (celular) | Um quadro da parede |
 
 "Janaina" e "Anisha" nos nomes dos arquivos parecem ser faixas (no SoundCloud dele há "Ciranda pra
-Janaina"), não lugares nem pessoas. O som do vídeo "JANAINA" é a música da página desde 27/12/2026.
+Janaina"), não lugares nem pessoas. O som do vídeo "JANAINA" é um trecho dela, usado na página até chegar o WAV.
 
 Os quadros da parede (34) estão listados em `dados.json` (`quadros`); o segundo de cada um está
 em `LEIAME.md`.
 
+## Collab com a Phenyx & Co. (27/12/2026)
+
+Quatro fotos (1500×2000) mandadas pelo dono: regata preta e off-white, frente e costas
+(`assets/img/collab/regata-*.webp`). A miniatura da oversized (`oversized-costas.webp`) é um recorte do
+quadro 36 da visão 360° da loja oficial (phenyxco.com.br). Preços conferidos na loja em 27/12/2026:
+regata R$ 119,90, oversized R$ 139,90.
+
+## Vídeos de 27/12/2026 (do WhatsApp do Marcello, com festa e cidade)
+
+Os originais ficam com o dono, no computador dele. As versões para web estão em `amplitudelab/media-impactgroove`.
+
+| Arquivo | Festa | Cidade | Duração | Original |
+|---|---|---|---|---|
+| `IMG_6575.MP4` | Psy Festival | Monte Mor/SP | 1:07 | 1080×1920, H.264, 30 fps |
+| `IMG_6192.MOV` | Equinox | Mairiporã/SP | 0:31 | 2160×3840, HEVC HDR, 30 fps |
+| `IMG_4444.MOV` | Full Trance | Gravataí/RS | 0:59 | 1440×2560, HEVC HDR, 60 fps |
+| `IMG_2063.MOV` | Baile do Alissera | São José dos Campos/SP | 1:41 | 2160×3840, HEVC, 60 fps |
+| `IMG_2042.MP4` | Psylove | Medianeira/PR | 1:00 | 2160×3840, H.264, 30 fps |
+| `IMG_4082.MOV`, `IMG_4083.MOV` | Ted Trance | Mairiporã/SP | 0:53, 0:59 | 2560×1440, HEVC HDR, 50 fps |
+| `IMG_0911.MOV` | Missão Marte | Porto Velho/RO | 0:54 | 2160×3840, HEVC HDR, 60 fps |
+| `0167735C-….MOV` | Soft Trance on the Sea | Ubatuba/SP | 0:22 | 1080×1920, H.264, 60 fps |
+
 ## Áudio
 
-**Hoje a página toca "Ciranda pra Janaina"** (som do vídeo "JANAINA PSYMIND"): 146 BPM, bumbo em
-0,137 s + n × 0,41096 s, drops em 37,534 · 50,685 · 63,836 s. O resto desta seção é da faixa anterior.
+**Hoje a página toca "Ciranda pra Janaina" inteira**, do WAV mandado pelo Marcello em 27/12/2026 (4:56,28,
+44,1 kHz, 16 bits, estéreo): 146 BPM, bumbo em 0,005 s + n × 0,41096 s. Drops marcados no site: 39,457 ·
+65,758 · 210,416 s (batidas 96, 160 e 512). O trecho de 76 s usado antes, do vídeo "JANAINA PSYMIND", começava
+o drop dele em 210,4 s desta faixa. O resto desta seção é da faixa anterior.
 
 O ZIP não traz música. A faixa anterior veio do link oficial de download grátis do lançamento
 (SoundCloud → Google Drive do artista): `BliSS! - My LSD Song (Impact Groove remix) [MASTER

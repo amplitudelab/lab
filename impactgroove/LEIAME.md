@@ -23,7 +23,7 @@ baixo da faixa.
 | Visual | `css/site.css` |
 | Comportamento (entrada, som, cenas, parede, player, booking) | `js/app.js` |
 | Escolha de idioma na chegada | `js/idioma.js` |
-| Forma da onda do lançamento (um valor por batida) | `onda.json` |
+| Forma da onda do lançamento (180 fatias iguais da faixa) | `onda.json` |
 
 Depois de mudar `dados.json`, `locales/`, `onda.json` ou `gerar.js`, rode:
 
@@ -55,17 +55,17 @@ pessoas não se traduzem.
 - **SoundCloud** `soundcloud.com/impactgroove` (lido em 28/11/2026): lista de faixas mais tocadas,
   data do lançamento (30/09/2026), links do Facebook, Instagram e YouTube, e o link de download
   grátis do lançamento (pasta do Google Drive do artista).
-- **Música da página** (desde 27/12/2026, pedido do artista): "Ciranda pra Janaina". O áudio
-  `assets/audio/ciranda-pra-janaina.m4a` é o som do filme `after/psymind.mp4` (o arquivo
-  "JANAINA PSYMIND" do press kit), copiado sem recodificar, até 76 s. É um **trecho editado**, com
-  gritos da pista na pausa. Quando chegar o master, troque o áudio e refaça os tempos em `destaque`
-  (`dados.json`) e `onda.json` (um valor por batida).
-- **Demons of Pain**: o player abre a faixa do perfil dele (prévia de 3min17). A versão inteira está
-  no perfil do Kova, parceiro no remix:
-  `soundcloud.com/oficialkova/demons-of-pain-kova-impact-groove-remix1s-infected-mushroom-contest-by-polyverse-music`.
-  Para trocar: `demons.soundcloud` em `dados.json`.
-- **Telefone na bio do SoundCloud** (lido em 27/12/2026): "For Bookings: (82) 9 9817-4761". Não está
-  no site; confirmar com o artista antes de pôr em `contato.whatsapp`.
+- **Música da página** (desde 27/12/2026, pedido do artista): "Ciranda pra Janaina", **a faixa inteira**
+  (4:56), do WAV que o Marcello mandou em 27/12/2026. O site usa a versão para web,
+  `assets/audio/ciranda-pra-janaina-inteira.m4a` (AAC 192 kbps); o WAV não vai para o repositório. Se
+  trocar o áudio, dê outro nome ao arquivo (o cache guarda o antigo) e refaça os tempos em `destaque`
+  (`dados.json`) e `onda.json`.
+- **Demons of Pain**: desde 27/12/2026 o player abre a versão inteira (7:46), do perfil do Kova,
+  parceiro no remix (pedido do artista). Para trocar: `demons.soundcloud` em `dados.json`.
+- **WhatsApp de booking**: (82) 9 9817-4761, confirmado pelo artista em 27/12/2026
+  (`contato.whatsapp`). O formulário abre o WhatsApp com o pedido escrito.
+- **Press kit**: link do Dropbox mandado pelo artista em 27/12/2026 (`press.link`).
+- **Novo aftermovie**: All Trip, Francisco Beltrão/PR (nome dado pelo artista em 27/12/2026).
 - **Spotify**: a busca pede login, então o site não tem link do Spotify. Falta o link do artista.
 - **Agência**: a pasta "logos agencia m4bookings (OBRIGATÓRIO)" do press kit. Não há contato da
   agência no material.
@@ -81,14 +81,14 @@ a raiz em português redireciona conforme o idioma do navegador, com o fuso só 
 
 - **A entrada**: o navegador não deixa música começar sem um toque da pessoa. Por isso a página
   abre na tela "3, 2, 1... preparar para o impacto" com um botão em forma da explosão do logo.
-  O toque liga a faixa em 34,224 s (a abertura estoura no drop, em 37,534 s) e dispara a abertura, que
+  O toque liga a faixa em 36,147 s (a abertura estoura no drop, em 39,457 s) e dispara a abertura, que
   segue o relógio da faixa: a explosão cai junto com o drop. "Entrar sem som" também existe.
 - A entrada não prende a rolagem: quem rola já cai no site, sem som.
 - Se a abertura não começar em 4 s, a página abre; nunca passa de 10 s. Clique, tecla ou rolagem
   pulam a abertura. `?semabertura` tira a entrada e a abertura (para testes), e quem chega por um
   link com `#seção` também entra direto.
 - **Pulso**: um `AnalyserNode` lê os graves. Como no psytrance o bumbo cai na cabeça da batida e o
-  baixo nas três semicolcheias seguintes, a posição na grade da faixa (146 BPM, bumbo em 0,137 s)
+  baixo nas três semicolcheias seguintes, a posição na grade da faixa (146 BPM, bumbo em 0,005 s)
   diz se o grave daquele instante é bumbo ou baixo. Isso vira `--bumbo` e `--baixo` (0 a 1) no
   `<html>`: logo, estrelas, fotos, barras do som e HUD respiram juntos. Sem som, um pulso sintético
   a 146 BPM faz o mesmo.
@@ -97,7 +97,7 @@ a raiz em português redireciona conforme o idioma do navegador, com o fuso só 
 - **HUD** (embaixo à esquerda): BPM, faixa, tempo e um botão que **toca e para a música**, igual ao
   do topo. O botão que para o movimento fica no rodapé (antes ele ficava no HUD com o ícone de
   pausa, e o artista tentou parar a música por ali sem conseguir).
-- No fim do trecho, a faixa volta para a subida do primeiro drop (24,383 s).
+- No fim, a faixa volta para a subida do primeiro drop (26,306 s).
 - Tocar a música da página fecha o player do SoundCloud aberto: nunca tocam dois sons juntos.
 - Filmes com som e o player do SoundCloud pausam a música da página; ao fechar o filme, ela volta.
 
@@ -113,15 +113,16 @@ Não volte com isso.
 | Entrada | Contagem, botão-explosão, aviso de fone |
 | Abertura (vídeo) | 3 · 2 · 1 · pavio · BOOM no drop · logo montado à força |
 | Primeira tela | Janela em forma de explosão aberta para os aftermovies (vídeo em loop), logo HTML pulsando, figurinha pendurada, fita de isolamento correndo, luz que segue o mouse |
-| Ciranda pra Janaina | Fundo da viagem (vídeo no tempo da faixa), letras vindo do fundo, três figurinhas em órbita, painel com a onda do trecho (marcas nos três drops), SoundCloud e download grátis oficial |
+| Ciranda pra Janaina | Fundo da viagem (vídeo no tempo da faixa), letras vindo do fundo, três figurinhas em órbita, painel com a onda da faixa inteira (marcas em três drops: 39,457 · 65,758 · 210,416 s), SoundCloud e download grátis oficial |
 | Números (campo amarelo) | 10 mi, +15 mi, 2014, +10 anos, contando e explodindo |
 | História | "3, 2, 1" (uma batida por número) e o Marcello explode. A cada foto a cor dela (`fotos.historia` em `dados.json`) invade a seção em forma de estrela e a frase da vez acende. Troca sozinha a cada 3,3 s; com som, a cada 8 batidas; no toque também. Só roda com a seção na tela e não depende da rolagem. As fotos nascem do chão da seção, para a borda reta dos recortes não aparecer |
-| Live | Vídeos lado a lado (cinco no desktop, dois por linha no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`) |
+| Live | 14 vídeos lado a lado (cinco por linha no desktop, dois no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`); os vídeos vão para o repositório de mídia, não para cá |
 | Retratos | Sete retratos que trocam sozinhos enquanto a seção está na tela; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
 | Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
 | Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
+| Collab (campo azul) | Parceria com a Phenyx & Co. (pedido do dono, 27/12/2026): quatro fotos dele com a regata e as duas peças com preço, regata R$ 119,90 e oversized R$ 139,90. A miniatura abre a loja oficial. Preços e links em `collab` (`dados.json`): se a loja mudar o preço, mude aqui |
 | Selos (campo amarelo) | Psyfeature, Monkey Melodic Records, M4 Bookings |
-| Booking (campo de fogo) | Formulário que copia o pedido e abre a DM do Instagram |
+| Booking (campo de fogo) | Formulário que copia o pedido e abre o WhatsApp com ele escrito |
 | Press kit (campo de estúdio) | ZIP (ou o link do artista, se `press.link` em `dados.json` estiver preenchido), bios PT/EN para copiar, logos |
 
 Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm sozinhas.
@@ -160,10 +161,12 @@ Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm so
 | `assets/video/groove.mp4` | Fundo da seção Música (Remotion, entra com `mix-blend-mode: screen`) |
 | `assets/video/noites/<id>.mp4`, `-m.mp4` | Cortes de 6 s das noites (sem som) |
 | `assets/video/after/<id>.mp4` | Filmes inteiros com som (principal, lotus, psymind, psyclub) |
-| `assets/audio/ciranda-pra-janaina.m4a` | A faixa da página (trecho) |
+| `midia:video/filmes/<id>.mp4`, `midia:video/noites/<id>.mp4` | Os 9 vídeos de 27/12/2026, no repositório **`amplitudelab/media-impactgroove`** (`site.midia` em `dados.json`; a CSP libera o endereço). Saem de `node impactgroove/midia.js`: 1080p, H.264 crf 22, som original, HDR convertido e metadados removidos |
+| `assets/audio/ciranda-pra-janaina-inteira.m4a` | A faixa da página, inteira (4:56) |
 | `assets/img/fotos/NN.webp`, `-m.webp` | As 15 fotos (recortes com alfa) |
 | `assets/img/quadros/<id>.webp`, `-m.webp` | 34 quadros tirados dos vídeos; `capa-<id>.jpg` são as capas dos cortes |
 | `assets/img/` | Logo, estrela (e máscara), selos, M4B, ícones, `compartilhar.jpg`, capas dos vídeos do Remotion |
+| `assets/img/collab/` | Collab com a Phenyx & Co.: quatro fotos (e as `-m`) e a miniatura da oversized |
 | `assets/press/` | `impactgroove-presskit.zip` (15 fotos PNG, logos do Impact Groove e dos selos, release PT/EN) e os logos em PNG |
 
 Quadros da parede (id · vídeo · segundo): after-09/13/21/33/41/45/49/57/77/85/97 (novo aftermovie,
@@ -219,14 +222,9 @@ precisa de licença paga (remotion.pro).
 
 ## O que falta do artista
 
-- **Contato de booking**: e-mail e/ou WhatsApp confirmados, e o contato da M4 Bookings. Hoje o
-  canal é a DM do Instagram (`contato` em `dados.json`).
-- **Master de "Ciranda pra Janaina"** (WAV ou MP3 320), para tocar a faixa inteira.
-- **Mais vídeos** para a seção Live, com o nome de cada festa (ele disse que manda).
-- **Link do press kit dele**, para `press.link`. Sem ele, os botões baixam o ZIP do site.
+- **E-mail de booking** e o contato da M4 Bookings.
 - Link do Spotify e das outras plataformas da bio.
-- Nome e local do evento do novo aftermovie e do Psyclub Festival, e datas do Psymind (o site
-  mostra só o que está nos nomes dos arquivos).
+- Local do Psyclub Festival e datas do Psymind (o site mostra só o que está nos nomes dos arquivos).
 - Gênero musical como ele se apresenta (o site não diz um gênero porque o material não diz).
 - Release em inglês revisado por ele (o do site foi escrito a partir do português).
 - Domínio próprio, para tirar o `noindex` (`site.indexar` e `site.base` em `dados.json`).

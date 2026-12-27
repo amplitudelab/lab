@@ -20,6 +20,9 @@ const PT = IDIOMAS[0];
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // Versão pelo conteúdo do arquivo: página nova nunca se junta com CSS ou JS velho do cache.
 const versao = (rel) => `${rel}?v=${crypto.createHash('sha256').update(fs.readFileSync(path.join(RAIZ, rel))).digest('hex').slice(0, 8)}`;
+// Vídeos com "midia:" moram em outro repositório (amplitudelab/media-impactgroove): o lab não recebe mais nada pesado.
+const deFora = (rel) => rel.startsWith('midia:');
+const ende = (R, rel) => (deFora(rel) ? D.site.midia + rel.slice(6) : R + rel);
 const existe = (rel) => fs.existsSync(path.join(RAIZ, rel));
 const tamanho = (rel) => {
   if (!existe(rel)) return '';
@@ -96,12 +99,12 @@ function pagina(L) {
     track: { '@type': 'MusicRecording', name: lanc.titulo, datePublished: lanc.data, url: lanc.soundcloud },
   };
 
-  // Onda da faixa: um traço por batida, alturas medidas no áudio.
+  // Onda da faixa: 180 fatias iguais, alturas medidas no áudio.
   const ondaW = ONDA.length * 6;
   const barras = ONDA.map((v, i) => { const h = Math.max(4, Math.round(v * 92)); return `<rect x="${i * 6}" y="${(100 - h) / 2}" width="4" height="${h}" rx="1"/>`; }).join('');
   const marcas = lanc.drops.map((t, i) => {
     const x = ((t / lanc.duracao) * 100).toFixed(2);
-    return `<button class="onda-drop" type="button" data-ir="${t}" data-x="${x}" aria-label="${esc(L.lancamento.drop)} ${i + 1} · ${mmss(t)}"><span>${esc(L.lancamento.drop)} ${i + 1}</span></button>`;
+    return `<button class="onda-drop" type="button" data-ir="${t}" data-x="${x}" aria-label="${esc(L.lancamento.drop)} ${i + 1} · ${mmss(t)}"><span><i>${esc(L.lancamento.drop)} </i>${i + 1}</span></button>`;
   }).join('');
   let letraN = 0;
   const titulo = lanc.titulo.toUpperCase().split(' ').map((p) => `<span class="lanc-palavra">${p.split('').map((c) => `<span class="letra" data-i="${letraN++}">${esc(c)}</span>`).join('')}</span>`).join(' ');
@@ -119,12 +122,12 @@ function pagina(L) {
 
   const noites = D.noites.map((n) => {
     const sub = n.subtitulo_id ? L.live[n.subtitulo_id] : '';
-    const meta = [n.ano, sub, n.duracao ? (n.duracao < 60 ? n.duracao + ' ' + L.live.s : Math.round(n.duracao / 60) + ' ' + L.live.min) : '', n.credito ? `${L.live.filmado_por} ${n.credito}` : ''].filter(Boolean).join(' · ');
-    const nome = n.id === 'principal' ? L.live.novo : n.titulo;
-    const video = `<video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${R}${n.capa}" data-src="${R}${n.loop}" data-src-m="${R}${n.loop_m}"></video>`;
+    const meta = [n.lugar, n.ano, sub, n.duracao ? (n.duracao < 60 ? n.duracao + ' ' + L.live.s : Math.round(n.duracao / 60) + ' ' + L.live.min) : '', n.credito ? `${L.live.filmado_por} ${n.credito}` : ''].filter(Boolean).join(' · ');
+    const nome = n.titulo;
+    const video = `<video class="noite-video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${R}${n.capa}" data-src="${ende(R, n.loop)}" data-src-m="${ende(R, n.loop_m)}"></video>`;
     return `
         <article class="noite" id="noite-${n.id}" aria-labelledby="noite-t-${n.id}">
-          ${n.filme && existe(n.filme) ? `<button class="noite-midia noite-abrir" type="button" aria-label="${esc(L.live.assistir)} · ${esc(nome)}" data-filme="${R}${n.filme}" data-capa="${R}${n.capa}" data-formato="${n.formato}" data-titulo="${esc(nome)}">${video}<span class="noite-play">${ICONE.play}</span></button>` : `<div class="noite-midia">${video}</div>`}
+          ${n.filme && (deFora(n.filme) || existe(n.filme)) ? `<button class="noite-midia noite-abrir" type="button" aria-label="${esc(L.live.assistir)} · ${esc(nome)}" data-filme="${ende(R, n.filme)}" data-capa="${R}${n.capa}" data-formato="${n.formato}" data-titulo="${esc(nome)}">${video}<span class="noite-play">${ICONE.play}</span></button>` : `<div class="noite-midia">${video}</div>`}
           <h3 class="noite-titulo" id="noite-t-${n.id}">${esc(nome)}</h3>
           <p class="noite-meta">${esc(meta)}</p>
         </article>`;
@@ -168,6 +171,19 @@ function pagina(L) {
   const redes = D.redes.map((r) => `<li><a href="${esc(r.url)}" ${fora()}><span class="rede-nome">${esc(r.nome)}</span><span class="rede-rotulo">${esc(r.rotulo)}</span>${ICONE.fora}<span class="sr">(${esc(L.ui.abrir_nova)})</span></a></li>`).join('\n          ');
   const selos = D.selos.map((s) => `<li class="selo"><img src="${R}${s.img}" width="${dimensoes(s.img)[0]}" height="${dimensoes(s.img)[1]}" alt="${esc(s.nome)}" loading="lazy" decoding="async"><span class="selo-nome notranslate" translate="no">${esc(s.nome)}</span><span class="selo-papel">${esc(L.selos[s.papel_id])}</span></li>`).join('\n        ');
 
+  // Collab de roupa: fotos dele com a peça e, embaixo, as peças com preço. A miniatura leva à loja oficial.
+  const C = D.collab;
+  const preco = (v) => 'R$ ' + v.toFixed(2).replace('.', ',');
+  const collabFotos = C.fotos.map((id) => `<li class="collab-foto">${img(R, `assets/img/collab/${id}.webp`, L.collab.fotos[id], 'collab-img', '(min-width: 900px) 23vw, 46vw')}</li>`).join('\n        ');
+  const collabPecas = C.pecas.map((p) => `<li><a class="collab-peca" href="${esc(p.url)}" ${fora()}>
+          <span class="collab-mini${p.recorte ? ' collab-mini--recorte' : ''}">${img(R, p.img, '', '', '(min-width: 900px) 200px, 38vw')}</span>
+          <span class="collab-dados">
+            <span class="collab-nome">${esc(L.collab.pecas[p.id])}</span>
+            <span class="collab-preco">${preco(p.preco)}</span>
+            <span class="collab-ver">${esc(L.collab.ver)}${ICONE.fora}<span class="sr">(${esc(L.ui.abrir_nova)})</span></span>
+          </span>
+        </a></li>`).join('\n        ');
+
   const contatos = [
     contato.email && `<a class="botao botao--tinta" href="mailto:${esc(contato.email)}">${esc(contato.email)}${ICONE.seta}</a>`,
     contato.whatsapp && `<a class="botao botao--tinta" href="https://wa.me/${esc(contato.whatsapp.replace(/\D/g, ''))}" ${fora()}>WhatsApp${ICONE.seta}</a>`,
@@ -190,7 +206,7 @@ function pagina(L) {
     `script-src 'self' 'sha256-${IDIOMA_HASH}'`,
     "style-src 'self'",
     "img-src 'self' data:",
-    "media-src 'self'",
+    `media-src 'self' ${new URL(D.site.midia).origin}`,
     "font-src 'self'",
     "connect-src 'self'",
     'frame-src https://w.soundcloud.com',
@@ -261,6 +277,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
       <li><a href="#live">${esc(L.nav.live)}</a></li>
       <li><a href="#retratos">${esc(L.nav.retratos)}</a></li>
       <li><a href="#musica">${esc(L.nav.musica)}</a></li>
+      <li><a href="#collab">${esc(L.nav.collab)}</a></li>
       <li><a href="#press">${esc(L.nav.press)}</a></li>
       <li><a class="topo-booking" href="#booking">${esc(L.nav.booking)}</a></li>
     </ul>
@@ -447,6 +464,26 @@ ${noites}
     </div>
   </section>
 
+  <section class="collab" id="collab" data-cor="tinta" aria-labelledby="collab-t">
+    <header class="secao-cab">
+      <p class="rotulo">${esc(L.collab.rotulo)}</p>
+      <h2 class="secao-titulo" id="collab-t">${esc(L.collab.titulo)}</h2>
+      <p class="collab-marcas notranslate" translate="no">Impact Groove <span aria-hidden="true">×</span> ${esc(C.marca)}</p>
+      <p class="secao-intro">${esc(L.collab.texto)}</p>
+    </header>
+    <ul class="collab-fotos">
+        ${collabFotos}
+    </ul>
+    <p class="nota collab-dica">${esc(L.collab.dica)}</p>
+    <ul class="collab-pecas">
+        ${collabPecas}
+    </ul>
+    <div class="collab-fim">
+      <a class="botao botao--fita" href="${esc(C.loja)}" ${fora()}>${esc(L.collab.loja)}${ICONE.fora}<span class="sr">(${esc(L.ui.abrir_nova)})</span></a>
+      <p class="nota">${esc(L.collab.nota)}</p>
+    </div>
+  </section>
+
   <section class="selos" id="selos" data-cor="fita" aria-labelledby="selos-t">
     <header class="secao-cab">
       <p class="rotulo">${esc(L.selos.rotulo)}</p>
@@ -467,7 +504,7 @@ ${noites}
         <p class="booking-agencia"><span>${esc(L.booking.agencia)}</span><img src="${R}assets/img/m4b-branco.webp" width="${dimensoes('assets/img/m4b-branco.webp')[0]}" height="${dimensoes('assets/img/m4b-branco.webp')[1]}" alt="M4 Bookings" loading="lazy" decoding="async"></p>
         <div class="acoes">
           ${contatos}
-          <a class="botao botao--linha" ${pressAttr}>${esc(L.booking.press)}</a>
+          <a class="botao botao--linha" ${pressAttr}>${esc(D.press.link ? L.press.abrir : L.booking.press)}</a>
         </div>
       </div>
       <form class="pedido" data-canal="${esc(canalPrincipal)}" data-ola="${esc(L.booking.msg_ola)}" data-ok="${esc(L.booking.enviado)}" data-ok-sem-copia="${esc(L.booking.enviado_sem_copia)}" novalidate>
@@ -493,7 +530,7 @@ ${noites}
       <h2 class="secao-titulo" id="press-t">${esc(L.press.titulo)}</h2>
     </header>
     ${D.press.link || existe(D.press.zip) ? `<a class="press-zip" ${pressAttr}>
-      <span class="press-zip-texto"><span class="press-zip-titulo">${esc(L.press.zip)}</span><span class="press-zip-inclui">${esc(L.press.zip_inclui)}</span></span>
+      <span class="press-zip-texto"><span class="press-zip-titulo">${esc(L.press.zip)}</span><span class="press-zip-inclui">${esc(D.press.link ? L.press.link_inclui : L.press.zip_inclui)}</span></span>
       <span class="press-dados">${D.press.link ? ICONE.fora + esc(L.press.abrir) : `${ICONE.baixar}ZIP · ${tamanho(D.press.zip)}`}</span>
     </a>` : ''}
     <div class="press-bios">

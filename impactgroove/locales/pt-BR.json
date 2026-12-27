@@ -44,6 +44,7 @@
     "live": "Live",
     "retratos": "Retratos",
     "musica": "Música",
+    "collab": "Collab",
     "booking": "Booking",
     "press": "Press kit"
   },
@@ -60,8 +61,8 @@
     "rotulo": "O maior sucesso",
     "chamada": "Você já está ouvindo. É essa faixa que toca desde que você entrou.",
     "texto": "Hoje é a música de maior sucesso do Impact Groove e a mais comentada. Feita com Phantom e Freakaholics, com participação de Ana Cacimba.",
-    "onda_titulo": "O trecho do aftermovie do Psymind",
-    "onda_nota": "Toque na onda para ir a qualquer ponto. As marcas são os três drops. A faixa inteira está no SoundCloud.",
+    "onda_titulo": "A faixa inteira",
+    "onda_nota": "Toque na onda para ir a qualquer ponto. As marcas são três dos drops da faixa.",
     "drop": "Drop",
     "ouvir": "Ouvir no SoundCloud",
     "baixar": "Download grátis",
@@ -136,7 +137,7 @@
     "titulo": "Todas as fotos",
     "nota": "As 15 fotos do press kit de 2026 e quadros tirados dos aftermovies. Toque para ver no tamanho original.",
     "grupos": {
-      "after": "Quadro do novo aftermovie",
+      "after": "Quadro do novo aftermovie, All Trip",
       "lotus": "Quadro do aftermovie do Lótus Open Air 2022",
       "psymind": "Quadro do aftermovie do Psymind",
       "palco": "Quadro do Psymind, vista da cabine",
@@ -179,6 +180,25 @@
     "player_aviso": "O player só carrega quando você pede.",
     "plataformas": "Onde ouvir e seguir"
   },
+  "collab": {
+    "rotulo": "Collab · streetwear psicodélico",
+    "titulo": "Vista o impacto",
+    "texto": "A Phenyx & Co. fez uma peça do Impact Groove: \"Exclusive Collab Edition\", com a arte azul nas costas e a fênix da marca no peito.",
+    "dica": "Toque na peça para ver na loja oficial",
+    "ver": "Ver na loja oficial",
+    "loja": "Ir para a loja da Phenyx & Co.",
+    "nota": "Venda, tamanhos e entrega são com a Phenyx & Co.",
+    "pecas": {
+      "regata": "Regata",
+      "oversized": "Camiseta oversized"
+    },
+    "fotos": {
+      "regata-preta-costas": "Marcello de costas com a regata preta da collab: o nome Impact Groove em arco e a figura azul saindo da água",
+      "regata-off-frente": "Marcello sorrindo com a regata off-white da collab, a fênix azul da Phenyx & Co. no peito",
+      "regata-off-costas": "Marcello de costas, apontando para a arte da regata off-white",
+      "regata-preta-frente": "Marcello de frente com a regata preta, a fênix azul da Phenyx & Co. no peito"
+    }
+  },
   "selos": {
     "rotulo": "Selos",
     "titulo": "Quem lança",
@@ -189,20 +209,20 @@
   "booking": {
     "rotulo": "Booking",
     "titulo": "Leve o impacto para a sua pista",
-    "texto": "Datas, festivais e clubes. Conte o que você planeja e o pedido sai pronto para a DM do Instagram dele.",
+    "texto": "Datas, festivais e clubes. Conte o que você planeja e o pedido sai pronto para o WhatsApp dele.",
     "agencia": "Agência",
     "instagram": "Mandar DM no Instagram",
     "press": "Baixar press kit",
     "form_titulo": "Pedido de booking",
-    "form_nota": "Ao enviar, o texto do pedido é copiado e a conversa no Instagram abre. É só colar.",
+    "form_nota": "Ao enviar, o WhatsApp abre com o pedido já escrito. O texto também fica copiado.",
     "campo_nome": "Seu nome",
     "campo_evento": "Evento ou casa",
     "campo_cidade": "Cidade",
     "campo_data": "Data",
     "campo_msg": "Mensagem",
-    "enviar": "Copiar pedido e abrir a DM",
+    "enviar": "Enviar pedido pelo WhatsApp",
     "msg_ola": "Olá, Impact Groove! Pedido de booking pelo site:",
-    "enviado": "Pedido copiado. Cole na conversa do Instagram que abriu.",
+    "enviado": "Pedido copiado e pronto na conversa do WhatsApp que abriu.",
     "enviado_sem_copia": "Não deu para copiar sozinho: o texto está aqui embaixo, é só copiar."
   },
   "press": {
@@ -210,6 +230,7 @@
     "titulo": "Imprensa e produtores",
     "zip": "Press kit completo",
     "zip_inclui": "15 fotos recortadas (PNG), logos do Impact Groove e dos selos, release em português e inglês",
+    "link_inclui": "Fotos, logos e release na pasta oficial do Impact Groove no Dropbox",
     "bio_curta": "Bio curta",
     "bio_completa": "Release",
     "lingua_pt": "Português",

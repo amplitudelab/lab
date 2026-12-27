@@ -44,6 +44,7 @@
     "live": "Live",
     "retratos": "Portraits",
     "musica": "Music",
+    "collab": "Collab",
     "booking": "Booking",
     "press": "Press kit"
   },
@@ -60,8 +61,8 @@
     "rotulo": "The biggest hit",
     "chamada": "You're already listening. This is the track that's been playing since you came in.",
     "texto": "Today it is Impact Groove's biggest hit and the one people talk about the most. Made with Phantom and Freakaholics, featuring Ana Cacimba.",
-    "onda_titulo": "The cut from the Psymind aftermovie",
-    "onda_nota": "Tap the wave to jump anywhere. The marks are the three drops. The full track is on SoundCloud.",
+    "onda_titulo": "The full track",
+    "onda_nota": "Tap the wave to jump anywhere. The marks are three of the drops in the track.",
     "drop": "Drop",
     "ouvir": "Listen on SoundCloud",
     "baixar": "Free download",
@@ -136,7 +137,7 @@
     "titulo": "Every photo",
     "nota": "All 15 photos from the 2026 press kit and frames taken from the aftermovies. Tap to see them at full size.",
     "grupos": {
-      "after": "Frame from the new aftermovie",
+      "after": "Frame from the new aftermovie, All Trip",
       "lotus": "Frame from the Lótus Open Air 2022 aftermovie",
       "psymind": "Frame from the Psymind aftermovie",
       "palco": "Frame from Psymind, view from the booth",
@@ -179,6 +180,25 @@
     "player_aviso": "The player only loads when you ask for it.",
     "plataformas": "Where to listen and follow"
   },
+  "collab": {
+    "rotulo": "Collab · psychedelic streetwear",
+    "titulo": "Wear the impact",
+    "texto": "Phenyx & Co. made an Impact Groove piece: the \"Exclusive Collab Edition\", with the blue artwork on the back and the brand's phoenix on the chest.",
+    "dica": "Tap a piece to see it at the official store",
+    "ver": "See it at the official store",
+    "loja": "Go to the Phenyx & Co. store",
+    "nota": "Sales, sizes and shipping are handled by Phenyx & Co. Prices in Brazilian reais.",
+    "pecas": {
+      "regata": "Sleeveless tee",
+      "oversized": "Oversized T-shirt"
+    },
+    "fotos": {
+      "regata-preta-costas": "Marcello from behind in the black sleeveless collab tee: the Impact Groove name in an arch and the blue figure rising from the water",
+      "regata-off-frente": "Marcello smiling in the off-white sleeveless collab tee, with the blue Phenyx & Co. phoenix on the chest",
+      "regata-off-costas": "Marcello from behind, pointing at the artwork on the off-white sleeveless tee",
+      "regata-preta-frente": "Marcello facing forward in the black sleeveless tee, with the blue Phenyx & Co. phoenix on the chest"
+    }
+  },
   "selos": {
     "rotulo": "Labels",
     "titulo": "Who releases",
@@ -189,20 +209,20 @@
   "booking": {
     "rotulo": "Booking",
     "titulo": "Bring the impact to your floor",
-    "texto": "Dates, festivals and clubs. Tell us what you have in mind and the request comes out ready for his Instagram DM.",
+    "texto": "Dates, festivals and clubs. Tell us what you have in mind and the request comes out ready for his WhatsApp.",
     "agencia": "Agency",
     "instagram": "Send a DM on Instagram",
     "press": "Download press kit",
     "form_titulo": "Booking request",
-    "form_nota": "When you send it, the request text is copied and the Instagram chat opens. Just paste it.",
+    "form_nota": "When you send it, WhatsApp opens with the request already written. The text is copied too.",
     "campo_nome": "Your name",
     "campo_evento": "Event or venue",
     "campo_cidade": "City",
     "campo_data": "Date",
     "campo_msg": "Message",
-    "enviar": "Copy request and open the DM",
+    "enviar": "Send request on WhatsApp",
     "msg_ola": "Hi, Impact Groove! Booking request from the website:",
-    "enviado": "Request copied. Paste it into the Instagram chat that opened.",
+    "enviado": "Request copied and ready in the WhatsApp chat that opened.",
     "enviado_sem_copia": "We couldn't copy it automatically: the text is right below, just copy it."
   },
   "press": {
@@ -210,6 +230,7 @@
     "titulo": "Press & promoters",
     "zip": "Full press kit",
     "zip_inclui": "15 cut-out photos (PNG), Impact Groove and label logos, bio in Portuguese and English",
+    "link_inclui": "Photos, logos and bio in Impact Groove's official Dropbox folder",
     "bio_curta": "Short bio",
     "bio_completa": "Bio",
     "lingua_pt": "Portuguese",

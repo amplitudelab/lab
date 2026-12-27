@@ -2,7 +2,8 @@
   "_leia": "Dados do site do Impact Groove. Campo vazio não aparece na página. Depois de mudar, rode: node impactgroove/gerar.js",
   "site": {
     "base": "https://amplitudelab.github.io/lab/impactgroove/",
-    "indexar": false
+    "indexar": false,
+    "midia": "https://amplitudelab.github.io/media-impactgroove/"
   },
   "artista": {
     "nome": "Impact Groove",
@@ -18,7 +19,7 @@
   ],
   "contato": {
     "email": "",
-    "whatsapp": "",
+    "whatsapp": "5582998174761",
     "instagram_dm": "https://ig.me/m/impactgroove",
     "agencia": "M4 Bookings"
   },
@@ -28,20 +29,20 @@
     "data": "2025-03-27",
     "soundcloud": "https://soundcloud.com/impactgroove/janaina",
     "download": "https://pumpyoursound.com/fanlink/detail/6534-ciranda-pra-janaina",
-    "audio": "assets/audio/ciranda-pra-janaina.m4a",
-    "duracao": 76.02,
+    "audio": "assets/audio/ciranda-pra-janaina-inteira.m4a",
+    "duracao": 296.28,
     "bpm": 146,
-    "fase": 0.137,
-    "drops": [37.534, 50.685, 63.836],
-    "entrada": 34.224,
-    "volta": 24.383,
-    "viagem": 37.534,
+    "fase": 0.005,
+    "drops": [39.457, 65.758, 210.416],
+    "entrada": 36.147,
+    "volta": 26.306,
+    "viagem": 39.457,
     "loop_viagem": 13.241,
     "bpm_viagem": 145,
     "onda": "onda.json"
   },
   "demons": {
-    "soundcloud": "https://soundcloud.com/impactgroove/demons-of-pain-kova-impact-groove-remix-preview"
+    "soundcloud": "https://soundcloud.com/oficialkova/demons-of-pain-kova-impact-groove-remix1s-infected-mushroom-contest-by-polyverse-music"
   },
   "faixas": [
     { "titulo": "My LSD Song", "creditos": "BLiSS · Impact Groove remix", "nota_id": "free", "url": "https://soundcloud.com/impactgroove/mylsdsongrmx" },
@@ -56,7 +57,16 @@
     { "titulo": "Psymind, São Paulo 2025", "creditos": "Impact Groove · set gravado ao vivo", "nota_id": "set", "url": "https://soundcloud.com/impactgroove/impact-groove-set-psymind" }
   ],
   "noites": [
-    { "id": "principal", "titulo": "Aftermovie", "ano": "", "lugar": "", "formato": "v", "loop": "assets/video/noites/principal.mp4", "loop_m": "assets/video/noites/principal-m.mp4", "capa": "assets/img/quadros/capa-principal.jpg", "filme": "assets/video/after/principal.mp4", "duracao": 121 },
+    { "id": "principal", "titulo": "All Trip", "ano": "", "lugar": "Francisco Beltrão/PR", "subtitulo_id": "novo", "formato": "v", "loop": "assets/video/noites/principal.mp4", "loop_m": "assets/video/noites/principal-m.mp4", "capa": "assets/img/quadros/capa-principal.jpg", "filme": "assets/video/after/principal.mp4", "duracao": 121 },
+    { "id": "psy-festival", "titulo": "Psy Festival", "ano": "", "lugar": "Monte Mor/SP", "formato": "v", "loop": "midia:video/noites/psy-festival.mp4", "loop_m": "midia:video/noites/psy-festival-m.mp4", "capa": "assets/img/quadros/capa-psy-festival.jpg", "filme": "midia:video/filmes/psy-festival.mp4", "duracao": 67 },
+    { "id": "equinox", "titulo": "Equinox", "ano": "", "lugar": "Mairiporã/SP", "formato": "v", "loop": "midia:video/noites/equinox.mp4", "loop_m": "midia:video/noites/equinox-m.mp4", "capa": "assets/img/quadros/capa-equinox.jpg", "filme": "midia:video/filmes/equinox.mp4", "duracao": 31 },
+    { "id": "full-trance", "titulo": "Full Trance", "ano": "", "lugar": "Gravataí/RS", "formato": "v", "loop": "midia:video/noites/full-trance.mp4", "loop_m": "midia:video/noites/full-trance-m.mp4", "capa": "assets/img/quadros/capa-full-trance.jpg", "filme": "midia:video/filmes/full-trance.mp4", "duracao": 59 },
+    { "id": "alissera", "titulo": "Baile do Alissera", "ano": "", "lugar": "São José dos Campos/SP", "formato": "v", "loop": "midia:video/noites/alissera.mp4", "loop_m": "midia:video/noites/alissera-m.mp4", "capa": "assets/img/quadros/capa-alissera.jpg", "filme": "midia:video/filmes/alissera.mp4", "duracao": 101 },
+    { "id": "psylove", "titulo": "Psylove", "ano": "", "lugar": "Medianeira/PR", "formato": "v", "loop": "midia:video/noites/psylove.mp4", "loop_m": "midia:video/noites/psylove-m.mp4", "capa": "assets/img/quadros/capa-psylove.jpg", "filme": "midia:video/filmes/psylove.mp4", "duracao": 60 },
+    { "id": "ted-1", "titulo": "Ted Trance", "ano": "", "lugar": "Mairiporã/SP", "formato": "h", "loop": "midia:video/noites/ted-1.mp4", "loop_m": "midia:video/noites/ted-1-m.mp4", "capa": "assets/img/quadros/capa-ted-1.jpg", "filme": "midia:video/filmes/ted-1.mp4", "duracao": 53 },
+    { "id": "ted-2", "titulo": "Ted Trance", "ano": "", "lugar": "Mairiporã/SP", "formato": "h", "loop": "midia:video/noites/ted-2.mp4", "loop_m": "midia:video/noites/ted-2-m.mp4", "capa": "assets/img/quadros/capa-ted-2.jpg", "filme": "midia:video/filmes/ted-2.mp4", "duracao": 59 },
+    { "id": "missao-marte", "titulo": "Missão Marte", "ano": "", "lugar": "Porto Velho/RO", "formato": "v", "loop": "midia:video/noites/missao-marte.mp4", "loop_m": "midia:video/noites/missao-marte-m.mp4", "capa": "assets/img/quadros/capa-missao-marte.jpg", "filme": "midia:video/filmes/missao-marte.mp4", "duracao": 54 },
+    { "id": "soft-trance", "titulo": "Soft Trance on the Sea", "ano": "", "lugar": "Ubatuba/SP", "formato": "v", "loop": "midia:video/noites/soft-trance.mp4", "loop_m": "midia:video/noites/soft-trance-m.mp4", "capa": "assets/img/quadros/capa-soft-trance.jpg", "filme": "midia:video/filmes/soft-trance.mp4", "duracao": 22 },
     { "id": "lotus", "titulo": "Lótus Open Air", "ano": "2022", "lugar": "", "formato": "h", "loop": "assets/video/noites/lotus.mp4", "loop_m": "assets/video/noites/lotus-m.mp4", "capa": "assets/img/quadros/capa-lotus.jpg", "filme": "assets/video/after/lotus.mp4", "duracao": 120, "credito": "2FU" },
     { "id": "psymind", "titulo": "Psymind", "ano": "", "lugar": "", "formato": "v", "loop": "assets/video/noites/psymind.mp4", "loop_m": "assets/video/noites/psymind-m.mp4", "capa": "assets/img/quadros/capa-psymind.jpg", "filme": "assets/video/after/psymind.mp4", "duracao": 88 },
     { "id": "palco", "titulo": "Psymind", "ano": "", "lugar": "", "formato": "h", "subtitulo_id": "vista_cabine", "loop": "assets/video/noites/palco.mp4", "loop_m": "assets/video/noites/palco-m.mp4", "capa": "assets/img/quadros/capa-palco.jpg", "filme": "", "duracao": 0 },
@@ -91,6 +101,15 @@
     ["after-41", "after"], ["festival-29", "festival"], ["psymind-53", "psymind"], ["after-49", "after"], ["lotus-111", "lotus"],
     ["cabine-01", "cabine"], ["psyclub-34", "psyclub"], ["palco-53", "palco"], ["after-77", "after"]
   ],
+  "collab": {
+    "marca": "Phenyx & Co.",
+    "loja": "https://www.phenyxco.com.br/",
+    "fotos": ["regata-preta-costas", "regata-off-frente", "regata-off-costas", "regata-preta-frente"],
+    "pecas": [
+      { "id": "regata", "preco": 119.9, "img": "assets/img/collab/regata-preta-costas.webp", "url": "https://www.phenyxco.com.br/#cat-cavada" },
+      { "id": "oversized", "preco": 139.9, "img": "assets/img/collab/oversized-costas.webp", "recorte": true, "url": "https://www.phenyxco.com.br/#cat-oversized" }
+    ]
+  },
   "selos": [
     { "id": "psyfeature", "nome": "Psyfeature", "img": "assets/img/selo-psyfeature.webp", "papel_id": "selo" },
     { "id": "monkey-melodic", "nome": "Monkey Melodic Records", "img": "assets/img/selo-monkey-melodic.webp", "papel_id": "selo_mx" }
@@ -109,7 +128,7 @@
     "groove": "assets/video/groove.mp4"
   },
   "press": {
-    "link": "",
+    "link": "https://www.dropbox.com/scl/fo/6kv6u989uivp6mdd0snxl/h?rlkey=b7ou68wtbpytgulr1hj6aje47&st=b0f1riaw&dl=0",
     "zip": "assets/press/impactgroove-presskit.zip",
     "logos": [
       { "id": "logo-branco", "arquivo": "assets/press/impact-groove-logo-branco.png", "fundo": "escuro" },

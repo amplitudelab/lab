@@ -199,8 +199,8 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     todas aparecem fora do press kit; a "parede de impacto" junta as 15 e 34 quadros dos vídeos.
     Peças do Remotion em `impactgroove/remotion/` (abertura, fundo da primeira tela, viagem
     sincronizada com a faixa, fundo da música e um teaser vertical que não vai para o
-    site). CSP `style-src 'self'`: nada de `style=""` no HTML, valores vão em `data-*`. Booking pela
-    DM do Instagram até o artista confirmar e-mail ou WhatsApp. Inventário em
+    site). CSP `style-src 'self'`: nada de `style=""` no HTML, valores vão em `data-*`. Booking pelo
+    WhatsApp confirmado por ele (dez 2026); press kit no Dropbox dele (`press.link`). Inventário em
     `impactgroove/INVENTARIO.md`, o resto em `impactgroove/LEIAME.md`.
   - `eden/`: site do DJ **Éden** (Nathan Santos), Progressive e Melódico, agência Poiesis
     Bookings. Mesmo esquema do ARCANNE e do Impact Groove: `node eden/gerar.js` gera PT e EN a
