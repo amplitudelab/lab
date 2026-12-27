@@ -395,3 +395,7 @@ em{font-style:italic}
   .god-letra{--v:1!important}
   .palavra{color:var(--tinta)}
 }
+
+/* Assinatura no rodapé: o nome da Amplitude Lab é um link azul para o site dela. */
+a.link-amplitude.link-amplitude { display: inline-block; padding: 6px 2px; color: #1a56c4; text-decoration: underline; text-underline-offset: 3px; }
+a.link-amplitude.link-amplitude:hover { color: #0d3a8f; }

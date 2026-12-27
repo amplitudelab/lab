@@ -497,3 +497,7 @@ a.idioma:hover { background: var(--amarelo); }
   .capa-video { display: none; }
 }
 .tudo-visivel .mineiro, .tudo-visivel .nomes, .tudo-visivel .shiva, .tudo-visivel .pista, .tudo-visivel .press { content-visibility: visible; }
+
+/* Assinatura no rodapé: o nome da Amplitude Lab é um link azul para o site dela. */
+a.link-amplitude.link-amplitude { display: inline-block; padding: 6px 2px; color: #8fb4ff; text-decoration: underline; text-underline-offset: 3px; }
+a.link-amplitude.link-amplitude:hover { color: #c3d6ff; }

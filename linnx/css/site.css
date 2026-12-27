@@ -322,3 +322,7 @@ button{font:inherit;color:inherit}
   .faixa__trilho{animation:none}
   .sobre__frase .w{opacity:1}
 }
+
+/* Assinatura no rodapé: o nome da Amplitude Lab é um link azul para o site dela. */
+a.link-amplitude.link-amplitude { display: inline-block; padding: 6px 2px; color: #8fb4ff; text-decoration: underline; text-underline-offset: 3px; }
+a.link-amplitude.link-amplitude:hover { color: #c3d6ff; }

@@ -16,7 +16,7 @@ site como figurinhas sobre os campos de cor da identidade.
 
 | Nº | Tamanho | Como é | Onde entra no site (além da parede e do press kit) |
 |---|---|---|---|
-| 01 | 1080×1365 | Capuz preto, óculos espelhados, meio corpo | História (corredor) |
+| 01 | 1080×1365 | Capuz preto, óculos espelhados, meio corpo | História (cena) |
 | 02 | 964×1349 | Óculos escuros, jaqueta preta | História |
 | 03 | 1080×1144 | Sentado, enrolado na fita amarela "IMPACT GROOVE" | Retratos (campo amarelo) · origem da fita do site |
 | 04 | 1080×1440 | Cabeça em explosão desenhada, balão com o rosto sorrindo | Lançamento (órbita) |

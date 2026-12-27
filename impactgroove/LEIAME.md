@@ -31,6 +31,10 @@ Depois de mudar `dados.json`, `locales/`, `onda.json` ou `gerar.js`, rode:
 node impactgroove/gerar.js
 ```
 
+Rode também **depois de mudar `css/site.css` ou `js/app.js`**: o gerador põe no endereço deles uma
+versão tirada do conteúdo (`?v=`). Sem isso, quem já visitou o site junta a página nova com o CSS
+velho do cache e vê tudo cortado (aconteceu em 27/12/2026).
+
 Ele reescreve `index.html`, `en/index.html`, `sitemap.xml` e `robots.txt`. **Não edite os
 `index.html` à mão**: a próxima geração apaga. O único script inline é o `js/idioma.js`, que o
 gerador embute no `<head>` e cujo hash ele mesmo calcula para a CSP. A CSP é `style-src 'self'`,
@@ -100,7 +104,9 @@ a raiz em português redireciona conforme o idioma do navegador, com o fuso só 
 ## Trechos da página
 
 **Nada prende a rolagem** (pedido do artista, 27/12/2026): sem `position: sticky`, sem cena presa e
-sem caixa com rolagem própria. Não volte com isso.
+sem caixa com rolagem própria. As animações
+começam quando a seção aparece e tocam no próprio tempo; nenhuma é movida pela posição da rolagem.
+Não volte com isso.
 
 | Trecho | O que acontece |
 |---|---|
@@ -109,16 +115,16 @@ sem caixa com rolagem própria. Não volte com isso.
 | Primeira tela | Janela em forma de explosão aberta para os aftermovies (vídeo em loop), logo HTML pulsando, figurinha pendurada, fita de isolamento correndo, luz que segue o mouse |
 | Ciranda pra Janaina | Fundo da viagem (vídeo no tempo da faixa), letras vindo do fundo, três figurinhas em órbita, painel com a onda do trecho (marcas nos três drops), SoundCloud e download grátis oficial |
 | Números (campo amarelo) | 10 mi, +15 mi, 2014, +10 anos, contando e explodindo |
-| História | Texto do release acendendo ao entrar na tela, cinco figurinhas ao lado (embaixo no celular) |
+| História | "3, 2, 1" (uma batida por número) e o Marcello explode. A cada foto a cor dela (`fotos.historia` em `dados.json`) invade a seção em forma de estrela e a frase da vez acende. Troca sozinha a cada 3,3 s; com som, a cada 8 batidas; no toque também. Só roda com a seção na tela e não depende da rolagem. As fotos nascem do chão da seção, para a borda reta dos recortes não aparecer |
 | Live | Vídeos lado a lado (cinco no desktop, dois por linha no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`) |
-| Retratos | Sete retratos; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
+| Retratos | Sete retratos que trocam sozinhos enquanto a seção está na tela; toque, setas ou deslize para o lado trocam a foto pela janela em explosão |
 | Parede de impacto | As 15 fotos e 34 quadros dos vídeos se montam em explosão; o toque abre no tamanho original |
 | Música | Demons of Pain em destaque, faixas do SoundCloud, fundo de retícula que respira (vídeo do Remotion) |
 | Selos (campo amarelo) | Psyfeature, Monkey Melodic Records, M4 Bookings |
 | Booking (campo de fogo) | Formulário que copia o pedido e abre a DM do Instagram |
 | Press kit (campo de estúdio) | ZIP (ou o link do artista, se `press.link` em `dados.json` estiver preenchido), bios PT/EN para copiar, logos |
 
-Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm com a rolagem.
+Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm sozinhas.
 
 ## Peso por aparelho e movimento reduzido
 

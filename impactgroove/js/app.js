@@ -382,45 +382,143 @@
   }
   if (viagem) { viagem.addEventListener('playing', sincroniza); setInterval(sincroniza, 2000); }
 
-  /* ================= Cenas: acompanham a rolagem, sem nunca prender a página ================= */
-  var cenas = $$('[data-cena]').map(function (el) { return { el: el, tipo: el.getAttribute('data-cena'), p: -1 }; });
-  // 0 quando o topo da seção aponta embaixo na tela; 1 quando ela termina de sair por cima.
-  function progresso(el) {
-    var r = el.getBoundingClientRect();
-    return { p: limita((innerHeight - r.top) / (r.height + innerHeight), 0, 1), entrou: limita((innerHeight - r.top) / innerHeight, 0, 1), viva: r.bottom > -100 && r.top < innerHeight + 100 };
+  /* ================= Cenas: tocam sozinhas quando aparecem, no próprio tempo ================= */
+  // Nenhuma animação depende da posição da rolagem: a página rola livre e a cena segue tocando.
+  function aoAparecer(el, parte, f) {
+    if (!el) return;
+    if (reduz() || !('IntersectionObserver' in window)) { f(true); return; }
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); f(false); }
+    }, { rootMargin: '0px 0px -' + parte + '% 0px' });
+    io.observe(el);
+  }
+  function anima(ms, passo) {
+    var ini = performance.now();
+    (function q(t) { var k = limita((t - ini) / ms, 0, 1); passo(k); if (k < 1) requestAnimationFrame(q); })(ini);
   }
 
-  // Faixa em destaque: as letras do título vêm do fundo e as figurinhas orbitam o painel.
+  // Faixa em destaque: as letras do título vêm do fundo e as figurinhas orbitam o painel sem parar.
   var lanc = $('.lancamento');
   var orbita = $$('.orbita-foto');
-  function cenaLancamento(p, entrou) {
-    css(lanc, '--p', (entrou * 0.45).toFixed(4));
+  if (!reduz()) css(lanc, '--p', '0');
+  aoAparecer($('.lanc-titulo'), 12, function (ja) {
+    if (ja) css(lanc, '--p', '1');
+    else anima(1300, function (k) { css(lanc, '--p', (k * 0.45).toFixed(4)); });
+  });
+  var orbitaViva = false, orbitaGiro = 0, orbitaAntes = 0;
+  function giraOrbita(t) {
+    if (!orbitaViva || reduz()) { orbitaViva = false; orbitaAntes = 0; return; }
+    if (orbitaAntes && !movimentoParado) orbitaGiro += Math.min(t - orbitaAntes, 60) * 0.024;
+    orbitaAntes = t;
     var R = Math.min(innerWidth, 1500) * (leve() ? 0.42 : 0.4);
     orbita.forEach(function (f, i) {
-      var ang = (p * 420 + i * 120) * Math.PI / 180;
+      var ang = (orbitaGiro + i * 120) * Math.PI / 180;
       var x = Math.sin(ang) * R, z = Math.cos(ang) * R * 0.9 - R * 0.4, y = Math.sin(ang * 2 + i) * innerHeight * 0.06;
       f.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotate(' + (Math.sin(ang) * 12).toFixed(1) + 'deg)';
     });
+    requestAnimationFrame(giraOrbita);
   }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    var v = es[es.length - 1].isIntersecting;
+    if (v && !orbitaViva) { orbitaViva = true; requestAnimationFrame(giraOrbita); } else if (!v) orbitaViva = false;
+  }).observe(lanc);
 
-  // História: as palavras acendem enquanto a seção entra na tela; as figurinhas flutuam de leve.
+  // História: "3, 2, 1", o Marcello explode e a cor da foto invade a seção em forma de estrela.
+  // Depois as fotos trocam sozinhas (com som, a cada 8 batidas da faixa) e a frase da vez acende junto.
   var historia = $('.historia');
-  var palavras = $$('.historia .palavra');
-  $$('.historia .frase[data-f="4"] .palavra').forEach(function (w) { w.setAttribute('data-quente', ''); });
-  var frases = $('.frases');
-  var acesas = -1;
-  function cenaHistoria(p) {
-    css(historia, '--h', (p - 0.5).toFixed(3));
-    var r = frases.getBoundingClientRect();
-    var n = Math.ceil(limita((innerHeight * 0.92 - r.top) / (r.height + innerHeight * 0.15), 0, 1) * palavras.length);
-    if (n !== acesas) {
-      palavras.forEach(function (w, i) {
-        w.classList.toggle('acesa', i < n);
-        w.classList.toggle('quente', i < n && w.hasAttribute('data-quente'));
-      });
-      acesas = n;
+  var palavras = $$('.historia .palavra'), frases = $$('.historia .frase');
+  aoAparecer($('.frases'), 10, function (ja) {
+    var acende = function (k) {
+      var n = Math.ceil(k * palavras.length);
+      palavras.forEach(function (w, i) { w.classList.toggle('acesa', i < n); });
+      if (k >= 1) historia.classList.add('fim');
+    };
+    if (ja) acende(1); else anima(1500, acende);
+  });
+  var cena = $('.palco3'), herois = $$('.heroi'), conta = $('.palco3-conta'), onda3 = $('.historia-onda');
+  var podeAnimar = !!(cena.animate && window.IntersectionObserver);
+  var heroiN = -1, cenaPronta = false, cenaVisivel = false, cenaEspera = 0, cenaCompasso = -1;
+  // Estrela de 18 pontas em volta de (x, y): a mesma quantidade de pontos no começo e no fim.
+  function estrela(x, y, r, giro) {
+    var p = [];
+    for (var i = 0; i < 36; i++) {
+      var a = (i * 10 + giro) * Math.PI / 180, q = i % 2 ? r * 0.66 : r * (1 + ((i * 7) % 5) * 0.07);
+      p.push((x + Math.cos(a) * q).toFixed(1) + 'px ' + (y + Math.sin(a) * q).toFixed(1) + 'px');
     }
-    historia.classList.toggle('fim', n >= palavras.length);
+    return 'polygon(' + p.join(',') + ')';
+  }
+  function estilhaca(cores) {
+    var raio = Math.min(cena.offsetWidth, cena.offsetHeight) * 0.75;
+    for (var i = 0; i < (leve() ? 9 : 16); i++) (function (i, n) {
+      var e = document.createElement('span'), a = (i / n) * Math.PI * 2 + 0.2, d = raio * (0.75 + ((i * 37) % 10) / 18);
+      e.className = 'estilhaco';
+      e.style.background = cores[i % cores.length];
+      cena.insertBefore(e, cena.children[1]);
+      e.animate([
+        { transform: 'translate(0,0) scale(.3) rotate(0deg)', opacity: 1 },
+        { transform: 'translate(' + (Math.cos(a) * d).toFixed(0) + 'px,' + (Math.sin(a) * d).toFixed(0) + 'px) scale(' + (0.6 + (i % 4) * 0.35) + ') rotate(' + (200 + i * 40) + 'deg)', opacity: 1, offset: 0.7 },
+        { transform: 'translate(' + (Math.cos(a) * d * 1.25).toFixed(0) + 'px,' + (Math.sin(a) * d * 1.25 + 60).toFixed(0) + 'px) scale(0) rotate(' + (300 + i * 40) + 'deg)', opacity: 0 }
+      ], { duration: 900, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = function () { e.remove(); };
+    })(i, leve() ? 9 : 16);
+  }
+  function mostraHeroi(n) {
+    n = (n + herois.length) % herois.length;
+    if (n === heroiN) return;
+    var sai = herois[heroiN], entra = herois[n], fundo = entra.getAttribute('data-fundo'), cor = entra.getAttribute('data-estrela');
+    heroiN = n;
+    herois.forEach(function (h, i) { h.classList.add('pronto'); h.classList.toggle('ativo', i === n); h.setAttribute('aria-hidden', String(i !== n)); });
+    frases.forEach(function (f, i) { f.classList.toggle('ativa', Math.min(i, herois.length - 1) === n); });
+    css(cena, '--estrela', cor);
+    if (!podeAnimar || reduz()) { historia.style.backgroundColor = fundo; return; }
+    if (sai) sai.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.18) rotate(' + (n % 2 ? 7 : -7) + 'deg)' }], { duration: 200, easing: 'ease-in' });
+    entra.animate([
+      { opacity: 0, transform: 'translateY(35%) scale(.3) rotate(' + (n % 2 ? -22 : 22) + 'deg)' },
+      { opacity: 1, transform: 'translateY(-2%) scale(1.07) rotate(' + (n % 2 ? 3 : -3) + 'deg)', offset: 0.5 },
+      { opacity: 1, transform: 'translateY(1%) scale(.985) rotate(0deg)', offset: 0.75 },
+      { opacity: 1, transform: 'none' }
+    ], { duration: 620, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    // A onda nasce atrás da foto e cresce até cobrir a seção inteira.
+    var s = historia.getBoundingClientRect(), c = cena.getBoundingClientRect();
+    var x = c.left - s.left + c.width / 2, y = c.top - s.top + c.height * 0.55;
+    var fim = Math.hypot(Math.max(x, s.width - x), Math.max(y, s.height - y)) / 0.62;
+    onda3.style.backgroundColor = fundo;
+    onda3.style.visibility = 'visible';
+    onda3.animate([{ clipPath: estrela(x, y, 20, 0) }, { clipPath: estrela(x, y, fim, 28) }], { duration: 650, easing: 'cubic-bezier(.4,0,.5,1)' }).onfinish = function () {
+      if (heroiN === n) { historia.style.backgroundColor = fundo; onda3.style.visibility = 'hidden'; }
+    };
+    estilhaca([cor, '#0a0a0b', '#ffffff']);
+  }
+  function compasso() { return tocando() ? Math.floor((audio.currentTime - FASE) / (BATIDA * 8)) : -1; }
+  function comecaCena(ja) {
+    if (ja || !podeAnimar) { mostraHeroi(0); cenaPronta = true; return; }
+    [3, 2, 1].forEach(function (n, i) {
+      setTimeout(function () {
+        conta.textContent = n;
+        conta.animate([{ transform: 'scale(2.2) rotate(-10deg)', opacity: 0 }, { transform: 'scale(1) rotate(-4deg)', opacity: 1, offset: 0.35 }, { transform: 'scale(.7) rotate(4deg)', opacity: 0 }], { duration: BATIDA * 1000, fill: 'both' });
+      }, i * BATIDA * 1000);
+    });
+    setTimeout(function () { conta.textContent = ''; mostraHeroi(0); cenaPronta = true; cenaEspera = performance.now() + 3300; cenaCompasso = compasso(); }, 3 * BATIDA * 1000);
+  }
+  if (podeAnimar && !reduz()) herois.forEach(function (h) { h.classList.add('pronto'); });
+  aoAparecer(cena, 25, comecaCena);
+  $('.palco3-troca').addEventListener('click', function () { if (!cenaPronta) return; cenaEspera = performance.now() + 6000; mostraHeroi(heroiN + 1); });
+  if (podeAnimar) {
+    // As cinco fotos ficam decodificadas antes da cena, para nenhuma troca mostrar um campo vazio.
+    var ioHist = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      ioHist.disconnect();
+      herois.forEach(function (h) { var g = $('img', h); g.decoding = 'sync'; g.loading = 'eager'; if (g.decode) g.decode().catch(function () { /* carrega depois */ }); });
+    }, { rootMargin: '150% 0px' });
+    ioHist.observe(historia);
+    new IntersectionObserver(function (es) { cenaVisivel = es[es.length - 1].isIntersecting; }, { threshold: 0.3 }).observe(cena);
+    setInterval(function () {
+      if (!cenaPronta || !cenaVisivel || document.hidden || movimentoParado || reduz()) return;
+      var agora = performance.now(), c = compasso(), virou = c !== cenaCompasso;
+      cenaCompasso = c;
+      if (agora < cenaEspera - (c >= 0 ? 1500 : 0) || (c >= 0 && !virou)) return;
+      cenaEspera = agora + 3300;
+      mostraHeroi(heroiN + 1);
+    }, 60);
   }
 
   // Retratos: clique, setas ou deslize para o lado trocam a foto; cada uma abre na anterior
@@ -452,56 +550,47 @@
   }
   if (retratos.length) {
     vaiRetrato(0);
+    // Com a seção na tela as fotos trocam sozinhas; se a pessoa mexer, a troca espera 8 s.
+    var retVisivel = false, retEspera = 0;
+    var mexeu = function () { retEspera = performance.now() + 8000; };
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var v = es[es.length - 1].isIntersecting;
+        if (v && !retVisivel) retEspera = Math.max(retEspera, performance.now() + 2200);
+        retVisivel = v;
+      }, { rootMargin: '-35% 0px -35% 0px' }).observe($('.retratos'));
+      setInterval(function () {
+        if (!retVisivel || document.hidden || movimentoParado || reduz() || performance.now() < retEspera) return;
+        retEspera = performance.now() + 2900;
+        vaiRetrato(alvoRet + 1);
+      }, 200);
+    }
     // As sete fotos carregam quando a seção se aproxima, para a troca nunca mostrar um campo vazio.
-    var carregaRet = function () { retratos.forEach(function (r) { $('img', r).loading = 'eager'; }); };
+    var carregaRet = function () { retratos.forEach(function (r) { var g = $('img', r); g.decoding = 'sync'; g.loading = 'eager'; if (g.decode) g.decode().catch(function () { /* carrega depois */ }); }); };
     if ('IntersectionObserver' in window) {
       var ioRet = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { carregaRet(); ioRet.disconnect(); } }, { rootMargin: '150% 0px' });
       ioRet.observe($('.retratos'));
     } else carregaRet();
     var pilha = $('.retratos-pilha'), toque = null, deslizou = false;
-    $('.retratos-ir--ant').addEventListener('click', function () { vaiRetrato(alvoRet - 1); });
-    $('.retratos-ir--prox').addEventListener('click', function () { vaiRetrato(alvoRet + 1); });
+    $('.retratos-ir--ant').addEventListener('click', function () { mexeu(); vaiRetrato(alvoRet - 1); });
+    $('.retratos-ir--prox').addEventListener('click', function () { mexeu(); vaiRetrato(alvoRet + 1); });
     pilha.addEventListener('pointerdown', function (e) { toque = { x: e.clientX, y: e.clientY }; deslizou = false; });
     pilha.addEventListener('pointerup', function (e) {
       if (!toque) return;
       var dx = e.clientX - toque.x, dy = e.clientY - toque.y;
       toque = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { deslizou = true; vaiRetrato(alvoRet + (dx < 0 ? 1 : -1)); }
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { deslizou = true; mexeu(); vaiRetrato(alvoRet + (dx < 0 ? 1 : -1)); }
     });
     pilha.addEventListener('pointercancel', function () { toque = null; });
     pilha.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    pilha.addEventListener('click', function () { if (!deslizou) vaiRetrato(alvoRet + 1); deslizou = false; });
+    pilha.addEventListener('click', function () { if (!deslizou) { mexeu(); vaiRetrato(alvoRet + 1); } deslizou = false; });
   }
 
-  // Fitas: cada uma corre conforme passa pela tela.
-  var fitas = $$('.fitas, .rodape-fita');
-  var figurinha = $('.inicio-figurinha');
-  var pedido = false;
-  function quadro() {
-    pedido = false;
-    topo.classList.toggle('topo--solido', scrollY > 40);
-    css(raiz, '--rola', Math.min(scrollY, 2400).toFixed(0));
-    fitas.forEach(function (f) {
-      var r = f.getBoundingClientRect();
-      if (r.bottom < -50 || r.top > innerHeight + 50) return;
-      css(f, '--rola', r.top.toFixed(0));
-    });
-    if (reduz()) return;
-    cenas.forEach(function (c) {
-      var g = progresso(c.el);
-      if (!g.viva) return;
-      if (Math.abs(g.p - c.p) < 0.0005) return;
-      c.p = g.p;
-      if (c.tipo === 'lancamento') cenaLancamento(g.p, g.entrou);
-      else if (c.tipo === 'historia') cenaHistoria(g.p);
-    });
-  }
-  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
-  addEventListener('scroll', pede, { passive: true });
-  addEventListener('resize', function () { cenas.forEach(function (c) { c.p = -1; }); pede(); }, { passive: true });
-  addEventListener('load', pede);
-  pede();
-  mqReduz.addEventListener('change', pede);
+  // A rolagem só muda o fundo do topo; mais nada na página depende dela.
+  var topoSolido = null;
+  function pintaTopo() { var v = scrollY > 40; if (v !== topoSolido) { topoSolido = v; topo.classList.toggle('topo--solido', v); } }
+  addEventListener('scroll', pintaTopo, { passive: true });
+  pintaTopo();
 
   // Ponteiro: luz e paralaxe (só mouse).
   var pedidoMouse = false, mx = 0, my = 0;
