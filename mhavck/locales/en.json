@@ -1,0 +1,97 @@
+{
+  "lang": "en",
+  "dir": "en/",
+  "og": "en_US",
+  "titulo": "MHAVCK | Melodic techno DJ and producer",
+  "descricao": "Official site of MHAVCK, a melodic techno DJ and producer based in Poland. Music, video, photos and booking.",
+  "pular": "Skip to content",
+  "nav": {
+    "sobre": "About",
+    "estudio": "Studio",
+    "globo": "Live",
+    "faixas": "Music",
+    "booking": "Booking"
+  },
+  "idiomas": "Choose language",
+  "hero": {
+    "sub": "Melodic techno",
+    "som": "Hear the drop",
+    "somAria": "Turn sound on and play the drop"
+  },
+  "player": {
+    "tocar": "Play",
+    "pausar": "Pause",
+    "inedita": "unreleased",
+    "posicao": "Position in the track"
+  },
+  "sobre": {
+    "frase": "He started playing in 2022, for fun. Two years later he was producing.",
+    "texto": [
+      "MHAVCK is Matheus Eterovic, a DJ and producer based in Poland. He started out at small events, when music was simply a hobby.",
+      "In 2024 he moved into production. The first track was Valiryan, melodic techno inspired by Game of Thrones, still unreleased."
+    ],
+    "generos": "He plays melodic techno, afro house, progressive house and tech house.",
+    "alt": "MHAVCK smiling behind the decks in blue light"
+  },
+  "estudio": {
+    "titulo": "The next track, straight from the session",
+    "texto": "This is the real arrangement of “1ST 2027”, recorded from his screen in the studio. Press play and watch each part come in. Click anywhere to jump there.",
+    "tocar": "Play the session",
+    "drop": "Jump to the drop",
+    "cam": "MHAVCK in the studio, listening to this same passage",
+    "marcos": [
+      "Buildup",
+      "Drop"
+    ],
+    "aria": "Track arrangement: click to jump"
+  },
+  "globo": {
+    "titulo": "The nights, mirror by mirror",
+    "texto": "38 clips from the booth. Spin the ball and pick a mirror to open the video with sound.",
+    "aria": "Mirror ball made of video clips",
+    "lista": "All videos",
+    "video": "Video",
+    "fechar": "Close",
+    "ant": "Previous",
+    "prox": "Next"
+  },
+  "luz": {
+    "titulo": "One light at a time",
+    "cores": {
+      "ambar": "Amber",
+      "verde": "Green",
+      "azul": "Cobalt",
+      "magenta": "Magenta",
+      "ciano": "Cyan"
+    },
+    "acender": "Turn on the light",
+    "foto": "Photo of MHAVCK",
+    "ampliar": "Enlarge photo",
+    "credito": "Some club photos by"
+  },
+  "faixas": {
+    "titulo": "Released",
+    "ouvir": "Play",
+    "breve": "unreleased",
+    "onde": "Listen and follow"
+  },
+  "booking": {
+    "titulo": "Bring MHAVCK to your night",
+    "texto": "Tell him where and when. The message opens ready to send.",
+    "nome": "Your name",
+    "evento": "Event or club",
+    "cidade": "City and country",
+    "data": "Date",
+    "msg": "Details (optional)",
+    "email": "Send by email",
+    "whats": "Send on WhatsApp",
+    "falta": "Fill this in to send.",
+    "presskit": "Download the press kit (PDF)",
+    "ola": "Hi MHAVCK! I'd like to ask about a booking.",
+    "assunto": "MHAVCK booking"
+  },
+  "rodape": {
+    "feito": "Site by",
+    "topo": "Back to top"
+  }
+}

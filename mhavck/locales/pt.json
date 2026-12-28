@@ -1,0 +1,97 @@
+{
+  "lang": "pt-BR",
+  "dir": "pt/",
+  "og": "pt_BR",
+  "titulo": "MHAVCK | DJ e produtor de melodic techno",
+  "descricao": "Site oficial do MHAVCK, DJ e produtor de melodic techno que vive na Polônia. Música, vídeos, fotos e booking.",
+  "pular": "Pular para o conteúdo",
+  "nav": {
+    "sobre": "Quem é",
+    "estudio": "Estúdio",
+    "globo": "Ao vivo",
+    "faixas": "Música",
+    "booking": "Booking"
+  },
+  "idiomas": "Escolher idioma",
+  "hero": {
+    "sub": "Melodic techno",
+    "som": "Ouvir o drop",
+    "somAria": "Ligar o som e tocar o drop"
+  },
+  "player": {
+    "tocar": "Tocar",
+    "pausar": "Pausar",
+    "inedita": "inédita",
+    "posicao": "Posição na faixa"
+  },
+  "sobre": {
+    "frase": "Começou a tocar em 2022, por prazer. Dois anos depois, já produzia.",
+    "texto": [
+      "MHAVCK é Matheus Eterovic, DJ e produtor que vive na Polônia. Começou em eventos pequenos, quando a música ainda era só um hobby.",
+      "Em 2024 entrou na produção. A primeira foi Valiryan, um melodic techno inspirado em Game of Thrones que ainda não saiu."
+    ],
+    "generos": "Toca melodic techno, afro house, progressive house e tech house.",
+    "alt": "MHAVCK sorrindo na cabine, sob luz azul"
+  },
+  "estudio": {
+    "titulo": "A próxima faixa, direto da sessão",
+    "texto": "Este é o arranjo real de “1ST 2027”, gravado da tela dele no estúdio. Dê o play e veja cada parte entrar. Toque em qualquer ponto para pular até lá.",
+    "tocar": "Tocar a sessão",
+    "drop": "Ir para o drop",
+    "cam": "MHAVCK no estúdio, ouvindo este mesmo trecho",
+    "marcos": [
+      "Buildup",
+      "Drop"
+    ],
+    "aria": "Arranjo da faixa: toque para pular"
+  },
+  "globo": {
+    "titulo": "As noites, espelho por espelho",
+    "texto": "38 vídeos da cabine. Gire o globo e escolha um espelho para abrir o vídeo com som.",
+    "aria": "Globo espelhado feito de vídeos",
+    "lista": "Todos os vídeos",
+    "video": "Vídeo",
+    "fechar": "Fechar",
+    "ant": "Anterior",
+    "prox": "Próximo"
+  },
+  "luz": {
+    "titulo": "Uma luz por vez",
+    "cores": {
+      "ambar": "Âmbar",
+      "verde": "Verde",
+      "azul": "Cobalto",
+      "magenta": "Magenta",
+      "ciano": "Ciano"
+    },
+    "acender": "Acender a luz",
+    "foto": "Foto do MHAVCK",
+    "ampliar": "Ampliar foto",
+    "credito": "Parte das fotos de clube:"
+  },
+  "faixas": {
+    "titulo": "Lançadas",
+    "ouvir": "Tocar",
+    "breve": "inédita",
+    "onde": "Ouça e siga"
+  },
+  "booking": {
+    "titulo": "Leve o MHAVCK para a sua noite",
+    "texto": "Conte onde e quando. A mensagem abre pronta para enviar.",
+    "nome": "Seu nome",
+    "evento": "Evento ou casa",
+    "cidade": "Cidade e país",
+    "data": "Data",
+    "msg": "Detalhes (opcional)",
+    "email": "Enviar por e-mail",
+    "whats": "Enviar no WhatsApp",
+    "falta": "Preencha este campo para enviar.",
+    "presskit": "Baixar o press kit (PDF, em inglês)",
+    "ola": "Oi, MHAVCK! Quero falar sobre um booking.",
+    "assunto": "Booking MHAVCK"
+  },
+  "rodape": {
+    "feito": "Site feito por",
+    "topo": "Voltar ao topo"
+  }
+}
