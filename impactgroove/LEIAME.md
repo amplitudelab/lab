@@ -113,7 +113,7 @@ Não volte com isso.
 | Entrada | Contagem, botão-explosão, aviso de fone |
 | Abertura (vídeo) | 3 · 2 · 1 · pavio · BOOM no drop · logo montado à força |
 | Primeira tela | Janela em forma de explosão aberta para os aftermovies (vídeo em loop), logo HTML pulsando, figurinha pendurada, fita de isolamento correndo, luz que segue o mouse |
-| Ciranda pra Janaina | Fundo da viagem (vídeo no tempo da faixa), letras vindo do fundo, três figurinhas em órbita, painel com a onda da faixa inteira (marcas em três drops: 39,457 · 65,758 · 210,416 s), SoundCloud e download grátis oficial |
+| Ciranda pra Janaina | Fundo da viagem (vídeo no tempo da faixa), letras vindo do fundo, três figurinhas em órbita, painel com a onda da faixa inteira (marcas em três drops: 39,457 · 65,758 · 210,416 s), SoundCloud (sem download, a pedido do dono) |
 | Números (campo amarelo) | 10 mi, +15 mi, 2014, +10 anos, contando e explodindo |
 | História | "3, 2, 1" (uma batida por número) e o Marcello explode. A cada foto a cor dela (`fotos.historia` em `dados.json`) invade a seção em forma de estrela e a frase da vez acende. Troca sozinha a cada 3,3 s; com som, a cada 8 batidas; no toque também. Só roda com a seção na tela e não depende da rolagem. As fotos nascem do chão da seção, para a borda reta dos recortes não aparecer |
 | Live | 14 vídeos lado a lado (cinco por linha no desktop, dois no celular), nome da festa pequeno embaixo; o toque abre o filme com som. Vídeo novo: acrescente em `noites` (`dados.json`); os vídeos vão para o repositório de mídia, não para cá |
