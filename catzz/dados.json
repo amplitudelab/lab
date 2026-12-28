@@ -14,6 +14,18 @@
   },
   "redes": [
     {
+      "id": "instagram",
+      "nome": "Instagram",
+      "rotulo": "@puts.catzz",
+      "url": "https://www.instagram.com/puts.catzz/"
+    },
+    {
+      "id": "youtube",
+      "nome": "YouTube",
+      "rotulo": "@putscatzz",
+      "url": "https://www.youtube.com/@putscatzz"
+    },
+    {
       "id": "soundcloud",
       "nome": "SoundCloud",
       "rotulo": "Catzz",
@@ -23,7 +35,7 @@
   "contato": {
     "email": "",
     "whatsapp": "",
-    "instagram_dm": ""
+    "instagram_dm": "https://ig.me/m/puts.catzz"
   },
   "faixa": {
     "titulo": "Dark Carnival",
@@ -45,72 +57,32 @@
   },
   "midia": {
     "abertura": "assets/video/abertura.mp4",
-    "abertura_v": "assets/video/abertura-v.mp4",
-    "picadeiro": "assets/video/picadeiro.mp4",
-    "picadeiro_m": "assets/video/picadeiro-m.mp4",
-    "picadeiro_capa": "assets/img/picadeiro.webp",
-    "picadeiro_capa_m": "assets/img/picadeiro-m.webp"
+    "abertura_v": "assets/video/abertura-v.mp4"
   },
   "cidades": [
     "Itapetininga",
     "Salto",
     "Sorocaba",
-    "Barueri"
+    "Barueri",
+    "Guarulhos",
+    "São Paulo"
   ],
   "estilos": [
     "Hard Bounce",
     "Frenchcore",
     "Hard Techno"
   ],
-  "trem": [
-    {
-      "id": "telao",
-      "loop": "assets/video/trem/telao.mp4",
-      "loop_m": "assets/video/trem/telao-m.mp4",
-      "capa": "assets/img/quadros/capa-telao.jpg",
-      "filme": "assets/video/filmes/telao.mp4",
-      "duracao": 58
-    },
-    {
-      "id": "roxo",
-      "loop": "assets/video/trem/roxo.mp4",
-      "loop_m": "assets/video/trem/roxo-m.mp4",
-      "capa": "assets/img/quadros/capa-roxo.jpg",
-      "filme": "assets/video/filmes/roxo.mp4",
-      "duracao": 99
-    },
-    {
-      "id": "parede",
-      "loop": "assets/video/trem/parede.mp4",
-      "loop_m": "assets/video/trem/parede-m.mp4",
-      "capa": "assets/img/quadros/capa-parede.jpg",
-      "filme": "assets/video/filmes/parede.mp4",
-      "duracao": 45
-    },
-    {
-      "id": "neon",
-      "loop": "assets/video/trem/neon.mp4",
-      "loop_m": "assets/video/trem/neon-m.mp4",
-      "capa": "assets/img/quadros/capa-neon.jpg",
-      "filme": "assets/video/filmes/neon.mp4",
-      "duracao": 41
-    },
-    {
-      "id": "balcao",
-      "loop": "assets/video/trem/balcao.mp4",
-      "loop_m": "assets/video/trem/balcao-m.mp4",
-      "capa": "assets/img/quadros/capa-balcao.jpg",
-      "filme": "assets/video/filmes/balcao.mp4",
-      "duracao": 33
-    }
-  ],
   "fotos": {
-    "cartaz": "03",
     "galeria": [
       "01",
       "02",
       "03"
-    ]
+    ],
+    "recortes": {
+      "inicio": "03",
+      "apresentador": "01",
+      "booking": "02"
+    }
   },
   "press": {
     "zip": "assets/press/catzz-presskit.zip",
@@ -199,6 +171,104 @@
         "data": "2024-09",
         "genero": "Hardtech",
         "contest": false
+      }
+    ]
+  },
+  "eventos": [
+    {
+      "id": "telao",
+      "evento": "Kalix",
+      "lugar": "",
+      "ano": "2026",
+      "loop": "assets/video/trem/telao.mp4",
+      "loop_m": "assets/video/trem/telao-m.mp4",
+      "capa": "assets/img/quadros/capa-telao.jpg",
+      "filme": "assets/video/filmes/telao.mp4",
+      "duracao": 58
+    },
+    {
+      "id": "trance-in-gru",
+      "evento": "Trance in Gru",
+      "lugar": "Guarulhos/SP",
+      "ano": "2026",
+      "cor": "acido"
+    },
+    {
+      "id": "parede",
+      "evento": "",
+      "lugar": "",
+      "ano": "2026",
+      "loop": "assets/video/trem/parede.mp4",
+      "loop_m": "assets/video/trem/parede-m.mp4",
+      "capa": "assets/img/quadros/capa-parede.jpg",
+      "filme": "assets/video/filmes/parede.mp4",
+      "duracao": 45
+    },
+    {
+      "id": "sincope",
+      "evento": "Síncope",
+      "lugar": "São Paulo/SP",
+      "ano": "2026",
+      "cor": "ouro",
+      "youtube": "DCkTQVpZjPI"
+    },
+    {
+      "id": "roxo",
+      "evento": "",
+      "lugar": "",
+      "ano": "",
+      "loop": "assets/video/trem/roxo.mp4",
+      "loop_m": "assets/video/trem/roxo-m.mp4",
+      "capa": "assets/img/quadros/capa-roxo.jpg",
+      "filme": "assets/video/filmes/roxo.mp4",
+      "duracao": 99
+    },
+    {
+      "id": "psytrack",
+      "evento": "Psytrack",
+      "lugar": "Sorocaba/SP",
+      "ano": "2026",
+      "cor": "neon"
+    },
+    {
+      "id": "neon",
+      "evento": "",
+      "lugar": "",
+      "ano": "2026",
+      "loop": "assets/video/trem/neon.mp4",
+      "loop_m": "assets/video/trem/neon-m.mp4",
+      "capa": "assets/img/quadros/capa-neon.jpg",
+      "filme": "assets/video/filmes/neon.mp4",
+      "duracao": 41
+    },
+    {
+      "id": "balcao",
+      "evento": "",
+      "lugar": "",
+      "ano": "",
+      "loop": "assets/video/trem/balcao.mp4",
+      "loop_m": "assets/video/trem/balcao-m.mp4",
+      "capa": "assets/img/quadros/capa-balcao.jpg",
+      "filme": "assets/video/filmes/balcao.mp4",
+      "duracao": 33
+    }
+  ],
+  "youtube": {
+    "canal": "https://www.youtube.com/@putscatzz",
+    "videos": [
+      {
+        "id": "DCkTQVpZjPI",
+        "titulo": "Sincope Session",
+        "texto": "sincope",
+        "duracao": "1:01:24",
+        "arte": "set"
+      },
+      {
+        "id": "1s52e7P0UUg",
+        "titulo": "Dark Carnival",
+        "texto": "carnival",
+        "duracao": "5:06",
+        "arte": "faixa"
       }
     ]
   }

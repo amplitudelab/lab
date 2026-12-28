@@ -2,11 +2,13 @@
 // O site é um parque de diversões sombrio: o toque no ingresso liga "Dark Carnival" 16 batidas antes
 // do primeiro drop e a abertura explode junto com ele. Depois tudo quica no kick (168 BPM), a
 // montanha-russa anda no tempo da faixa e cada drop solta confete.
+// Nada aqui move a página nem anima pela posição da rolagem: o que se mexe, mexe no próprio tempo.
 (function () {
   'use strict';
 
   var raiz = document.documentElement;
   var corpo = document.body;
+  raiz.classList.add('js');
   var $ = function (s, el) { return (el || document).querySelector(s); };
   var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
   var mqReduz = matchMedia('(prefers-reduced-motion: reduce)');
@@ -74,6 +76,8 @@
   function tocar(desde) {
     carregaFonte(true);
     preparaAudio();
+    // nunca tocam dois sons juntos: a música da página fecha o player do SoundCloud
+    if (caixaAberta) { caixaAberta.innerHTML = ''; caixaAberta.hidden = true; caixaAberta = null; }
     if (ctx && ctx.state === 'suspended') ctx.resume();
     if (typeof desde === 'number') vaiPara(desde);
     var p = audio.play();
@@ -129,38 +133,53 @@
     ultimoT = t;
   });
 
-  /* ---------- Pulso: --bumbo e --baixo ---------- */
+  /* ---------- O que está na tela ---------- */
+  // Um observador só: seção fora da tela para as animações (.fora), e o pulso só é escrito nos
+  // elementos que quicam e estão à vista. Escrever na raiz recalculava a página inteira a cada
+  // quadro e era isso que engasgava a rolagem.
+  var quicantes = $$('.quica, .barras i, .hud-bpm i');
+  var quicandoAgora = new Set(quicantes);
+  if ('IntersectionObserver' in window) {
+    var ioQuica = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) quicandoAgora.add(e.target);
+        else { quicandoAgora.delete(e.target); css(e.target, '--bumbo', '0'); }
+      });
+    }, { rootMargin: '60px' });
+    quicantes.forEach(function (el) { ioQuica.observe(el); });
+    var ioFora = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('fora', !e.isIntersecting); });
+    }, { rootMargin: '80px' });
+    $$('main > section, .fita').forEach(function (el) { ioFora.observe(el); });
+  }
+
+  /* ---------- Pulso: --bumbo ---------- */
   // No Hard Bounce o kick é tudo: cai na cabeça da batida e manda o resto quicar.
   // Com som, a força vem dos graves medidos agora; sem som, um pulso sintético a 168 BPM.
-  var ultB = -1, ultX = -1, suaveB = 0, suaveX = 0;
-  var t0 = performance.now(), ultimoSintetico = 0;
+  var ultB = -1, suaveB = 0;
+  var t0 = performance.now(), ultimoPulso = 0;
+  function escrevePulso(v) { quicandoAgora.forEach(function (el) { css(el, '--bumbo', v); }); }
   function pulso(agora) {
     requestAnimationFrame(pulso);
-    // No celular sem som não há pulso sintético: cada quadro recalcularia a página inteira.
+    // No celular sem som não há pulso sintético.
     if (movimentoParado || reduz() || (leve() && !tocando())) {
-      if (ultB !== 0) { css(raiz, '--bumbo', '0'); css(raiz, '--baixo', '0'); ultB = ultX = 0; }
+      if (ultB !== 0) { escrevePulso('0'); ultB = 0; suaveB = 0; }
       return;
     }
-    var b = 0, x = 0;
+    if (!tocando() && agora - ultimoPulso < 32) return;
+    ultimoPulso = agora;
+    var b = 0;
     if (tocando() && analisador) {
       analisador.getByteFrequencyData(dadosFreq);
       var s = 0;
       for (var i = 1; i < 5; i++) s += dadosFreq[i];
-      var forca = limita((s / 4 - 120) / 120, 0, 1);
       var pos = (((audio.currentTime - FASE) / BATIDA) % 1 + 1) % 1;
-      if (pos < 0.3) b = forca; else x = forca * 0.7;
+      if (pos < 0.3) b = limita((s / 4 - 120) / 120, 0, 1);
     } else {
-      // sem som, 30 quadros por segundo bastam (cada troca recalcula o estilo da página)
-      if (agora - ultimoSintetico < 32) return;
-      ultimoSintetico = agora;
-      var fase = (((agora - t0) / 1000) / BATIDA) % 1;
-      b = Math.exp(-fase * 6) * 0.55;
-      x = fase > 0.45 && fase < 0.75 ? 0.25 : 0;
+      b = Math.exp(-((((agora - t0) / 1000) / BATIDA) % 1) * 6) * 0.55;
     }
     suaveB += (b - suaveB) * (b > suaveB ? 0.75 : 0.2);
-    suaveX += (x - suaveX) * (x > suaveX ? 0.6 : 0.25);
-    if (Math.abs(suaveB - ultB) > 0.01) { ultB = suaveB; css(raiz, '--bumbo', suaveB.toFixed(3)); }
-    if (Math.abs(suaveX - ultX) > 0.01) { ultX = suaveX; css(raiz, '--baixo', suaveX.toFixed(3)); }
+    if (Math.abs(suaveB - ultB) > 0.012) { ultB = suaveB; escrevePulso(suaveB.toFixed(3)); }
   }
   requestAnimationFrame(pulso);
 
@@ -327,6 +346,8 @@
   $$('.queda').forEach(function (q) {
     var f = parseFloat(q.getAttribute('data-x')) / 100;
     css(q, '--y', ((alturaEm(f) / MH) * 100).toFixed(2) + '%');
+  });
+  $$('.queda, .ficha').forEach(function (q) {
     q.addEventListener('click', function () { tocar(parseFloat(q.getAttribute('data-ir')) - 4 * BATIDA); });
   });
   var ultimoCarro = -1;
@@ -334,86 +355,110 @@
     requestAnimationFrame(andaCarrinho);
     if (!montanha) return;
     var t = audio.currentTime || 0;
-    if (Math.abs(t - ultimoCarro) < 0.02) return;
+    if (Math.abs(t - ultimoCarro) < 0.03) return;
     ultimoCarro = t;
+    var texto = mmss(t);
+    if (hudTempo.textContent !== texto) { hudTempo.textContent = texto; agoraEl.textContent = texto; }
+    if (!montanhaNaTela) { ultimoCarro = -1; return; }
     var f = limita(t / DUR, 0, 1);
     var y = alturaEm(f), y2 = alturaEm(f + 0.004);
-    var w = rolo.clientWidth, h = rolo.clientHeight;
+    var w = rolW, h = rolH;
     var ang = Math.atan2(((y2 - y) / MH) * h, 0.004 * w) * 180 / Math.PI;
     carrinho.style.transform = 'translate3d(' + (f * w).toFixed(1) + 'px,' + ((y / MH) * h).toFixed(1) + 'px,0) rotate(' + ang.toFixed(1) + 'deg)';
     luz.style.strokeDashoffset = (1000 - f * 1000).toFixed(1);
-    agoraEl.textContent = mmss(t);
-    hudTempo.textContent = mmss(t);
-    // no celular o trilho é mais largo que a tela: a janela acompanha o carrinho
-    if (leve() && tocando() && !arrastandoMontanha) {
-      var alvo = f * w - montanha.clientWidth * 0.4;
-      if (Math.abs(montanha.scrollLeft - alvo) > 40) montanha.scrollLeft = alvo;
-    }
   }
-  var arrastandoMontanha = false, soltouEm = 0;
+  // O tamanho do trilho é medido só quando muda, não a cada quadro.
+  var rolW = 0, rolH = 0, montanhaNaTela = true;
+  function medeTrilho() { if (rolo) { rolW = rolo.clientWidth; rolH = rolo.clientHeight; ultimoCarro = -1; } }
+  medeTrilho();
+  addEventListener('resize', medeTrilho, { passive: true });
+  addEventListener('load', medeTrilho);
+  if (montanha && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { montanhaNaTela = es[0].isIntersecting; }, { rootMargin: '80px' }).observe(montanha);
   if (montanha) {
-    montanha.addEventListener('pointerdown', function () { arrastandoMontanha = true; });
-    addEventListener('pointerup', function () { if (arrastandoMontanha) { soltouEm = Date.now(); setTimeout(function () { if (Date.now() - soltouEm >= 2900) arrastandoMontanha = false; }, 3000); } });
     $('.montanha-play').addEventListener('click', function () { if (tocando()) audio.pause(); else tocar(audio.currentTime > 1 ? undefined : DROP - 8 * BATIDA); });
     requestAnimationFrame(andaCarrinho);
   }
 
-  /* ================= Cenas presas ================= */
-  var cenas = $$('[data-cena]').map(function (el) { return { el: el, tipo: el.getAttribute('data-cena'), p: -1 }; });
-  function progresso(el) {
-    var r = el.getBoundingClientRect();
-    var total = r.height - innerHeight;
-    if (total <= 0) return { p: r.top < 0 ? 1 : 0, viva: r.bottom > 0 && r.top < innerHeight, r: r };
-    return { p: limita(-r.top / total, 0, 1), viva: r.bottom > 0 && r.top < innerHeight, r: r };
+  /* ================= Entradas: cada peça aparece uma vez, no próprio tempo ================= */
+  function aoAparecer(el, f, limiar) {
+    if (!el) return;
+    if (!('IntersectionObserver' in window) || reduz()) { f(); return; }
+    var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); f(); } }, { threshold: limiar || 0.15 });
+    io.observe(el);
   }
+  $$('[data-entra]').forEach(function (el) { aoAparecer(el, function () { el.classList.add('entrou'); }); });
 
-  var apresentador = $('.apresentador');
-  var palavras = $$('.apresentador .palavra');
-  var acesas = -1;
-  function cenaApresentador(p) {
-    css(apresentador, '--p', p.toFixed(4));
-    var n = Math.floor(limita((p - 0.05) / 0.75, 0, 1) * palavras.length);
-    if (n !== acesas) { palavras.forEach(function (w, i) { w.classList.toggle('acesa', i < n); }); acesas = n; }
-    apresentador.classList.toggle('fim', p > 0.84);
-  }
+  // O apresentador: as palavras acendem sozinhas, uma a cada meia batida.
+  aoAparecer($('.frases'), function () {
+    $$('.frases .palavra').forEach(function (w, i) { setTimeout(function () { w.classList.add('acesa'); }, reduz() ? 0 : i * BATIDA * 400); });
+  }, 0.3);
 
-
-  var tunel = $('.trem-tunel'), trilhoTrem = $('.trem-trilho');
-  function medeTrem() {
-    if (!tunel) return;
-    if (leve() || reduz()) { tunel.style.height = ''; trilhoTrem.style.transform = ''; return; }
-    var extra = trilhoTrem.scrollWidth - innerWidth;
-    tunel.style.height = (Math.max(0, extra) + innerHeight * 1.15).toFixed(0) + 'px';
-  }
-  function cenaTrem(p) {
-    if (leve() || reduz()) return;
-    var extra = Math.max(0, trilhoTrem.scrollWidth - innerWidth);
-    trilhoTrem.style.transform = 'translate3d(' + (-p * extra).toFixed(1) + 'px,0,0)';
-    css(tunel, '--p', p.toFixed(4));
-  }
-
-
-  var pedido = false;
-  function quadro() {
-    pedido = false;
-    var medidas = cenas.map(function (c) { return progresso(c.el); });
-    topo.classList.toggle('topo--solido', scrollY > 40);
-    cenas.forEach(function (c, i) {
-      var g = medidas[i];
-      if (reduz() || !g.viva) return;
-      if (Math.abs(g.p - c.p) < 0.0005) return;
-      c.p = g.p;
-      if (c.tipo === 'apresentador') cenaApresentador(g.p);
-      else if (c.tipo === 'trem') cenaTrem(g.p);
+  /* ================= Carrossel de eventos ================= */
+  // A rolagem lateral é a do navegador (o dedo e o trackpad funcionam sozinhos e a página segue
+  // livre na vertical). As setas e o arrastar com o mouse só empurram essa mesma rolagem.
+  var pista = $('.carrossel-pista');
+  if (pista) {
+    var cavalos = $$('.evento', pista), conta = $('.carrossel-conta b'), atual = 0;
+    var alvoDe = function (i) {
+      var ev = cavalos[i], centro = leve();
+      var x = centro ? ev.offsetLeft - (pista.clientWidth - ev.offsetWidth) / 2 : ev.offsetLeft - cavalos[0].offsetLeft;
+      return limita(x, 0, pista.scrollWidth - pista.clientWidth);
+    };
+    var gira = function (passo) {
+      var max = pista.scrollWidth - pista.clientWidth, x = pista.scrollLeft, i;
+      if (passo > 0 && x >= max - 4) i = 0;
+      else if (passo < 0 && x <= 4) i = cavalos.length - 1;
+      else i = limita(atual + passo, 0, cavalos.length - 1);
+      pista.scrollTo({ left: alvoDe(i), behavior: reduz() ? 'auto' : 'smooth' });
+    };
+    $('.girar--ant').addEventListener('click', function () { gira(-1); });
+    $('.girar--prox').addEventListener('click', function () { gira(1); });
+    pista.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); gira(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); gira(-1); }
     });
+    // "1 a 4 / 8" no computador, "2 / 8" no celular: só conta o evento que aparece inteiro.
+    var contaVisiveis = function () {
+      var x = pista.scrollLeft, w = pista.clientWidth, de = -1, ate = -1;
+      cavalos.forEach(function (c, i) { if (c.offsetLeft >= x - 12 && c.offsetLeft + c.offsetWidth <= x + w + 12) { if (de < 0) de = i; ate = i; } });
+      if (de < 0) return;
+      atual = de;
+      var texto = de === ate ? String(de + 1) : (de + 1) + '–' + (ate + 1);
+      if (conta.textContent !== texto) conta.textContent = texto;
+    };
+    contaVisiveis();
+    addEventListener('resize', contaVisiveis, { passive: true });
+    var contando = false;
+    pista.addEventListener('scroll', function () {
+      if (contando) return;
+      contando = true;
+      requestAnimationFrame(function () {
+        contando = false;
+        contaVisiveis();
+      });
+    }, { passive: true });
+    var puxa = null, puxou = false;
+    pista.addEventListener('pointerdown', function (e) { puxou = false; if (e.pointerType === 'mouse' && e.button === 0) puxa = { x: e.clientX, s: pista.scrollLeft }; });
+    addEventListener('pointermove', function (e) {
+      if (!puxa) return;
+      var d = e.clientX - puxa.x;
+      if (Math.abs(d) > 6) { puxou = true; pista.classList.add('arrasta'); }
+      if (puxou) pista.scrollLeft = puxa.s - d;
+    });
+    var solta = function () {
+      if (!puxa) return;
+      puxa = null;
+      if (puxou) {
+        var x = pista.scrollLeft, i = 0, menor = Infinity;
+        cavalos.forEach(function (_, k) { var d = Math.abs(alvoDe(k) - x); if (d < menor) { menor = d; i = k; } });
+        pista.scrollTo({ left: alvoDe(i), behavior: reduz() ? 'auto' : 'smooth' });
+        setTimeout(function () { pista.classList.remove('arrasta'); }, 450);
+      }
+    };
+    addEventListener('pointerup', solta); addEventListener('pointercancel', solta);
+    // quem arrastou não quer abrir o vídeo
+    pista.addEventListener('click', function (e) { if (puxou) { e.preventDefault(); e.stopPropagation(); puxou = false; } }, true);
+    pista.addEventListener('dragstart', function (e) { e.preventDefault(); });
   }
-  function pede() { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }
-  addEventListener('scroll', pede, { passive: true });
-  addEventListener('resize', function () { medeTrem(); cenas.forEach(function (c) { c.p = -1; }); pede(); }, { passive: true });
-  addEventListener('load', function () { medeTrem(); pede(); });
-  medeTrem();
-  pede();
-  mqReduz.addEventListener('change', function () { medeTrem(); pede(); });
 
   // O letreiro acende quando entra na tela.
   var letreiro = $('.letreiro');
@@ -423,16 +468,16 @@
   }
 
   /* ================= Fundo vivo: os vídeos das noites atrás da página ================= */
-  // Dois vídeos se revezam: enquanto um passa, o outro já carrega o próximo, e a troca é um
-  // corte cruzado. Começa depois da entrada e para com a aba escondida ou o movimento parado.
+  // Fica atrás da página e aparece pela janela do letreiro. Dois vídeos se revezam: enquanto um passa, o outro já carrega o próximo, e a troca é um
+  // corte cruzado. Só carrega e só toca com a janela do letreiro à vista: o resto da página é opaco.
   var fundoVivo = $('.fundo-vivo');
-  if (fundoVivo && !reduz() && !economia) {
+  if (fundoVivo && !reduz() && !economia && 'IntersectionObserver' in window) {
     var lista = fundoVivo.getAttribute('data-videos').split(',').map(function (par) { var p = par.split('|'); return leve() ? p[1] : p[0]; });
     var vids = $$('video', fundoVivo), vez = 0, proximo = 1;
     var carrega = function (v, i) { v.src = lista[i % lista.length]; v.load(); };
     var mostra = function () {
       var v = vids[vez];
-      if (movimentoParado || document.hidden) return;
+      if (movimentoParado || document.hidden || !janelaAberta) return;
       var p = v.play(); if (p && p.catch) p.catch(function () { /* fica o fundo escuro */ });
       v.classList.add('ativo');
       vids[1 - vez].classList.remove('ativo');
@@ -445,14 +490,19 @@
         setTimeout(function () { vids[velho].pause(); carrega(vids[velho], ++proximo); }, 900);
       });
     });
+    var janelaAberta = false;
     var comeca = function () {
       if (aberturaAtiva || corpo.classList.contains('preso')) { depoisDaAbertura.push(comeca); return; }
       carrega(vids[0], 0); carrega(vids[1], 1);
       vids[0].addEventListener('canplay', mostra, { once: true });
-      fundoVivo.classList.add('ligado');
     };
-    if (document.readyState === 'complete') setTimeout(comeca, 400); else addEventListener('load', function () { setTimeout(comeca, 400); });
-    document.addEventListener('visibilitychange', function () { if (document.hidden) vids.forEach(desliga); else if (fundoVivo.classList.contains('ligado')) mostra(); });
+    new IntersectionObserver(function (es) {
+      janelaAberta = es[0].isIntersecting;
+      fundoVivo.classList.toggle('ligado', janelaAberta);
+      if (!janelaAberta) { vids.forEach(desliga); return; }
+      if (!vids[0].getAttribute('src')) comeca(); else mostra();
+    }, { rootMargin: '25% 0px' }).observe($('.letreiro'));
+    document.addEventListener('visibilitychange', function () { if (document.hidden) vids.forEach(desliga); else mostra(); });
     botaoMov.addEventListener('click', function () { if (movimentoParado) vids.forEach(desliga); else mostra(); });
   }
 
@@ -475,7 +525,7 @@
     });
   });
 
-  /* ================= Filmes inteiros, com som ================= */
+  /* ================= Filmes inteiros e YouTube, com som ================= */
   var player = $('#player'), palcoPlayer = $('.player-palco', player);
   var voltarSom = false, origemFilme = null;
   player.addEventListener('close', function () {
@@ -486,18 +536,36 @@
   });
   $('.player-fechar', player).addEventListener('click', function () { player.close(); });
   player.addEventListener('click', function (e) { if (e.target === player) player.close(); });
+  function abrePlayer(b, largo) {
+    origemFilme = b;
+    voltarSom = tocando();
+    if (voltarSom) audio.pause();
+    if (caixaAberta) { caixaAberta.innerHTML = ''; caixaAberta.hidden = true; caixaAberta = null; }
+    $('#player-t').textContent = b.getAttribute('data-titulo');
+    player.classList.toggle('player--largo', largo);
+    palcoPlayer.innerHTML = '';
+  }
+  $$('[data-youtube]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      abrePlayer(b, true);
+      var fr = document.createElement('iframe');
+      fr.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.getAttribute('data-youtube')) + '?autoplay=1&rel=0&playsinline=1';
+      fr.title = 'YouTube · ' + b.getAttribute('data-titulo');
+      fr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      fr.allowFullscreen = true;
+      fr.referrerPolicy = 'strict-origin-when-cross-origin';
+      palcoPlayer.appendChild(fr);
+      player.showModal();
+    });
+  });
   $$('[data-filme]').forEach(function (b) {
     b.addEventListener('click', function () {
-      origemFilme = b;
-      voltarSom = tocando();
-      if (voltarSom) audio.pause();
-      $('#player-t').textContent = b.getAttribute('data-titulo');
+      abrePlayer(b, false);
       var v = document.createElement('video');
       v.controls = true; v.playsInline = true; v.preload = 'metadata';
       v.poster = b.getAttribute('data-capa');
       v.src = b.getAttribute('data-filme');
       v.setAttribute('aria-label', b.getAttribute('data-titulo'));
-      palcoPlayer.innerHTML = '';
       palcoPlayer.appendChild(v);
       player.showModal();
       var p = v.play();
@@ -549,10 +617,11 @@
       var canal = form.getAttribute('data-canal');
       var status = $('.pedido-status', form), pre = $('.pedido-texto', form);
       pre.textContent = texto; pre.hidden = false;
+      // Copia primeiro: depois que a outra aba abre, o navegador recusa a cópia.
+      copia(texto).then(function () { status.textContent = form.getAttribute('data-ok'); }, function () { status.textContent = form.getAttribute('data-ok-sem-copia'); });
       if (/^mailto:/.test(canal)) location.href = canal + '?subject=' + encodeURIComponent('Booking · Catzz') + '&body=' + encodeURIComponent(texto);
       else if (/^https:\/\/wa\.me\//.test(canal)) window.open(canal + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
       else if (canal) window.open(canal, '_blank', 'noopener');
-      copia(texto).then(function () { status.textContent = form.getAttribute('data-ok'); }, function () { status.textContent = form.getAttribute('data-ok-sem-copia'); });
     });
   }
 })();

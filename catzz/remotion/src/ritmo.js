@@ -15,16 +15,14 @@ export const FAIXA = {
 // Hard Bounce: o kick manda em tudo. Pico na cabeça da batida, queda rápida.
 export const bumbo = (f) => Math.exp(-((f % BATIDA) / BATIDA) * 6);
 
-// Identidade: breu, osso, verde ácido (o fundo verde da foto 3), magenta de carnaval, ouro das lâmpadas.
+// Identidade do site (as mesmas cores de css/site.css).
 export const COR = {
-  breu: '#0b0a0d',
-  breu2: '#15121a',
-  listra: '#1d1824',
-  osso: '#f2ecdf',
+  breu: '#120a1c',
+  roxo: '#35136b',
+  osso: '#fbf0d9',
   acido: '#7dff3a',
   neon: '#ff2e88',
-  ouro: '#ffcf4a',
-  roxo: '#8a4dff',
+  ouro: '#ffc933',
 };
 
 export const clamp = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };

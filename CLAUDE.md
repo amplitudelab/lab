@@ -220,15 +220,17 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
   - `catzz/`: site do DJ **Catzz** (Gabriel Catão), Hard Dance e Hard Bounce. Mesmo esquema
     dos outros: `node catzz/gerar.js` gera PT e EN a partir de `dados.json`, `onda.json` e
     `locales/` (**não edite os `index.html` à mão**). A faixa da página é **"Dark Carnival"**, dele
-    (168 BPM, primeiro drop em 51,471 s), e o site é um parque de diversões sombrio: bilheteria (o
-    ingresso que se rasga liga o som 16 batidas antes do drop junto com a abertura do Remotion),
-    picadeiro, montanha-russa (o trilho é o perfil de energia da faixa e o carrinho anda no tempo
-    do som), os sons do Catzz (o SoundCloud dele, `soundcloud.com/gabriel-catao-357482104`, com os
-    sets em `soundcloud.faixas` de `dados.json`), fotos, cidades em ingressos, trem fantasma (os
-    vídeos) e o letreiro "Let's Hard Dance!!". Os vídeos dele também passam atrás da página toda. Tudo quica no kick (`--quica`) e
-    cada drop solta confete. Identidade própria: breu, verde ácido, magenta e ouro de lâmpada, com
-    Bungee, Bungee Shade e Rye. Sem contato: o booking só copia o pedido até chegar e-mail, WhatsApp
-    ou Instagram. Inventário em `catzz/INVENTARIO.md`, o resto em `catzz/LEIAME.md`.
+    (168 BPM, primeiro drop em 51,471 s), e o site é um parque de diversões à noite. **Reforma de dez 2026:**
+    campos de cor chapada (roxo, papel, magenta, ouro, ácido), lona listrada, lâmpadas, Grenze Gotisch nos
+    títulos (conversa com o logo) e Bungee nos rótulos, com o Catzz recortado do fundo (`assets/img/recortes/`).
+    **Nada prende a rolagem** (pedido do dono, igual ao Impact Groove): sem `sticky` e sem animação movida pela
+    rolagem; o pulso `--bumbo` só é escrito nos elementos `.quica` visíveis. Seções: bilheteria (o ingresso
+    liga o som 16 batidas antes do drop junto com a abertura do Remotion), montanha-russa (o trilho é a energia da
+    faixa), Quem é, **carrossel de eventos** (`eventos` em `dados.json`: nome, cidade, vídeo ou cartaz), cidades,
+    SoundCloud (`soundcloud.com/gabriel-catao-357482104`), telão do YouTube (`@putscatzz`), fotos, letreiro (janela
+    para os vídeos), booking e press kit. Booking pela DM do Instagram (`@puts.catzz`, achado no canal dele).
+    **Faltam** nome e cidade de quatro vídeos e a cidade do Kalix. Inventário em `catzz/INVENTARIO.md`, o resto em
+    `catzz/LEIAME.md`.
   - `moria-pisos/`: site da **Moriá Pisos** (@moriapisos1), loja de pisos vinílicos, laminados e
     reformas no Tatuapé, desde 2012. Primeiro cliente fora da música e **sem gerador**: o HTML é editado
     à mão. Duas páginas: o site (`index.html`) e a aba **Fazer pedido** (`pedido/`, soma os m² de cada

@@ -31,11 +31,12 @@
   "nav": {
     "montanha": "Dark Carnival",
     "apresentador": "About",
-    "trem": "Live",
     "press": "Press kit",
     "booking": "Booking",
-    "faixas": "Tracks",
-    "cidades": "Cities"
+    "faixas": "Sounds",
+    "cidades": "Cities",
+    "eventos": "Events",
+    "videos": "Videos"
   },
   "entrada": {
     "rotulo": "Hard Dance · Hard Bounce",
@@ -53,11 +54,10 @@
     "rotulo": "DJ · Hard Dance · Hard Bounce",
     "linha1": "Heavy kicks. Nostalgic vocals.",
     "linha2": "High-impact drops.",
-    "ouvir": "Ride the roller coaster",
-    "booking": "Book the attraction",
+    "ouvir": "Hear Dark Carnival",
+    "booking": "Book him",
     "agora": "Now playing: Dark Carnival, by Catzz.",
-    "agora_mudo": "Turn the sound on: the music of this page is Dark Carnival, by Catzz.",
-    "rolar": "Scroll"
+    "agora_mudo": "Turn the sound on: the music of this page is Dark Carnival, by Catzz."
   },
   "montanha": {
     "rotulo": "The track of this page",
@@ -83,19 +83,6 @@
     "cartaz_sub": "The king of Hard Bounce",
     "estilos": "In the sound"
   },
-  "trem": {
-    "rotulo": "Ghost train",
-    "titulo": "Live, on the floor",
-    "dica": "Scroll to ride the train.",
-    "player_titulo": "Live",
-    "filmes": {
-      "telao": "In front of the screen",
-      "roxo": "Under the purple lights",
-      "parede": "At the psychedelic wall",
-      "neon": "Among the neon lights",
-      "balcao": "Behind the bar"
-    }
-  },
   "letreiro": {
     "frase": "Let's Hard Dance!!"
   },
@@ -110,15 +97,15 @@
     "texto": "Dates, parties and clubs. Tell us what you are planning and the request comes out ready.",
     "press": "Download press kit",
     "form_titulo": "Booking request",
-    "form_nota": "When you send it, the request text is copied. Just paste it into your chat with Catzz.",
+    "form_nota": "When you send it, the request is copied and your chat with Catzz opens on Instagram. Just paste it.",
     "campo_nome": "Your name",
     "campo_evento": "Event or venue",
     "campo_cidade": "City",
     "campo_data": "Date",
     "campo_msg": "Message",
-    "enviar": "Copy request",
+    "enviar": "Copy and open Instagram",
     "msg_ola": "Hi, Catzz! Booking request from the website:",
-    "enviado": "Request copied. Just paste it into the chat.",
+    "enviado": "Request copied. Just paste it into the Instagram chat.",
     "enviado_sem_copia": "Could not copy automatically: the text is right below, just copy it."
   },
   "press": {
@@ -135,7 +122,8 @@
     "logo_nomes": {
       "branco": "Catzz white, for dark backgrounds",
       "preto": "Catzz black, for light backgrounds"
-    }
+    },
+    "ler": "Read the full bio"
   },
   "rodape": {
     "direitos": "Catzz · Gabriel Catão",
@@ -165,5 +153,31 @@
     "texto": "Sets across the state of São Paulo.",
     "estado": "SP",
     "vaga": "Your city?"
+  },
+  "eventos": {
+    "rotulo": "The carousel",
+    "titulo": "Events Catzz has played",
+    "texto": "Drag sideways to turn the carousel. Tap to open the video with sound.",
+    "anterior": "Previous event",
+    "proximo": "Next event",
+    "ao_vivo": "Live",
+    "ver_set": "Watch the set on YouTube",
+    "player_titulo": "Live",
+    "filmes": {
+      "telao": "In front of the screen",
+      "roxo": "Under the purple lights",
+      "parede": "At the psychedelic wall",
+      "neon": "Among the neon lights",
+      "balcao": "Behind the bar"
+    }
+  },
+  "youtube": {
+    "rotulo": "The park cinema",
+    "titulo": "On the YouTube screen",
+    "sincope": "A Hard Bounce and Hard Groove set recorded at Síncope, an underground collective from São Paulo.",
+    "carnival": "Catzz's first release, on the official channel.",
+    "assistir": "Watch",
+    "canal": "Open the @putscatzz channel",
+    "aviso": "The video only loads when you tap, and the music of this page stops."
   }
 }

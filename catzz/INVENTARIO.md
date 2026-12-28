@@ -26,20 +26,31 @@ repositório**; só as versões otimizadas em `assets/`.
 
 ## Vídeos (todos de celular, em pé)
 
-Os nomes dos arquivos não dizem o evento; os títulos do site descrevem o que aparece.
+Os nomes dos arquivos não dizem o evento. Só o do telão ganhou nome (**Kalix**, escrito no telão); os outros
+seguem com título descritivo até o artista dizer qual é a festa.
 
 | Arquivo | Duração | O que tem | Uso |
 |---|---|---|---|
-| `VID_20260706_121002_999.mp4` (1080×1440, HEVC 120 fps) | 0:58 | Ele de casaco rosa diante de um telão (o telão mostra "KALIX") | Trem 1 "Diante do telão" · filme |
-| `IMG_3082.MOV` (HEVC 120 fps) | 1:39 | Clube com luz roxa e painéis psicodélicos | Trem 2 "Na luz roxa" · filme |
-| `VID_20260314_033343.mp4` | 0:45 | Parede psicodélica, controladora verde | Trem 3 "Na parede psicodélica" · filme |
-| `VID_20260912_064421.mp4` (HEVC) | 0:41 | Clube com neons verdes e azuis | Trem 4 "Entre os neons" · filme |
-| `Catz3.MOV` (4K HEVC 60 fps) | 0:33 | Bar com parede ilustrada, ele atrás do balcão | Trem 5 "Atrás do balcão" · filme |
+| `VID_20260706_121002_999.mp4` (1080×1440, HEVC 120 fps) | 0:58 | Ele de casaco rosa diante de um telão (o telão mostra "KALIX") | Evento 1 "Diante do telão" · filme |
+| `IMG_3082.MOV` (HEVC 120 fps) | 1:39 | Clube com luz roxa e painéis psicodélicos | Evento 2 "Na luz roxa" · filme |
+| `VID_20260314_033343.mp4` | 0:45 | Parede psicodélica, controladora verde | Evento 3 "Na parede psicodélica" · filme |
+| `VID_20260912_064421.mp4` (HEVC) | 0:41 | Clube com neons verdes e azuis | Evento 4 "Entre os neons" · filme |
+| `Catz3.MOV` (4K HEVC 60 fps) | 0:33 | Bar com parede ilustrada, ele atrás do balcão | Evento 5 "Atrás do balcão" · filme |
 
-"KALIX" aparece no telão de um dos vídeos e no SoundCloud dele há o set "Catzz - Kalix Contest";
-como não dá para afirmar que o vídeo é desse contest, o título do vídeo continua descritivo.
+"KALIX" aparece no telão de um dos vídeos (06/07/2026) e no SoundCloud há o set "Catzz - Kalix Contest"
+(06/2026). A cidade não aparece em lugar nenhum: **confirmar com ele**.
 
-Todos os cinco cortes também passam no fundo da página (fundo vivo).
+## Perfis públicos (lidos em 28/12/2026)
+
+- **YouTube** `@putscatzz`: "Sincope Session" (1:01:24, "Set de Hard Bounce e Hard Groove feito na Sincope,
+  coletivo underground de SP") e "Dark Carnival" (5:06). O canal aponta para o Instagram e o SoundCloud.
+- **Instagram** `@puts.catzz`. Eventos confirmados pelas legendas e pelo local marcado:
+
+| Evento | Local | Publicação |
+|---|---|---|
+| Trance in Gru | Guarulhos/SP | 19 e 24/11/2026 |
+| Síncope | Nova Jaú Cervejaria, São Paulo/SP | 21/10 e 06/11/2026 |
+| Psytrack | Sorocaba/SP | 26/10/2026 |
 
 ## Áudio
 
