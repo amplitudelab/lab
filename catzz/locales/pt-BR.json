@@ -31,11 +31,12 @@
   "nav": {
     "montanha": "Dark Carnival",
     "apresentador": "Quem é",
-    "trem": "Ao vivo",
     "press": "Press kit",
     "booking": "Booking",
-    "faixas": "Faixas",
-    "cidades": "Cidades"
+    "faixas": "Sons",
+    "cidades": "Cidades",
+    "eventos": "Eventos",
+    "videos": "Vídeos"
   },
   "entrada": {
     "rotulo": "Hard Dance · Hard Bounce",
@@ -53,11 +54,10 @@
     "rotulo": "DJ · Hard Dance · Hard Bounce",
     "linha1": "Kicks pesados. Vocais nostálgicos.",
     "linha2": "Drops de alto impacto.",
-    "ouvir": "Andar na montanha-russa",
-    "booking": "Contratar a atração",
+    "ouvir": "Ouvir Dark Carnival",
+    "booking": "Contratar",
     "agora": "Tocando agora: Dark Carnival, do Catzz.",
-    "agora_mudo": "Ligue o som: a música da página é Dark Carnival, do Catzz.",
-    "rolar": "Role"
+    "agora_mudo": "Ligue o som: a música da página é Dark Carnival, do Catzz."
   },
   "montanha": {
     "rotulo": "A faixa da página",
@@ -83,19 +83,6 @@
     "cartaz_sub": "O rei do Hard Bounce",
     "estilos": "No som"
   },
-  "trem": {
-    "rotulo": "Trem fantasma",
-    "titulo": "Ao vivo, na pista",
-    "dica": "Role para andar no trem.",
-    "player_titulo": "Ao vivo",
-    "filmes": {
-      "telao": "Diante do telão",
-      "roxo": "Na luz roxa",
-      "parede": "Na parede psicodélica",
-      "neon": "Entre os neons",
-      "balcao": "Atrás do balcão"
-    }
-  },
   "letreiro": {
     "frase": "Let's Hard Dance!!"
   },
@@ -110,15 +97,15 @@
     "texto": "Datas, festas e clubes. Conte o que você planeja e o pedido sai pronto.",
     "press": "Baixar press kit",
     "form_titulo": "Pedido de booking",
-    "form_nota": "Ao enviar, o texto do pedido é copiado. É só colar na conversa com o Catzz.",
+    "form_nota": "Ao enviar, o pedido é copiado e a conversa com o Catzz abre no Instagram. É só colar.",
     "campo_nome": "Seu nome",
     "campo_evento": "Evento ou casa",
     "campo_cidade": "Cidade",
     "campo_data": "Data",
     "campo_msg": "Mensagem",
-    "enviar": "Copiar pedido",
+    "enviar": "Copiar e abrir o Instagram",
     "msg_ola": "Olá, Catzz! Pedido de booking pelo site:",
-    "enviado": "Pedido copiado. É só colar na conversa.",
+    "enviado": "Pedido copiado. É só colar na conversa do Instagram.",
     "enviado_sem_copia": "Não deu para copiar sozinho: o texto está aqui embaixo, é só copiar."
   },
   "press": {
@@ -149,7 +136,8 @@
     "logo_nomes": {
       "branco": "Catzz branco, para fundo escuro",
       "preto": "Catzz preto, para fundo claro"
-    }
+    },
+    "ler": "Ler a bio completa"
   },
   "rodape": {
     "direitos": "Catzz · Gabriel Catão",
@@ -179,5 +167,31 @@
     "texto": "Apresentações pelo estado de São Paulo.",
     "estado": "SP",
     "vaga": "Sua cidade?"
+  },
+  "eventos": {
+    "rotulo": "O carrossel",
+    "titulo": "Eventos onde o Catzz tocou",
+    "texto": "Arraste para o lado para girar o carrossel. O toque abre o vídeo com som.",
+    "anterior": "Evento anterior",
+    "proximo": "Próximo evento",
+    "ao_vivo": "Ao vivo",
+    "ver_set": "Assistir ao set no YouTube",
+    "player_titulo": "Ao vivo",
+    "filmes": {
+      "telao": "Diante do telão",
+      "roxo": "Na luz roxa",
+      "parede": "Na parede psicodélica",
+      "neon": "Entre os neons",
+      "balcao": "Atrás do balcão"
+    }
+  },
+  "youtube": {
+    "rotulo": "Cinema do parque",
+    "titulo": "No telão do YouTube",
+    "sincope": "Set de Hard Bounce e Hard Groove feito na Síncope, coletivo underground de SP.",
+    "carnival": "O primeiro lançamento do Catzz, no canal oficial.",
+    "assistir": "Assistir",
+    "canal": "Abrir o canal @putscatzz",
+    "aviso": "O vídeo só carrega quando você toca, e a música da página para."
   }
 }

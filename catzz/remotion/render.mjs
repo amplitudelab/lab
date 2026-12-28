@@ -30,12 +30,8 @@ const pega = (id) => selectComposition({ serveUrl, id, browserExecutable, timeou
 const quer = (id) => !so.length || so.includes(id);
 
 if (modo === 'stills' || modo === 'tudo') {
-  const lista = [
-    ['Abertura', [120, 150]],
-    ['AberturaVertical', [120, 150]],
-    ['Picadeiro', []],
-    ['PicadeiroVertical', []],
-  ];
+  const q = [30, 70, 90, 112, 133, 145, 158, 168, 176, 230];
+  const lista = [['Abertura', q], ['AberturaVertical', q]];
   for (const [id, quadros] of lista) {
     if (!quer(id)) continue;
     const composition = await pega(id);
@@ -48,7 +44,7 @@ if (modo === 'stills' || modo === 'tudo') {
 }
 
 if (modo === 'videos' || modo === 'tudo') {
-  for (const id of ['Abertura', 'AberturaVertical', 'Picadeiro', 'PicadeiroVertical']) {
+  for (const id of ['Abertura', 'AberturaVertical']) {
     if (!quer(id)) continue;
     const composition = await pega(id);
     const arq = path.join(out, `${id}.mp4`);
