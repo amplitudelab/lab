@@ -224,7 +224,7 @@ precisa de licença paga (remotion.pro).
 
 - **E-mail de booking** e o contato da M4 Bookings.
 - Link do Spotify e das outras plataformas da bio.
-- Local do Psyclub Festival e datas do Psymind (o site mostra só o que está nos nomes dos arquivos).
+- Datas do Psymind e do Psy Festival de Campinas (o arquivo veio como "Psyclub"; ele corrigiu o nome em 28/12/2026).
 - Gênero musical como ele se apresenta (o site não diz um gênero porque o material não diz).
 - Release em inglês revisado por ele (o do site foi escrito a partir do português).
 - Domínio próprio, para tirar o `noindex` (`site.indexar` e `site.base` em `dados.json`).

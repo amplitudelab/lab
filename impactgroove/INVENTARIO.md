@@ -49,7 +49,7 @@ site como figurinhas sobre os campos de cor da identidade.
 | `Highlights Movie Impact Groove @Lótus Open Air 20.02.22 by 2FU.mp4.mp4` | 2:00 | 1920×1080, H.264, 23,98 fps | sim | Lótus Open Air, 20/02/2022, filmado por 2FU: palco em estrela, drone, pista | Filme inteiro, corte, janela, viagem |
 | `AFTERMOOVIE REELS JANAINA PSYMIND.mov` | 1:28 | 2160×3840, HEVC, 60 fps | sim | Psymind: palco da borboleta, pista cheia; termina com o logo da Psyfeature | Filme inteiro, corte, janela, viagem |
 | `VIDEO HORIZONTAL ANISHA PSYMIND.mov` | 1:29 | 3840×2160, HEVC, 60 fps | sim | Psymind, vista da cabine | Corte (sem filme inteiro, para o site não pesar), viagem |
-| `AFTERMOOVIE REELS ANISHA PSYCLUB FESTIVAL.mp4` | 0:55 | 1080×1920, H.264, 23,98 fps | sim | Psyclub Festival, tenda azul e rosa | Filme inteiro, corte |
+| `AFTERMOOVIE REELS ANISHA PSYCLUB FESTIVAL.mp4` | 0:55 | 1080×1920, H.264, 23,98 fps | sim | Psy Festival, Campinas/SP (o arquivo diz "Psyclub"; o artista corrigiu), tenda azul e rosa | Filme inteiro, corte |
 | `Vídeo 18-03-2024 19 35 05.mp4` | 0:58 | 1920×1080, HEVC | sim | Pista de festival ao ar livre (sem nome no arquivo) | Quadros da parede, sem legenda de lugar |
 | `Vídeo 24-04-2024 16 54 17.mov` | 0:47 | 1080×1920, HEVC | sim | Ele na cabine, dia, logo no fim (sem nome) | Quadros da parede |
 | `IMG_2316.MOV` | 1:03 | 1920×1080 girado, H.264 | sim | Palco com cogumelos de videogame (celular) | Um quadro da parede |
