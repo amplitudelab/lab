@@ -292,16 +292,12 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     e passa por tonemap); fotos, logos, ícone e a pasta do ZIP saem de `kay-massucato/imagens.js` (sharp
     via `NODE_PATH`). Duas fotos vieram com a marca "Dola AI" no canto: o script corta a faixa de baixo.
     CSP `script-src 'self'; style-src 'self'`. Inventário e pendências em `kay-massucato/LEIAME.md`.
-  - `mhavck/`: site do DJ **MHAVCK** (Matheus Eterovic, melodic techno, vive na Polônia), em **polonês (raiz),
-    inglês e português**. `node mhavck/gerar.js` gera as páginas (**não edite os `index.html` à mão**). **Fica só no
-    ramo de trabalho: vai para o repositório próprio `amplitudelab/mhavck`, não para o `main` do `lab`.** Logo novo
-    desenhado em `mhavck/brand/desenho.js` (conceito Orbital / Signal, do dono); obsidiana, osso e prata, e cor só quando é
-    luz de palco. **Sem fumaça** (recusada pelo dono): o fundo são as órbitas de `js/orbitas.js`. A faixa é a inédita
-    "1ST 2027" (130 BPM, **confirmar uso com ele**). Manual de marca em PDF entregue à parte. O resto em `mhavck/LEIAME.md`.
   - **Clientes com repositório próprio** (fora daqui, mesmas regras do grupo): na lista `SITES` da
     `clientes-lista` eles levam a `url` completa. Por enquanto: `symbiozyy/leticiagalera`
     (massoterapeuta Letícia Galera, identidade "Sala Âmbar", `symbiozyy.github.io/leticiagalera/`;
-    ficou na conta pessoal do dono, não na organização).
+    ficou na conta pessoal do dono, não na organização) e `amplitudelab/mhavck`
+    (DJ MHAVCK, melodic techno, polonês, inglês e português, `amplitudelab.github.io/mhavck/`; identidade
+    Orbital / Signal, sem fumaça a pedido do dono; tudo no `LEIAME.md` de lá).
   - Bruxo e Bruno Zampieri usam CSP com hash do `<script>` inline: **recalcule o `sha256`
     sempre que mudar o script**, senão ele não roda. Para recalcular e já gravar no
     cabeçalho:
@@ -427,7 +423,7 @@ node previa/previa.js limpar                                     # apaga as venc
 - Links internos usam `index.html` explícito quando a página precisa abrir também do
   disco (pacote .zip).
 - Pacote para enviar: `git archive` do `main` sem `voxel-realms*`, sem `previa/` e sem
-  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/`, `moria-pisos/`, `macedo/`, `angel-dnix/`, `kay-massucato/`, `mhavck/` e os
+  os sites de clientes (`clientes/`, `bruno-zampieri/`, `bruxo/`, `darky/`, `linnx/`, `arcanne/`, `project-oak/`, `impactgroove/`, `eden/`, `catzz/`, `moria-pisos/`, `macedo/`, `angel-dnix/`, `kay-massucato/` e os
   próximos que entrarem na lista), mais uma página `COMECE-AQUI.html` na raiz, zipado como
   `amplitude-lab-completo.zip`.
 - Pull requests só quando pedido. O dono costuma pedir PR + merge no fim.

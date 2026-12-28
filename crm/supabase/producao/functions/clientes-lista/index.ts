@@ -122,6 +122,15 @@ const SITES = [
     cor: "#f5c98e",
     fundo: "#140c0a",
   },
+  {
+    nome: "MHAVCK",
+    sobre: "DJ e produtor · Melodic Techno · Polônia · dez 2026",
+    url: "https://amplitudelab.github.io/mhavck/",
+    endereco: "amplitudelab.github.io/mhavck/",
+    inicial: "MH",
+    cor: "#f1f0ec",
+    fundo: "#242424",
+  },
 ];
 
 const SLUG = "amplitudelab";
