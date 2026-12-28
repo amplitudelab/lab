@@ -183,25 +183,9 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     Instagram dele, não do press kit, e é da booker do Oak: **confirmar com o artista**. O press kit não é publicado: o botão fica travado (cadeado) e quem libera é a booker, depois da contratação. O corredor de eventos (`#noites`, rótulo "Eventos") mostra cidade e UF em fonte fina; Brasília (Moonshine) e Euphoria (Alfenas) vieram de links do Drive do artista. **Agenda:** seção `#agenda` (datas só em tipografia sobre a foto dele) editada por um painel privado em `project-oak/painel/#<chave>`, que grava no Supabase `amplitude-crm` só em objetos `oak_agenda*` (`agenda-backend.sql`; só o hash da chave fica no banco; URL e chave pública em `js/agenda-config.js`); a chave do painel nunca entra no repositório. Sem véu de grão sobre a página e com vídeos e fotos em qualidade alta: pedido do cliente. O site não tem script inline, mas a CSP
     leva `'unsafe-inline'` e `frame-src data:` porque o Google Tradutor cria um iframe `data:` com
     script embutido, que herda a CSP (detalhes no LEIAME).
-  - `impactgroove/`: site do DJ e produtor **Impact Groove** (Marcello Souza, @impactgroove),
-    vencedor do remix contest do Infected Mushroom, selo Psyfeature, agência M4 Bookings. Mesmo
-    esquema do ARCANNE: `node impactgroove/gerar.js` gera PT e EN a partir de `dados.json`,
-    `onda.json` e `locales/` (**não edite os `index.html` à mão**). O site é um live do começo ao
-    fim: a entrada "3, 2, 1... preparar para o impacto" pede um toque (sem toque o navegador não
-    deixa tocar), e a abertura do Remotion explode junto com o drop. A faixa é **"Ciranda pra
-    Janaina"** (pedido dele, dez 2026), por enquanto um **trecho de 76 s tirado do aftermovie do
-    Psymind**: 146 BPM, drops em 37,534 · 50,685 · 63,836 s; falta o master. **Nada prende a rolagem**
-    (pedido dele): sem cena presa nem `position: sticky`, e as
-    animações tocam no próprio tempo ao aparecer, nunca movidas pela rolagem; retratos trocam no toque. "Quem é" conta "3, 2, 1" e o Marcello explode: a cada foto a cor invade a
-    seção em forma de estrela e a frase da vez acende (com som, a cada 8 batidas). O botão do HUD para
-    a música. O pulso separa bumbo e baixo pela posição na grade da
-    faixa (`--bumbo`, `--baixo`). As 15 fotos do press kit são recortes com fundo transparente e
-    todas aparecem fora do press kit; a "parede de impacto" junta as 15 e 34 quadros dos vídeos.
-    Peças do Remotion em `impactgroove/remotion/` (abertura, fundo da primeira tela, viagem
-    sincronizada com a faixa, fundo da música e um teaser vertical que não vai para o
-    site). CSP `style-src 'self'`: nada de `style=""` no HTML, valores vão em `data-*`. Booking pelo
-    WhatsApp confirmado por ele (dez 2026); press kit no Dropbox dele (`press.link`). Inventário em
-    `impactgroove/INVENTARIO.md`, o resto em `impactgroove/LEIAME.md`.
+  - `impactgroove/`: **só redireciona**. O site do DJ **Impact Groove** mudou em dez 2026 para o repositório
+    próprio `amplitudelab/impactgroove` (`amplitudelab.github.io/impactgroove/`), para receber o domínio
+    `impactgroove.com.br`. Regras e passo a passo do domínio no `CLAUDE.md` e no `LEIAME.md` de lá.
   - `eden/`: site do DJ **Éden** (Nathan Santos), Progressive e Melódico, agência Poiesis
     Bookings. Mesmo esquema do ARCANNE e do Impact Groove: `node eden/gerar.js` gera PT e EN a
     partir de `dados.json` e `locales/` (**não edite os `index.html` à mão**). Não há faixa
