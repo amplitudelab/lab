@@ -91,7 +91,7 @@ function pagina(L) {
     '@type': 'MusicGroup',
     name: 'Impact Groove',
     url,
-    image: D.site.base + 'assets/img/compartilhar.jpg',
+    image: D.site.base + 'assets/img/compartilhar-2.jpg',
     logo: D.site.base + 'assets/img/icone-512.png',
     description: L.meta.descricao,
     member: { '@type': 'Person', name: D.artista.pessoa },
@@ -237,7 +237,7 @@ ${IDIOMAS.map((x) => `<link rel="alternate" hreflang="${x.lang}" href="${D.site.
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="${L.og_locale}">
 <meta property="og:locale:alternate" content="${outro.og_locale}">
-<meta property="og:image" content="${D.site.base}assets/img/compartilhar.jpg">
+<meta property="og:image" content="${D.site.base}assets/img/compartilhar-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(L.meta.og_alt)}">

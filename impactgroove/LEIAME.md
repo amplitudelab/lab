@@ -165,7 +165,7 @@ Entre os trechos, duas fitas de isolamento "IMPACT GROOVE" se cruzam e correm so
 | `assets/audio/ciranda-pra-janaina-inteira.m4a` | A faixa da página, inteira (4:56) |
 | `assets/img/fotos/NN.webp`, `-m.webp` | As 15 fotos (recortes com alfa) |
 | `assets/img/quadros/<id>.webp`, `-m.webp` | 18 quadros tirados dos vídeos; `capa-<id>.jpg` são as capas dos cortes |
-| `assets/img/` | Logo, estrela (e máscara), selos, M4B, ícones, `compartilhar.jpg`, capas dos vídeos do Remotion |
+| `assets/img/` | Logo, estrela (e máscara), selos, M4B, ícones, `compartilhar-2.jpg` (miniatura do link, 1200×630; ao trocar a arte, trocar o nome, porque o WhatsApp guarda a antiga), capas dos vídeos do Remotion |
 | `assets/img/collab/` | Collab com a Phenyx & Co.: quatro fotos (e as `-m`) e a miniatura da oversized |
 | `assets/press/` | `impactgroove-presskit.zip` (15 fotos PNG, logos do Impact Groove e dos selos, release PT/EN) e os logos em PNG |
 

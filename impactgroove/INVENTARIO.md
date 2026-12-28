@@ -16,7 +16,7 @@ site como figurinhas sobre os campos de cor da identidade.
 
 | Nº | Tamanho | Como é | Onde entra no site (além da parede e do press kit) |
 |---|---|---|---|
-| 01 | 1080×1365 | Capuz preto, óculos espelhados, meio corpo | História (cena) |
+| 01 | 1080×1365 | Capuz preto, óculos espelhados, meio corpo | História (cena) · miniatura do link |
 | 02 | 964×1349 | Óculos escuros, jaqueta preta | História |
 | 03 | 1080×1144 | Sentado, enrolado na fita amarela "IMPACT GROOVE" | Retratos (campo amarelo) · origem da fita do site |
 | 04 | 1080×1440 | Cabeça em explosão desenhada, balão com o rosto sorrindo | Lançamento (órbita) |
@@ -29,7 +29,7 @@ site como figurinhas sobre os campos de cor da identidade.
 | 11 | 969×1416 | Capuz, óculos espelhados, mãos nos bolsos | História |
 | 12 | 1062×1429 | Sentado, óculos escuros, suspensórios | História |
 | 13 | 755×1070 | Pendurado por uma mão gigante, rindo | Retratos (ouro) |
-| 14 | 1024×1536 | Cabeça em explosão de fogo, balão com o rosto gritando | Retratos (preto) · Lançamento · imagem de compartilhar |
+| 14 | 1024×1536 | Cabeça em explosão de fogo, balão com o rosto gritando | Retratos (preto) · Lançamento |
 | 15 | 1080×1440 | Cabeça em explosão desenhada, balão com o rosto piscando | Lançamento · vídeo da viagem (Remotion) |
 
 ## Logos (todos marcados como OBRIGATÓRIO no ZIP)
