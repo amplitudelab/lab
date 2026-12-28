@@ -418,7 +418,6 @@ button { font: inherit; color: inherit; }
 .retratos .palco { height: 100svh; min-height: 560px; }
 .retratos-cab { pointer-events: none; position: absolute; z-index: 20; top: calc(var(--topo) + 8px); left: var(--margem); color: var(--tinta-r, var(--papel)); transition: color .3s; }
 .retratos-cab .secao-titulo { font-size: clamp(36px, 6vw, 88px); }
-.retratos-dica { opacity: 1; display: inline-block; background: var(--tinta); color: var(--papel); padding: 5px 9px; }
 .retratos-pilha { position: absolute; inset: 0; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .retratos-setas { position: absolute; z-index: 20; left: var(--margem); right: var(--margem); top: 50%; display: flex; justify-content: space-between; pointer-events: none; }
 .retratos-ir { pointer-events: auto; width: 56px; height: 56px; border: 0; background: var(--tinta); color: var(--fita); box-shadow: 0 0 0 2px var(--papel); cursor: pointer; display: grid; place-items: center; }

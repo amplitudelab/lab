@@ -416,7 +416,6 @@ ${noites}
       <header class="retratos-cab">
         <p class="rotulo">${esc(L.retratos.rotulo)}</p>
         <h2 class="secao-titulo" id="retratos-t">${esc(L.retratos.titulo)}</h2>
-        <p class="nota retratos-dica">${esc(L.retratos.dica)}</p>
       </header>
       <div class="retratos-pilha">${retratos}
       </div>

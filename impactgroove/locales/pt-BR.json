@@ -129,8 +129,7 @@
   },
   "retratos": {
     "rotulo": "Retratos",
-    "titulo": "De perto",
-    "dica": "Toque na foto ou deslize para o lado"
+    "titulo": "De perto"
   },
   "parede": {
     "rotulo": "Parede de impacto",
@@ -141,7 +140,7 @@
       "lotus": "Quadro do aftermovie do Lótus Open Air 2022",
       "psymind": "Quadro do aftermovie do Psymind",
       "palco": "Quadro do Psymind, vista da cabine",
-      "psyclub": "Quadro do aftermovie do Psyclub Festival",
+      "psyclub": "Quadro do aftermovie do Psy Festival",
       "festival": "Quadro de um vídeo de pista do press kit",
       "cabine": "Quadro de um vídeo da cabine, do press kit",
       "cogumelos": "Quadro de um vídeo de palco, do press kit"
@@ -183,7 +182,7 @@
   "collab": {
     "rotulo": "Collab · streetwear psicodélico",
     "titulo": "Vista o impacto",
-    "texto": "A Phenyx & Co. fez uma peça do Impact Groove: \"Exclusive Collab Edition\", com a arte azul nas costas e a fênix da marca no peito.",
+    "texto": "A Phenyx & Co. e o Impact Groove lançaram uma collab diferente! “Ciranda pra Janaína Exclusive Collab Edition” com a Janaína nas costas e a Fênix centralizada no peito. A junção perfeita.",
     "dica": "Toque na peça para ver na loja oficial",
     "ver": "Ver na loja oficial",
     "loja": "Ir para a loja da Phenyx & Co.",
