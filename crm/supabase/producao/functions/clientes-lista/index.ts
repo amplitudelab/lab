@@ -53,8 +53,8 @@ const SITES = [
   {
     nome: "Impact Groove",
     sobre: "DJ e produtor · lançamento My LSD Song · nov 2026",
-    url: "../impactgroove/",
-    endereco: "amplitudelab.github.io/lab/impactgroove/",
+    url: "https://impactgroove.com.br/",
+    endereco: "impactgroove.com.br",
     inicial: "IG",
     cor: "#ffd60a",
     fundo: "#0a0a0b",

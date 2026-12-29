@@ -184,8 +184,8 @@ atualizado quando algo importante mudar (preço, endereço, estrutura, decisão)
     leva `'unsafe-inline'` e `frame-src data:` porque o Google Tradutor cria um iframe `data:` com
     script embutido, que herda a CSP (detalhes no LEIAME).
   - `impactgroove/`: **só redireciona**. O site do DJ **Impact Groove** mudou em dez 2026 para o repositório
-    próprio `amplitudelab/impactgroove` (`amplitudelab.github.io/impactgroove/`), para receber o domínio
-    `impactgroove.com.br`. Regras e passo a passo do domínio no `CLAUDE.md` e no `LEIAME.md` de lá.
+    próprio `amplitudelab/impactgroove` e está no ar no domínio dele, **`impactgroove.com.br`** (registrado pelo
+    artista no registro.br, ligado em 29/12/2026). Regras e passo a passo do domínio no `CLAUDE.md` e no `LEIAME.md` de lá.
   - `eden/`: site do DJ **Éden** (Nathan Santos), Progressive e Melódico, agência Poiesis
     Bookings. Mesmo esquema do ARCANNE e do Impact Groove: `node eden/gerar.js` gera PT e EN a
     partir de `dados.json` e `locales/` (**não edite os `index.html` à mão**). Não há faixa
